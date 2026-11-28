@@ -51,7 +51,7 @@ export function BuyerProfileEditor({profile,onUpdate}:{profile:Profile;onUpdate:
    </label>;
  }
  return <form className="sy-profile-modern" onSubmit={save}>
-  <div className="sy-profile-title"><div><span className="sy-mini-overline">SYLUTION / {profile.role==="supplier"?"SELLER":"BUYER"} WORKSPACE</span><h2>{profile.role==="supplier"?"Seller Store Profile":"My business profile"}</h2><p>{profile.role==="supplier"?"Present your wholesale company, store visuals and contact information.":"Present your sourcing business clearly and manage how suppliers may reach you."}</p></div><span className="sy-profile-preview-badge"><ShieldCheck size={14}/> Demo · Not verified</span></div>
+  <div className="sy-profile-title"><div><span className="sy-mini-overline">SYBANO / {profile.role==="supplier"?"SELLER":"BUYER"} WORKSPACE</span><h2>{profile.role==="supplier"?"Seller Store Profile":"My business profile"}</h2><p>{profile.role==="supplier"?"Present your wholesale company, store visuals and contact information.":"Present your sourcing business clearly and manage how suppliers may reach you."}</p></div><span className="sy-profile-preview-badge"><ShieldCheck size={14}/> Demo · Not verified</span></div>
   <div className="sy-account-origin-hint"><CountryFlag country={identity.country} compact/><span>Account country: <strong>{identity.country||"Not selected"}</strong>{getDialingCode(identity.country)?" · Calling code "+getDialingCode(identity.country):""}. Saved changes to your country will update related forms across this browser.</span></div>
   <div className="sy-profile-grid">
    <div className="sy-profile-main">
