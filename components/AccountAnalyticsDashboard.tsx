@@ -5,14 +5,16 @@ import {CountryFlag} from "@/components/CountryFlag";
 
 type Profile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier"};
 type Entry={id?:string;name?:string;product?:string;buyer?:string;status?:string;currency?:string;total?:number;quantity?:number;createdAt?:string;savedAt?:string;category?:string};
-type ActivityItem={name:string;subtitle:string;status:string;date:string;onClick:()=>void};
+type Tone="error"|"warning"|"info"|"success"|"neutral";
+type ActivityItem={name:string;subtitle:string;status:string;date:string;tone:Tone;onClick:()=>void};
+function activityTone(status:string):Tone{if(/rejected|cancelled|failed/i.test(status))return "error";if(/draft|pending|processing/i.test(status))return "warning";return "info"}
 const periods=[7,30,90] as const;
 type Period=typeof periods[number];
 function readEntries(key:string):Entry[]{try{const value:unknown=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value.filter((item):item is Entry=>item!==null&&typeof item==="object"):[]}catch{return []}}
 function inRange(date:string|undefined,days:number){if(!date)return false;const time=new Date(date).getTime();return Number.isFinite(time)&&time<=Date.now()&&Date.now()-time<=days*86400000}
 function relativeDay(date:string|undefined){if(!date)return"Local draft";const d=new Date(date);return Number.isNaN(d.getTime())?"Local draft":d.toLocaleDateString("en",{month:"short",day:"numeric"})}
 function sparkData(data:number[],max:number){const width=480,height=146;return data.map((value,i)=>`${(i*width/(data.length-1)).toFixed(1)},${(height-(value/max)*112-12).toFixed(1)}`).join(" ")}
-function Stat({label,value,Icon,featured,tone,onClick,caption}:{label:string;value:string|number;Icon:LucideIcon;featured?:boolean;tone?:"error"|"warning"|"info"|"neutral";onClick:()=>void;caption:string}){
+function Stat({label,value,Icon,featured,tone,onClick,caption}:{label:string;value:string|number;Icon:LucideIcon;featured?:boolean;tone?:Tone;onClick:()=>void;caption:string}){
  return <button type="button" onClick={onClick} className={"sy-analytics-stat"+(featured?" sy-analytics-featured":"")} data-tone={tone||"neutral"}><span className="sy-analytics-stat-head"><span className="sy-analytics-icon"><Icon size={19}/></span><span>{label}</span><ArrowRight size={14} className="sy-analytics-arrow"/></span><strong>{value}</strong><small>{caption}</small></button>;
 }
 export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{profile:Profile;onNavigate:(name:"overview"|"supplier"|"products"|"requests"|"post-rfq"|"messages"|"profile"|"favorites"|"verification"|"my-products"|"quotations"|"orders"|"add-product"|"notifications")=>void;savedCount:number;rfqs:Entry[]}){
@@ -39,25 +41,26 @@ export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{
  const maxBars=Math.max(1,...buckets.map(b=>Math.max(b.rfq,b.quote)));
  const line=sparkData(trend,maxTrend);
  const activity:ActivityItem[]=[
-  ...rfqPeriod.map(r=>({name:r.product||"Buying request",subtitle:"Buying request · "+(r.status||"Local draft"),status:"Draft",date:r.createdAt||"",onClick:()=>onNavigate("requests")})),
-  ...quotesPeriod.map(q=>({name:q.product||"Quotation",subtitle:"Quotation · "+(q.buyer||"Buyer not set"),status:q.status||"Draft",date:q.createdAt||"",onClick:()=>onNavigate("quotations")})),
-  ...ordersPeriod.map(o=>({name:o.product||"Order",subtitle:"Order · "+(o.buyer||"Buyer not set"),status:o.status||"Agreed",date:o.createdAt||"",onClick:()=>onNavigate("orders")})),
-  ...activeDrafts.map(d=>({name:d.name||"Product",subtitle:"Product listing · Local draft",status:"Draft",date:d.savedAt||"",onClick:()=>onNavigate("my-products")}))
+  ...rfqPeriod.map(r=>({name:r.product||"Buying request",subtitle:"Buying request · Browser only",status:"Local draft",tone:"warning" as Tone,date:r.createdAt||"",onClick:()=>onNavigate("requests")})),
+  ...quotesPeriod.map(q=>({name:q.product||"Quotation",subtitle:"Quotation · "+(q.buyer||"Buyer not set"),status:q.status||"Draft",tone:activityTone(q.status||"Draft"),date:q.createdAt||"",onClick:()=>onNavigate("quotations")})),
+  ...ordersPeriod.map(o=>({name:o.product||"Order",subtitle:"Order · "+(o.buyer||"Buyer not set"),status:o.status||"Agreed",tone:activityTone(o.status||"Agreed"),date:o.createdAt||"",onClick:()=>onNavigate("orders")})),
+  ...activeDrafts.map(d=>({name:d.name||"Product",subtitle:"Product listing · Browser only",status:"Local draft",tone:"warning" as Tone,date:d.savedAt||"",onClick:()=>onNavigate("my-products")}))
  ].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
  return <section className="sy-analytics" aria-label="SYLUTION Trade dashboard overview">
   <div className="sy-analytics-toolbar"><div className="sy-analytics-title"><span className="sy-analytics-eyebrow">GLOBAL B2B MARKETPLACE · {seller?"SELLER":"BUYER"} WORKSPACE</span><h2>Dashboard <span>Overview</span></h2><p>Your trade activity, all in one place.</p></div><label className="sy-analytics-period"><CalendarDays size={17}/><span>Period</span><select value={period} onChange={e=>setPeriod(Number(e.target.value) as Period)}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></select><ChevronDown size={14}/></label></div>
   <nav className="sy-analytics-tabs" aria-label="Dashboard sections">{(["overview","trade","products"] as const).map(tab=><button key={tab} onClick={()=>setSection(tab)} className={section===tab?"active":""}>{tab==="overview"?"Overview":tab==="trade"?"RFQs & Quotations":"Products & Store"}</button>)}</nav>
-  <div className="sy-analytics-demo-strip"><ShieldCheck size={17}/><span>Interactive preview · Counts reflect records saved in this browser. No real transactions, payment analytics or verified traffic data are connected.</span></div>
+  <div className="sy-analytics-demo-strip" role="note"><ShieldCheck size={17}/><span>Interactive preview · Counts reflect records saved in this browser. No real transactions, payment analytics or verified traffic data are connected.</span></div>
   <div className="sy-analytics-kpis">
    <Stat label={seller?"Product drafts":"Buying requests"} tone="warning" value={seller?records.drafts.length:rfqPeriod.length} Icon={Package} caption={seller?"Local product drafts":"Created in selected period"} onClick={()=>onNavigate(seller?"my-products":"requests")}/>
-   <Stat label="Quotations" value={quotesPeriod.length} Icon={FileText} caption="Local quotation records" onClick={()=>onNavigate("quotations")}/>
-   <Stat label="Orders" value={ordersPeriod.length} Icon={ShoppingBag} caption="Demo order agreements" onClick={()=>onNavigate("orders")}/>
-   <Stat label={seller?"Published listings":"Saved products"} value={seller?"0":savedCount} Icon={seller?Store:Heart} caption={seller?"No live publishing yet":"Your local shortlist"} onClick={()=>onNavigate(seller?"my-products":"favorites")}/>
-   <Stat featured label={seller?"Selling activity":"Sourcing activity"} value={seller?activeDrafts.length:rfqPeriod.length} Icon={TrendingUp} caption={"Records in past "+period+" days"} onClick={()=>onNavigate(seller?"my-products":"requests")}/>
-   <Stat label="Messages" value="—" Icon={MessageSquare} caption="Live chat not connected" onClick={()=>onNavigate("messages")}/>
-   <Stat label="Store visits" value="—" Icon={Users} caption="Real analytics unavailable" onClick={()=>onNavigate("profile")}/>
+   <Stat label="Quotations" tone="warning" value={quotesPeriod.length} Icon={FileText} caption="Local quotation records" onClick={()=>onNavigate("quotations")}/>
+   <Stat label="Orders" tone="info" value={ordersPeriod.length} Icon={ShoppingBag} caption="Demo order agreements" onClick={()=>onNavigate("orders")}/>
+   <Stat label={seller?"Published listings":"Saved products"} tone={seller?"neutral":savedCount>0?"success":"neutral"} value={seller?"0":savedCount} Icon={seller?Store:Heart} caption={seller?"No live publishing yet":"Your local shortlist"} onClick={()=>onNavigate(seller?"my-products":"favorites")}/>
+   <Stat featured tone="info" label={seller?"Selling activity":"Sourcing activity"} value={seller?activeDrafts.length:rfqPeriod.length} Icon={TrendingUp} caption={"Records in past "+period+" days"} onClick={()=>onNavigate(seller?"my-products":"requests")}/>
+   <Stat label="Messages" tone="neutral" value="—" Icon={MessageSquare} caption="Live chat not connected" onClick={()=>onNavigate("messages")}/>
+   <Stat label="Store visits" tone="neutral" value="—" Icon={Users} caption="Real analytics unavailable" onClick={()=>onNavigate("profile")}/>
    <Stat label="Business verification" value="Unverified" tone="error" Icon={ShieldCheck} caption="No verified status issued" onClick={()=>onNavigate("verification")}/>
   </div>
+  <div className="sy-analytics-status-key" aria-label="Status color meanings"><span><i data-tone="success"/>Saved successfully</span><span><i data-tone="warning"/>Draft / pending</span><span><i data-tone="error"/>Error / unverified</span><span><i data-tone="info"/>Information / demo</span><span><i data-tone="neutral"/>Unavailable</span></div>
   {section==="products"&&<div className="sy-analytics-inline-actions"><button onClick={()=>onNavigate(seller?"add-product":"products")}><Package size={16}/>{seller?"Add product draft":"Browse products"}<ArrowRight size={15}/></button><button onClick={()=>onNavigate("profile")}><Store size={16}/>Company profile<ArrowRight size={15}/></button><button onClick={()=>onNavigate("verification")}><ShieldCheck size={16}/>Verification<ArrowRight size={15}/></button></div>}
   {section==="trade"&&<div className="sy-analytics-inline-actions"><button onClick={()=>onNavigate(seller?"quotations":"post-rfq")}><ClipboardList size={16}/>{seller?"Create quotation":"Post buying request"}<ArrowRight size={15}/></button><button onClick={()=>onNavigate("orders")}><ShoppingBag size={16}/>View orders<ArrowRight size={15}/></button></div>}
   <div className="sy-analytics-charts">
@@ -75,7 +78,7 @@ export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{
     <div className="sy-analytics-bars-grid">{buckets.map((b,i)=><div className="sy-analytics-bar-month" key={i}><div className="sy-analytics-bar-pair"><span title={b.rfq+" RFQs"} style={{height:Math.max(2,b.rfq/maxBars*100)+"%"}}/><span title={b.quote+" Quotations"} style={{height:Math.max(2,b.quote/maxBars*100)+"%"}}/></div><small>{bucketNames[i]}</small></div>)}</div>
    </article>
    <article className="sy-analytics-panel sy-analytics-recent"><header><div><span className="sy-analytics-card-overline">LATEST UPDATES</span><h3>Recent trade activity</h3></div><button className="sy-analytics-view-all" onClick={()=>onNavigate("notifications")}>View all <ArrowRight size={15}/></button></header>
-    {activity.length?<div className="sy-analytics-activity-list">{activity.map((item,i)=><button key={i} onClick={item.onClick} className="sy-analytics-activity-item"><span className="sy-analytics-activity-icon"><Activity size={16}/></span><span className="sy-analytics-activity-name"><strong>{item.name}</strong><small>{item.subtitle}</small></span><span className="sy-analytics-activity-date">{relativeDay(item.date)}</span></button>)}</div>:<div className="sy-analytics-empty"><ClipboardList size={27}/><strong>No saved activity yet</strong><p>Create a product draft or buying request to see it here.</p><button onClick={()=>onNavigate(seller?"add-product":"post-rfq")}>{seller?"Add a product":"Post buying request"} <ArrowRight size={14}/></button></div>}
+    {activity.length?<div className="sy-analytics-activity-list">{activity.map((item,i)=><button key={i} onClick={item.onClick} className="sy-analytics-activity-item"><span className="sy-analytics-activity-icon" data-tone={item.tone}><Activity size={16}/></span><span className="sy-analytics-activity-name"><strong>{item.name}</strong><small>{item.subtitle}</small></span><span className="sy-analytics-activity-meta"><span className="sy-analytics-activity-status" data-tone={item.tone}>{item.status}</span><span className="sy-analytics-activity-date">{relativeDay(item.date)}</span></span></button>)}</div>:<div className="sy-analytics-empty"><ClipboardList size={27}/><strong>No saved activity yet</strong><p>Create a product draft or buying request to see it here.</p><button onClick={()=>onNavigate(seller?"add-product":"post-rfq")}>{seller?"Add a product":"Post buying request"} <ArrowRight size={14}/></button></div>}
    </article>
   </div>
   <div className="sy-analytics-footer"><div><Store size={21}/><span><strong>Build your global business</strong><small>Complete your company details for a professional marketplace presence.</small></span></div><button onClick={()=>onNavigate("profile")}>Manage company <ArrowRight size={15}/></button></div>
