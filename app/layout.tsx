@@ -24,6 +24,7 @@ import "./styles/analytics-dashboard.css";
 import "./styles/semantic-system.css";
 import "./styles/responsive-final.css";
 import "./styles/retail-red-theme.css";
+import "./styles/status-meaning-final.css";
 export const viewport: Viewport = {width:"device-width",initialScale:1,viewportFit:"cover"};
 export const metadata: Metadata = {
   metadataBase: new URL("https://sylutionshop.vercel.app"),
