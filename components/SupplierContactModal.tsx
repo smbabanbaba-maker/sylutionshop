@@ -45,7 +45,7 @@ export function SupplierContactModal({product,onClose}:{product:Product;onClose:
  return <dialog className="sy-contact-dialog" ref={dialog} aria-labelledby={headingId}
   onCancel={e=>{e.preventDefault();onClose();}}>
   <header className="sy-contact-head">
-   <div className="sy-contact-eyebrow"><MessageSquare size={15}/> SYLUTION MESSAGES</div>
+   <div className="sy-contact-eyebrow"><MessageSquare size={15}/> SYBANO MESSAGES</div>
    <button type="button" className="sy-contact-close" aria-label="Close contact form" onClick={onClose}><X size={19}/></button>
   </header>
   <div className="sy-contact-supplier">
