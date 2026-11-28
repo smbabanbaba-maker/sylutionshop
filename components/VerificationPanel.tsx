@@ -40,12 +40,12 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
   const ext=file.name.toLowerCase().split(".").pop();
   if(!types.includes(file.type)||!["pdf","jpg","jpeg","png","webp"].includes(ext||"")){setNotice("Use PDF, JPG, PNG or WEBP (max 10 MB).");return}
   setSelected(old=>({...old,[id]:{name:file.name,size:file.size}}));
-  setNotice("File selected locally. No document has been uploaded or stored by SYLUTION.");
+  setNotice("File selected locally. No document has been uploaded or stored by SYBANO.");
  }
  const prepared=Number(Boolean(selected.license));
  const progress=Math.round(prepared/primaryDocs*100);
  return <div className="sv-page">
-  <div className="sv-topline"><div><span className="sv-eyebrow">SYLUTION TRUST CENTER</span><h2>Business Verification</h2><p>{role==="supplier"?"Prepare company credentials for business verification.":"Review account contact details and optional business identity evidence."}</p></div><span className="sv-demo-label"><LockKeyhole size={14}/> Preview only</span></div>
+  <div className="sv-topline"><div><span className="sv-eyebrow">SYBANO TRUST CENTER</span><h2>Business Verification</h2><p>{role==="supplier"?"Prepare company credentials for business verification.":"Review account contact details and optional business identity evidence."}</p></div><span className="sv-demo-label"><LockKeyhole size={14}/> Preview only</span></div>
   <div className="sv-progress"><div><ShieldCheck size={18}/><strong>Document preparation · Not verified</strong><span>{prepared}/{primaryDocs} registration document selected locally</span></div><div className="sv-progress-track"><div style={{width:progress+"%"}}/></div><p>Files and contact details on this page are not sent to a server. Verification remains inactive until a secure backend is connected.</p></div>
   <div className="sv-jurisdiction-note"><strong>Registered business country: {companyCountry||"Not selected"}</strong><p>{guide.authorityNote}</p><p>These are illustrative preparation guidelines, not validated legal requirements. Your registration country is taken from your account; change it in Profile. Tax and prior-import evidence are optional here unless a future authorized review requires them.</p></div>
   <section className="sv-card">
@@ -69,7 +69,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
     <label className="sv-upload-zone"><UploadCloud size={21}/><strong>{selected[doc.id]?.name??"Choose file (demo preview)"}</strong><small>PDF, JPG, PNG, WEBP · Max 10 MB</small><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={e=>{chooseDoc(doc.id,e.target.files?.[0]);e.target.value=""}}/></label>
     {selected[doc.id]&&<div className="sv-selected"><Check size={15}/> Selected locally · Not uploaded</div>}
    </article>)}</div>
-   <p className="sv-private-note"><LockKeyhole size={16}/> For safety, SYLUTION does not upload or save sensitive identity documents in this demonstration. Previous import evidence is optional, and selecting files is not a verification approval.</p>
+   <p className="sv-private-note"><LockKeyhole size={16}/> For safety, SYBANO does not upload or save sensitive identity documents in this demonstration. Previous import evidence is optional, and selecting files is not a verification approval.</p>
   </section>
   <section className="sv-card">
    <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-mail"><Mail size={20}/></span><div><h3>Verify work email</h3><p>Use an email associated with your company to build buyer confidence.</p></div></div><VerificationStatus status="unverified"/></header>
