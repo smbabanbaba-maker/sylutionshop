@@ -247,7 +247,7 @@ export function ProductDetail({product}:{product:Product}){
              <div className="offer-bottom">
                <button className="detail-action-green" onClick={()=>setSelected(product)}><Send size={18}/> Message Seller</button>
                <div className="offer-quick-actions"><button onClick={toggleSaved}><Heart size={16} fill={saved?"currentColor":"none"}/>{saved?"Saved to shortlist":"Save to shortlist"}</button><button onClick={()=>setToolkitOpen(!toolkitOpen)}><ClipboardList size={16}/>{toolkitOpen?"Hide buyer toolkit":"Buyer toolkit"}</button></div>
-               {saveNotice&&<p className="save-notice" role="status">{saveNotice}</p>}
+               {saveNotice&&<p className="save-notice" data-tone={/added/i.test(saveNotice)?"success":"info"} role="status">{saveNotice}</p>}
                <p>Preview mode — demo RFQs are stored in this browser only.</p>
              </div>
            </div>
