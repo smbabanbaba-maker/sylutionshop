@@ -1,5 +1,13 @@
 import {products} from "@/lib/catalog";
+import type {Metadata} from "next";
 import {SupplierStorefront} from "@/components/SupplierStorefront";
+
+export async function generateMetadata({params}:{params:Promise<{name:string}>}):Promise<Metadata>{
+ const {name}=await params;
+ const title=name+" | SYBANO Supplier Store";
+ const canonical="/suppliers/"+encodeURIComponent(name);
+ return {title:{absolute:title},description:"Explore this supplier's sample products on SYBANO Global B2B Marketplace.",alternates:{canonical},openGraph:{title,url:"https://sybano.com"+canonical}};
+}
 
 export default async function SupplierPublicPage({
  params,
