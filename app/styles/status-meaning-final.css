@@ -501,3 +501,17 @@ body,.catalog-home,.product-page,.sy-account-page,.sy-store-page,.sy-public-prof
  .catalog-home .product-price,.product-page .offer-price{color:#E23B3B!important}
  .trade-bottom-nav a[aria-current="page"]{color:#FF4747!important}
 }
+
+/* Chart series are categories, not warning or verification statuses:
+   use only the approved brand palette rather than unrelated blue/purple. */
+.sy-account-page .sy-analytics-bar-pair span:first-child,
+.sy-account-page .sy-analytics-bar-key span:first-child i,
+.sy-account-page .sy-legend-rfq{background:#FF4747!important}
+.sy-account-page .sy-analytics-bar-pair span:last-child,
+.sy-account-page .sy-analytics-bar-key span:last-child i,
+.sy-account-page .sy-legend-quote{background:#FF9320!important}
+.sy-account-page .sy-legend-order{background:#D9D9D9!important}
+.sy-account-page .sy-analytics-donut{
+ /* Component's conic gradient remains authoritative; do not mask it. */
+ background-color:#FFF!important;
+}
