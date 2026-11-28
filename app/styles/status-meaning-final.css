@@ -220,3 +220,82 @@
 @media(forced-colors:active){
  .sy-analytics-activity-status,.sy-semantic-notice,.sy-semantic-badge,.sv-status{border:2px solid CanvasText!important}
 }
+
+/* B2B escrow warning is a caution, not a green verified-trust indicator. */
+.sy-direct-trade-notice{
+ background:var(--sy-state-yellow-bg)!important;
+ border:1px solid var(--sy-state-yellow-border)!important;color:var(--sy-state-yellow)!important;
+}
+.sy-direct-trade-notice .sy-direct-trade-icon{
+ background:#FFE7AD!important;color:var(--sy-state-yellow)!important;
+}
+.sy-direct-trade-notice :is(strong,p,small){color:#765014!important}
+.sy-direct-trade-notice small svg{color:var(--sy-state-red)!important}
+/* Real browser-local save success, while explicitly saying it did not send data. */
+.si-quote .si-quote-success>svg,.sy-contact-success>svg,
+.sy-contact-success h3{color:var(--sy-state-green)!important}
+.si-quote .si-quote-success,
+.sy-contact-success{background:var(--sy-state-green-bg)!important;
+ border:1px solid var(--sy-state-green-border)!important;border-radius:12px;
+}
+.product-page .save-notice[data-tone="success"],.product-page .sy-share-copied{
+ display:inline-flex;align-items:center;gap:6px;
+ background:var(--sy-state-green-bg)!important;
+ color:var(--sy-state-green)!important;border:1px solid var(--sy-state-green-border)!important;
+ border-radius:8px;padding:6px 9px;font-weight:750;
+}
+.product-page .save-notice[data-tone="info"]{
+ background:var(--sy-state-blue-bg)!important;color:var(--sy-state-blue)!important;
+ border:1px solid var(--sy-state-blue-border)!important;border-radius:8px;padding:6px 9px;
+}
+/* Product manager: drafts are amber, unavailable publishing neutral. */
+.sy-account-page .sy-seller-products-meta>div:first-child{
+ border-color:var(--sy-state-yellow-border)!important;background:#FFFCF6!important;
+}
+.sy-account-page .sy-seller-products-meta>div:first-child strong{color:var(--sy-state-yellow)!important}
+.sy-account-page .sy-seller-products-meta>div:nth-child(n+2) strong{color:var(--sy-state-grey)!important}
+/* Activity center: reflect true local status, not a uniform green badge. */
+.sy-account-page .sy-activity-item>span[data-tone="warning"]{
+ color:var(--sy-state-yellow)!important;background:var(--sy-state-yellow-bg)!important;
+ border:1px solid var(--sy-state-yellow-border)!important;
+}
+.sy-account-page .sy-activity-item>span[data-tone="error"]{
+ color:var(--sy-state-red)!important;background:var(--sy-state-red-bg)!important;
+ border:1px solid var(--sy-state-red-border)!important;
+}
+.sy-account-page .sy-activity-item>span[data-tone="info"]{
+ color:var(--sy-state-blue)!important;background:var(--sy-state-blue-bg)!important;
+ border:1px solid var(--sy-state-blue-border)!important;
+}
+/* Seller messaging is not delivered until a backend exists. */
+.sy-account-page .sy-supplier-demo-warning{
+ background:var(--sy-state-yellow-bg)!important;color:var(--sy-state-yellow)!important;
+ border:1px solid var(--sy-state-yellow-border)!important;border-left:4px solid var(--sy-state-yellow)!important;
+}
+.sy-account-page .sy-conversation-chat-head small,.sy-account-page .sy-chat-demo-note{
+ color:var(--sy-state-blue)!important;
+}
+.sy-account-page .sy-seller-product-photo{
+ background:var(--sy-state-grey-bg)!important;color:var(--sy-state-grey)!important;
+}
+/* Product supplier verification has a clear red 'Unverified', not a valid badge. */
+.sy-store-page .sy-store-meta span:last-child>strong{
+ color:var(--sy-state-red)!important;
+}
+.product-page .demo-trust-badge.sy-status-unverified,
+.product-page .verification-item .demo-unverified{
+ color:var(--sy-state-red)!important;background:var(--sy-state-red-bg)!important;
+ border-color:var(--sy-state-red-border)!important;
+}
+/* Product example-data disclaimers are informational; use blue, not success green. */
+.product-page .product-demo-banner,.product-page .demo-validation-notice,
+.product-page .demo-data-note{
+ color:var(--sy-state-blue)!important;background:var(--sy-state-blue-bg)!important;
+ border-color:var(--sy-state-blue-border)!important;
+}
+/* Distinguish selected tabs (brand red) from errors, and guidance (blue). */
+.sy-account-page .sy-activity-filter button.active{
+ background:#FFF0F0!important;color:#D73535!important;border-color:#FFB6B6!important;
+}
+.sy-account-page .sy-analytics-activity-item:focus-visible,
+.sy-account-page .sy-activity-item:focus-visible{outline:2px solid #2563A5!important}
