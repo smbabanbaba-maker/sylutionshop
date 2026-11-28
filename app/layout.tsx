@@ -27,11 +27,13 @@ import "./styles/retail-red-theme.css";
 import "./styles/status-meaning-final.css";
 export const viewport: Viewport = {width:"device-width",initialScale:1,viewportFit:"cover"};
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sylutionshop.vercel.app"),
-  title: {default:"SYLUTION | Global B2B Marketplace",template:"%s | SYLUTION"},
-  description: "Explore international wholesale products, compare suppliers and prepare sourcing requests in the SYLUTION B2B Marketplace demo.",
-  applicationName:"SYLUTION",
-  openGraph:{title:"SYLUTION | Global B2B Marketplace",description:"Explore wholesale sourcing opportunities with SYLUTION.",type:"website",siteName:"SYLUTION"},
+  metadataBase: new URL("https://sybano.com"),
+  title: {default:"SYBANO | Global B2B Marketplace",template:"%s | SYBANO"},
+  description: "Explore international wholesale products, compare suppliers and prepare sourcing requests in the SYBANO B2B Marketplace demo.",
+  applicationName:"SYBANO",
+  appleWebApp:{title:"SYBANO",capable:true,statusBarStyle:"default"},
+  openGraph:{title:"SYBANO | Global B2B Marketplace",description:"Explore wholesale sourcing opportunities with SYBANO.",type:"website",siteName:"SYBANO",url:"https://sybano.com",locale:"en_US"},
+  twitter:{card:"summary_large_image",title:"SYBANO | Global B2B Marketplace",description:"Connect with global suppliers and explore wholesale products on SYBANO."},
   robots:{index:false,follow:false}
 };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
