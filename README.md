@@ -1,6 +1,10 @@
-# SYLUTION TRADE
+# SYBANO
 
-**Global B2B Marketplace — new MVP frontend**, by SYLUTION LTD.
+**SYBANO Global B2B Marketplace — MVP frontend**, owned by SYLUTION LTD.
+
+**Canonical domain:** https://sybano.com. The old sylutionshop.vercel.app address redirects to sybano.com.
+
+**Important:** This remains a browser-local demo; user profiles, product drafts, inquiries and trade records are not shared across browser origins or devices. Existing localStorage saved under the old domain does not automatically migrate to the new domain.
 
 ## What works now
 - Responsive green-and-white marketplace homepage based on the approved reference design
