@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from "react";
 import {MessageSquare,Search,Send,Package,ArrowLeft,Store,Smile,Paperclip,X} from "lucide-react";
 import Link from "next/link";
+import {StatusNotice} from "@/components/StatusUI";
 import {MESSAGE_DRAFT_KEY,type SupplierMessageDraft} from "@/components/SupplierContactModal";
 
 const load=():SupplierMessageDraft[]=>{try{const rows=JSON.parse(localStorage.getItem(MESSAGE_DRAFT_KEY)||"[]");return Array.isArray(rows)?rows:[]}catch{return []}};
@@ -62,7 +63,7 @@ export function SupplierInboxPreview({company}:{company:string}){
          <button type="button" className="sy-chat-tool" title="Attach file (local demo)" aria-label="Attach file to draft" onClick={()=>fileInput.current?.click()}><Paperclip size={21}/></button>
          <input ref={fileInput} hidden type="file" accept="image/*,.pdf,.txt,.doc,.docx" onChange={e=>{const file=e.target.files?.[0];if(file){if(file.size>10*1024*1024){setNotice("File must be smaller than 10 MB.");}else{setReply(v=>(v.trim()?v+"\n":"")+"[File to attach: "+file.name+"]");setNotice("Filename added to demo reply, not uploaded.");}e.target.value=""}}}/>
          <button type="submit" className="sy-green-action sy-chat-send" disabled={!reply.trim()} aria-label="Save demo reply"><Send size={18}/></button>
-        </div>{notice&&<small className={/blocked|smaller|unable|error/i.test(notice)?"sy-status-error":"sy-status-info"} role="status">{notice}</small>}<small className="sy-chat-demo-note">Demo · Messages and files are not delivered.</small></form>
+        </div>{notice&&<StatusNotice tone={/blocked|smaller|unable|error|write a reply/i.test(notice)?"error":/saved on this browser/i.test(notice)?"success":"info"}>{notice}</StatusNotice>}<small className="sy-chat-demo-note">Demo · Messages and files are not delivered.</small></form>
       </div>:<div className="sy-supplier-inbox-empty"><MessageSquare size={30}/><strong>No messages yet</strong></div>}
     </div>
    </div>}
