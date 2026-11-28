@@ -299,3 +299,205 @@
 }
 .sy-account-page .sy-analytics-activity-item:focus-visible,
 .sy-account-page .sy-activity-item:focus-visible{outline:2px solid #2563A5!important}
+
+/* Global red/orange brand and explicit state semantics take precedence over
+   inherited navy / emerald / blue styling without replacing actual brand logos.
+   Only state components use status hues; ordinary actions use red/orange. */
+:root{
+ --sy-color-primary:#FF4747;--sy-color-secondary:#FF9320;
+ --sy-color-text:#222222;--sy-color-page:#F7F7F7;--sy-color-card:#FFFFFF;
+ --sy-color-primary-dark:#DB3333;--sy-color-secondary-dark:#D8760B;
+ --sy-color-primary-tint:#FFF0F0;--sy-color-secondary-tint:#FFF3E6;
+ --sy-color-muted:#626262;--sy-color-border:#E6E6E6;
+ --sy-premium-ink:#222222;--sy-premium-navy:#222222;
+ --sy-premium-brand:#FF4747;--sy-premium-brand-hover:#DB3333;
+ --sy-ui-green:#FF4747;--sy-ui-navy:#222222;
+ --sy-supplier:#FF4747;--sy-buyer:#FF4747;--sy-trade:#FF4747;
+}
+body,.catalog-home,.product-page,.sy-account-page,.sy-store-page,.sy-public-profile{
+ background-color:#F7F7F7;color:#222222;
+}
+:where(.catalog-home,.product-page,.sy-account-page,.sy-store-page,.sy-public-profile)
+ :where(h1,h2,h3,h4){color:#222222}
+:where(.catalog-home,.product-page,.sy-account-page,.sy-store-page,.sy-public-profile)
+ :where(.sy-panel,.sv-card,.sy-trade-card,.sy-trade-form,.sy-profile-detail-card,.sy-profile-summary-card,.sy-product-form-card,
+ .product-card,.product-primary-card,.detail-section,.detail-supplier-card,.sy-store-product,.sy-analytics-panel){
+ background-color:#FFF;border-color:#E6E6E6;
+}
+/* Nav and account entry across pages. */
+.site-header,.sy-account-header,.sy-store-topbar,.sy-public-profile .sy-public-back{
+ background:#FFF!important;border-color:#E6E6E6!important;
+}
+.site-header :is(.brand strong,.header-actions>a),.sy-account-header :is(.sy-account-logo strong,nav a){
+ color:#222!important;
+}
+.site-header .brand-mark,.sy-account-logo-mark,.sy-store-toplogo{
+ background:linear-gradient(135deg,#FF4747,#FF9320)!important;
+}
+.site-header :is(.header-actions a,.mobile-menu a,.header-search input):hover,
+.sy-account-header nav a:hover{color:#D93232!important}
+.site-header :is(.search-submit,.header-search button),.reference-hero .hero-search-button{
+ background:#FF4747!important;color:#FFF!important;border-color:#FF4747!important;
+}
+.site-header :is(.search-submit,.header-search button):hover,.reference-hero .hero-search-button:hover{background:#D93232!important}
+.trade-bottom-nav{background:#FFF!important;border-top-color:#E5E5E5!important}
+.trade-bottom-nav a[aria-current="page"],.trade-bottom-nav a:hover{color:#FF4747!important}
+.sy-auth-modal :is(h1,h2,h3),.sy-account-dropdown :is(strong,a){color:#222}
+.sy-auth-modal :is(.sy-signup-action,.sy-auth-submit,.sy-auth-primary),
+.sy-account-dropdown .sy-signup-action{
+ background:#FF4747!important;border-color:#FF4747!important;color:#FFF!important;
+}
+/* Source, shop and product controls. */
+.catalog-home .catalog-primary,
+.catalog-home :is(.catalog-search-button,.catalog-search-form button[type="submit"],.inquiry-btn,.catalog-filter-actions button.primary),
+.product-page :is(.detail-action-green,.product-sticky-bar .detail-action-green),
+.sy-account-page :is(.sy-green-action,.sy-post-submit,.sy-sidebar-primary,.sy-profile-edit-btn,.sy-account-performance-note button),
+.sy-store-page :is(.sy-store-product button,.sy-store-contact button,.sy-store-no-results button,.sy-store-welcome button),
+.sy-contact-dialog .sy-contact-primary,.si-quote .si-submit{
+ background:#FF4747!important;border-color:#FF4747!important;color:white!important;
+}
+.catalog-home :is(.catalog-primary,.inquiry-btn):hover,
+.product-page .detail-action-green:hover,
+.sy-account-page .sy-green-action:hover,.sy-contact-dialog .sy-contact-primary:hover,
+.si-quote .si-submit:hover{
+ background:#D93232!important;color:white!important;
+}
+.catalog-home :is(.catalog-category-trigger,.catalog-category-menu-body button.selected,.catalog-menu-group button.selected,
+ .category-tabs button.selected,.catalog-controls button[aria-pressed="true"],.catalog-filter-options button[aria-pressed="true"]),
+.sy-store-page :is(.sy-store-filters button.active,.sy-store-category-grid button.active,.sy-store-tabs button.active),
+.sy-account-page :is(.sy-profile-tabs button.active,.sy-manager-tabs button.active,.sy-inbox-tabs button.active,.sy-draft-tab.active),
+.si-quote .si-quote-options .is-selected{
+ color:#C32F2F!important;border-color:#FF9999!important;
+}
+.sy-store-page .sy-store-tabs button.active:after{background:#FF4747!important}
+.catalog-home .catalog-card-meta,.catalog-home .supplier-name,.catalog-home .product-moq,
+.sy-store-page .sy-store-product small{color:#646464}
+.catalog-home .product-price,.product-page .offer-price,.si-quote .si-product-price,
+.sy-store-page :is(.sy-store-product strong,.sy-store-product-price),
+.sy-account-page :is(.sy-recommended-card>b,.sy-fav-card>b){
+ color:#E23B3B!important;
+}
+.catalog-home .new-chip,.catalog-home :is(.catalog-offer-chip,.catalog-deal-badge,.catalog-promotion-badge),
+.sy-store-page .sy-store-offer,.catalog-home .catalog-promo-banner{
+ background:#FF9320!important;color:#222!important;
+}
+/* Some formerly green status-agnostic interface sections should now be brand-colored. */
+.catalog-home .catalog-text-button,.catalog-home .catalog-category-menu-body button:hover,
+.sy-account-page .sy-content-topline a,.sy-account-page .sy-workspace-heading a,
+.sy-account-page .sy-account-profile-actions a,
+.sy-store-page .sy-store-results a,.sy-public-profile .sy-public-back a,
+.product-page .product-breadcrumbs a,.product-page .aside-product-row:hover{
+ color:#D93232!important;
+}
+.catalog-home :is(.catalog-hero-content,.catalog-search-form,.catalog-controls,.catalog-feature,.catalog-toolbar),
+.product-page :is(.product-breadcrumbs,.product-offer,.detail-section),
+.sy-account-page :is(.sy-workspace-heading,.sy-profile-modern,.sy-profile-basics),
+.sy-store-page :is(.sy-store-tabs,.sy-store-content){--sy-ink:#222;--catalog-teal:#FF4747;--catalog-ink:#222}
+.sy-store-page{--store-brand:#FF4747;--store-ink:#222}
+.sy-store-page .sy-store-hero,.sy-public-profile .sy-public-profile-hero{
+ background-color:#9F2B2B;
+ background-image:linear-gradient(105deg,#8E2020 0%,#DA4035 67%,#FF9320 100%);
+}
+.sy-store-page .sy-store-hero-details :is(h1,small){color:white!important}
+.sy-store-page :is(.sy-store-follow,.sy-store-contact a),
+.sy-public-profile .sy-public-products a:hover{border-color:#FF4747!important}
+/* Seller/buyer sidebar: activated brand red; neutral text must not imply success. */
+.sy-account-page:not(:has(.sy-analytics)) .sy-account-sidebar>button.active:not(.sy-sidebar-primary){
+ color:#C32F2F!important;background:#FFF0F0!important;border-left-color:#FF4747!important;
+}
+.sy-account-page:has(.sy-analytics) .sy-account-sidebar{background:#222!important}
+.sy-account-page:has(.sy-analytics) .sy-account-sidebar>button.active:not(.sy-sidebar-primary){
+ color:#FFF!important;background:#FF4747!important;border-color:#FF4747!important;
+}
+.sy-account-page:has(.sy-analytics) .sy-account-sidebar>button:hover:not(.sy-sidebar-primary){background:#453131!important}
+.sy-account-page:has(.sy-analytics) .sy-dashboard-side-brand strong{color:white!important}
+.sy-account-page:has(.sy-analytics) .sy-side-mark{background:linear-gradient(135deg,#FF4747,#FF9320)!important}
+.sy-account-page:has(.sy-analytics) .sy-dashboard-side-brand small{color:#FFCB8D!important}
+.sy-account-page:has(.sy-analytics) .sy-dashboard-content{background:#F7F7F7!important}
+.sy-account-page .sy-analytics-eyebrow,.sy-account-page .sy-analytics-card-overline,
+.sy-account-page .sy-analytics-title h2 span,.sy-account-page .sy-analytics-tabs button.active,
+.sy-account-page .sy-analytics-view-all{color:#E23B3B!important}
+.sy-account-page .sy-analytics-tabs button.active:after{background:#FF4747!important}
+/* Shop / chat / inbox controls including feedback controls. */
+.sy-account-page :is(.sy-chat-send,.sy-conversation-profile,.sy-inbox-actions button.primary),
+.sy-store-page .sy-store-bottom button.active,.sy-public-profile .sy-public-product button,
+.sy-contact-dialog .sy-contact-primary{
+ background:#FF4747!important;border-color:#FF4747!important;color:#FFF!important;
+}
+.sy-account-page :is(.sy-conversation-row.active,.sy-draft-row.active,.sy-inbox-tabs .active),
+.sy-store-page .sy-store-filters button.active{
+ background:#FFF0F0!important;border-color:#FFB6B6!important;color:#B62A2A!important;
+}
+.sy-account-page .sy-chat-bubble.buyer{background:#FFF0F0!important;color:#333!important}
+.sy-account-page .sy-chat-bubble.seller{background:#F6F6F6!important;color:#333!important}
+.sy-account-page :is(.sy-conversation-product a,.sy-chat-rate-trigger,.sy-rating-header-button){color:#D93232!important}
+.sy-account-page :is(.sy-emoji-panel button:hover,.sy-chat-emoji-panel button:hover){
+ background:#FFF3E6!important;border-color:#FFBD72!important;
+}
+/* Country controls: flags and flags' authentic source colors are never altered. */
+.sy-country-picker-trigger,.sy-country-field,.si-country-trigger{
+ border-color:#DDD!important;background:#FFF!important;color:#222!important;
+}
+.sy-country-picker:focus-within .sy-country-picker-trigger,
+.sy-country-picker-trigger:focus-visible,.sy-country-field:focus-within,
+.si-country-trigger:focus-visible{outline:2px solid #FF9320!important;border-color:#FF9320!important}
+.sy-country-picker-options>button.selected,.sy-country-picker-options>button:hover,
+.si-country-options button[aria-selected="true"]{
+ background:#FFF0F0!important;color:#C52F2F!important;border-color:#FFB8B8!important;
+}
+/* Clear statuses: approval green; pending amber; issues red; guidance blue.
+   Never use branded red to turn informational demo notices into failures. */
+.sy-account-page .sv-status-verified,.sy-semantic-badge[data-tone="success"]{
+ background:var(--sy-state-green-bg)!important;color:var(--sy-state-green)!important;border-color:var(--sy-state-green-border)!important;
+}
+.sy-account-page :is(.sv-status-unverified,.sv-status-rejected),
+.sy-semantic-badge[data-tone="error"]{
+ background:var(--sy-state-red-bg)!important;color:var(--sy-state-red)!important;border-color:var(--sy-state-red-border)!important;
+}
+.sy-account-page .sv-status-pending,.sy-semantic-badge[data-tone="warning"]{
+ background:var(--sy-state-yellow-bg)!important;color:var(--sy-state-yellow)!important;border-color:var(--sy-state-yellow-border)!important;
+}
+.sy-semantic-badge[data-tone="info"],.sy-account-page .sv-selected{
+ background:var(--sy-state-blue-bg)!important;color:var(--sy-state-blue)!important;border-color:var(--sy-state-blue-border)!important;
+}
+.sy-account-page .sy-preview-tag,.sy-semantic-badge[data-tone="neutral"]{
+ background:var(--sy-state-grey-bg)!important;color:var(--sy-state-grey)!important;border-color:var(--sy-state-grey-border)!important;
+}
+.sy-account-page .sy-request-draft,.sy-account-page .sy-product-form-status{
+ background:var(--sy-state-yellow-bg)!important;color:var(--sy-state-yellow)!important;border-color:var(--sy-state-yellow-border)!important;
+}
+.sy-account-page .sy-demo-alert,.sy-account-page .sy-supplier-demo-warning{
+ background:var(--sy-state-yellow-bg)!important;color:var(--sy-state-yellow)!important;border-color:var(--sy-state-yellow-border)!important;
+}
+.sy-contact-error,.si-error,.sy-account-page :is(.sy-status-error,[role="alert"]){
+ background:var(--sy-state-red-bg)!important;color:var(--sy-state-red)!important;border-color:var(--sy-state-red-border)!important;
+}
+.sy-account-page :is(.sy-status-success,.sy-semantic-notice[data-tone="success"]),
+.sy-contact-dialog .sy-contact-success,.si-quote .si-quote-success{
+ background:var(--sy-state-green-bg)!important;color:var(--sy-state-green)!important;border-color:var(--sy-state-green-border)!important;
+}
+.sy-account-page .sy-chat-demo-note,.sy-account-page .sy-analytics-demo-strip,
+.product-page :is(.demo-validation-notice,.product-demo-banner){
+ background:var(--sy-state-blue-bg)!important;color:var(--sy-state-blue)!important;border-color:var(--sy-state-blue-border)!important;
+}
+.sy-direct-trade-notice{background:var(--sy-state-yellow-bg)!important;border-color:var(--sy-state-yellow-border)!important}
+.sy-direct-trade-notice :is(strong,p,small){color:var(--sy-state-yellow)!important}
+/* Forms across every route: focus orange; invalid red; brand red submit. */
+:where(.catalog-home,.product-page,.sy-account-page,.sy-store-page,.sy-public-profile,.si-quote,.sy-contact-dialog)
+ :is(input,select,textarea):not([type="checkbox"]):not([type="radio"]){
+ color:#222;border-color:#DCDCDC;
+}
+:where(.catalog-home,.product-page,.sy-account-page,.sy-store-page,.sy-public-profile,.si-quote,.sy-contact-dialog)
+ :is(input,select,textarea,button,a):focus-visible{
+ outline:2px solid #DD6B09!important;outline-offset:2px;
+}
+:where(.catalog-home,.product-page,.sy-account-page,.sy-store-page,.sy-public-profile,.si-quote,.sy-contact-dialog)
+ :is(input,select,textarea)[aria-invalid="true"]{
+ border-color:var(--sy-state-red)!important;outline-color:var(--sy-state-red)!important;
+}
+@media(max-width:768px){
+ .site-header,.sy-account-header,.sy-store-topbar{background:#FFF!important}
+ .sy-account-page:has(.sy-analytics) .sy-account-sidebar{background:#222!important}
+ .catalog-home .product-price,.product-page .offer-price{color:#E23B3B!important}
+ .trade-bottom-nav a[aria-current="page"]{color:#FF4747!important}
+}
