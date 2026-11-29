@@ -25,12 +25,14 @@ import "./styles/semantic-system.css";
 import "./styles/responsive-final.css";
 import "./styles/retail-red-theme.css";
 import "./styles/status-meaning-final.css";
+import "./styles/sybano-brand-final.css";
 export const viewport: Viewport = {width:"device-width",initialScale:1,viewportFit:"cover"};
 export const metadata: Metadata = {
   metadataBase: new URL("https://sybano.com"),
   title: {default:"SYBANO | Global B2B Marketplace",template:"%s | SYBANO"},
   description: "Explore international wholesale products, compare suppliers and prepare sourcing requests in the SYBANO B2B Marketplace demo.",
   applicationName:"SYBANO",
+  icons:{icon:[{url:"/sybano-icon.webp",type:"image/webp"}],shortcut:"/sybano-icon.webp",apple:"/sybano-icon.webp"},
   appleWebApp:{title:"SYBANO",capable:true,statusBarStyle:"default"},
   openGraph:{title:"SYBANO | Global B2B Marketplace",description:"Explore wholesale sourcing opportunities with SYBANO.",type:"website",siteName:"SYBANO",url:"https://sybano.com",locale:"en_US"},
   twitter:{card:"summary_large_image",title:"SYBANO | Global B2B Marketplace",description:"Connect with global suppliers and explore wholesale products on SYBANO."},

@@ -1,0 +1,10 @@
+/* SYBANO official artwork, supplied by the owner. Keep the source artwork visually intact. */
+.site-header .brand{display:inline-flex!important;align-items:center!important;min-width:0!important;gap:0!important;flex-shrink:0!important;line-height:0!important}
+.site-header .brand .sybano-header-logo{display:block!important;width:186px!important;height:auto!important;max-height:54px!important;object-fit:contain!important;mix-blend-mode:multiply}
+.sy-account-logo{display:inline-flex!important;align-items:center!important;gap:0!important;line-height:0!important;text-decoration:none!important}
+.sy-account-logo .sybano-account-logo{display:block!important;width:180px!important;max-width:100%!important;height:auto!important;object-fit:contain!important}
+.sy-admin-brand{display:inline-flex!important;align-items:center!important;gap:10px!important;flex-wrap:wrap!important}
+.sy-admin-brand .sybano-admin-logo{display:block!important;width:175px!important;height:auto!important;object-fit:contain!important}
+.sybano-admin-subtitle{font-size:10px!important;line-height:1.4!important;color:#6b7280!important}
+@media(max-width:768px){.site-header .brand .sybano-header-logo{width:148px!important;max-height:44px!important}.sy-account-logo .sybano-account-logo{width:148px!important}.sy-admin-brand .sybano-admin-logo{width:145px!important}}
+@media(max-width:390px){.site-header .brand .sybano-header-logo{width:128px!important;max-height:40px!important}.sy-account-logo .sybano-account-logo{width:128px!important}}
