@@ -26,6 +26,7 @@ import "./styles/responsive-final.css";
 import "./styles/retail-red-theme.css";
 import "./styles/status-meaning-final.css";
 import "./styles/sybano-brand-final.css";
+import "./styles/sybano-auth.css";
 export const viewport: Viewport = {width:"device-width",initialScale:1,viewportFit:"cover"};
 export const metadata: Metadata = {
   metadataBase: new URL("https://sybano.com"),

@@ -1,0 +1,22 @@
+.sybano-auth-page{min-height:72vh;display:flex;justify-content:center;align-items:center;padding:48px 20px;background:linear-gradient(145deg,#fff7f5,#fff 50%,#fff1df)}
+.sybano-auth-panel,.sybano-member-panel{width:min(100%,470px);padding:36px;border:1px solid #eee4df;border-radius:20px;box-shadow:0 16px 60px #35282011;background:white;color:#222}
+.sybano-member-panel{width:min(100%,650px)}
+.sybano-auth-logo{display:inline-flex;align-items:center}
+.sybano-auth-logo img,.sybano-member-panel img{height:auto;object-fit:contain}
+.sybano-auth-eyebrow{display:block;color:#c94330;font-weight:750;font-size:11px;letter-spacing:1.3px;margin-top:25px}
+.sybano-auth-panel h1,.sybano-member-panel h1{font-size:27px;line-height:1.2;margin:10px 0}
+.sybano-auth-panel p,.sybano-member-panel p{line-height:1.5}
+.sybano-auth-form{display:grid;gap:16px;margin-top:25px}
+.sybano-auth-form label{display:grid;gap:7px;font-weight:650;font-size:13px}
+.sybano-auth-form input{height:46px;width:100%;background:white;border:1px solid #d7d7db;border-radius:10px;padding:0 13px;color:#222}
+.sybano-auth-form input:focus{border-color:#ff4747;outline:3px solid #ff47472d}
+.sybano-auth-submit{min-height:47px;border:0;border-radius:10px;background:#ff4747;color:white;font-weight:800}
+.sybano-auth-submit:disabled{opacity:.55;cursor:not-allowed}
+.sybano-auth-links,.sybano-member-actions{display:flex;gap:13px;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap}
+.sybano-auth-links button{background:transparent;border:0;color:#cf3d2f;font-weight:700;padding:4px}
+.sybano-auth-error{padding:12px;color:#9e1b19;background:#fff0ee;border-radius:10px;margin:0}
+.sybano-auth-notice,.sybano-member-status{padding:12px;color:#196c3d;background:#effaf1;border-radius:10px;margin:0}
+.sybano-auth-disclaimer{font-size:12px;color:#727272;margin-top:22px}
+.sybano-member-actions a,.sybano-member-actions button{display:inline-flex;align-items:center;justify-content:center;background:#ff4747;color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:650}
+.sybano-member-actions button{background:#323232}
+@media(max-width:550px){.sybano-auth-page{padding:24px 14px}.sybano-auth-panel,.sybano-member-panel{padding:24px 18px;border-radius:15px}}

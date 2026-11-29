@@ -8,3 +8,9 @@
 .sybano-admin-subtitle{font-size:10px!important;line-height:1.4!important;color:#6b7280!important}
 @media(max-width:768px){.site-header .brand .sybano-header-logo{width:148px!important;max-height:44px!important}.sy-account-logo .sybano-account-logo{width:148px!important}.sy-admin-brand .sybano-admin-logo{width:145px!important}}
 @media(max-width:390px){.site-header .brand .sybano-header-logo{width:128px!important;max-height:40px!important}.sy-account-logo .sybano-account-logo{width:128px!important}}
+
+/* Authenticated entry points beside the optional browser-only demo */
+.sy-auth-actions .sybano-secure-login,.sy-auth-actions .sybano-secure-signup{display:inline-flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:9px;font-weight:700;font-size:12px;min-height:39px;white-space:nowrap}
+.sy-auth-actions .sybano-secure-login{background:#fff;color:#b72020;border:1px solid #ff4747}
+.sy-auth-actions .sybano-secure-signup{background:#ff4747;color:#fff;border:1px solid #ff4747}
+@media(max-width:480px){.sy-auth-actions{gap:5px!important}.sy-auth-actions .sybano-secure-login,.sy-auth-actions .sybano-secure-signup{padding:7px 8px;font-size:11px}}
