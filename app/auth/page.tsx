@@ -32,7 +32,7 @@ function AccountForm(){
           setOtpSent(true);
           setNotice("Check your email for your one-time code or sign-in link. The code must be enabled in your Supabase email template.");
         }else{
-          if(!/^\\d{6}$/.test(otp))throw new Error("Enter the six-digit code sent to your email.");
+          if(!/^\d{6}$/.test(otp))throw new Error("Enter the six-digit code sent to your email.");
           const {error}=await supabase.auth.verifyOtp({email:email.trim(),token:otp,type:"email"});
           if(error)throw error;
           router.replace(next);router.refresh();
@@ -73,7 +73,7 @@ function AccountForm(){
       <label>Email address<input required type="email" autoComplete="email" maxLength={254} value={email} onChange={e=>{setEmail(e.target.value);if(mode==="otp"&&otpSent){setOtpSent(false);setOtp("");setNotice("");}}} placeholder="you@company.com"/></label>
       {(mode==="login"||mode==="register")&&<label>Password<input required type="password" autoComplete={mode==="login"?"current-password":"new-password"} minLength={8} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label>}
       {mode==="register"&&<label>Confirm password<input required type="password" autoComplete="new-password" minLength={8} value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>}
-      {mode==="otp"&&otpSent&&<label>Six-digit email code<input required type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="123456"/></label>}
+      {mode==="otp"&&otpSent&&<label>Six-digit email code<input required type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="123456"/></label>}
       {error&&<p role="alert" className="sybano-auth-error">{error}</p>}
       {notice&&<p role="status" className="sybano-auth-notice">{notice}</p>}
       <button disabled={busy} type="submit" className="sybano-auth-submit">{busy?"Please wait…":mode==="register"?"Create account":mode==="forgot"?"Send reset link":mode==="otp"?(otpSent?"Verify code":"Send email OTP"):"Log in"}</button>
