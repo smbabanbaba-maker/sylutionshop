@@ -3,86 +3,116 @@ import {FormEvent,Suspense,useEffect,useState} from "react";
 import Link from "next/link";
 import {useRouter,useSearchParams} from "next/navigation";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
-type View="login"|"register"|"forgot"|"otp";
+
+type Mode="login"|"register";
 function AccountForm(){
-  const params=useSearchParams(); const router=useRouter();
-  const [mode,setMode]=useState<View>(params.get("mode")==="register"?"register":"login");
-  const [email,setEmail]=useState(""); const [password,setPassword]=useState("");
-  const [confirm,setConfirm]=useState(""); const [fullName,setFullName]=useState("");
-  const [otp,setOtp]=useState(""); const [otpSent,setOtpSent]=useState(false);
-  const [busy,setBusy]=useState(false); const [error,setError]=useState(""); const [notice,setNotice]=useState("");
+  const params=useSearchParams();
+  const router=useRouter();
+  const [mode,setMode]=useState<Mode>(params.get("mode")==="register"?"register":"login");
+  const [email,setEmail]=useState("");
+  const [fullName,setFullName]=useState("");
+  const [otp,setOtp]=useState("");
+  const [otpSent,setOtpSent]=useState(false);
+  const [busy,setBusy]=useState(false);
+  const [error,setError]=useState("");
+  const [notice,setNotice]=useState("");
   const requestedNext=params.get("next")||"/member";
   const next=requestedNext.startsWith("/")&&!requestedNext.startsWith("//")?requestedNext:"/member";
+
   useEffect(()=>{
     let active=true;
     try{
       const supabase=getSupabaseBrowserClient();
-      void supabase.auth.getUser().then(({data:{user}})=>{if(active&&user)router.replace("/member")});
+      void supabase.auth.getUser().then(({data:{user}})=>{
+        if(active&&user)router.replace(next);
+      });
     }catch{}
-    return()=>{active=false};
-  },[router]);
-  async function submit(e:FormEvent<HTMLFormElement>){
-    e.preventDefault(); if(busy)return;setBusy(true);setError("");setNotice("");
-    try{
-      const supabase=getSupabaseBrowserClient();
-      if(mode==="otp"){
-        if(!otpSent){
-          const {error}=await supabase.auth.signInWithOtp({email:email.trim(),options:{emailRedirectTo:window.location.origin+"/auth/callback?next="+encodeURIComponent(next)}});
-          if(error)throw error;
-          setOtpSent(true);
-          setNotice("Check your email for your one-time code or sign-in link. The code must be enabled in your Supabase email template.");
-        }else{
-          if(!/^\d{6}$/.test(otp))throw new Error("Enter the six-digit code sent to your email.");
-          const {error}=await supabase.auth.verifyOtp({email:email.trim(),token:otp,type:"email"});
-          if(error)throw error;
-          router.replace(next);router.refresh();
-        }
-      }else if(mode==="forgot"){
-        const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{
-          redirectTo:window.location.origin+"/auth/callback?next=/auth/reset"
-        });
-        if(error)throw error;
-        setNotice("If this email is registered, a reset link will be sent. Check your inbox.");
-      }else if(mode==="register"){
-        if(password.length<8)throw new Error("Use a password of at least 8 characters.");
-        if(password!==confirm)throw new Error("The passwords do not match.");
-        const {data,error}=await supabase.auth.signUp({
-          email:email.trim(),password,
-          options:{emailRedirectTo:window.location.origin+"/auth/callback?next=/member",
-            data:{full_name:fullName.trim()}}
-        });
-        if(error)throw error;
-        if(data.session){router.replace(next);router.refresh();}
-        else setNotice("Check your email for a verification link to complete sign-up.");
-      }else{
-        const {error}=await supabase.auth.signInWithPassword({email:email.trim(),password});
-        if(error)throw error;
-        router.replace(next);router.refresh();
-      }
-    }catch(err){setError(err instanceof Error?err.message:"Authentication could not be completed.");}
-    finally{setBusy(false);}
+    return ()=>{active=false;};
+  },[router,next]);
+
+  function changeMode(newMode:Mode){
+    setMode(newMode);setOtp("");setOtpSent(false);setError("");setNotice("");
   }
-  function change(nextMode:View){setMode(nextMode);setError("");setNotice("");setPassword("");setConfirm("");setOtp("");setOtpSent(false);}
+  function changeEmail(value:string){
+    setEmail(value);
+    if(otpSent){setOtp("");setOtpSent(false);setNotice("");}
+  }
+
+  async function sendCode(){
+    const supabase=getSupabaseBrowserClient();
+    if(mode==="register"&&fullName.trim().length<2)throw new Error("Enter your full name.");
+    const {error:sendError}=await supabase.auth.signInWithOtp({
+      email:email.trim().toLowerCase(),
+      options:{
+        shouldCreateUser:mode==="register",
+        emailRedirectTo:window.location.origin+"/auth/callback?next="+encodeURIComponent(next),
+        ...(mode==="register"?{data:{full_name:fullName.trim()}}:{})
+      }
+    });
+    if(sendError)throw sendError;
+    setOtpSent(true);
+    setNotice("We requested a verification email. Enter the six-digit code from your inbox. If you received a link instead, the Supabase Magic Link template must be configured to include the OTP token.");
+  }
+
+  async function submit(e:FormEvent<HTMLFormElement>){
+    e.preventDefault();
+    if(busy)return;
+    setBusy(true);setError("");setNotice("");
+    try{
+      if(!otpSent){
+        await sendCode();
+      }else{
+        if(!/^\d{6}$/.test(otp))throw new Error("Enter your six-digit email code.");
+        const supabase=getSupabaseBrowserClient();
+        const {error:verifyError}=await supabase.auth.verifyOtp({
+          email:email.trim().toLowerCase(),
+          token:otp,
+          type:"email"
+        });
+        if(verifyError)throw verifyError;
+        router.replace(next);
+        router.refresh();
+      }
+    }catch(err){
+      setError(err instanceof Error?err.message:"Authentication could not be completed.");
+    }finally{
+      setBusy(false);
+    }
+  }
+
+  async function resend(){
+    if(busy)return;
+    setBusy(true);setError("");setNotice("");
+    try{
+      await sendCode();
+      setOtp("");
+    }catch(err){
+      setError(err instanceof Error?err.message:"Could not resend the verification email.");
+    }finally{
+      setBusy(false);
+    }
+  }
+
   return <main className="sybano-auth-page"><div className="sybano-auth-panel">
     <Link href="/" className="sybano-auth-logo"><img src="/sybano-logo.webp" alt="SYBANO" width={215} height={65}/></Link>
-    <span className="sybano-auth-eyebrow">SECURE ACCOUNT</span>
-    <h1>{mode==="register"?"Create your SYBANO account":mode==="forgot"?"Reset your password":mode==="otp"?"Sign in with email OTP":"Welcome back"}</h1>
-    <p>{mode==="register"?"Join our global B2B marketplace.":mode==="forgot"?"Enter your email to receive a password-reset link.":mode==="otp"?"Receive a one-time code or secure sign-in link by email.":"Sign in with your email and password."}</p>
+    <span className="sybano-auth-eyebrow">SECURE EMAIL VERIFICATION</span>
+    <h1>{otpSent?"Verify your email":mode==="register"?"Create your SYBANO account":"Welcome back"}</h1>
+    <p>{otpSent?"Enter the 6-digit code sent to your email.":mode==="register"?"Register securely with a one-time email code.":"Sign in using a one-time email code. No password required."}</p>
     <form onSubmit={submit} className="sybano-auth-form">
-      {mode==="register"&&<label>Full name<input required minLength={2} maxLength={120} autoComplete="name" value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Your full name"/></label>}
-      <label>Email address<input required type="email" autoComplete="email" maxLength={254} value={email} onChange={e=>{setEmail(e.target.value);if(mode==="otp"&&otpSent){setOtpSent(false);setOtp("");setNotice("");}}} placeholder="you@company.com"/></label>
-      {(mode==="login"||mode==="register")&&<label>Password<input required type="password" autoComplete={mode==="login"?"current-password":"new-password"} minLength={8} value={password} onChange={e=>setPassword(e.target.value)} placeholder="At least 8 characters"/></label>}
-      {mode==="register"&&<label>Confirm password<input required type="password" autoComplete="new-password" minLength={8} value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>}
-      {mode==="otp"&&otpSent&&<label>Six-digit email code<input required type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="123456"/></label>}
+      {mode==="register"&&!otpSent&&<label>Full name<input required minLength={2} maxLength={120} autoComplete="name" value={fullName} onChange={e=>setFullName(e.target.value)} placeholder="Your full name"/></label>}
+      <label>Email address<input required type="email" autoComplete="email" maxLength={254} readOnly={otpSent} value={email} onChange={e=>changeEmail(e.target.value)} placeholder="you@company.com"/></label>
+      {otpSent&&<label>Six-digit verification code<input required type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={otp} onChange={e=>setOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="123456"/></label>}
       {error&&<p role="alert" className="sybano-auth-error">{error}</p>}
       {notice&&<p role="status" className="sybano-auth-notice">{notice}</p>}
-      <button disabled={busy} type="submit" className="sybano-auth-submit">{busy?"Please wait…":mode==="register"?"Create account":mode==="forgot"?"Send reset link":mode==="otp"?(otpSent?"Verify code":"Send email OTP"):"Log in"}</button>
+      <button disabled={busy} type="submit" className="sybano-auth-submit">{busy?"Please wait…":otpSent?"Verify email OTP":"Send email OTP"}</button>
     </form>
     <div className="sybano-auth-links">
-      {mode==="login"?<><button type="button" onClick={()=>change("otp")}>Sign in with email OTP</button><button type="button" onClick={()=>change("forgot")}>Forgot password?</button><button type="button" onClick={()=>change("register")}>Create account</button></>:
-       <><button type="button" onClick={()=>change("login")}>Back to login</button>{mode==="otp"&&otpSent&&<button type="button" onClick={()=>{setOtpSent(false);setOtp("");setNotice("");}}>Resend code</button>}</>}
+      {otpSent?<><button type="button" disabled={busy} onClick={()=>{setOtpSent(false);setOtp("");setError("");setNotice("");}}>Change email</button><button type="button" disabled={busy} onClick={resend}>Resend code</button></>:
+       <button type="button" onClick={()=>changeMode(mode==="login"?"register":"login")}>{mode==="login"?"Create a new account":"Already registered? Sign in"}</button>}
     </div>
-    <p className="sybano-auth-disclaimer">Your account uses Supabase authentication. Product publishing, business verification and trading operations remain limited until the secure database workflows are enabled.</p>
+    <p className="sybano-auth-disclaimer">SYBANO uses Supabase email verification. Product publishing, RFQs and messaging are separate features and may not yet be live.</p>
   </div></main>;
 }
-export default function AuthPage(){return <Suspense fallback={<main className="sybano-auth-page">Loading secure login…</main>}><AccountForm/></Suspense>}
+export default function AuthPage(){
+  return <Suspense fallback={<main className="sybano-auth-page">Loading secure login…</main>}><AccountForm/></Suspense>;
+}
