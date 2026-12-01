@@ -21,6 +21,7 @@ import {VerificationPanel} from "@/components/VerificationPanel";
 import {SybanoProfileEditor} from "@/components/SybanoProfileEditor";
 import {SybanoSellerProducts} from "@/components/SybanoSellerProducts";
 import {SybanoSellerIncomingRFQs} from "@/components/SybanoSellerIncomingRFQs";
+import {SybanoLiveBuyerRequests,SybanoLiveMessages,SybanoLiveContacts} from "@/components/SybanoLiveWorkflows";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
 type DemoProfile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
@@ -285,10 +286,10 @@ export function DemoAccountPage(){
     <div className="sy-content-topline"><div><span className="sy-mini-overline">ACCOUNT / {section.toUpperCase().replace("-"," ")}</span><h2>{sections.find(s=>s.id===section)?.name}</h2></div><span className="sy-preview-tag">SYBANO workspace · preview tools</span></div>
     {section==="overview"&&<AccountAnalyticsDashboard profile={profile} onNavigate={switchTo} savedCount={saved.length} rfqs={rfqs}/>}
     {section==="products"&&<div className="sy-panel sy-promo-panel"><Search size={30}/><h3>Find wholesale products</h3><p>Search the sample catalog by industry, origin or product type.</p><Link className="sy-green-action" href="/#products">Browse 48 sample listings <ArrowRight size={16}/></Link></div>}
-    {section==="messages"&&(profile.role==="supplier"?<SupplierInboxPreview company={profile.company}/>:<MessagesPreview onFind={()=>switchTo("products")} onRequest={()=>switchTo("post-rfq")}/>)}
-    {section==="post-rfq"&&<PostBuyingRequest onSaved={()=>{setRfqs(getRfqs());setNotice("Saved to Buying Requests");}}/>}
-    {section==="requests"&&<RequestManager onCreate={()=>switchTo("post-rfq")}/>}
-    {section==="contacts"&&<div className="sy-panel sy-promo-panel"><UsersRound size={29}/><h3>My supplier contacts</h3><p>There are no confirmed business contacts. Once suppliers can respond to RFQs, your supplier relationships will appear here.</p><Link href="/#products">Discover sample suppliers <ArrowRight size={16}/></Link></div>}
+    {section==="messages"&&<SybanoLiveMessages sellerMode={profile.role==="supplier"}/>}
+    {section==="post-rfq"&&<PostBuyingRequest onSaved={()=>{setNotice("Buying request published to SYBANO.");}}/>}
+    {section==="requests"&&<SybanoLiveBuyerRequests onCreate={()=>switchTo("post-rfq")}/>}
+    {section==="contacts"&&<SybanoLiveContacts/>}
     {section==="profile"&&<SybanoProfileEditor profile={profile} onUpdate={setProfile}/>}
     {section==="favorites"&&<div className="sy-panel"><h3>Saved products <span className="sy-count">{favoriteProducts.length}</span></h3>{favoriteProducts.length?<div className="sy-fav-grid">{favoriteProducts.map(p=><div className="sy-fav-card" key={p.slug}><Link href={"/products/"+p.slug}><img src={responsiveImage(p.image,640)} srcSet={imageSrcSet(p.image,[320,640,960])} sizes="(max-width:720px) 46vw,22vw" alt="" loading="lazy" decoding="async"/><strong>{p.name}</strong><small><CountryFlag country={p.country} compact/> {p.country} · {p.price}</small></Link><button onClick={()=>unsave(p.slug)}>Remove from shortlist</button></div>)}</div>:<p className="sy-empty-msg">Your shortlist is empty. Save products from their detail pages to see them here.</p>}</div>}
     {section==="verification"&&<VerificationPanel country={profile.country} role={profile.role} onProfile={()=>switchTo("profile")}/>}
