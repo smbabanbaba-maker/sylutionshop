@@ -524,3 +524,45 @@
 .syb-rfq-seller small{display:flex;align-items:center;gap:5px;font-size:10px;color:#15803d}
 @media(max-width:1050px){.syb-live-suppliers,.syb-live-products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.syb-live-marketplace{margin-top:14px;margin-bottom:14px;padding:14px 11px}.syb-live-section-title{align-items:flex-start;flex-wrap:wrap}.syb-live-section-title h2{font-size:17px}.syb-live-suppliers,.syb-live-products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.syb-live-supplier{gap:6px;padding:8px 6px}.syb-live-company-logo{width:38px;height:38px;flex-basis:38px;padding:3px}.syb-live-supplier-info strong{font-size:10px}.syb-live-supplier-info small{font-size:9px}.syb-live-supplier-chevron{display:none}.syb-live-product-image{height:120px}.syb-live-product-content{padding:8px;gap:5px}.syb-live-product-name{font-size:11px}.syb-live-product-seller{gap:5px}.syb-live-product-seller strong{font-size:9px}.syb-live-company-logo.is-small{width:27px;height:27px;flex-basis:27px}.syb-live-product-price{font-size:11px}}
+
+/* HiDPI/4K-ready display of source-resolution logos.
+   Always preserve proportions, avoid clipping and letterbox correctly. */
+.syb-profile-company-logo,
+.syb-account-avatar-img,
+.syb-live-company-logo>img,
+.syb-business-photo-preview-logo>img,
+.syb-profile-photo-summary img:first-child,
+.syb-business-logo img,
+.syb-public-business-brand img,
+.syb-rfq-seller-logo img {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain !important;
+  object-position:50% 50%;
+  image-rendering:auto;
+  box-sizing:border-box;
+}
+.syb-live-company-logo,.syb-rfq-seller-logo,
+.sy-account-trigger .sy-avatar:has(img),
+.sy-account-card .sy-avatar:has(img),
+.sy-account-identity .sy-avatar:has(img),
+.syb-profile-avatar.has-company-logo {
+  background-color:#fff;
+  overflow:hidden;
+  isolation:isolate;
+}
+.syb-live-supplier .syb-live-company-logo,
+.syb-live-product-seller .syb-live-company-logo {aspect-ratio:1 / 1}
+.syb-live-company-logo>img {padding:2px}
+.syb-rfq-seller-logo img {padding:2px}
+.syb-public-business-brand img {padding:3px}
+.syb-business-photo-preview-cover>img,
+.syb-public-business-cover>img,
+.syb-profile-photo-summary img:nth-child(2) {
+  object-fit:cover;
+  object-position:center;
+  image-rendering:auto;
+}
