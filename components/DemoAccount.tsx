@@ -18,6 +18,7 @@ import { CountryFlag, CountryField, getCountry } from "@/components/CountryFlag"
 import {MessagesPreview,PostBuyingRequest,RequestManager} from "@/components/BuyerWorkflows";
 import {BuyerProfileEditor} from "@/components/BuyerProfileEditor";
 import {VerificationPanel} from "@/components/VerificationPanel";
+import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
 type DemoProfile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
 type Rfq={product?:string;company?:string;quantity?:number;unit?:string;destinationCountry?:string;createdAt?:string;email?:string};
@@ -53,6 +54,8 @@ function getRfqs():Rfq[]{try{return JSON.parse(localStorage.getItem(RFQ_KEY)||"[
 function getSaves():string[]{try{return JSON.parse(localStorage.getItem(SAVE_KEY)||"[]") as string[]}catch{return []}}
 export function DemoAccountMenu(){
  const [profile,setProfile]=useState<DemoProfile|null>(null);
+ const [accountEmail,setAccountEmail]=useState<string|null>(null);
+ const [authLoading,setAuthLoading]=useState(true);
  const [menu,setMenu]=useState(false);
  const [modal,setModal]=useState<"login"|"register"|null>(null);
  const [name,setName]=useState("");
@@ -62,6 +65,21 @@ export function DemoAccountMenu(){
  const [role,setRole]=useState<"buyer"|"supplier">("buyer");
  const [error,setError]=useState("");
  useEffect(()=>{setProfile(readProfile());const sync=()=>setProfile(readProfile());window.addEventListener("sylution-profile-change",sync);return()=>window.removeEventListener("sylution-profile-change",sync)},[]);
+ useEffect(()=>{
+  let active=true;
+  let unsubscribe=()=>{};
+  try{
+   const supabase=getSupabaseBrowserClient();
+   const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
+    if(active){setAccountEmail(session?.user?.email??null);setAuthLoading(false);}
+   });
+   unsubscribe=()=>subscription.unsubscribe();
+   void supabase.auth.getUser().then(({data:{user}})=>{
+    if(active){setAccountEmail(user?.email??null);setAuthLoading(false);}
+   }).catch(()=>{if(active)setAuthLoading(false)});
+  }catch{setAuthLoading(false)}
+  return()=>{active=false;unsubscribe()};
+ },[]);
  function saveProfile(e:React.FormEvent){
   e.preventDefault();setError("");
   if(!name.trim()||!email.includes("@")){setError("Enter your name and a valid email address.");return}
@@ -71,8 +89,16 @@ export function DemoAccountMenu(){
  }
  function begin(mode:"login"|"register"){setModal(mode);setError("");setMenu(false);setName("");setEmail("");setCompany("");setCountry("");setRole("buyer")}
  function logout(){localStorage.removeItem(PROFILE_KEY);setProfile(null);setMenu(false);window.dispatchEvent(new Event("sylution-profile-change"))}
+ async function secureLogout(){
+  try{await getSupabaseBrowserClient().auth.signOut()}finally{setAccountEmail(null);setMenu(false);window.location.assign("/");}
+ }
  return <div className="sy-account-wrap">
-  {!profile?<div className="sy-auth-actions"><Link href="/auth" className="sybano-secure-login">Log in</Link><Link href="/auth?mode=register" className="sy-signup-action sybano-secure-signup">Sign up</Link><button onClick={()=>begin("login")}>Try demo</button></div>:
+  {accountEmail?<><button className="sy-account-trigger" type="button" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open SYBANO account menu"><span className="sy-avatar"><UserRound size={18}/></span><span className="sy-user-name">My Account</span><ChevronDown size={15}/></button>
+    {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
+      <div className="sy-account-card"><span className="sy-avatar sy-avatar-large"><UserRound size={23}/></span><div><strong>SYBANO Account</strong><span>{accountEmail}</span><small><ShieldCheck size={12}/> Signed in securely</small></div></div>
+      <div className="sy-menu-links"><Link href="/" onClick={()=>setMenu(false)}><Search size={16}/> Browse marketplace</Link><Link href="/account?tab=overview" onClick={()=>setMenu(false)}><LayoutDashboard size={16}/> Account workspace (preview)</Link></div>
+      <button className="sy-logout-action" type="button" onClick={secureLogout}><LogOut size={16}/> Sign out</button>
+    </div></>}</>}:authLoading?null:!profile?<div className="sy-auth-actions"><Link href="/auth" className="sybano-secure-login">Log in</Link><Link href="/auth?mode=register" className="sy-signup-action sybano-secure-signup">Sign up</Link><button onClick={()=>begin("login")}>Try demo</button></div>:
    <><button className="sy-account-trigger" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open account menu"><span className="sy-avatar"><UserRound size={18}/></span><span className="sy-user-name">{profile.name}</span><span className="sy-account-flag" title={"Account country: "+profile.country}><CountryFlag country={profile.country} compact/></span><ChevronDown size={15}/></button>
    {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
     <div className="sy-account-card"><span className="sy-avatar sy-avatar-large"><UserRound size={23}/></span><div><strong>{profile.name}</strong><span>{profile.email} · <CountryFlag country={profile.country} compact/> {profile.country}</span><small><ShieldCheck size={12}/> Demo account · Not verified</small></div></div>
