@@ -213,7 +213,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
     <div className="syb-profile-section-tools"><span className="syb-business-photo-count">{Number(Boolean(company?.logo_path))+Number(Boolean(company?.cover_path))}/2 photos</span>{company&&!locked&&<button type="button" className="syb-profile-edit syb-profile-edit-blue" onClick={()=>setPhotoEditing(v=>!v)} aria-expanded={photoEditing}><Pencil size={15}/>{photoEditing?"Close":"Edit photos"}</button>}</div>
    </div>
    {(!company||photoEditing||!company.logo_path||!company.cover_path)&&<div className="syb-business-photo-grid">
-    <div className="syb-business-photo-tile">
+    {(photoEditing||!company?.logo_path)&&<div className="syb-business-photo-tile">
      <div className="syb-business-photo-preview syb-business-photo-preview-logo">{company?.logo_path?<img src={publicUrl(company.logo_path)} alt="Current company logo"/>:<Building2 size={38}/>}</div>
      <div className="syb-business-photo-tile-footer">
       <strong><ImagePlus size={16}/> Company Logo</strong>
@@ -222,8 +222,8 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
        <Upload size={15}/>{uploading==="logo"?"Uploading…":company?.logo_path?"Change Logo":"Upload Company Logo"}
       </button>
      </div>
-    </div>
-    <div className="syb-business-photo-tile">
+    </div>}
+    {(photoEditing||!company?.cover_path)&&<div className="syb-business-photo-tile">
      <div className="syb-business-photo-preview syb-business-photo-preview-cover">{company?.cover_path?<img src={publicUrl(company.cover_path)} alt="Current company cover photo"/>:<span><ImagePlus size={33}/> Business cover banner</span>}</div>
      <div className="syb-business-photo-tile-footer">
       <strong><ImagePlus size={16}/> Cover Photo</strong>
@@ -232,12 +232,18 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
        <Upload size={15}/>{uploading==="cover"?"Uploading…":company?.cover_path?"Change Cover":"Upload Cover Photo"}
       </button>
      </div>
-    </div>
+    </div>}
    </div>}
-   {company&&!photoEditing&&company.logo_path&&company.cover_path&&<div className="syb-profile-photo-summary"><img src={publicUrl(company.logo_path)} alt="Company logo"/><img src={publicUrl(company.cover_path)} alt="Company cover"/><span><CheckCircle2 size={17}/> Company branding completed</span></div>}
+   {company&&!photoEditing&&<div className="syb-profile-media-saved-summary" aria-live="polite">
+    {company.logo_path&&<span><CheckCircle2 size={16}/> Company Logo saved</span>}
+    {company.cover_path&&<span><CheckCircle2 size={16}/> Cover Photo saved</span>}
+    {!company.logo_path&&!company.cover_path&&<span><ImagePlus size={16}/> Add company branding</span>}
+    {(company.logo_path||company.cover_path)&&<small>{locked?"Images are locked during business verification.":"Saved images stay hidden until you select Edit photos."}</small>}
+   </div>}
+
    {!company&&<p className="syb-business-photo-help"><ShieldAlert size={16}/> First enter your company name and country below, then click <strong>Create business profile</strong>. The photo upload buttons will become available immediately.</p>}
    {company&&locked&&(!company.logo_path||!company.cover_path)&&<p className="syb-business-photo-help"><LockKeyhole size={16}/> Photo changes are unavailable during or after verification review.</p>}
-   {(!company||photoEditing)&&<p className="syb-business-photo-hint">Use original high-resolution JPG, PNG or WebP (up to 5 MB). We preserve your original image without reducing its resolution.</p>}
+   {(!company||photoEditing||!company?.logo_path||!company?.cover_path)&&<p className="syb-business-photo-hint">Use original high-resolution JPG, PNG or WebP (up to 5 MB). We preserve your original image without reducing its resolution.</p>}
    <input ref={logoRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company logo" onChange={e=>void uploadMedia("logo",e)}/>
    <input ref={coverRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company cover photo" onChange={e=>void uploadMedia("cover",e)}/>
   </div>
