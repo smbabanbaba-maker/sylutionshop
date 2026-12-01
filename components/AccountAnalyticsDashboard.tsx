@@ -43,7 +43,6 @@ export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{
  const activity:ActivityItem[]=[
   ...rfqPeriod.map(r=>({name:r.product||"Buying request",subtitle:"Buying request · Browser only",status:"Local draft",tone:"warning" as Tone,date:r.createdAt||"",onClick:()=>onNavigate("requests")})),
   ...quotesPeriod.map(q=>({name:q.product||"Quotation",subtitle:"Quotation · "+(q.buyer||"Buyer not set"),status:q.status||"Draft",tone:activityTone(q.status||"Draft"),date:q.createdAt||"",onClick:()=>onNavigate("quotations")})),
-  ...ordersPeriod.map(o=>({name:o.product||"Order",subtitle:"Order · "+(o.buyer||"Buyer not set"),status:o.status||"Agreed",tone:activityTone(o.status||"Agreed"),date:o.createdAt||"",onClick:()=>onNavigate("orders")})),
   ...activeDrafts.map(d=>({name:d.name||"Product",subtitle:"Product listing · Browser only",status:"Local draft",tone:"warning" as Tone,date:d.savedAt||"",onClick:()=>onNavigate("my-products")}))
  ].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,6);
  return <section className="sy-analytics" aria-label="SYBANO Trade dashboard overview">
@@ -53,7 +52,6 @@ export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{
   <div className="sy-analytics-kpis">
    <Stat label={seller?"Product drafts":"Buying requests"} tone="warning" value={seller?records.drafts.length:rfqPeriod.length} Icon={Package} caption={seller?"Local product drafts":"Created in selected period"} onClick={()=>onNavigate(seller?"my-products":"requests")}/>
    <Stat label="Quotations" tone="warning" value={quotesPeriod.length} Icon={FileText} caption="Local quotation records" onClick={()=>onNavigate("quotations")}/>
-   <Stat label="Orders" tone="info" value={ordersPeriod.length} Icon={ShoppingBag} caption="Demo order agreements" onClick={()=>onNavigate("orders")}/>
    <Stat label={seller?"Published listings":"Saved products"} tone={seller?"neutral":savedCount>0?"success":"neutral"} value={seller?"0":savedCount} Icon={seller?Store:Heart} caption={seller?"No live publishing yet":"Your local shortlist"} onClick={()=>onNavigate(seller?"my-products":"favorites")}/>
    <Stat featured tone="info" label={seller?"Selling activity":"Sourcing activity"} value={seller?activeDrafts.length:rfqPeriod.length} Icon={TrendingUp} caption={"Records in past "+period+" days"} onClick={()=>onNavigate(seller?"my-products":"requests")}/>
    <Stat label="Messages" tone="neutral" value="—" Icon={MessageSquare} caption="Live chat not connected" onClick={()=>onNavigate("messages")}/>
@@ -62,7 +60,7 @@ export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{
   </div>
   <div className="sy-analytics-status-key" aria-label="Status color meanings"><span><i data-tone="success"/>Saved successfully</span><span><i data-tone="warning"/>Draft / pending</span><span><i data-tone="error"/>Error / unverified</span><span><i data-tone="info"/>Information / demo</span><span><i data-tone="neutral"/>Unavailable</span></div>
   {section==="products"&&<div className="sy-analytics-inline-actions"><button onClick={()=>onNavigate(seller?"add-product":"products")}><Package size={16}/>{seller?"Add product draft":"Browse products"}<ArrowRight size={15}/></button><button onClick={()=>onNavigate("profile")}><Store size={16}/>Company profile<ArrowRight size={15}/></button><button onClick={()=>onNavigate("verification")}><ShieldCheck size={16}/>Verification<ArrowRight size={15}/></button></div>}
-  {section==="trade"&&<div className="sy-analytics-inline-actions"><button onClick={()=>onNavigate(seller?"quotations":"post-rfq")}><ClipboardList size={16}/>{seller?"Create quotation":"Post buying request"}<ArrowRight size={15}/></button><button onClick={()=>onNavigate("orders")}><ShoppingBag size={16}/>View orders<ArrowRight size={15}/></button></div>}
+  {section==="trade"&&<div className="sy-analytics-inline-actions"><button onClick={()=>onNavigate(seller?"quotations":"post-rfq")}><ClipboardList size={16}/>{seller?"Create quotation":"Post buying request"}<ArrowRight size={15}/></button></div>}
   <div className="sy-analytics-charts">
    <article className="sy-analytics-panel sy-analytics-trend"><header><div><span className="sy-analytics-card-overline">LOCAL ACTIVITY</span><h3>{seller?"Product draft trend":"Buying request trend"}</h3><p>Last six calendar months · saved browser records</p></div><BarChart3 size={19}/></header>
     <div className="sy-analytics-chart-number"><strong>{seller?records.drafts.length:rfqs.length}</strong><small>Total local records</small></div>
@@ -70,7 +68,6 @@ export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{
     <div className="sy-analytics-month-labels">{bucketNames.map((m,i)=><span key={i}>{m}</span>)}</div>
    </article>
    <article className="sy-analytics-panel sy-analytics-snapshot"><header><div><span className="sy-analytics-card-overline">WORKSPACE STATUS</span><h3>Trade snapshot</h3><p>Real figures from local demo activity</p></div><Globe2 size={19}/></header>
-    <div className="sy-analytics-ring-wrap"><div className="sy-analytics-donut" style={{background: `conic-gradient(#FF4747 0 ${Math.round((rfqPeriod.length/(rfqPeriod.length+quotesPeriod.length+ordersPeriod.length||1))*100)}%, #FF9320 ${Math.round((rfqPeriod.length/(rfqPeriod.length+quotesPeriod.length+ordersPeriod.length||1))*100)}% ${Math.round(((rfqPeriod.length+quotesPeriod.length)/(rfqPeriod.length+quotesPeriod.length+ordersPeriod.length||1))*100)}%, #D9D9D9 0 100%)`}}><div><strong>{rfqPeriod.length+quotesPeriod.length+ordersPeriod.length}</strong><small>Trade records</small></div></div><div className="sy-analytics-legend"><span><i className="sy-legend-rfq"/> RFQs <b>{rfqPeriod.length}</b></span><span><i className="sy-legend-quote"/> Quotations <b>{quotesPeriod.length}</b></span><span><i className="sy-legend-order"/> Orders <b>{ordersPeriod.length}</b></span></div></div><p className="sy-analytics-disclaimer">Direct buyer–seller payment. SYBANO does not hold purchase funds.</p>
    </article>
   </div>
   <div className="sy-analytics-bottom">
