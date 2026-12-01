@@ -22,6 +22,7 @@ function Header({search,setSearch}:{search?:string;setSearch?:(value:string)=>vo
       <Link className="brand" href="/"><img className="sybano-header-logo" src="/sybano-logo.webp" width={200} height={57} alt="SYBANO Global B2B Marketplace" /></Link>
       {setSearch&&<div className="header-search"><input aria-label="Search products" placeholder="Search products and suppliers..." value={search??""} onChange={e=>setSearch?.(e.target.value)} /><button className="search-submit" aria-label="Search marketplace" onClick={()=>document.getElementById("products")?.scrollIntoView({behavior:"smooth"})}><Search size={18}/> Search</button></div>}
       <div className="header-actions"><TradeNavigation/><DemoAccountMenu/></div>
+      <div className="syb-mobile-account" aria-label="Mobile account access"><DemoAccountMenu/></div>
       <button type="button" aria-label={mobile?"Close navigation menu":"Open navigation menu"} aria-expanded={mobile} aria-controls="sy-mobile-navigation" className="menu-toggle" onClick={()=>setMobile(!mobile)}>{mobile?<X size={23}/>:<Menu size={23}/>}</button>
     </div>
   </header>
