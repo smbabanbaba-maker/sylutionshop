@@ -183,7 +183,10 @@ export function DemoAccountPage(){
       role:data?.account_type==="seller"?"supplier":"buyer",
       joined:String(data?.created_at||user.created_at||new Date().toISOString())
     };
-    setProfile(member);setName(member.name);setCompany("");setCountry(member.country);setAuthenticated(true);
+    const {data:companies}=await supabase.from("sybano_companies").select("name").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    if(!active)return;
+    member.company=String(companies?.[0]?.name||"");
+    setProfile(member);setName(member.name);setCompany(member.company);setCountry(member.country);setAuthenticated(true);
    }catch(e){
     if(active)setNotice(e instanceof Error?e.message:"Could not load your SYBANO account.");
    }finally{if(active)setCheckingSession(false);}
