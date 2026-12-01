@@ -225,3 +225,6 @@
 @media(max-width:650px){.syb-rfq-card{padding:18px}.syb-rfq-page{padding:20px 12px}}
 
 .syb-public-product-image{display:block;width:100%;height:155px;object-fit:contain;background:#f7f7f8;border-radius:7px;margin-bottom:11px}
+
+.syb-currency-country-note{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:4px;color:#647482;font-size:11px;font-weight:500;line-height:1.45}
+.syb-currency-country-note .sy-country-flag{display:inline-flex;flex-shrink:0}
