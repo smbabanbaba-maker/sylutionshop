@@ -68,6 +68,7 @@ export function DemoAccountMenu(){
  const [accountLogoFailed,setAccountLogoFailed]=useState(false);
  const [accountCountry,setAccountCountry]=useState("");
  const [accountVerifiedEmail,setAccountVerifiedEmail]=useState(false);
+ const [accountPhoneSaved,setAccountPhoneSaved]=useState(false);
  const [accountBusinessStatus,setAccountBusinessStatus]=useState("unverified");
  const [verificationExpanded,setVerificationExpanded]=useState(false);
  const accountInitials=accountName.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||"").join("")||"SY";
@@ -97,18 +98,19 @@ export function DemoAccountMenu(){
   return()=>{active=false;unsubscribe()};
  },[]);
  useEffect(()=>{
-  if(!accountEmail){setAccountName("");setAccountAvatar("");setAccountLogoFailed(false);setAccountCountry("");setAccountVerifiedEmail(false);setAccountBusinessStatus("unverified");setVerificationExpanded(false);return;}
+  if(!accountEmail){setAccountName("");setAccountAvatar("");setAccountLogoFailed(false);setAccountCountry("");setAccountVerifiedEmail(false);setAccountPhoneSaved(false);setAccountBusinessStatus("unverified");setVerificationExpanded(false);return;}
   let active=true;
   const refresh=async()=>{
    try{
     const supabase=getSupabaseBrowserClient();
     const {data:{user}}=await supabase.auth.getUser();
     if(!user||!active)return;
-    const {data}=await supabase.from("sybano_profiles").select("display_name,account_type,country").eq("id",user.id).maybeSingle();
+    const {data}=await supabase.from("sybano_profiles").select("display_name,account_type,country,phone_national").eq("id",user.id).maybeSingle();
     if(active){
       setAccountName(String(data?.display_name||user.user_metadata?.full_name||"").trim());
       setAccountCountry(String(data?.country||""));
       setAccountVerifiedEmail(Boolean(user.email_confirmed_at));
+      setAccountPhoneSaved(Boolean(String(data?.phone_national||"").trim()));
       const {data:companies}=await supabase.from("sybano_companies").select("logo_path,verification_status,id").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
       const path=typeof companies?.[0]?.logo_path==="string"?companies[0].logo_path:"";
       const status=companies?.[0]?.verification_status||"unverified";
@@ -155,7 +157,7 @@ export function DemoAccountMenu(){
      <button type="button" className="syb-premium-verification-toggle" aria-expanded={verificationExpanded} onClick={()=>setVerificationExpanded(v=>!v)}><span><ShieldCheck size={17}/> Verification Details</span><ChevronDown className={verificationExpanded?"rotated":""} size={16}/></button>
      {verificationExpanded&&<div className="syb-premium-verification-list">
       <div className="syb-premium-verification-item"><span className={accountVerifiedEmail?"is-done":"is-not-done"}>{accountVerifiedEmail?<CheckCircle size={17}/>:<X size={17}/>}</span><div><strong>Account email</strong><small>{accountVerifiedEmail?"Email confirmed":"Email not confirmed"}</small></div></div>
-      <div className="syb-premium-verification-item"><span className="is-not-done"><X size={17}/></span><div><strong>Business phone</strong><small>Phone OTP verification not completed</small></div></div>
+      <div className="syb-premium-verification-item"><span className={accountPhoneSaved?"is-pending":"is-not-done"}>{accountPhoneSaved?<ShieldCheck size={17}/>:<X size={17}/>}</span><div><strong>Phone number</strong><small>{accountPhoneSaved?"Added · Not verified (OTP later)":"Not added · OTP later"}</small></div></div>
       <div className="syb-premium-verification-item"><span className={accountBusinessStatus==="verified"?"is-done":accountBusinessStatus==="pending"?"is-pending":"is-not-done"}>{accountBusinessStatus==="verified"?<CheckCircle size={17}/>:accountBusinessStatus==="pending"?<ShieldCheck size={17}/>:<X size={17}/>}</span><div><strong>Business documents</strong><small>{accountBusinessStatus==="verified"?"Approved by SYBANO":accountBusinessStatus==="pending"?"Awaiting review":"No approved business verification"}</small></div></div>
       <div className="syb-premium-verification-item"><span className="is-not-done"><X size={17}/></span><div><strong>Work email</strong><small>Separate verification not completed</small></div></div>
       <Link className="syb-premium-verification-link" href="/account?tab=verification" onClick={()=>setMenu(false)}>View verification center <ArrowRight size={14}/></Link>
