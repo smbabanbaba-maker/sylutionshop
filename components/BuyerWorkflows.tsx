@@ -137,7 +137,7 @@ export function PostBuyingRequest({onSaved}:{onSaved:()=>void}){
     unit,destination_country:destinationCountry.trim(),message:detail,status:"open"
    });
    if(error)throw error;
-   setNotice("Buying request published to your SYBANO account. It is saved securely in the database.");
+   setNotice("Buying request saved securely to your SYBANO account. It is not automatically shared with suppliers.");
    setProduct("");setQuantity("");setPrice("");setPort("");setNotes("");setDocs("");setAttributes([]);
    window.dispatchEvent(new Event("sybano-rfqs-updated"));onSaved();
   }catch(e){setNotice(e instanceof Error?e.message:"Could not publish the request.")}
@@ -170,8 +170,8 @@ export function PostBuyingRequest({onSaved}:{onSaved:()=>void}){
        <label className="sy-rfq-full">Additional requirements<textarea rows={4} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Quality, packaging, specifications, delivery expectations..."/></label>
      </div>
      <DirectTradeNotice compact/>
-     <div className="sy-rfq-save-note"><ShieldCheck size={18}/><span>Your request will be saved to SYBANO. Automatic supplier matching is not enabled yet; only enquiries linked to a listed product reach that seller directly.</span></div>
-     <button className="sy-green-action sy-post-submit" type="submit" disabled={submitting}>{submitting?"Publishing request…":"Publish buying request"} <ArrowRight size={17}/></button>{notice&&<StatusNotice tone={/could not|complete the|choose up to/i.test(notice)?"error":/request saved/i.test(notice)?"success":"info"}>{notice}</StatusNotice>}
+     <div className="sy-rfq-save-note"><ShieldCheck size={18}/><span>Your request is saved privately to your SYBANO account. Seller notification is not enabled for general requests. To contact a seller, use a product-specific RFQ or Messages.</span></div>
+     <button className="sy-green-action sy-post-submit" type="submit" disabled={submitting}>{submitting?"Saving request…":"Save buying request"} <ArrowRight size={17}/></button>{notice&&<StatusNotice tone={/could not|complete the|choose up to/i.test(notice)?"error":/request saved/i.test(notice)?"success":"info"}>{notice}</StatusNotice>}
    </form>
    <div className="sy-rfq-how"><h3>How sourcing will work</h3><div>{[{n:"01",t:"Describe your need",d:"Add product requirements and commercial terms."},{n:"02",t:"Discover suppliers",d:"Search verified sellers to find suitable trading partners."},{n:"03",t:"Compare quotations",d:"Assess price, MOQ, quality and lead time."}].map(step=><div key={step.n}><span>{step.n}</span><strong>{step.t}</strong><small>{step.d}</small></div>)}</div></div>
  </div>;
