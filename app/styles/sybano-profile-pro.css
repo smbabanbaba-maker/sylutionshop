@@ -566,3 +566,36 @@
   object-position:center;
   image-rendering:auto;
 }
+
+/* Saved branding is intentionally compact until the user opens Edit photos. */
+.syb-profile-media-saved-summary{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:0;
+ padding:12px 20px 15px;
+ border-top:1px solid #f0f3f7;
+ background:#fbfdff;
+}
+.syb-profile-media-saved-summary>span{
+ display:inline-flex;
+ align-items:center;
+ gap:6px;
+ padding:6px 9px;
+ border-radius:7px;
+ color:#15803d;
+ font-size:11px;
+ font-weight:750;
+ background:#f0fdf4;
+}
+.syb-profile-media-saved-summary>span svg{flex-shrink:0}
+.syb-profile-media-saved-summary>small{
+ color:#68768a;
+ font-size:10px;
+ line-height:1.4;
+}
+@media(max-width:640px){
+ .syb-profile-media-saved-summary{padding:10px 13px 13px;gap:6px}
+ .syb-profile-media-saved-summary>span{font-size:10px;padding:5px 7px}
+}
