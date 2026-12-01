@@ -22,20 +22,24 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
  const [businessFields,setBusinessFields]=useState(0);
  const [sourcingReady,setSourcingReady]=useState(false);
  const [verificationStatus,setVerificationStatus]=useState("unverified");
+ const [companyLogo,setCompanyLogo]=useState("");
+ const [logoFailed,setLogoFailed]=useState(false);
  async function refreshBusiness(){
   try{
    const supabase=getSupabaseBrowserClient();
    const {data:{user}}=await supabase.auth.getUser();
    if(!user)return;
-   const {data:rows}=await supabase.from("sybano_companies").select("name,country,business_type,address,phone,categories,registration_number,verification_status").eq("owner_id",user.id).limit(1);
+   const {data:rows}=await supabase.from("sybano_companies").select("name,country,business_type,address,phone,categories,registration_number,verification_status,logo_path").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
    const company=rows?.[0];
-   if(!company){setBusinessFields(0);setVerificationStatus("unverified");return}
+   if(!company){setBusinessFields(0);setVerificationStatus("unverified");setCompanyLogo("");setLogoFailed(false);return}
+   const image=company.logo_path?supabase.storage.from("sybano-company-media").getPublicUrl(company.logo_path).data.publicUrl:"";
+   setCompanyLogo(image);setLogoFailed(false);
    const fields=["name","country","business_type","address","phone","categories"] as const;
    setBusinessFields(fields.filter(field=>Boolean(String(company[field]||"").trim())).length);
    setVerificationStatus(company.verification_status||"unverified");
   }catch{}
  }
- useEffect(()=>{void refreshBusiness();},[profile.email]);
+ useEffect(()=>{void refreshBusiness();const refresh=()=>{void refreshBusiness()};window.addEventListener("sybano-account-profile-updated",refresh);return()=>window.removeEventListener("sybano-account-profile-updated",refresh)},[profile.email]);
  useEffect(()=>{setForm(initial());},[profile.name,profile.country,profile.role]);
  const initials=useMemo(()=>profile.name.trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join("")||"SY",[profile.name]);
  const personalComplete=[Boolean(profile.name.trim()),Boolean(profile.email.trim()),Boolean(getCountry(profile.country)),Boolean(profile.role)].filter(Boolean).length;
@@ -75,7 +79,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
   </header>
   <div className="syb-profile-hero">
    <div className="syb-profile-identity">
-    <div className="syb-profile-avatar syb-profile-freshdi-mark" aria-label="Account initials">{initials}</div>
+    <div className={"syb-profile-avatar syb-profile-freshdi-mark "+(companyLogo&&!logoFailed?"has-company-logo":"")} aria-label={companyLogo&&!logoFailed?"Company logo":"Account initials"}>{companyLogo&&!logoFailed?<img src={companyLogo} alt="Company logo" className="syb-profile-company-logo" onError={()=>setLogoFailed(true)}/>:initials}</div>
     <div className="syb-profile-identity-copy">
      <span className="syb-profile-member-label"><CircleCheck size={14}/> {profile.role==="supplier"?"Supplier workspace":"Buyer workspace"}</span>
      <h3>{profile.name||"SYBANO member"}</h3>
