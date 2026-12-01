@@ -833,3 +833,35 @@
   .site-header .syb-mobile-account .sy-account-dropdown.syb-premium-dropdown{max-height:calc(100vh - 80px)!important}
  }
 }
+
+/* Secure KYB document submission: accessible, mobile-first, and truthful review status. */
+.syb-live-verification-document{display:grid;gap:14px}
+.syb-live-verification-document .sv-section-header{margin-bottom:0}
+.syb-live-document-requirements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.syb-live-document-requirements>div{display:grid;align-content:start;gap:7px;padding:12px;border:1px solid #e2eaf5;background:#f8fbff;border-radius:9px}
+.syb-live-document-requirements strong{display:flex;align-items:center;gap:6px;font-size:11px;color:#25344a}
+.syb-live-document-requirements strong svg{color:#2563eb;flex-shrink:0}
+.syb-live-document-requirements span{font-size:10px;color:#64748b;line-height:1.5;overflow-wrap:anywhere}
+.syb-live-document-form{display:grid;justify-items:start;gap:10px;border-top:1px solid #edf1f6;padding-top:14px}
+.syb-live-document-form h4{margin:0;font-size:13px;color:#27354a}
+.syb-live-document-form p{margin:0;font-size:11px;color:#64748b;line-height:1.65}
+.syb-live-doc-upload{width:100%;min-height:114px;display:grid;place-items:center;gap:6px;text-align:center;border:1.5px dashed #93b4e8;border-radius:10px;background:#f5f9ff;padding:14px;cursor:pointer}
+.syb-live-doc-upload>svg{color:#2563eb}
+.syb-live-doc-upload strong{font-size:12px;overflow-wrap:anywhere;max-width:100%}
+.syb-live-doc-upload small{font-size:10px;color:#64748b}
+.syb-live-doc-submit{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;max-width:100%;font-size:12px}
+.syb-live-doc-submit:disabled{opacity:.55;cursor:not-allowed}
+.syb-live-doc-not-ready{width:100%;display:grid;gap:10px;padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;color:#92400e;font-size:11px;line-height:1.5}
+.syb-live-doc-not-ready>svg{color:#d97706}
+.syb-live-doc-not-ready button{display:inline-flex;align-items:center;gap:5px;justify-self:start;padding:9px 12px;border:1px solid #2563eb;color:#1d4ed8;background:#eff6ff;border-radius:7px;font-size:11px;font-weight:750;min-height:44px}
+.syb-live-doc-state{display:flex;align-items:flex-start;gap:10px;padding:13px;border-radius:9px;font-size:12px;line-height:1.5}
+.syb-live-doc-state strong{font-size:12px}
+.syb-live-doc-state p{margin:4px 0 0;font-size:11px}
+.syb-live-doc-state.is-pending{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.syb-live-doc-state.is-verified{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.syb-live-doc-state.is-rejected{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c}
+.syb-live-doc-other{padding:11px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px}
+.syb-live-doc-other strong{font-size:11px;color:#334155}
+.syb-live-doc-other p{margin:5px 0 0;font-size:10px;color:#64748b;line-height:1.6}
+.syb-live-verification-document .sv-private-note{font-size:10px;line-height:1.6;margin:0}
+@media(max-width:650px){.syb-live-document-requirements{grid-template-columns:minmax(0,1fr)}.syb-live-doc-submit{width:100%}.syb-live-document-form{justify-items:stretch}.syb-live-document-requirements>div{padding:10px}.syb-live-doc-upload{min-height:116px}}
