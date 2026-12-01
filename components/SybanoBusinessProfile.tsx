@@ -7,11 +7,11 @@ import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
 type Company={
  id:string;name:string;country:string;description:string|null;registration_number:string|null;
- business_type:string;address:string;phone:string;website:string;logo_path:string|null;cover_path:string|null;
+ business_type:string;address:string;phone:string;website:string;year_established:number|null;employee_range:string;annual_revenue_range:string;categories:string;logo_path:string|null;cover_path:string|null;
  verification_status:"unverified"|"pending"|"verified"|"rejected";
 };
-type Form={name:string;country:string;business_type:string;description:string;registration_number:string;address:string;phone:string;website:string};
-const empty:Form={name:"",country:"",business_type:"",description:"",registration_number:"",address:"",phone:"",website:""};
+type Form={name:string;country:string;business_type:string;description:string;registration_number:string;address:string;phone:string;website:string;year_established:string;employee_range:string;annual_revenue_range:string;categories:string};
+const empty:Form={name:"",country:"",business_type:"",description:"",registration_number:"",address:"",phone:"",website:"",year_established:"",employee_range:"",annual_revenue_range:"",categories:""};
 const mediaBucket="sybano-company-media";
 export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompanySaved}:{email:string;defaultCountry:string;accountType:"buyer"|"supplier";onCompanySaved?:(companyName:string)=>void}){
  const [userId,setUserId]=useState("");
@@ -37,13 +37,13 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
     if(authError||!user)throw new Error("Sign in to manage your business profile.");
     if(!active)return;
     setUserId(user.id);
-    const {data:companies,error:loadError}=await supabase.from("sybano_companies").select("id,name,country,description,registration_number,business_type,address,phone,website,logo_path,cover_path,verification_status").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    const {data:companies,error:loadError}=await supabase.from("sybano_companies").select("id,name,country,description,registration_number,business_type,address,phone,website,year_established,employee_range,annual_revenue_range,categories,logo_path,cover_path,verification_status").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
     if(loadError)throw loadError;
     if(!active)return;
     const item=companies?.[0] as Company|undefined;
     if(item){
      setCompany(item);
-     setForm({name:item.name,country:item.country,business_type:item.business_type||"",description:item.description||"",registration_number:item.registration_number||"",address:item.address||"",phone:item.phone||"",website:item.website||""});
+     setForm({name:item.name,country:item.country,business_type:item.business_type||"",description:item.description||"",registration_number:item.registration_number||"",address:item.address||"",phone:item.phone||"",website:item.website||"",year_established:item.year_established?String(item.year_established):"",employee_range:item.employee_range||"",annual_revenue_range:item.annual_revenue_range||"",categories:item.categories||""});
      const {data:requests}=await supabase.from("sybano_business_verification_requests").select("status").eq("company_id",item.id).order("created_at",{ascending:false}).limit(1);
      if(active)setVerificationStatus(requests?.[0]?.status||"");
     }else setForm({...empty,country:defaultCountry});
@@ -59,18 +59,20 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
   if(!getCountry(country)){setError("Select a valid country from the country list.");return}
   if(form.phone.length>35||form.address.length>400||form.business_type.length>100||form.registration_number.length>100||form.website.length>220||form.description.length>2500){setError("Some business details exceed the allowed length.");return}
   if(form.website.trim()&&!/^https?:\/\//i.test(form.website.trim())){setError("Company website must start with https:// or http://.");return}
+  if(form.year_established&&(Number(form.year_established)<1800||Number(form.year_established)>new Date().getFullYear())){setError("Enter a valid year established.");return}
+  if(form.categories.length>500){setError("Business categories are too long.");return}
   setSaving(true);setMessage("");setError("");
   try{
    const supabase=client();
    const {data:{user},error:authError}=await supabase.auth.getUser();
    if(authError||!user||user.id!==userId)throw new Error("Sign in again to save.");
-   const fields={name,country,description:form.description.trim()||null,registration_number:form.registration_number.trim()||null,business_type:form.business_type.trim(),address:form.address.trim(),phone:form.phone.trim(),website:form.website.trim(),updated_at:new Date().toISOString()};
+   const fields={name,country,description:form.description.trim()||null,registration_number:form.registration_number.trim()||null,business_type:form.business_type.trim(),address:form.address.trim(),phone:form.phone.trim(),website:form.website.trim(),year_established:form.year_established?Number(form.year_established):null,employee_range:form.employee_range,annual_revenue_range:form.annual_revenue_range,categories:form.categories.trim(),updated_at:new Date().toISOString()};
    if(company){
     if(company.verification_status!=="unverified")throw new Error("Company information is locked during or after verification. Contact support for changes.");
-    const {data,error:dbError}=await supabase.from("sybano_companies").update(fields).eq("id",company.id).eq("owner_id",user.id).select("id,name,country,description,registration_number,business_type,address,phone,website,logo_path,cover_path,verification_status").single();
+    const {data,error:dbError}=await supabase.from("sybano_companies").update(fields).eq("id",company.id).eq("owner_id",user.id).select("id,name,country,description,registration_number,business_type,address,phone,website,year_established,employee_range,annual_revenue_range,categories,logo_path,cover_path,verification_status").single();
     if(dbError)throw dbError;setCompany(data as Company);
    }else{
-    const {data,error:dbError}=await supabase.from("sybano_companies").insert({...fields,owner_id:user.id,verification_status:"unverified"}).select("id,name,country,description,registration_number,business_type,address,phone,website,logo_path,cover_path,verification_status").single();
+    const {data,error:dbError}=await supabase.from("sybano_companies").insert({...fields,owner_id:user.id,verification_status:"unverified"}).select("id,name,country,description,registration_number,business_type,address,phone,website,year_established,employee_range,annual_revenue_range,categories,logo_path,cover_path,verification_status").single();
     if(dbError)throw dbError;setCompany(data as Company);
    }
    setForm(v=>({...v,name}));onCompanySaved?.(name);
@@ -92,7 +94,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    const {error:uploadError}=await storage.upload(path,file,{contentType:file.type,upsert:false});
    if(uploadError)throw uploadError;
    const field=kind==="logo"?"logo_path":"cover_path",old=kind==="logo"?company.logo_path:company.cover_path;
-   const {data,error:dbError}=await supabase.from("sybano_companies").update({[field]:path,updated_at:new Date().toISOString()}).eq("id",company.id).eq("owner_id",user.id).select("id,name,country,description,registration_number,business_type,address,phone,website,logo_path,cover_path,verification_status").single();
+   const {data,error:dbError}=await supabase.from("sybano_companies").update({[field]:path,updated_at:new Date().toISOString()}).eq("id",company.id).eq("owner_id",user.id).select("id,name,country,description,registration_number,business_type,address,phone,website,year_established,employee_range,annual_revenue_range,categories,logo_path,cover_path,verification_status").single();
    if(dbError){await storage.remove([path]);throw dbError}
    setCompany(data as Company);
    if(old?.startsWith(user.id+"/"))void storage.remove([old]);
@@ -126,7 +128,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
  const locked=Boolean(company&&(company.verification_status!=="unverified"||verificationStatus==="pending"));
  const approved=company?.verification_status==="verified";
  return <section className="syb-business">
-  <div className="syb-business-header"><div><span className="syb-profile-overline">SYBANO / BUSINESS CENTER</span><h3>Company & seller profile</h3><p>Build a credible business presence and manage your company information.</p></div><span className={"syb-business-status "+(approved?"is-verified":"")}>{approved?<ShieldCheck size={16}/>:<ShieldAlert size={16}/>} {approved?"Verified business":verificationStatus==="pending"?"Verification pending":"Not verified"}</span></div>
+  <div className="syb-business-header"><div><span className="syb-profile-overline">COMPANY INFORMATION</span><h3>Company information</h3><p>Build a credible business presence and manage your company information.</p></div><span className={"syb-business-status "+(approved?"is-verified":"")}>{approved?<ShieldCheck size={16}/>:<ShieldAlert size={16}/>} {approved?"Verified business":verificationStatus==="pending"?"Verification pending":"Not verified"}</span></div>
   {company&&<div className="syb-business-brand">
    <div className="syb-business-cover">{company.cover_path?<img src={publicUrl(company.cover_path)} alt="Company cover photo"/>:<span><ImagePlus size={25}/> Add a professional business cover image</span>}</div>
    <div className="syb-business-brand-bottom"><div className="syb-business-logo">{company.logo_path?<img src={publicUrl(company.logo_path)} alt="Company logo"/>:<Building2 size={31}/>}</div><div className="syb-business-brand-title"><strong>{company.name}</strong><span>{company.country&&<CountryFlag country={company.country} compact/>}{company.country} · {company.business_type||"Business account"}</span></div></div>
@@ -142,6 +144,10 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
     <label>Business registration number<input disabled={locked||saving} maxLength={100} value={form.registration_number} onChange={e=>setForm(v=>({...v,registration_number:e.target.value}))} placeholder="CAC / company registration ID"/></label>
     <label>Business phone<input disabled={locked||saving} type="tel" maxLength={35} value={form.phone} onChange={e=>setForm(v=>({...v,phone:e.target.value}))} placeholder="+234…"/></label>
     <label>Company website<input disabled={locked||saving} maxLength={220} type="url" value={form.website} onChange={e=>setForm(v=>({...v,website:e.target.value}))} placeholder="https://example.com"/></label>
+    <label>Year established<input type="number" min="1800" max={new Date().getFullYear()} disabled={locked||saving} value={form.year_established} onChange={e=>setForm(v=>({...v,year_established:e.target.value}))} placeholder="e.g. 2020"/></label>
+    <label>Number of employees<select disabled={locked||saving} value={form.employee_range} onChange={e=>setForm(v=>({...v,employee_range:e.target.value}))}><option value="">Not specified</option>{["1–10","11–50","51–200","201–500","501–1,000","1,001+"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
+    <label>Annual sales revenue (optional)<select disabled={locked||saving} value={form.annual_revenue_range} onChange={e=>setForm(v=>({...v,annual_revenue_range:e.target.value}))}><option value="">Prefer not to say</option>{["Under USD 100K","USD 100K–1M","USD 1M–10M","Over USD 10M"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
+    <label>Business categories<input disabled={locked||saving} maxLength={500} value={form.categories} onChange={e=>setForm(v=>({...v,categories:e.target.value}))} placeholder="Electronics, robotics, machinery…"/></label>
     <label className="syb-business-full">Business address<input disabled={locked||saving} maxLength={400} value={form.address} onChange={e=>setForm(v=>({...v,address:e.target.value}))} placeholder="Street, city, state and country"/></label>
     <label className="syb-business-full">About your company<textarea disabled={locked||saving} rows={5} maxLength={2500} value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="Tell buyers what you manufacture, supply or source…"/></label>
    </div>
