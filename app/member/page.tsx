@@ -12,8 +12,8 @@ export default async function MemberPage(){
    <span className="sybano-auth-eyebrow">AUTHENTICATED ACCOUNT</span>
    <h1>Welcome to SYBANO</h1>
    <p>Your email: <strong>{user.email}</strong></p>
-   <p className="sybano-member-status">Signed in securely with Supabase Auth.</p>
-   <p className="sybano-auth-disclaimer">Account authentication is connected. This page does not claim seller approval, product publishing, real messages, or orders. Those features must be enabled only after database RLS and end-to-end tests.</p>
+   <p className="sybano-member-status">You are securely signed in to your SYBANO account.</p>
+   <p className="sybano-auth-disclaimer">Your SYBANO account is active. Marketplace services and seller features are available as they are enabled for your account.</p>
    <SecureAccountActions/>
  </section></main>;
 }
