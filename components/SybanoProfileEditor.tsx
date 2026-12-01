@@ -1,7 +1,7 @@
 "use client";
 import {FormEvent,useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {BadgeCheck,BriefcaseBusiness,CalendarDays,Check,ChevronRight,CircleCheck,Globe2,LockKeyhole,Mail,Pencil,RotateCcw,Save,ShieldCheck,UserRound} from "lucide-react";
+import {BadgeCheck,BriefcaseBusiness,CalendarDays,Check,ChevronRight,ChevronDown,CircleCheck,Globe2,LockKeyhole,Mail,Pencil,RotateCcw,Save,ShieldCheck,UserRound} from "lucide-react";
 import {CountryField,CountryFlag,getCountry} from "@/components/CountryFlag";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 import {SybanoBusinessProfile} from "@/components/SybanoBusinessProfile";
@@ -17,6 +17,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
  const [notice,setNotice]=useState("");
  const [error,setError]=useState("");
  const [editing,setEditing]=useState(false);
+ const [securityOpen,setSecurityOpen]=useState(false);
  const [activeTab,setActiveTab]=useState<"company"|"preferences">("company");
  const [businessFields,setBusinessFields]=useState(0);
  const [sourcingReady,setSourcingReady]=useState(false);
@@ -86,7 +87,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
     </div>
    </div>
    <div className="syb-profile-hero-actions">
-     <span className="syb-profile-hero-status">{verificationStatus==="verified"?<><ShieldCheck size={15}/> Verified business</>:verificationStatus==="pending"?<><ShieldCheck size={15}/> Verification pending</>:<><ShieldCheck size={15}/> Not verified</>}</span>
+     <span className={"syb-profile-hero-status "+(verificationStatus==="verified"?"is-verified":verificationStatus==="pending"?"is-pending":"is-unverified")}>{verificationStatus==="verified"?<><ShieldCheck size={15}/> Verified business</>:verificationStatus==="pending"?<><ShieldCheck size={15}/> Verification pending</>:<><ShieldCheck size={15}/> Not verified</>}</span>
      <button type="button" className="syb-profile-edit" onClick={()=>{setEditing(v=>!v);setError("");setNotice("");}} aria-expanded={editing} aria-controls="syb-profile-account-edit"><Pencil size={15}/>{editing?"Close edit":"Edit account"}</button>
      <span className="syb-profile-hero-joined"><CalendarDays size={13}/> Joined {joinedLabel}</span>
    </div>
@@ -115,11 +116,13 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
     <div id="syb-profile-preferences" role="tabpanel" hidden={activeTab!=="preferences"}>
       {profile.role==="buyer"?<SybanoSourcingPreferences email={profile.email} onProgressChange={setSourcingReady}/>:<div className="syb-profile-unified-section syb-profile-seller-preferences"><h3>Selling preferences</h3><p>Manage the products your business offers. Product categories and company capabilities are saved in Company Information.</p><div className="syb-profile-seller-links"><Link href="/account?tab=add-product">Add product <ChevronRight size={15}/></Link><Link href="/account?tab=my-products">Manage products <ChevronRight size={15}/></Link></div></div>}
     </div>
-    <div className="syb-profile-panel syb-profile-unified-section syb-profile-freshdi-security" id="syb-profile-security">
-     <div className="syb-profile-panel-head"><div><h3>Account security</h3><p>Security settings for your SYBANO account.</p></div><ShieldCheck size={24}/></div>
-     <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><Mail size={20}/></span><div><strong>Email one-time code</strong><p>Sign in using a code delivered to {profile.email}.</p></div><span className="syb-profile-active"><Check size={14}/> Enabled</span></div>
-     <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><LockKeyhole size={20}/></span><div><strong>Account session</strong><p>Your SYBANO session is used to protect access to this profile.</p></div><span className="syb-profile-active"><Check size={14}/> Active</span></div>
-     <p className="syb-profile-security-tip">Never share your verification code with anyone, including people claiming to represent SYBANO.</p>
+    <div className="syb-profile-freshdi-security syb-profile-disclosure" id="syb-profile-security">
+     <button type="button" className="syb-profile-disclosure-trigger" aria-expanded={securityOpen} onClick={()=>setSecurityOpen(v=>!v)}><span><LockKeyhole size={19}/><strong>Account security</strong><small>Email sign-in and active account session</small></span><ChevronDown size={18} className={securityOpen?"rotated":""}/></button>
+     {securityOpen&&<div className="syb-profile-disclosure-content">
+      <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><Mail size={20}/></span><div><strong>Email one-time code</strong><p>Sign in using a code delivered to {profile.email}.</p></div><span className="syb-profile-active"><Check size={14}/> Enabled</span></div>
+      <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><LockKeyhole size={20}/></span><div><strong>Account session</strong><p>Your SYBANO session protects access to this profile.</p></div><span className="syb-profile-active"><Check size={14}/> Active</span></div>
+      <p className="syb-profile-security-tip">Never share your verification code with anyone claiming to represent SYBANO.</p>
+     </div>}
     </div>
    </div>
    <aside className="syb-profile-aside">
