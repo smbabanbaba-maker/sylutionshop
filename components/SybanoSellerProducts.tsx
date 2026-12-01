@@ -1,7 +1,7 @@
 "use client";
 import {ChangeEvent,FormEvent,useEffect,useState} from "react";
 import Link from "next/link";
-import {ArrowRight,Box,ImagePlus,Package,Save,Send,Trash2} from "lucide-react";
+import {ArrowRight,Box,Check,ImagePlus,Package,Save,Send,Trash2} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 type Company={id:string;name:string;verification_status:string};
 type Product={
