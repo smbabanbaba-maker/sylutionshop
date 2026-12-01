@@ -3,6 +3,8 @@ import {ChangeEvent,FormEvent,useEffect,useState} from "react";
 import Link from "next/link";
 import {ArrowRight,Box,Check,ImagePlus,Package,Save,Send,Trash2} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
+import {CountryFlag} from "@/components/CountryFlag";
+import {ALL_CURRENCIES,POPULAR_CURRENCIES,getCountryCurrencies,getCurrencyLabel} from "@/lib/countryCurrencies";
 type Company={id:string;name:string;verification_status:string};
 type Product={
  id:string;company_id:string;title:string;description:string;category:string;currency:string;unit:string;
@@ -14,6 +16,8 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
  const [userId,setUserId]=useState("");
  const [company,setCompany]=useState<Company|null>(null);
  const [items,setItems]=useState<Product[]>([]);
+ const [profileCountry,setProfileCountry]=useState("");
+ const [preferredCurrencies,setPreferredCurrencies]=useState<string[]>([]);
  const [form,setForm]=useState<Editor>(initial);
  const [editingId,setEditingId]=useState<string|null>(null);
  const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[uploading,setUploading]=useState(false);
@@ -28,6 +32,13 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
     if(authError||!user)throw new Error("Sign in to manage product listings.");
     if(!active)return;
     setUserId(user.id);
+    const {data:ownerProfile}=await supabase.from("sybano_profiles").select("country").eq("id",user.id).maybeSingle();
+    if(!active)return;
+    const homeCountry=String(ownerProfile?.country||"");
+    const localCurrencies=getCountryCurrencies(homeCountry).map(c=>c.code);
+    setProfileCountry(homeCountry);
+    setPreferredCurrencies(localCurrencies);
+    setForm(v=>({...v,currency:localCurrencies[0]||"USD"}));
     const {data:companies,error:companyError}=await supabase.from("sybano_companies").select("id,name,verification_status").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
     if(companyError)throw companyError;
     const current=(companies?.[0] as Company|undefined)||null;
@@ -43,7 +54,7 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
   void load();return()=>{active=false};
  },[]);
  function edit(item:Product){setEditingId(item.id);setForm({title:item.title,description:item.description,category:item.category,currency:item.currency,unit:item.unit,min_order_quantity:String(item.min_order_quantity),unit_price:item.unit_price===null?"":String(item.unit_price)});setShowEditor(true);setError("");setNotice("");}
- function fresh(){setEditingId(null);setForm(initial);setShowEditor(true);setError("");setNotice("");}
+ function fresh(){setEditingId(null);setForm({...initial,currency:preferredCurrencies[0]||"USD"});setShowEditor(true);setError("");setNotice("");}
  async function save(e:FormEvent<HTMLFormElement>){
   e.preventDefault();if(saving||!company)return;
   if(form.title.trim().length<3||form.title.trim().length>200||!form.category.trim()){setError("Add a product title and category.");return}
@@ -134,7 +145,20 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
     <label className="syb-business-full">Product title *<input required minLength={3} maxLength={200} value={form.title} onChange={e=>setForm(v=>({...v,title:e.target.value}))} placeholder="e.g. 100W monocrystalline solar panel"/></label>
     <label>Category *<input required maxLength={100} value={form.category} onChange={e=>setForm(v=>({...v,category:e.target.value}))} placeholder="Electronics, machinery, etc."/></label>
     <label>Unit<select value={form.unit} onChange={e=>setForm(v=>({...v,unit:e.target.value}))}><option value="piece">Piece</option><option value="set">Set</option><option value="box">Box</option><option value="carton">Carton</option><option value="kilogram">Kilogram</option></select></label>
-    <label>Currency<select value={form.currency} onChange={e=>setForm(v=>({...v,currency:e.target.value}))}><option value="USD">USD</option><option value="NGN">NGN</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="CNY">CNY</option></select></label>
+    <label>Currency
+      <select value={form.currency} onChange={e=>setForm(v=>({...v,currency:e.target.value}))}>
+       {preferredCurrencies.length>0&&<optgroup label={"Your country: "+profileCountry}>
+        {preferredCurrencies.map(code=><option key={"home-"+code} value={code}>{getCurrencyLabel(code)} — Local</option>)}
+       </optgroup>}
+       <optgroup label="Common international currencies">
+        {POPULAR_CURRENCIES.filter(code=>!preferredCurrencies.includes(code)).map(code=><option key={"popular-"+code} value={code}>{getCurrencyLabel(code)}</option>)}
+       </optgroup>
+       <optgroup label="All other currencies">
+        {ALL_CURRENCIES.filter(c=>!preferredCurrencies.includes(c.code)&&!POPULAR_CURRENCIES.includes(c.code)).map(c=><option key={c.code} value={c.code}>{getCurrencyLabel(c.code)}</option>)}
+       </optgroup>
+      </select>
+      {profileCountry&&<small className="syb-currency-country-note"><CountryFlag country={profileCountry} compact/> {preferredCurrencies.length?"Recommended from your saved profile country: "+profileCountry:"Your profile country has no listed currency; select any supported currency."}</small>}
+     </label>
     <label>Unit price (optional)<input type="number" min="0" step="0.01" value={form.unit_price} onChange={e=>setForm(v=>({...v,unit_price:e.target.value}))} placeholder="Request quotation"/></label>
     <label>Minimum order quantity<input type="number" min="0.01" step="any" value={form.min_order_quantity} onChange={e=>setForm(v=>({...v,min_order_quantity:e.target.value}))}/></label>
     <label className="syb-business-full">Product description<textarea rows={5} maxLength={4500} value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="Technical specifications, manufacturing details, packaging…"/></label>
