@@ -384,3 +384,98 @@
 .syb-profile-readonly-grid + .syb-business-photo-editor{margin-top:8px}
 @media(max-width:860px){.syb-profile-readonly-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}}
 @media(max-width:540px){.syb-profile-readonly-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:4px 12px 12px}.syb-profile-readonly-item{padding:11px 3px}.syb-profile-readonly-item>strong{font-size:11px}.syb-business-compact-head{padding:14px 12px 8px;flex-wrap:wrap}.syb-business-compact-head h4{font-size:15px}.syb-profile-photo-summary{padding:12px;flex-wrap:wrap}.syb-profile-disclosure-trigger{padding:12px}.syb-profile-disclosure-content{padding:5px 12px 14px}.syb-profile-section-tools{width:100%;justify-content:space-between}}
+
+/* Unified company-logo sizing and non-cropping rules across the marketplace. */
+.syb-profile-avatar.syb-profile-freshdi-mark.has-company-logo{
+ background:#fff;
+ border:1px solid #e2e8f0;
+ box-shadow:0 2px 12px rgba(15,23,42,.08);
+ overflow:hidden;
+ padding:5px;
+}
+.syb-profile-company-logo{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:center;
+ border-radius:5px;
+}
+.sy-account-trigger .sy-avatar,
+.sy-account-card .sy-avatar,
+.sy-account-identity .sy-avatar{
+ display:grid;
+ place-items:center;
+ flex-shrink:0;
+ overflow:hidden;
+ background:#fff;
+ border:1px solid #e2e8f0;
+}
+.sy-account-trigger .sy-avatar:has(img),
+.sy-account-card .sy-avatar:has(img),
+.sy-account-identity .sy-avatar:has(img){padding:3px}
+.syb-account-avatar-img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:100%;
+ max-height:100%;
+ object-fit:contain!important;
+ object-position:center;
+ border-radius:3px!important;
+ background:transparent;
+}
+.syb-sidebar-company-mark{min-width:44px;min-height:44px}
+.syb-business-photo-preview-logo{background:#fff!important}
+.syb-business-photo-preview-logo>img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+ object-position:center;
+ padding:14px;
+ box-sizing:border-box;
+ background:#fff;
+}
+.syb-business-photo-preview-cover>img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+}
+.syb-profile-photo-summary img:first-child{object-fit:contain;padding:5px;background:#fff}
+.syb-profile-photo-summary img:nth-child(2){object-fit:cover;padding:0}
+.syb-business-logo,
+.syb-public-business-brand{background:#fff!important;isolation:isolate}
+.syb-business-logo img,
+.syb-public-business-brand img{
+ width:100%;
+ height:100%;
+ max-width:100%;
+ max-height:100%;
+ display:block;
+ object-fit:contain!important;
+ object-position:center;
+ padding:4px;
+ box-sizing:border-box;
+ background:#fff;
+}
+.syb-public-business-cover img{
+ display:block;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center;
+}
+.syb-public-business-nav img[alt="SYBANO"]{
+ max-width:150px;
+ width:auto;
+ height:auto;
+ max-height:45px;
+ object-fit:contain;
+}
+@media(max-width:650px){
+ .syb-profile-avatar.syb-profile-freshdi-mark.has-company-logo{padding:4px}
+ .syb-sidebar-company-mark{min-width:38px;min-height:38px}
+ .syb-business-photo-preview-logo>img{padding:9px}
+ .syb-public-business-brand img{padding:2px}
+}
