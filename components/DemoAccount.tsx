@@ -40,7 +40,7 @@ const sections=[
  {id:"security",name:"Account security",Icon:LockKeyhole},
  {id:"my-products",name:"My Products",Icon:Package},
  {id:"quotations",name:"Quotations",Icon:ClipboardList},
- {id:"orders",name:"Orders",Icon:CheckCircle},
+
  {id:"notifications",name:"Activity Center",Icon:Bell},
  {id:"safety",name:"Report & Safety",Icon:ShieldCheck},
  {id:"add-product",name:"Add Product",Icon:Package},
@@ -221,7 +221,7 @@ export function DemoAccountPage(){
     {section==="security"&&<div className="sy-panel sy-promo-panel"><LockKeyhole size={29}/><h3>Account security</h3><p>Your SYBANO account uses secure email OTP authentication. Never share your verification code with anyone.</p><div className="sy-demo-alert">Your account session is managed securely. Seller approval and access to additional marketplace services require separate checks.</div></div>}
     {profile.role==="supplier"&&section==="my-products"&&<SellerProducts email={profile.email}/>}
     {section==="quotations"&&<TradeWorkflow view="quotations" role={profile.role} company={profile.company}/>}
-    {section==="orders"&&<TradeWorkflow view="orders" role={profile.role} company={profile.company}/>}
+
     {section==="safety"&&<SafetyCenter/>}
     {section==="notifications"&&<ActivityCenter email={profile.email}/>}
     {profile.role==="supplier"&&section==="add-product"&&<SupplierProductDrafts key={profile.email} country={profile.country} email={profile.email}/>}
