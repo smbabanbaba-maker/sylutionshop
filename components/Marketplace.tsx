@@ -6,6 +6,7 @@ import {previewListing} from "@/lib/catalog-preview";
 import {imageSrcSet,responsiveImage} from "@/lib/image-quality";
 import {TradeNavigation} from "@/components/TradeNavigation";
 import { DemoAccountMenu } from "@/components/DemoAccount";
+import {SybanoLiveMarketplace} from "@/components/SybanoLiveMarketplace";
 import { CountryFlag, COUNTRIES } from "@/components/CountryFlag";
 import {InquiryModal} from "@/components/InquiryModal";
 import {SupplierContactModal} from "@/components/SupplierContactModal";
@@ -127,6 +128,7 @@ export function HomePage(){
    <Link href="/account?tab=profile">Update Profile</Link><Link href="/account?tab=post-rfq">Post Buying Request</Link>
    <button type="button" onClick={()=>setCollectionAndBrowse("deals")}>Good Deals</button><button type="button" onClick={()=>setCollectionAndBrowse("new")}>New Products</button><a href="#how-it-works">Help</a>
   </div>
+  <SybanoLiveMarketplace/>
   <section className="container catalog-listing" id="products">
    <div className="catalog-controls">
    <div className="catalog-category-row">
