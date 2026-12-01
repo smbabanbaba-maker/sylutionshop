@@ -21,6 +21,11 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  const [emailStatus,setEmailStatus]=useState<Status>("unverified");
  const [businessStatus,setBusinessStatus]=useState<Status>("unverified");
  const [verificationLoading,setVerificationLoading]=useState(true);
+ const [companyRecord,setCompanyRecord]=useState<{id:string;registration_number:string|null}|null>(null);
+ const [registrationFile,setRegistrationFile]=useState<File|null>(null);
+ const [submittingDocument,setSubmittingDocument]=useState(false);
+ const [documentNotice,setDocumentNotice]=useState("");
+ const [documentError,setDocumentError]=useState("");
  useEffect(()=>{
   let alive=true;
   const load=async()=>{
@@ -29,7 +34,8 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
     const {data:{user}}=await client.auth.getUser();
     if(!user||!alive)return;
     setEmailStatus(user.email_confirmed_at?"verified":"unverified");
-    const {data}=await client.from("sybano_companies").select("id,verification_status").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    const {data}=await client.from("sybano_companies").select("id,verification_status,registration_number").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    if(alive)setCompanyRecord(data?.[0]?{id:data[0].id,registration_number:data[0].registration_number}:null);
     if(alive){
      let status=data?.[0]?.verification_status;
      if(data?.[0]?.id&&status!=="verified"){
@@ -47,34 +53,46 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
   return()=>{alive=false;window.removeEventListener("sybano-account-profile-updated",refresh)};
  },[]);
 
+ async function submitRegistrationDocument(){
+  if(submittingDocument)return;
+  setDocumentError("");setDocumentNotice("");
+  if(!companyRecord){setDocumentError("Create your company profile before submitting documents.");return}
+  if(!companyRecord.registration_number?.trim()){setDocumentError("Add your official registration number in Company Information first.");return}
+  if(businessStatus==="pending"||businessStatus==="verified"){setDocumentError("This company has an existing pending or approved verification.");return}
+  const file=registrationFile;
+  if(!file){setDocumentError("Choose an official business registration document.");return}
+  if(!["application/pdf","image/jpeg","image/png"].includes(file.type)||file.size===0||file.size>5*1024*1024){setDocumentError("Choose a PDF, JPG or PNG document up to 5 MB.");return}
+  setSubmittingDocument(true);
+  try{
+   const client=getSupabaseBrowserClient();
+   const {data:{user},error:authError}=await client.auth.getUser();
+   if(authError||!user)throw new Error("Please sign in again.");
+   const {data:existing}=await client.from("sybano_business_verification_requests").select("status").eq("company_id",companyRecord.id).eq("owner_id",user.id).order("created_at",{ascending:false}).limit(1);
+   if(existing?.[0]?.status==="pending")throw new Error("Your previous document is already pending review.");
+   const ext=file.type==="application/pdf"?"pdf":file.type==="image/png"?"png":"jpg";
+   const path=user.id+"/"+companyRecord.id+"/verification-"+crypto.randomUUID()+"."+ext;
+   const storage=client.storage.from("sybano-verification-docs");
+   const {error:uploadError}=await storage.upload(path,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;
+   const {error:requestError}=await client.from("sybano_business_verification_requests").insert({company_id:companyRecord.id,owner_id:user.id,document_path:path,status:"pending"});
+   if(requestError){await storage.remove([path]);throw requestError}
+   setRegistrationFile(null);
+   setBusinessStatus("pending");
+   setDocumentNotice("Document submitted securely. Status: Pending review. Your business is not verified until an authorized review approves it.");
+   window.dispatchEvent(new Event("sybano-account-profile-updated"));
+  }catch(e){setDocumentError(e instanceof Error?e.message:"Could not submit the document.")}
+  finally{setSubmittingDocument(false)}
+ }
+
  const companyCountry=country||account.country;
  const guide=verificationGuide(getCountry(companyCountry)?.code||"");
- const docs=[
- {id:"license" as const,title:guide.registrationLabel,description:"Business identity evidence · document preview only",guide:guide.registrationHelp},
- {id:"tax" as const,title:guide.taxLabel,description:"Where applicable · requirements depend on jurisdiction",guide:guide.taxHelp},
- {id:"import" as const,title:"Previous trading evidence (optional)",description:"Only if the business has trade history. Not required for new companies.",guide:"Optional examples may include redacted commercial invoices or shipping documents. Never upload sensitive evidence in this demo."}
- ];
- const primaryDocs=1;
  const [phoneCountry,setPhoneCountry]=useState(companyCountry);
  useEffect(()=>{setPhoneCountry(companyCountry)},[companyCountry]);
  const [workEmail,setWorkEmail]=useState("");
  useEffect(()=>{if(account.email)setWorkEmail(current=>current||account.email)},[account.email]);
- const [selected,setSelected]=useState<Partial<Record<FileKind,{name:string;size:number}>>>({});
- const [guides,setGuides]=useState<FileKind[]>([]);
  const [notice,setNotice]=useState("");
  const [phone,setPhone]=useState("");
  const [previewResult,setPreviewResult]=useState(false);
- function chooseDoc(id:FileKind,file?:File){
-  if(!file)return;
-  if(file.size>10*1024*1024){setNotice("File exceeds 10 MB. Choose a smaller file.");return}
-  const types=["application/pdf","image/jpeg","image/png","image/webp"];
-  const ext=file.name.toLowerCase().split(".").pop();
-  if(!types.includes(file.type)||!["pdf","jpg","jpeg","png","webp"].includes(ext||"")){setNotice("Use PDF, JPG, PNG or WEBP (max 10 MB).");return}
-  setSelected(old=>({...old,[id]:{name:file.name,size:file.size}}));
-  setNotice("File selected locally. No document has been uploaded or stored by SYBANO.");
- }
- const prepared=Number(Boolean(selected.license));
- const progress=Math.round(prepared/primaryDocs*100);
  return <div className="sv-page">
   <div className="sv-topline"><div><span className="sv-eyebrow">SYBANO TRUST CENTER</span><h2>Verification Details</h2><p>Check which credentials are confirmed, pending review or still incomplete.</p></div><span className="sv-demo-label"><ShieldCheck size={14}/> Live account status</span></div>
   <div className="syb-verification-status-overview">
@@ -87,8 +105,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
     </div>
     <Link className="syb-verification-company-link" href="/account?tab=profile"><Building2 size={16}/> Manage company documents in Profile <ArrowRight size={15}/></Link>
   </div>
-  <div className="sv-progress"><div><ShieldCheck size={18}/><strong>Document preparation · {businessStatus==="verified"?"Business verified":businessStatus==="pending"?"Review pending":"Not verified"}</strong><span>{prepared}/{primaryDocs} registration document selected locally</span></div><div className="sv-progress-track"><div style={{width:progress+"%"}}/></div><p>This document-preparation form is a local preview. For live business document submission, use Company Information in your Profile. A successful upload does not automatically grant verification.</p></div>
-  <div className="sv-jurisdiction-note"><strong>Registered business country: {companyCountry||"Not selected"}</strong><p>{guide.authorityNote}</p><p>These are illustrative preparation guidelines, not validated legal requirements. Your registration country is taken from your account; change it in Profile. Tax and prior-import evidence are optional here unless a future authorized review requires them.</p></div>
+  <div className="sv-jurisdiction-note"><strong>Registered business country: {companyCountry||"Not selected"}</strong><p>{guide.authorityNote}</p><p>Business document requirements vary by country and legal entity. SYBANO requests official registration evidence; any additional documentation will be assessed against the applicable jurisdiction.</p></div>
   <section className="sv-card">
    <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-phone"><Phone size={20}/></span><div><h3>Verify phone number</h3><p>Allow suppliers to reach a verified business phone after confirmation.</p></div></div><VerificationStatus status="unverified"/></header>
    <div className="sv-global-phone-row">
@@ -100,17 +117,29 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    <p className="sv-field-hint">Select any supported country or territory. Dialling codes follow international telephone data. The selected phone country can differ from the company's registration country.</p>
    <p className="sv-field-hint">No SMS or OTP is sent in demo mode. Never enter a one-time code into this preview.</p>
   </section>
-  <section className="sv-card">
-   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-doc"><FileText size={20}/></span><div><h3>Verify business documents</h3><p>Prepare evidence of your company registration and trading history.</p></div></div><VerificationStatus status={businessStatus}/></header>
-   <div className="sv-doc-grid">{docs.map(doc=><article className="sv-doc-card" key={doc.id}>
-    <div className="sv-doc-title"><h4>{doc.title}</h4><VerificationStatus status="unverified" text="Not submitted"/></div>
-    <p>{doc.description}</p>
-    <button className="sv-guide-toggle" type="button" aria-expanded={guides.includes(doc.id)} onClick={()=>setGuides(old=>old.includes(doc.id)?old.filter(x=>x!==doc.id):[...old,doc.id])}><HelpCircle size={15}/> {guides.includes(doc.id)?"Hide document guide":"View document guide"}</button>
-    {guides.includes(doc.id)&&<div className="sv-document-guide">{doc.guide}</div>}
-    <label className="sv-upload-zone"><UploadCloud size={21}/><strong>{selected[doc.id]?.name??"Choose file (demo preview)"}</strong><small>PDF, JPG, PNG, WEBP · Max 10 MB</small><input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" onChange={e=>{chooseDoc(doc.id,e.target.files?.[0]);e.target.value=""}}/></label>
-    {selected[doc.id]&&<div className="sv-selected"><Check size={15}/> Selected locally · Not uploaded</div>}
-   </article>)}</div>
-   <p className="sv-private-note"><LockKeyhole size={16}/> For safety, SYBANO does not upload or save sensitive identity documents in this demonstration. Previous import evidence is optional, and selecting files is not a verification approval.</p>
+  <section className="sv-card syb-live-verification-document">
+   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-doc"><FileText size={20}/></span><div><h3>Verify business documents</h3><p>Securely submit official company registration evidence for review.</p></div></div><VerificationStatus status={businessStatus}/></header>
+   <div className="syb-live-document-requirements">
+    <div><strong><Building2 size={17}/> Registered company</strong><span>{companyRecord?"Company profile found":"Company profile not created"}</span></div>
+    <div><strong><FileText size={17}/> Registration number</strong><span>{companyRecord?.registration_number?"Saved in company profile":"Missing registration number"}</span></div>
+    <div><strong><LockKeyhole size={17}/> Document privacy</strong><span>Private storage; not visible to marketplace buyers</span></div>
+   </div>
+   {businessStatus==="verified"?<div className="syb-live-doc-state is-verified"><CheckCircle2 size={21}/><div><strong>Business verification approved</strong><p>There is no need to upload another registration certificate.</p></div></div>:
+   businessStatus==="pending"?<div className="syb-live-doc-state is-pending"><CircleAlert size={21}/><div><strong>Submitted — pending review</strong><p>Your business remains unverified until authorized review is completed. Further submissions are disabled while it is pending.</p></div></div>:
+   <div className="syb-live-document-form">
+    {businessStatus==="rejected"&&<p className="syb-live-doc-state is-rejected"><CircleAlert size={16}/> The previous request was rejected. Review your documents before resubmitting.</p>}
+    <h4>{guide.registrationLabel}</h4><p>{guide.registrationHelp}</p>
+    <p><strong>Accepted:</strong> PDF, JPG or PNG · Maximum 5 MB. Submit only authentic documents for a company you are authorized to represent.</p>
+    {!companyRecord||!companyRecord.registration_number?<div className="syb-live-doc-not-ready"><CircleAlert size={17}/> {companyRecord?"First add your official business registration number in Company Information.":"First create your company in Profile."}<button type="button" onClick={onProfile}>Open Company Information <ArrowRight size={15}/></button></div>:
+    <>
+     <label className="sv-upload-zone syb-live-doc-upload"><UploadCloud size={25}/><strong>{registrationFile?registrationFile.name:"Choose registration document"}</strong><small>{registrationFile?(registrationFile.size/1024/1024).toFixed(2)+" MB selected":"PDF / JPG / PNG · Maximum 5 MB"}</small><input type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" disabled={submittingDocument} onChange={e=>{const file=e.target.files?.[0]||null;e.target.value="";setDocumentError("");setDocumentNotice("");if(file&&(!["application/pdf","image/jpeg","image/png"].includes(file.type)||!file.size||file.size>5*1024*1024)){setDocumentError("Choose PDF, JPG or PNG up to 5 MB.");setRegistrationFile(null)}else setRegistrationFile(file)}}/></label>
+     <button type="button" className="syb-business-primary syb-live-doc-submit" disabled={!registrationFile||submittingDocument} onClick={()=>void submitRegistrationDocument()}><ShieldCheck size={17}/>{submittingDocument?"Uploading securely…":"Submit for review"}</button>
+    </>}
+   </div>}
+   {documentError&&<p className="syb-profile-feedback error" role="alert">{documentError}</p>}
+   {documentNotice&&<p className="syb-profile-feedback success" role="status">{documentNotice}</p>}
+   <div className="syb-live-doc-other"><strong>Other documents (only when applicable)</strong><p>{guide.taxLabel}: {guide.taxHelp} Prior trading records are optional for businesses with existing trading history. No additional files are required in this submission form.</p></div>
+   <p className="sv-private-note"><LockKeyhole size={16}/> Registration files are stored in a private Supabase bucket. Selecting a file does not verify a company; the approval process is separate.</p>
   </section>
   <section className="sv-card">
    <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-mail"><Mail size={20}/></span><div><h3>Verify work email</h3><p>Use an email associated with your company to build buyer confidence.</p></div></div><VerificationStatus status="unverified"/></header>
