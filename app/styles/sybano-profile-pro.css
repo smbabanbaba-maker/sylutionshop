@@ -965,3 +965,10 @@
 .syb-live-favorites-page .sy-fav-card button{min-height:40px}
 .syb-live-favorites-page .sy-fav-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:650px){.syb-live-favorites-page .sy-fav-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.syb-live-unsave{min-height:38px}}
+
+/* Private RFQ reply CTA for sellers, accessible on touch screens. */
+.syb-live-reply-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:10px;max-width:max-content;min-height:42px;padding:10px 14px;text-decoration:none;border-radius:8px;border:1px solid #2563eb;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800}
+.syb-live-reply-link:hover{background:#dbeafe}
+.syb-live-rfq-success-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.syb-live-rfq-success-links>a{min-height:42px;display:inline-flex;align-items:center;justify-content:center}
+@media(max-width:520px){.syb-live-reply-link{width:100%;max-width:none}.syb-live-rfq-success-links>a{width:100%}}
