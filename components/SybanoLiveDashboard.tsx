@@ -19,7 +19,7 @@ export function SybanoLiveDashboard({role}:{role:Role}){
   try{
    const client=getSupabaseBrowserClient(),{data:{user},error:authError}=await client.auth.getUser();
    if(authError||!user)throw new Error("Sign in to see your account dashboard.");
-   const [{data:companies},{data:products},{data:requests},{data:quotes},{data:conversations},{data:reports}]=await Promise.all([
+   const queryResults=await Promise.all([
     client.from("sybano_companies").select("id,verification_status").eq("owner_id",user.id).limit(1),
     client.from("sybano_products").select("id,title,status,created_at").eq("owner_id",user.id).order("created_at",{ascending:false}).limit(100),
     client.from("sybano_rfqs").select("id,title,status,created_at").eq("buyer_id",user.id).order("created_at",{ascending:false}).limit(100),
@@ -27,6 +27,9 @@ export function SybanoLiveDashboard({role}:{role:Role}){
     client.from("sybano_conversations").select("id").eq(seller?"seller_id":"buyer_id",user.id).limit(100),
     client.from("sybano_reports").select("id").eq("reporter_id",user.id).limit(100)
    ]);
+   const firstError=queryResults.find(result=>result.error)?.error;
+   if(firstError)throw firstError;
+   const [{data:companies},{data:products},{data:requests},{data:quotes},{data:conversations},{data:reports}]=queryResults;
    const ids=(conversations||[]).map(x=>x.id);
    const {data:msgs}=ids.length?await client.from("sybano_messages").select("id,body,created_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(100):{data:[]};
    setSummary({rfqs:(requests||[]) as R[],products:(products||[]) as P[],quotes:(quotes||[]) as Q[],messages:(msgs||[]) as M[],conversations:ids.length,business:companies?.[0]?.verification_status||"unverified",reportCount:reports?.length||0});
@@ -64,12 +67,15 @@ export function SybanoLiveActivity(){
   try{
    const client=getSupabaseBrowserClient(),{data:{user}}=await client.auth.getUser();
    if(!user)throw new Error("Sign in to view account activity.");
-   const [{data:rfqs},{data:products},{data:quotes},{data:reports}]=await Promise.all([
+   const activityResults=await Promise.all([
     client.from("sybano_rfqs").select("id,title,status,created_at").eq("buyer_id",user.id).order("created_at",{ascending:false}).limit(30),
     client.from("sybano_products").select("id,title,status,created_at").eq("owner_id",user.id).order("created_at",{ascending:false}).limit(30),
     client.from("sybano_quotations").select("id,description,status,created_at").or("buyer_id.eq."+user.id+",seller_id.eq."+user.id).order("created_at",{ascending:false}).limit(30),
     client.from("sybano_reports").select("id,category,status,created_at").eq("reporter_id",user.id).order("created_at",{ascending:false}).limit(30)
    ]);
+   const queryError=activityResults.find(result=>result.error)?.error;
+   if(queryError)throw queryError;
+   const [{data:rfqs},{data:products},{data:quotes},{data:reports}]=activityResults;
    const data=[
     ...(rfqs||[]).map(x=>({id:"r"+x.id,kind:"rfq",title:x.title,date:x.created_at,status:x.status,href:"/account?tab=requests"})),
     ...(products||[]).map(x=>({id:"p"+x.id,kind:"product",title:x.title,date:x.created_at,status:x.status,href:"/account?tab=my-products"})),
