@@ -99,6 +99,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    setCompany(data as Company);
    if(old?.startsWith(user.id+"/"))void storage.remove([old]);
    setMessage(kind==="logo"?"Company logo updated.":"Company cover photo updated.");
+   window.dispatchEvent(new Event("sybano-account-profile-updated"));
   }catch(e){setError(e instanceof Error?e.message:"Upload failed.")}
   finally{setUploading(null)}
  }
@@ -129,16 +130,43 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
  const approved=company?.verification_status==="verified";
  return <section className="syb-business">
   <div className="syb-business-header"><div><span className="syb-profile-overline">COMPANY INFORMATION</span><h3>Company information</h3><p>Build a credible business presence and manage your company information.</p></div><span className={"syb-business-status "+(approved?"is-verified":"")}>{approved?<ShieldCheck size={16}/>:<ShieldAlert size={16}/>} {approved?"Verified business":verificationStatus==="pending"?"Verification pending":"Not verified"}</span></div>
-  {company&&<div className="syb-business-brand">
-   <div className="syb-business-cover">{company.cover_path?<img src={publicUrl(company.cover_path)} alt="Company cover photo"/>:<span><ImagePlus size={25}/> Add a professional business cover image</span>}</div>
-   <div className="syb-business-brand-bottom"><div className="syb-business-logo">{company.logo_path?<img src={publicUrl(company.logo_path)} alt="Company logo"/>:<Building2 size={31}/>}</div><div className="syb-business-brand-title"><strong>{company.name}</strong><span>{company.country&&<CountryFlag country={company.country} compact/>}{company.country} · {company.business_type||"Business account"}</span></div></div>
-   {!locked&&<div className="syb-business-media-actions"><button type="button" disabled={Boolean(uploading)} onClick={()=>logoRef.current?.click()}><ImagePlus size={16}/>{uploading==="logo"?"Uploading…":"Upload logo"}</button><button type="button" disabled={Boolean(uploading)} onClick={()=>coverRef.current?.click()}><Upload size={16}/>{uploading==="cover"?"Uploading…":"Upload cover"}</button><span>JPG, PNG or WebP · Up to 5 MB</span></div>}
-   <input ref={logoRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={e=>void uploadMedia("logo",e)}/><input ref={coverRef} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={e=>void uploadMedia("cover",e)}/>
-  </div>}
+  <div className="syb-business-brand syb-business-photo-editor" id="syb-company-images">
+   <div className="syb-business-photo-heading">
+    <div><span className="syb-profile-overline">BUSINESS PHOTOS</span><h4>Company Logo & Cover Photo</h4><p>Add your official business branding. Personal profile photos are not required.</p></div>
+    <span className="syb-business-photo-count">{Number(Boolean(company?.logo_path))+Number(Boolean(company?.cover_path))}/2 photos</span>
+   </div>
+   <div className="syb-business-photo-grid">
+    <div className="syb-business-photo-tile">
+     <div className="syb-business-photo-preview syb-business-photo-preview-logo">{company?.logo_path?<img src={publicUrl(company.logo_path)} alt="Current company logo"/>:<Building2 size={38}/>}</div>
+     <div className="syb-business-photo-tile-footer">
+      <strong><ImagePlus size={16}/> Company Logo</strong>
+      <p>Square image · 1:1 ratio recommended</p>
+      <button type="button" className="syb-business-photo-upload-button" disabled={Boolean(uploading)||locked} onClick={()=>company?logoRef.current?.click():document.getElementById("syb-business-name")?.focus()}>
+       <Upload size={15}/>{uploading==="logo"?"Uploading…":company?.logo_path?"Change Logo":"Upload Company Logo"}
+      </button>
+     </div>
+    </div>
+    <div className="syb-business-photo-tile">
+     <div className="syb-business-photo-preview syb-business-photo-preview-cover">{company?.cover_path?<img src={publicUrl(company.cover_path)} alt="Current company cover photo"/>:<span><ImagePlus size={33}/> Business cover banner</span>}</div>
+     <div className="syb-business-photo-tile-footer">
+      <strong><ImagePlus size={16}/> Cover Photo</strong>
+      <p>Wide banner · 16:5 ratio recommended</p>
+      <button type="button" className="syb-business-photo-upload-button" disabled={Boolean(uploading)||locked} onClick={()=>company?coverRef.current?.click():document.getElementById("syb-business-name")?.focus()}>
+       <Upload size={15}/>{uploading==="cover"?"Uploading…":company?.cover_path?"Change Cover":"Upload Cover Photo"}
+      </button>
+     </div>
+    </div>
+   </div>
+   {!company&&<p className="syb-business-photo-help"><ShieldAlert size={16}/> First enter your company name and country below, then click <strong>Create business profile</strong>. The photo upload buttons will become available immediately.</p>}
+   {company&&locked&&<p className="syb-business-photo-help"><LockKeyhole size={16}/> Photo changes are unavailable during or after verification review.</p>}
+   <p className="syb-business-photo-hint">Accepted: JPG, PNG, WebP · Maximum 5 MB per photo. Both images are optional.</p>
+   <input ref={logoRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company logo" onChange={e=>void uploadMedia("logo",e)}/>
+   <input ref={coverRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company cover photo" onChange={e=>void uploadMedia("cover",e)}/>
+  </div>
   <form onSubmit={save} className="syb-business-form">
    <div className="syb-business-form-title"><div><h4>Business information</h4><p>Use your real registered business details. Required fields are marked *.</p></div><UsersRound size={22}/></div>
    <div className="syb-business-form-fields">
-    <label>Company name *<input required disabled={locked||saving} maxLength={160} minLength={2} value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Registered business name"/></label>
+    <label>Company name *<input id="syb-business-name" required disabled={locked||saving} maxLength={160} minLength={2} value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Registered business name"/></label>
     <label>Country / region *<CountryField value={form.country} disabled={locked||saving} required onChange={country=>setForm(v=>({...v,country}))} label="Company country"/></label>
     <label>Business type<select disabled={locked||saving} value={form.business_type} onChange={e=>setForm(v=>({...v,business_type:e.target.value}))}><option value="">Select business type</option>{["Manufacturer","Exporter","Importer","Wholesaler","Distributor","Retailer","Trading company","Service provider","Other"].map(t=><option value={t} key={t}>{t}</option>)}</select></label>
     <label>Business registration number<input disabled={locked||saving} maxLength={100} value={form.registration_number} onChange={e=>setForm(v=>({...v,registration_number:e.target.value}))} placeholder="CAC / company registration ID"/></label>
