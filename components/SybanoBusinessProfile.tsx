@@ -123,7 +123,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
   finally{setVerifying(false)}
  }
  if(loading)return <div className="syb-biz-empty">Loading your SYBANO business profile…</div>;
- const locked=Boolean(company&&company.verification_status!=="unverified");
+ const locked=Boolean(company&&(company.verification_status!=="unverified"||verificationStatus==="pending"));
  const approved=company?.verification_status==="verified";
  return <section className="syb-business">
   <div className="syb-business-header"><div><span className="syb-profile-overline">SYBANO / BUSINESS CENTER</span><h3>Company & seller profile</h3><p>Build a credible business presence and manage your company information.</p></div><span className={"syb-business-status "+(approved?"is-verified":"")}>{approved?<ShieldCheck size={16}/>:<ShieldAlert size={16}/>} {approved?"Verified business":verificationStatus==="pending"?"Verification pending":"Not verified"}</span></div>
