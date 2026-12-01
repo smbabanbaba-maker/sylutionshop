@@ -61,6 +61,10 @@ export function DemoAccountMenu(){
  const [accountName,setAccountName]=useState("");
  const [accountAvatar,setAccountAvatar]=useState("");
  const [accountLogoFailed,setAccountLogoFailed]=useState(false);
+ const [accountCountry,setAccountCountry]=useState("");
+ const [accountVerifiedEmail,setAccountVerifiedEmail]=useState(false);
+ const [accountBusinessStatus,setAccountBusinessStatus]=useState("unverified");
+ const [verificationExpanded,setVerificationExpanded]=useState(false);
  const accountInitials=accountName.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||"").join("")||"SY";
  const [authLoading,setAuthLoading]=useState(true);
  const [menu,setMenu]=useState(false);
@@ -88,18 +92,22 @@ export function DemoAccountMenu(){
   return()=>{active=false;unsubscribe()};
  },[]);
  useEffect(()=>{
-  if(!accountEmail){setAccountName("");setAccountAvatar("");setAccountLogoFailed(false);return;}
+  if(!accountEmail){setAccountName("");setAccountAvatar("");setAccountLogoFailed(false);setAccountCountry("");setAccountVerifiedEmail(false);setAccountBusinessStatus("unverified");setVerificationExpanded(false);return;}
   let active=true;
   const refresh=async()=>{
    try{
     const supabase=getSupabaseBrowserClient();
     const {data:{user}}=await supabase.auth.getUser();
     if(!user||!active)return;
-    const {data}=await supabase.from("sybano_profiles").select("display_name,account_type").eq("id",user.id).maybeSingle();
+    const {data}=await supabase.from("sybano_profiles").select("display_name,account_type,country").eq("id",user.id).maybeSingle();
     if(active){
       setAccountName(String(data?.display_name||user.user_metadata?.full_name||"").trim());
-      const {data:companies}=await supabase.from("sybano_companies").select("logo_path").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+      setAccountCountry(String(data?.country||""));
+      setAccountVerifiedEmail(Boolean(user.email_confirmed_at));
+      const {data:companies}=await supabase.from("sybano_companies").select("logo_path,verification_status,id").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
       const path=typeof companies?.[0]?.logo_path==="string"?companies[0].logo_path:"";
+      const status=companies?.[0]?.verification_status||"unverified";
+      if(active)setAccountBusinessStatus(status);
       if(active){setAccountAvatar(path?supabase.storage.from("sybano-company-media").getPublicUrl(path).data.publicUrl:"");setAccountLogoFailed(false);}
 
 
@@ -123,11 +131,32 @@ export function DemoAccountMenu(){
   try{await getSupabaseBrowserClient().auth.signOut()}finally{setAccountEmail(null);setMenu(false);window.location.assign("/");}
  }
  return <div className="sy-account-wrap">
-  {accountEmail?<><button className="sy-account-trigger" type="button" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open SYBANO account menu"><span className="sy-avatar">{accountAvatar&&!accountLogoFailed?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your company logo" onError={()=>setAccountLogoFailed(true)}/>:<span className="syb-account-initials">{accountInitials}</span>}</span><span className="sy-user-name">{accountName||"My Account"}</span><ChevronDown size={15}/></button>
-    {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
-      <div className="sy-account-card"><span className="sy-avatar sy-avatar-large">{accountAvatar&&!accountLogoFailed?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your company logo" onError={()=>setAccountLogoFailed(true)}/>:<span className="syb-account-initials">{accountInitials}</span>}</span><div><strong>{accountName||"SYBANO Account"}</strong><span>{accountEmail}</span><small><ShieldCheck size={12}/> Signed in securely</small></div></div>
-      <div className="sy-menu-links"><Link href="/" onClick={()=>setMenu(false)}><Search size={16}/> Browse marketplace</Link><Link href="/account?tab=profile" onClick={()=>setMenu(false)}><LayoutDashboard size={16}/> My profile</Link></div>
-      <button className="sy-logout-action" type="button" onClick={secureLogout}><LogOut size={16}/> Sign out</button>
+  {accountEmail?<><button className="sy-account-trigger syb-premium-trigger" type="button" onClick={()=>{setMenu(v=>!v);setVerificationExpanded(false)}} aria-expanded={menu} aria-label="Open SYBANO account menu">
+    <span className="sy-avatar">{accountAvatar&&!accountLogoFailed?<img className="syb-account-avatar-img" src={accountAvatar} alt="Company logo" onError={()=>setAccountLogoFailed(true)}/>:<span className="syb-account-initials">{accountInitials}</span>}</span>
+    <span className="sy-user-name">{accountName||"My Account"}</span>{accountCountry&&<CountryFlag country={accountCountry} compact/>}<ChevronDown size={15}/>
+   </button>
+   {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown syb-premium-dropdown">
+    <div className="sy-account-card syb-premium-member">
+     <span className="sy-avatar sy-avatar-large">{accountAvatar&&!accountLogoFailed?<img className="syb-account-avatar-img" src={accountAvatar} alt="Company logo" onError={()=>setAccountLogoFailed(true)}/>:<span className="syb-account-initials">{accountInitials}</span>}</span>
+     <div><strong>{accountName||"SYBANO Account"}</strong><span>{accountEmail}</span><small className={"syb-premium-member-status "+(accountBusinessStatus==="verified"?"is-confirmed":accountBusinessStatus==="pending"?"is-pending":"is-unverified")}><ShieldCheck size={13}/>{accountBusinessStatus==="verified"?"Verified business":accountBusinessStatus==="pending"?"Verification pending":"Business not verified"}</small></div>
+    </div>
+    <div className="syb-premium-verification">
+     <button type="button" className="syb-premium-verification-toggle" aria-expanded={verificationExpanded} onClick={()=>setVerificationExpanded(v=>!v)}><span><ShieldCheck size={17}/> Verification Details</span><ChevronDown className={verificationExpanded?"rotated":""} size={16}/></button>
+     {verificationExpanded&&<div className="syb-premium-verification-list">
+      <div className="syb-premium-verification-item"><span className={accountVerifiedEmail?"is-done":"is-not-done"}>{accountVerifiedEmail?<CheckCircle size={17}/>:<X size={17}/>}</span><div><strong>Account email</strong><small>{accountVerifiedEmail?"Email confirmed":"Email not confirmed"}</small></div></div>
+      <div className="syb-premium-verification-item"><span className="is-not-done"><X size={17}/></span><div><strong>Business phone</strong><small>Phone OTP verification not completed</small></div></div>
+      <div className="syb-premium-verification-item"><span className={accountBusinessStatus==="verified"?"is-done":accountBusinessStatus==="pending"?"is-pending":"is-not-done"}>{accountBusinessStatus==="verified"?<CheckCircle size={17}/>:accountBusinessStatus==="pending"?<ShieldCheck size={17}/>:<X size={17}/>}</span><div><strong>Business documents</strong><small>{accountBusinessStatus==="verified"?"Approved by SYBANO":accountBusinessStatus==="pending"?"Awaiting review":"No approved business verification"}</small></div></div>
+      <div className="syb-premium-verification-item"><span className="is-not-done"><X size={17}/></span><div><strong>Work email</strong><small>Separate verification not completed</small></div></div>
+      <Link className="syb-premium-verification-link" href="/account?tab=verification" onClick={()=>setMenu(false)}>View verification center <ArrowRight size={14}/></Link>
+     </div>}
+    </div>
+    <div className="sy-menu-links syb-premium-menu-links">
+     <Link href="/account?tab=overview" onClick={()=>setMenu(false)}><LayoutDashboard size={16}/> Buyer / Seller workspace</Link>
+     <Link href="/account?tab=profile" onClick={()=>setMenu(false)}><UserRound size={16}/> My Profile</Link>
+     <Link href="/account?tab=verification" onClick={()=>setMenu(false)}><ShieldCheck size={16}/> Verification</Link>
+     <Link href="/account?tab=security" onClick={()=>setMenu(false)}><LockKeyhole size={16}/> Account security</Link>
+    </div>
+    <button className="sy-logout-action" type="button" onClick={secureLogout}><LogOut size={16}/> Sign out</button>
     </div></>}</>:authLoading?null:!profile?<div className="sy-auth-actions"><Link href="/auth" className="sybano-secure-login">Log in</Link><Link href="/auth?mode=register" className="sy-signup-action sybano-secure-signup">Sign up</Link><button onClick={()=>begin("login")}>Try demo</button></div>:
    <><button className="sy-account-trigger" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open account menu"><span className="sy-avatar"><UserRound size={18}/></span><span className="sy-user-name">{profile.name}</span><span className="sy-account-flag" title={"Account country: "+profile.country}><CountryFlag country={profile.country} compact/></span><ChevronDown size={15}/></button>
    {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
