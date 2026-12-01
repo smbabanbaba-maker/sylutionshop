@@ -1,7 +1,7 @@
 "use client";
-import {ChangeEvent,FormEvent,useEffect,useMemo,useRef,useState} from "react";
+import {FormEvent,useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {BadgeCheck,BriefcaseBusiness,CalendarDays,Check,ChevronRight,CircleCheck,Globe2,LockKeyhole,Mail,Pencil,RotateCcw,Save,ShieldCheck,UserRound,UsersRound,Camera,Trash2,Upload} from "lucide-react";
+import {BadgeCheck,BriefcaseBusiness,CalendarDays,Check,ChevronRight,CircleCheck,Globe2,LockKeyhole,Mail,Pencil,RotateCcw,Save,ShieldCheck,UserRound} from "lucide-react";
 import {CountryField,CountryFlag,getCountry} from "@/components/CountryFlag";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 import {SybanoBusinessProfile} from "@/components/SybanoBusinessProfile";
@@ -34,74 +34,6 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
   }catch{}
  }
  useEffect(()=>{void refreshBusiness();},[profile.email]);
- const fileRef=useRef<HTMLInputElement>(null);
- const [avatarPath,setAvatarPath]=useState<string|null>(null);
- const [avatarUrl,setAvatarUrl]=useState("");
- const [avatarBusy,setAvatarBusy]=useState(false);
- const [avatarError,setAvatarError]=useState("");
- const [avatarNotice,setAvatarNotice]=useState("");
- useEffect(()=>{
-  let active=true;
-  const load=async()=>{
-   try{
-    const supabase=getSupabaseBrowserClient();
-    const {data:{user},error:authError}=await supabase.auth.getUser();
-    if(authError||!user||!active)return;
-    const {data,error}=await supabase.from("sybano_profiles").select("avatar_path").eq("id",user.id).maybeSingle();
-    if(!active||error)return;
-    const path=typeof data?.avatar_path==="string"?data.avatar_path:null;
-    setAvatarPath(path);
-    setAvatarUrl(path?supabase.storage.from("sybano-avatars").getPublicUrl(path).data.publicUrl+"?v="+Date.now():"");
-   }catch{}
-  };
-  void load();
-  return()=>{active=false};
- },[profile.email]);
- async function chooseAvatar(e:ChangeEvent<HTMLInputElement>){
-  const file=e.target.files?.[0];
-  e.target.value="";
-  if(!file)return;
-  setAvatarNotice("");setAvatarError("");
-  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){setAvatarError("Select a JPG, PNG or WebP image.");return}
-  if(file.size>2*1024*1024){setAvatarError("Your photo must be 2 MB or smaller.");return}
-  if(file.size===0){setAvatarError("The selected file is empty.");return}
-  setAvatarBusy(true);
-  try{
-   const supabase=getSupabaseBrowserClient();
-   const {data:{user},error:authError}=await supabase.auth.getUser();
-   if(authError||!user||user.email?.toLowerCase()!==profile.email.toLowerCase())throw new Error("Sign in again to upload your photo.");
-   const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
-   const nextPath=user.id+"/"+crypto.randomUUID()+"."+ext;
-   const bucket=supabase.storage.from("sybano-avatars");
-   const {error:uploadError}=await bucket.upload(nextPath,file,{contentType:file.type,cacheControl:"3600",upsert:false});
-   if(uploadError)throw uploadError;
-   const {error:updateError}=await supabase.from("sybano_profiles").update({avatar_path:nextPath,updated_at:new Date().toISOString()}).eq("id",user.id);
-   if(updateError){await bucket.remove([nextPath]);throw updateError;}
-   if(avatarPath&&avatarPath.startsWith(user.id+"/")){void bucket.remove([avatarPath]);}
-   setAvatarPath(nextPath);
-   setAvatarUrl(bucket.getPublicUrl(nextPath).data.publicUrl+"?v="+Date.now());
-   setAvatarNotice("Profile photo updated successfully.");
-   window.dispatchEvent(new Event("sybano-account-profile-updated"));
-  }catch(err){setAvatarError(err instanceof Error?err.message:"Unable to upload your photo.");}
-  finally{setAvatarBusy(false);}
- }
- async function removeAvatar(){
-  if(!avatarPath||avatarBusy)return;
-  setAvatarError("");setAvatarNotice("");setAvatarBusy(true);
-  try{
-   const supabase=getSupabaseBrowserClient();
-   const {data:{user},error:authError}=await supabase.auth.getUser();
-   if(authError||!user||!avatarPath.startsWith(user.id+"/"))throw new Error("Your session expired. Sign in again.");
-   const {error:dbError}=await supabase.from("sybano_profiles").update({avatar_path:null,updated_at:new Date().toISOString()}).eq("id",user.id);
-   if(dbError)throw dbError;
-   const oldPath=avatarPath;
-   setAvatarPath(null);setAvatarUrl("");
-   window.dispatchEvent(new Event("sybano-account-profile-updated"));
-   setAvatarNotice("Profile photo removed.");
-   void supabase.storage.from("sybano-avatars").remove([oldPath]);
-  }catch(err){setAvatarError(err instanceof Error?err.message:"Could not remove your photo.");}
-  finally{setAvatarBusy(false)}
- }
  useEffect(()=>{setForm(initial());},[profile.name,profile.country,profile.role]);
  const initials=useMemo(()=>profile.name.trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join("")||"SY",[profile.name]);
  const personalComplete=[Boolean(profile.name.trim()),Boolean(profile.email.trim()),Boolean(getCountry(profile.country)),Boolean(profile.role)].filter(Boolean).length;
@@ -141,11 +73,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
   </header>
   <div className="syb-profile-hero">
    <div className="syb-profile-identity">
-    <div className="syb-profile-avatar-wrap">
-     <div className="syb-profile-avatar" aria-label="Profile photo">{avatarUrl?<img className="syb-profile-avatar-image" src={avatarUrl} alt={"Profile photo of "+profile.name}/>:initials}</div>
-     <button className="syb-profile-camera" type="button" aria-label="Upload profile photo" title="Change photo" disabled={avatarBusy} onClick={()=>fileRef.current?.click()}><Camera size={16}/></button>
-     <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="syb-profile-file-input" aria-label="Choose a profile photo" onChange={chooseAvatar}/>
-    </div>
+    <div className="syb-profile-avatar" aria-label="Account initials">{initials}</div>
     <div className="syb-profile-identity-copy">
      <span className="syb-profile-member-label"><CircleCheck size={14}/> Signed-in SYBANO member</span>
      <h3>{profile.name||"SYBANO member"}</h3>
@@ -157,13 +85,6 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
     </div>
    </div>
    <div className="syb-profile-since"><CalendarDays size={16}/><span>Member since<strong>{joinedLabel}</strong></span></div>
-  </div>
-  <div className="syb-profile-avatar-controls">
-   <button type="button" disabled={avatarBusy} onClick={()=>fileRef.current?.click()}><Upload size={15}/>{avatarBusy?"Updating photo…":avatarPath?"Change profile photo":"Upload profile photo"}</button>
-   {avatarPath&&<button type="button" disabled={avatarBusy} onClick={removeAvatar}><Trash2 size={15}/> Remove photo</button>}
-   <span>JPG, PNG or WebP · Maximum 2 MB</span>
-   {avatarError&&<p role="alert" className="syb-profile-avatar-error">{avatarError}</p>}
-   {avatarNotice&&<p role="status" className="syb-profile-avatar-success">{avatarNotice}</p>}
   </div>
   <div className="syb-profile-body">
    <div className="syb-profile-main">
