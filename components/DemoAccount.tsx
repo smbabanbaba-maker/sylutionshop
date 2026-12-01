@@ -20,6 +20,7 @@ import {BuyerProfileEditor} from "@/components/BuyerProfileEditor";
 import {VerificationPanel} from "@/components/VerificationPanel";
 import {SybanoProfileEditor} from "@/components/SybanoProfileEditor";
 import {SybanoSellerProducts} from "@/components/SybanoSellerProducts";
+import {SybanoSellerIncomingRFQs} from "@/components/SybanoSellerIncomingRFQs";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
 type DemoProfile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
@@ -234,7 +235,7 @@ export function DemoAccountPage(){
     {section==="safety"&&<SafetyCenter/>}
     {section==="notifications"&&<ActivityCenter email={profile.email}/>}
     {profile.role==="supplier"&&section==="add-product"&&<SybanoSellerProducts mode="add"/>}
-    {profile.role==="supplier"&&section==="incoming"&&<SupplierInboxPreview company={profile.company}/>}
+    {profile.role==="supplier"&&section==="incoming"&&<SybanoSellerIncomingRFQs/>}
     {section==="supplier"&&<AccountAnalyticsDashboard profile={profile} onNavigate={switchTo} savedCount={saved.length} rfqs={rfqs}/>}
    </div>
   </div>}
