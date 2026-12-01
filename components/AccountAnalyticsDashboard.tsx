@@ -17,7 +17,7 @@ function sparkData(data:number[],max:number){const width=480,height=146;return d
 function Stat({label,value,Icon,featured,tone,onClick,caption}:{label:string;value:string|number;Icon:LucideIcon;featured?:boolean;tone?:Tone;onClick:()=>void;caption:string}){
  return <button type="button" onClick={onClick} className={"sy-analytics-stat"+(featured?" sy-analytics-featured":"")} data-tone={tone||"neutral"}><span className="sy-analytics-stat-head"><span className="sy-analytics-icon"><Icon size={19}/></span><span>{label}</span><ArrowRight size={14} className="sy-analytics-arrow"/></span><strong>{value}</strong><small>{caption}</small></button>;
 }
-export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{profile:Profile;onNavigate:(name:"overview"|"supplier"|"products"|"requests"|"post-rfq"|"messages"|"profile"|"favorites"|"verification"|"my-products"|"quotations"|"orders"|"add-product"|"notifications")=>void;savedCount:number;rfqs:Entry[]}){
+export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{profile:Profile;onNavigate:(name:"overview"|"supplier"|"products"|"requests"|"post-rfq"|"messages"|"profile"|"favorites"|"verification"|"my-products"|"quotations"|"add-product"|"notifications")=>void;savedCount:number;rfqs:Entry[]}){
  const seller=profile.role==="supplier";
  const [period,setPeriod]=useState<Period>(30);
  const [section,setSection]=useState<"overview"|"trade"|"products">("overview");
