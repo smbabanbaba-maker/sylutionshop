@@ -108,3 +108,49 @@
 @media(max-width:650px){.syb-profile-avatar-wrap{flex-basis:58px;width:58px;height:58px}.syb-profile-camera{width:27px;height:27px}}
 
 .syb-account-avatar-img{width:100%;height:100%;display:block;object-fit:cover;border-radius:inherit}.sy-account-trigger .sy-avatar,.sy-account-card .sy-avatar{overflow:hidden}
+
+/* Connected business profile and verified storefront */
+.syb-business{display:grid;gap:17px;min-width:0}
+.syb-business-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:18px 20px;background:#fff;border:1px solid #e8e8ee;border-radius:12px}
+.syb-business-header h3{font-size:19px;color:#242930;margin:5px 0 5px}
+.syb-business-header p,.syb-business-form-title p{font-size:11px;color:#767e87;line-height:1.5;margin:0}
+.syb-business-status{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:10px;font-weight:800;background:#fff5e9;color:#a46c29;border-radius:999px;padding:8px 11px}
+.syb-business-status.is-verified{background:#effbf4;color:#158553}
+.syb-business-brand,.syb-business-form,.syb-business-verification,.syb-business-public{min-width:0;background:#fff;border:1px solid #e8e8ee;border-radius:12px;overflow:hidden}
+.syb-business-cover{height:175px;display:grid;place-items:center;background:linear-gradient(130deg,#ffe9e6,#fff3e7);color:#9c7974}
+.syb-business-cover>img{height:100%;width:100%;object-fit:cover}
+.syb-business-cover>span{display:grid;gap:7px;justify-items:center;font-size:11px}
+.syb-business-brand-bottom{display:flex;gap:12px;align-items:center;padding:0 20px 12px;margin-top:-23px}
+.syb-business-logo{display:grid;place-items:center;flex:0 0 72px;height:72px;background:white;color:#ff4747;border:4px solid white;box-shadow:0 3px 17px #0002;border-radius:14px;overflow:hidden;z-index:1}
+.syb-business-logo img{width:100%;height:100%;object-fit:contain}
+.syb-business-brand-title{padding-top:24px;min-width:0;display:grid;gap:5px}
+.syb-business-brand-title strong{font-size:15px;color:#282c34;overflow-wrap:anywhere}
+.syb-business-brand-title span{font-size:11px;color:#727b85;display:flex;align-items:center;gap:6px}
+.syb-business-media-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:8px 20px 19px}
+.syb-business-media-actions button,.syb-business-secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;border:1px solid #dde1e6;border-radius:8px;color:#4f5661;padding:10px 12px;font-size:11px;font-weight:750}
+.syb-business-media-actions span{font-size:10px;color:#8a929d}
+.syb-business-form,.syb-business-verification{padding:20px}
+.syb-business-form-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:20px}
+.syb-business-form-title h4{font-size:16px;color:#292c33;margin:0 0 6px}
+.syb-business-form-title>svg{color:#ff4747}
+.syb-business-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.syb-business-form-fields label{display:grid;align-content:start;gap:7px;color:#414852;font-weight:750;font-size:12px;min-width:0}
+.syb-business-form-fields label.syb-business-full{grid-column:1/-1}
+.syb-business-form-fields input,.syb-business-form-fields select,.syb-business-form-fields textarea,.syb-business-document input{width:100%;min-width:0;border:1px solid #dce0e7;border-radius:8px;background:#fff;padding:10px 12px;color:#343a43;font-size:12px;line-height:1.45;font-weight:450}
+.syb-business-form-fields input,.syb-business-form-fields select{height:43px}
+.syb-business-form-fields .sy-country-picker-trigger{width:100%;height:43px;border:1px solid #dce0e7;border-radius:8px;background:white}
+.syb-business-form-fields input:disabled,.syb-business-form-fields select:disabled,.syb-business-form-fields textarea:disabled{background:#f8f8f9;color:#5c636c;opacity:1}
+.syb-business-form-fields input:focus,.syb-business-form-fields textarea:focus,.syb-business-form-fields select:focus{outline:2px solid #ff47473d;border-color:#ff4747}
+.syb-business-primary{display:inline-flex;align-items:center;gap:8px;background:#ff4747;color:white;border:0;border-radius:8px;padding:12px 16px;font-size:12px;font-weight:800;margin-top:20px}
+.syb-business-primary:disabled,.syb-business-secondary:disabled{opacity:.5;cursor:not-allowed}
+.syb-business-verification>p{font-size:12px;color:#6d7580;line-height:1.6}
+.syb-business-document{display:grid;gap:8px;font-size:12px;font-weight:750;color:#3a414b;margin:17px 0}
+.syb-business-info{display:flex;align-items:center;gap:9px;padding:12px;border-radius:8px;border:1px solid #ffecd3;background:#fff9f0;color:#93621f;font-size:11px;line-height:1.5}
+.syb-business-public{padding:16px 18px;display:flex;align-items:center;gap:11px}
+.syb-business-public>svg{color:#ff4747;flex-shrink:0}
+.syb-business-public>div{min-width:0;flex:1}
+.syb-business-public strong{font-size:12px;color:#292e36}
+.syb-business-public p{color:#78808a;font-size:11px;margin:4px 0 0}
+.syb-business-public>a{display:flex;align-items:center;gap:5px;color:#ff4747;font-size:11px;font-weight:750}
+.syb-biz-empty{background:#fff;padding:25px;border-radius:11px;font-size:13px;color:#727983}
+@media(max-width:650px){.syb-business-header{padding:15px;flex-wrap:wrap}.syb-business-form,.syb-business-verification{padding:16px}.syb-business-form-fields{grid-template-columns:1fr}.syb-business-brand-bottom{padding:0 13px 10px}.syb-business-cover{height:135px}.syb-business-media-actions{padding:8px 13px 15px}.syb-business-status{white-space:normal}}
