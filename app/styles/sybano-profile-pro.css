@@ -90,3 +90,19 @@
 .syb-profile-security-tip{color:#767d89;font-size:11px;line-height:1.6;padding:13px;background:#f8f9fa;border-radius:8px;margin:18px 0}
 @media(max-width:1100px){.syb-profile-body{grid-template-columns:minmax(0,1fr)}.syb-profile-aside{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.syb-profile-heading{align-items:flex-start}.syb-profile-home{font-size:0;padding:9px}.syb-profile-home svg{flex-shrink:0}.syb-profile-hero{padding:16px;align-items:flex-start}.syb-profile-avatar{flex-basis:58px;height:58px;border-radius:16px;font-size:20px}.syb-profile-identity{gap:11px}.syb-profile-since{display:none}.syb-profile-panel{padding:16px}.syb-profile-panel-head{flex-wrap:wrap}.syb-profile-fields{grid-template-columns:1fr}.syb-profile-tabs{padding:6px 6px 0}.syb-profile-tabs button{padding:11px 10px;font-size:11px}.syb-profile-aside{grid-template-columns:1fr}.syb-profile-score,.syb-profile-support{padding:16px}.syb-business-info{grid-template-columns:1fr}.syb-profile-heading h2{font-size:23px}}
+
+/* Profile picture upload controls */
+.syb-profile-avatar-wrap{position:relative;flex:0 0 75px;width:75px;height:75px}
+.syb-profile-avatar-wrap .syb-profile-avatar{width:100%;height:100%;overflow:hidden}
+.syb-profile-avatar-image{display:block;width:100%;height:100%;object-fit:cover}
+.syb-profile-camera{position:absolute;right:-5px;bottom:-5px;display:grid;place-items:center;width:29px;height:29px;border-radius:50%;border:2px solid white;color:white;background:#ff4747;cursor:pointer;box-shadow:0 3px 12px #0002}
+.syb-profile-camera:disabled,.syb-profile-avatar-controls button:disabled{opacity:.55;cursor:not-allowed}
+.syb-profile-file-input{display:none}
+.syb-profile-avatar-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 6px}
+.syb-profile-avatar-controls button{display:inline-flex;align-items:center;gap:7px;border:1px solid #e0e2e7;background:white;padding:9px 12px;color:#343b44;border-radius:8px;font-size:11px;font-weight:750}
+.syb-profile-avatar-controls button:first-child{background:#ff4747;color:white;border-color:#ff4747}
+.syb-profile-avatar-controls span{font-size:10px;color:#727a84}
+.syb-profile-avatar-error,.syb-profile-avatar-success{flex-basis:100%;font-size:11px;margin:0;padding:9px 11px;border-radius:8px}
+.syb-profile-avatar-error{background:#fff1ef;color:#9b2525}
+.syb-profile-avatar-success{background:#eefbf2;color:#137646}
+@media(max-width:650px){.syb-profile-avatar-wrap{flex-basis:58px;width:58px;height:58px}.syb-profile-camera{width:27px;height:27px}}
