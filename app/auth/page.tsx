@@ -64,12 +64,25 @@ function AccountForm(){
       }else{
         if(!/^\d{6}$/.test(otp))throw new Error("Enter your six-digit email code.");
         const supabase=getSupabaseBrowserClient();
-        const {error:verifyError}=await supabase.auth.verifyOtp({
-          email:email.trim().toLowerCase(),
+        const address=email.trim().toLowerCase();
+        // Some existing Supabase accounts receive their sign-in OTP in the
+        // recovery-token channel. First try the standard email OTP route;
+        // if it is rejected, retry the *same code* as a recovery OTP.
+        // Supabase validates both paths server-side against the token.
+        const {error:emailError}=await supabase.auth.verifyOtp({
+          email:address,
           token:otp,
           type:"email"
         });
-        if(verifyError)throw verifyError;
+        if(emailError){
+          if(mode!=="login" || emailError.code!=="otp_expired")throw emailError;
+          const {error:recoveryError}=await supabase.auth.verifyOtp({
+            email:address,
+            token:otp,
+            type:"recovery"
+          });
+          if(recoveryError)throw recoveryError;
+        }
         router.replace(next);
         router.refresh();
       }
