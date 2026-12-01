@@ -120,7 +120,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
   try{
    const client=getSupabaseBrowserClient(),{data:{user},error:authError}=await client.auth.getUser();
    if(authError||!user)throw new Error("Sign in to save your phone number.");
-   const {data,error}=await client.from("sybano_profiles").update({phone_country:region.name,phone_national:digits,updated_at:new Date().toISOString()}).eq("id",user.id).select("phone_country,phone_national").single();
+   const {data,error}=await client.from("sybano_profiles").update({phone_country:phoneCountry,phone_national:digits,updated_at:new Date().toISOString()}).eq("id",user.id).select("phone_country,phone_national").single();
    if(error)throw error;
    setSavedPhone({country:data.phone_country,national:data.phone_national});setPhone(data.phone_national);setPhoneCountry(data.phone_country);
    setEditingPhone(false);setPhoneNotice("Phone number saved to your account. It is not verified; SMS OTP will be added later.");
