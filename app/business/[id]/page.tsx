@@ -48,7 +48,7 @@ export default async function PublicBusinessPage({params}:{params:Promise<{id:st
    {company.website&&/^https?:\/\//i.test(company.website)&&<a href={company.website} rel="noopener noreferrer nofollow" target="_blank">Company website</a>}
   </section>
   <section className="syb-public-business-panel"><h2>Published products</h2>
-   {products.length?<div className="syb-public-products">{products.map(p=><article key={p.id}><h3>{p.title}</h3><p>{p.category}</p><span>{p.unit_price===null?"Request quotation":p.currency+" "+Number(p.unit_price).toLocaleString("en")}</span><small>Minimum order: {p.min_order_quantity}</small></article>)}</div>:<p>No published product listings yet. This store does not accept checkout or payment through SYBANO.</p>}
+   {products.length?<div className="syb-public-products">{products.map(p=><article key={p.id}><h3>{p.title}</h3><p>{p.category}</p><span>{p.unit_price===null?"Request quotation":p.currency+" "+Number(p.unit_price).toLocaleString("en")}</span><small>Minimum order: {p.min_order_quantity}</small><Link className="syb-public-rfq-link" href={"/rfq?product="+p.id}>Contact seller · Request quote</Link></article>)}</div>:<p>No published product listings yet. This store does not accept checkout or payment through SYBANO.</p>}
   </section>
   <p className="syb-public-business-footer">Business verification confirms the company has passed the platform's review. It does not guarantee any transaction. Verify details independently before trading.</p>
  </main>;
