@@ -186,7 +186,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
       {notice&&<p className="syb-profile-feedback success" role="status"><Check size={17}/>{notice}</p>}
       {editing&&<div className="syb-profile-save"><button className="syb-profile-cancel" type="button" onClick={reset}><RotateCcw size={16}/> Cancel</button><button className="syb-profile-primary" type="submit" disabled={saving||!dirty}><Save size={16}/>{saving?"Saving…":"Save changes"}</button></div>}
      </form>
-    </div>}
+    </div>
     <div id="syb-profile-company"><SybanoBusinessProfile email={profile.email} defaultCountry={profile.country} accountType={profile.role} onCompanySaved={company=>{onUpdate({...profile,company});void refreshBusiness();}}/></div>
     <SybanoSourcingPreferences email={profile.email} onProgressChange={setSourcingReady}/>
     <div className="syb-profile-panel syb-profile-unified-section" id="syb-profile-security">
@@ -194,7 +194,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
      <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><Mail size={20}/></span><div><strong>Email one-time code</strong><p>Sign in using a code delivered to {profile.email}.</p></div><span className="syb-profile-active"><Check size={14}/> Enabled</span></div>
      <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><LockKeyhole size={20}/></span><div><strong>Account session</strong><p>Your SYBANO session is used to protect access to this profile.</p></div><span className="syb-profile-active"><Check size={14}/> Active</span></div>
      <p className="syb-profile-security-tip">Never share your verification code with anyone, including people claiming to represent SYBANO.</p>
-    </div>}
+    </div>
    </div>
    <aside className="syb-profile-aside">
     <div className="syb-profile-score"><div className="syb-profile-score-head"><span><BadgeCheck size={17}/> Profile completion</span><strong>{score}%</strong></div><div className="syb-profile-meter" aria-label={score+" percent complete"}><span style={{width:score+"%"}}/></div><p>{score===100?"Your basic account details are complete.":"Complete your basic details to improve your marketplace profile."}</p>
