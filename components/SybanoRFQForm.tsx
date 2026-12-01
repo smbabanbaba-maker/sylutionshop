@@ -10,7 +10,7 @@ export function SybanoRFQForm(){
  const router=useRouter(),search=useSearchParams();
  const productId=search.get("product")||"";
  const [product,setProduct]=useState<Product|null>(null);
- const [seller,setSeller]=useState<{id:string;name:string;logo:string}|null>(null);
+ const [seller,setSeller]=useState<{id:string;owner_id:string;name:string;logo:string}|null>(null);
  const [logoFailed,setLogoFailed]=useState(false);
  const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false);
  const [title,setTitle]=useState(""),[quantity,setQuantity]=useState("1"),[unit,setUnit]=useState("piece"),[country,setCountry]=useState(""),[message,setMessage]=useState("");
@@ -29,8 +29,8 @@ export function SybanoRFQForm(){
     if(!active)return;
     const item=data as Product;
     setProduct(item);setTitle("Quotation request: "+item.title);setQuantity(String(item.min_order_quantity));setUnit(item.unit||"piece");
-    const {data:company}=await client.from("sybano_companies").select("id,name,logo_path").eq("id",item.company_id).eq("verification_status","verified").maybeSingle();
-    if(active&&company){setSeller({id:company.id,name:company.name,logo:company.logo_path?client.storage.from("sybano-company-media").getPublicUrl(company.logo_path).data.publicUrl:""});setLogoFailed(false);}
+    const {data:company}=await client.from("sybano_companies").select("id,owner_id,name,logo_path").eq("id",item.company_id).eq("verification_status","verified").maybeSingle();
+    if(active&&company){setSeller({id:company.id,owner_id:company.owner_id,name:company.name,logo:company.logo_path?client.storage.from("sybano-company-media").getPublicUrl(company.logo_path).data.publicUrl:""});setLogoFailed(false);}
 
     const {data:profile}=await client.from("sybano_profiles").select("country").eq("id",user.id).maybeSingle();
     if(active)setCountry(profile?.country||"");
@@ -56,7 +56,7 @@ export function SybanoRFQForm(){
  return <main className="syb-rfq-page">
   <div className="syb-rfq-wrapper"><Link href="/" className="syb-rfq-back"><ArrowLeft size={17}/> Return to marketplace</Link>
   <div className="syb-rfq-card"><span className="syb-profile-overline">SYBANO · BUYER CENTER</span><h1>Request a quotation</h1><p>Send a real buying enquiry directly to the seller. SYBANO does not collect payment for this request.</p>
-   {loading?<p>Loading product…</p>:done?<div className="syb-rfq-success"><Check size={30}/><h2>Request submitted</h2><p>Your buying request is saved and available to the product's seller in their SYBANO dashboard.</p><Link href="/">Browse marketplace</Link></div>:product?<form onSubmit={submit} className="syb-business-form-fields">
+   {loading?<p>Loading product…</p>:done?<div className="syb-rfq-success"><Check size={30}/><h2>Request submitted</h2><p>Your buying request is saved and available to the product's seller in their SYBANO dashboard.</p><div className="syb-live-rfq-success-links"><Link href="/">Browse marketplace</Link>{seller&&<Link href={"/account?tab=messages&seller="+seller.owner_id}>Message this seller</Link>}</div></div>:product?<form onSubmit={submit} className="syb-business-form-fields">
     <div className="syb-rfq-product"><FileText size={20}/><div><strong>{product.title}</strong><small>Product enquiry</small></div></div>
     {seller&&<Link href={"/business/"+seller.id} className="syb-rfq-seller"><span className="syb-rfq-seller-logo">{seller.logo&&!logoFailed?<img src={seller.logo} alt={seller.name+" company logo"} onError={()=>setLogoFailed(true)}/>:<Building2 size={24}/>}</span><span><strong>{seller.name}</strong><small><ShieldCheck size={13}/> Verified seller · View business profile</small></span></Link>}
 
