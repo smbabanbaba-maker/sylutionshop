@@ -51,7 +51,7 @@ function AccountForm(){
     });
     if(sendError)throw sendError;
     setOtpSent(true);
-    setNotice("We requested a verification email. Enter the six-digit code from your inbox. If you received a link instead, the Supabase Magic Link template must be configured to include the OTP token.");
+    setNotice("We sent a verification code to your email. Enter the latest six-digit code to continue.");
   }
 
   async function submit(e:FormEvent<HTMLFormElement>){
@@ -123,7 +123,7 @@ function AccountForm(){
       {otpSent?<><button type="button" disabled={busy} onClick={()=>{setOtpSent(false);setOtp("");setError("");setNotice("");}}>Change email</button><button type="button" disabled={busy} onClick={resend}>Resend code</button></>:
        <button type="button" onClick={()=>changeMode(mode==="login"?"register":"login")}>{mode==="login"?"Create a new account":"Already registered? Sign in"}</button>}
     </div>
-    <p className="sybano-auth-disclaimer">SYBANO uses Supabase email verification. Product publishing, RFQs and messaging are separate features and may not yet be live.</p>
+    <p className="sybano-auth-disclaimer">Secure sign-in powered by SYBANO. Never share your verification code with anyone.</p>
   </div></main>;
 }
 export default function AuthPage(){
