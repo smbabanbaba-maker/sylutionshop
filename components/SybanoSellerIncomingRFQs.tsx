@@ -1,8 +1,9 @@
 "use client";
 import {useEffect,useState} from "react";
-import {ClipboardList,Inbox,Package} from "lucide-react";
+import {ClipboardList,Inbox,Package,MessageSquare} from "lucide-react";
+import Link from "next/link";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
-type Request={id:string;product_id:string;title:string;quantity:number;unit:string;destination_country:string;message:string;created_at:string;status:string};
+type Request={id:string;buyer_id:string;product_id:string;title:string;quantity:number;unit:string;destination_country:string;message:string;created_at:string;status:string};
 export function SybanoSellerIncomingRFQs(){
  const [requests,setRequests]=useState<Request[]>([]);
  const [titles,setTitles]=useState<Record<string,string>>({});
@@ -21,7 +22,7 @@ export function SybanoSellerIncomingRFQs(){
     setTitles(names);
     const ids=Object.keys(names);
     if(!ids.length)return;
-    const {data,error:rfqError}=await client.from("sybano_rfqs").select("id,product_id,title,quantity,unit,destination_country,message,created_at,status").in("product_id",ids).order("created_at",{ascending:false}).limit(100);
+    const {data,error:rfqError}=await client.from("sybano_rfqs").select("id,buyer_id,product_id,title,quantity,unit,destination_country,message,created_at,status").in("product_id",ids).order("created_at",{ascending:false}).limit(100);
     if(rfqError)throw rfqError;
     if(active)setRequests((data||[]) as Request[]);
    }catch(e){if(active)setError(e instanceof Error?e.message:"Unable to load enquiries.");}
@@ -37,7 +38,8 @@ export function SybanoSellerIncomingRFQs(){
    <div className="syb-seller-enquiry-facts"><span>Quantity: <strong>{r.quantity} {r.unit}</strong></span><span>Destination: <strong>{r.destination_country}</strong></span><span>Status: <strong>{r.status}</strong></span></div>
    {r.message&&<p>{r.message}</p>}
    <small>Received {new Date(r.created_at).toLocaleString("en")}</small>
+   {r.status==="open"&&<Link href={"/account?tab=messages&rfq="+r.id} className="syb-live-reply-link"><MessageSquare size={16}/> Reply to buyer</Link>}
   </article>)}
-  <p className="syb-business-info">Buyer messaging and quotation replies will be connected separately. No buyer phone number or email is disclosed through this view.</p>
+  <p className="syb-business-info">Reply to an open, product-specific RFQ through SYBANO private chat. Only the verified owner of the listed product can contact the requesting buyer through this request. Buyer phone numbers and emails are not disclosed.</p>
  </section>;
 }
