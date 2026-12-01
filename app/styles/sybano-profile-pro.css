@@ -223,3 +223,5 @@
 .syb-seller-enquiry>p{font-size:12px;color:#555e68;line-height:1.6;white-space:pre-wrap}
 .syb-seller-enquiry>small{font-size:10px;color:#828a94}
 @media(max-width:650px){.syb-rfq-card{padding:18px}.syb-rfq-page{padding:20px 12px}}
+
+.syb-public-product-image{display:block;width:100%;height:155px;object-fit:contain;background:#f7f7f8;border-radius:7px;margin-bottom:11px}
