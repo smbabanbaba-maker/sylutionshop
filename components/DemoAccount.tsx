@@ -60,6 +60,7 @@ export function DemoAccountMenu(){
  const [accountEmail,setAccountEmail]=useState<string|null>(null);
  const [accountName,setAccountName]=useState("");
  const [accountAvatar,setAccountAvatar]=useState("");
+ const accountInitials=accountName.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||"").join("")||"SY";
  const [authLoading,setAuthLoading]=useState(true);
  const [menu,setMenu]=useState(false);
  const [modal,setModal]=useState<"login"|"register"|null>(null);
@@ -93,11 +94,15 @@ export function DemoAccountMenu(){
     const supabase=getSupabaseBrowserClient();
     const {data:{user}}=await supabase.auth.getUser();
     if(!user||!active)return;
-    const {data}=await supabase.from("sybano_profiles").select("display_name,avatar_path").eq("id",user.id).maybeSingle();
+    const {data}=await supabase.from("sybano_profiles").select("display_name,account_type").eq("id",user.id).maybeSingle();
     if(active){
       setAccountName(String(data?.display_name||user.user_metadata?.full_name||"").trim());
-      const path=typeof data?.avatar_path==="string"?data.avatar_path:"";
-      setAccountAvatar(path?supabase.storage.from("sybano-avatars").getPublicUrl(path).data.publicUrl+"?v="+Date.now():"");
+      if(data?.account_type==="seller"){
+       const {data:companies}=await supabase.from("sybano_companies").select("logo_path").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+       const path=typeof companies?.[0]?.logo_path==="string"?companies[0].logo_path:"";
+       if(active)setAccountAvatar(path?supabase.storage.from("sybano-company-media").getPublicUrl(path).data.publicUrl:"");
+      }else setAccountAvatar("");
+
     }
    }catch{}
   };
@@ -118,9 +123,9 @@ export function DemoAccountMenu(){
   try{await getSupabaseBrowserClient().auth.signOut()}finally{setAccountEmail(null);setMenu(false);window.location.assign("/");}
  }
  return <div className="sy-account-wrap">
-  {accountEmail?<><button className="sy-account-trigger" type="button" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open SYBANO account menu"><span className="sy-avatar">{accountAvatar?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your profile photo"/>:<UserRound size={18}/>}</span><span className="sy-user-name">{accountName||"My Account"}</span><ChevronDown size={15}/></button>
+  {accountEmail?<><button className="sy-account-trigger" type="button" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open SYBANO account menu"><span className="sy-avatar">{accountAvatar?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your company logo"/>:<span className="syb-account-initials">{accountInitials}</span>}</span><span className="sy-user-name">{accountName||"My Account"}</span><ChevronDown size={15}/></button>
     {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
-      <div className="sy-account-card"><span className="sy-avatar sy-avatar-large">{accountAvatar?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your profile photo"/>:<UserRound size={23}/>}</span><div><strong>{accountName||"SYBANO Account"}</strong><span>{accountEmail}</span><small><ShieldCheck size={12}/> Signed in securely</small></div></div>
+      <div className="sy-account-card"><span className="sy-avatar sy-avatar-large">{accountAvatar?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your company logo"/>:<span className="syb-account-initials">{accountInitials}</span>}</span><div><strong>{accountName||"SYBANO Account"}</strong><span>{accountEmail}</span><small><ShieldCheck size={12}/> Signed in securely</small></div></div>
       <div className="sy-menu-links"><Link href="/" onClick={()=>setMenu(false)}><Search size={16}/> Browse marketplace</Link><Link href="/account?tab=profile" onClick={()=>setMenu(false)}><LayoutDashboard size={16}/> My profile</Link></div>
       <button className="sy-logout-action" type="button" onClick={secureLogout}><LogOut size={16}/> Sign out</button>
     </div></>}</>:authLoading?null:!profile?<div className="sy-auth-actions"><Link href="/auth" className="sybano-secure-login">Log in</Link><Link href="/auth?mode=register" className="sy-signup-action sybano-secure-signup">Sign up</Link><button onClick={()=>begin("login")}>Try demo</button></div>:
