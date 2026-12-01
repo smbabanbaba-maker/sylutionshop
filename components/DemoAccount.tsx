@@ -22,6 +22,9 @@ import {SybanoProfileEditor} from "@/components/SybanoProfileEditor";
 import {SybanoSellerProducts} from "@/components/SybanoSellerProducts";
 import {SybanoSellerIncomingRFQs} from "@/components/SybanoSellerIncomingRFQs";
 import {SybanoLiveBuyerRequests,SybanoLiveMessages,SybanoLiveContacts} from "@/components/SybanoLiveWorkflows";
+import {SybanoLiveQuotations} from "@/components/SybanoLiveQuotations";
+import {SybanoLiveSafety} from "@/components/SybanoLiveSafety";
+import {SybanoLiveDashboard,SybanoLiveActivity} from "@/components/SybanoLiveDashboard";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
 type DemoProfile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
@@ -283,8 +286,8 @@ export function DemoAccountPage(){
   <div className="sy-account-layout">
    <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large syb-sidebar-company-mark">{dashboardLogo&&!dashboardLogoFailed?<img className="syb-account-avatar-img" src={dashboardLogo} alt="Company logo" onError={()=>setDashboardLogoFailed(true)}/>:<span className="syb-account-initials">{profile.company.trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join("")||profile.name.trim().slice(0,2).toUpperCase()||"SY"}</span>}</span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming"].includes(s.id)).map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
    <div className="sy-dashboard-content">
-    <div className="sy-content-topline"><div><span className="sy-mini-overline">ACCOUNT / {section.toUpperCase().replace("-"," ")}</span><h2>{sections.find(s=>s.id===section)?.name}</h2></div><span className="sy-preview-tag">SYBANO workspace · preview tools</span></div>
-    {section==="overview"&&<AccountAnalyticsDashboard profile={profile} onNavigate={switchTo} savedCount={saved.length} rfqs={rfqs}/>}
+    <div className="sy-content-topline"><div><span className="sy-mini-overline">ACCOUNT / {section.toUpperCase().replace("-"," ")}</span><h2>{sections.find(s=>s.id===section)?.name}</h2></div><span className="sy-preview-tag">SYBANO · signed-in account</span></div>
+    {section==="overview"&&<SybanoLiveDashboard role={profile.role}/>}
     {section==="products"&&<div className="sy-panel sy-promo-panel"><Search size={30}/><h3>Find wholesale products</h3><p>Search the sample catalog by industry, origin or product type.</p><Link className="sy-green-action" href="/#products">Browse 48 sample listings <ArrowRight size={16}/></Link></div>}
     {section==="messages"&&<SybanoLiveMessages sellerMode={profile.role==="supplier"}/>}
     {section==="post-rfq"&&<PostBuyingRequest onSaved={()=>{setNotice("Buying request published to SYBANO.");}}/>}
@@ -293,16 +296,16 @@ export function DemoAccountPage(){
     {section==="profile"&&<SybanoProfileEditor profile={profile} onUpdate={setProfile}/>}
     {section==="favorites"&&<div className="sy-panel"><h3>Saved products <span className="sy-count">{favoriteProducts.length}</span></h3>{favoriteProducts.length?<div className="sy-fav-grid">{favoriteProducts.map(p=><div className="sy-fav-card" key={p.slug}><Link href={"/products/"+p.slug}><img src={responsiveImage(p.image,640)} srcSet={imageSrcSet(p.image,[320,640,960])} sizes="(max-width:720px) 46vw,22vw" alt="" loading="lazy" decoding="async"/><strong>{p.name}</strong><small><CountryFlag country={p.country} compact/> {p.country} · {p.price}</small></Link><button onClick={()=>unsave(p.slug)}>Remove from shortlist</button></div>)}</div>:<p className="sy-empty-msg">Your shortlist is empty. Save products from their detail pages to see them here.</p>}</div>}
     {section==="verification"&&<VerificationPanel country={profile.country} role={profile.role} onProfile={()=>switchTo("profile")}/>}
-    {section==="report"&&<div className="sy-panel sy-promo-panel"><LayoutDashboard size={30}/><h3>Sourcing reports</h3><p>No live traffic, messages or supplier analytics have been collected yet. After connecting Supabase and product analytics, you will see your verified sourcing history here.</p><div className="sy-supplier-teaser"><div><ClipboardList size={20}/><strong>{rfqs.length} demo RFQs</strong><small>Saved in this browser</small></div><div><Heart size={20}/><strong>{saved.length} favorites</strong><small>Local shortlist</small></div><div><MessageSquare size={20}/><strong>0 conversations</strong><small>Not connected</small></div></div></div>}
+    {section==="report"&&<SybanoLiveDashboard role={profile.role}/>}
     {section==="security"&&<div className="sy-panel sy-promo-panel"><LockKeyhole size={29}/><h3>Account security</h3><p>Your SYBANO account uses secure email OTP authentication. Never share your verification code with anyone.</p><div className="sy-demo-alert">Your account session is managed securely. Seller approval and access to additional marketplace services require separate checks.</div></div>}
     {profile.role==="supplier"&&section==="my-products"&&<SybanoSellerProducts mode="list"/>}
-    {section==="quotations"&&<TradeWorkflow view="quotations" role={profile.role} company={profile.company}/>}
+    {section==="quotations"&&<SybanoLiveQuotations sellerMode={profile.role==="supplier"}/>}
 
-    {section==="safety"&&<SafetyCenter/>}
-    {section==="notifications"&&<ActivityCenter email={profile.email}/>}
+    {section==="safety"&&<SybanoLiveSafety/>}
+    {section==="notifications"&&<SybanoLiveActivity/>}
     {profile.role==="supplier"&&section==="add-product"&&<SybanoSellerProducts mode="add"/>}
     {profile.role==="supplier"&&section==="incoming"&&<SybanoSellerIncomingRFQs/>}
-    {section==="supplier"&&<AccountAnalyticsDashboard profile={profile} onNavigate={switchTo} savedCount={saved.length} rfqs={rfqs}/>}
+    {section==="supplier"&&<SybanoLiveDashboard role={profile.role}/>}
    </div>
   </div>}
  </main>;
