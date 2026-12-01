@@ -29,9 +29,14 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
     const {data:{user}}=await client.auth.getUser();
     if(!user||!alive)return;
     setEmailStatus(user.email_confirmed_at?"verified":"unverified");
-    const {data}=await client.from("sybano_companies").select("verification_status").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    const {data}=await client.from("sybano_companies").select("id,verification_status").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
     if(alive){
-     const status=data?.[0]?.verification_status;
+     let status=data?.[0]?.verification_status;
+     if(data?.[0]?.id&&status!=="verified"){
+      const {data:requests}=await client.from("sybano_business_verification_requests").select("status").eq("company_id",data[0].id).order("created_at",{ascending:false}).limit(1);
+      if(requests?.[0]?.status==="pending")status="pending";
+      else if(requests?.[0]?.status==="rejected")status="rejected";
+     }
      setBusinessStatus(status==="verified"?"verified":status==="pending"?"pending":status==="rejected"?"rejected":"unverified");
     }
    }catch{}finally{if(alive)setVerificationLoading(false)}
