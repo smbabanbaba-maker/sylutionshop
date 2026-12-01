@@ -985,3 +985,29 @@
 .syb-account-phone-card .sv-global-phone-action:disabled{opacity:.6;cursor:not-allowed}
 .syb-account-phone-card .sv-field-hint{font-size:10px;color:#64748b;line-height:1.6}
 @media(max-width:600px){.syb-account-phone-summary{padding:11px;gap:9px}.syb-account-phone-summary>button{width:100%}.syb-account-phone-card .sv-global-phone-row{grid-template-columns:minmax(0,1fr)!important}.syb-account-phone-card .sv-global-phone-action,.syb-account-phone-cancel{width:100%;min-height:44px}}
+
+/* Full buyer/seller menu: grouped links with native scroll rather than hiding account actions. */
+.syb-premium-dropdown .syb-premium-menu-nav{display:block;padding:3px 0 5px}
+.syb-premium-menu-group+.syb-premium-menu-group{border-top:1px solid #e9eef5}
+.syb-premium-menu-heading{display:flex;align-items:center;gap:7px;padding:12px 19px 4px;color:#1e40af;font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.5px}
+.syb-premium-menu-heading svg{flex-shrink:0}
+.syb-premium-dropdown .syb-premium-menu-links{padding:2px 9px 10px}
+.syb-premium-dropdown .syb-premium-menu-links>a{min-height:39px;box-sizing:border-box;display:flex;align-items:center;gap:11px;padding:9px 12px;font-size:12px;line-height:1.4;border-radius:8px;color:#334155}
+.syb-premium-dropdown .syb-premium-menu-links>a svg{color:#64748b;flex:0 0 16px}
+.syb-premium-dropdown .syb-premium-menu-links>a:is(:hover,:focus-visible){background:#eff6ff;color:#1d4ed8}
+.syb-premium-dropdown .syb-premium-menu-links>a:is(:hover,:focus-visible) svg{color:#2563eb}
+.sy-account-dropdown.syb-premium-dropdown{overflow-y:auto!important;overflow-x:hidden!important;max-height:min(78dvh,700px);scrollbar-gutter:stable;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.syb-premium-dropdown .sy-logout-action{min-height:46px;display:flex;align-items:center;gap:10px;position:sticky;bottom:0;background:#fff;box-shadow:0 -6px 14px rgba(15,23,42,.04);z-index:2}
+@media(max-width:900px){
+ .site-header .syb-mobile-account .sy-account-dropdown.syb-premium-dropdown{
+  max-height:calc(100dvh - 82px - env(safe-area-inset-bottom,0px))!important;
+  overscroll-behavior:contain;
+ }
+ .syb-premium-dropdown .syb-premium-menu-links>a{min-height:44px;padding:11px 12px}
+}
+@media(max-width:540px){
+ .syb-premium-menu-heading{padding:11px 13px 4px}
+ .syb-premium-dropdown .syb-premium-menu-links{padding:2px 7px 8px}
+ .syb-premium-dropdown .syb-premium-menu-links>a{font-size:12px}
+ .syb-premium-dropdown .sy-logout-action{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+}
