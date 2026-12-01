@@ -55,6 +55,7 @@ function getSaves():string[]{try{return JSON.parse(localStorage.getItem(SAVE_KEY
 export function DemoAccountMenu(){
  const [profile,setProfile]=useState<DemoProfile|null>(null);
  const [accountEmail,setAccountEmail]=useState<string|null>(null);
+ const [accountName,setAccountName]=useState("");
  const [authLoading,setAuthLoading]=useState(true);
  const [menu,setMenu]=useState(false);
  const [modal,setModal]=useState<"login"|"register"|null>(null);
@@ -80,6 +81,22 @@ export function DemoAccountMenu(){
   }catch{setAuthLoading(false)}
   return()=>{active=false;unsubscribe()};
  },[]);
+ useEffect(()=>{
+  if(!accountEmail){setAccountName("");return;}
+  let active=true;
+  const refresh=async()=>{
+   try{
+    const supabase=getSupabaseBrowserClient();
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user||!active)return;
+    const {data}=await supabase.from("sybano_profiles").select("display_name").eq("id",user.id).maybeSingle();
+    if(active)setAccountName(String(data?.display_name||user.user_metadata?.full_name||"").trim());
+   }catch{}
+  };
+  void refresh();
+  window.addEventListener("sybano-account-profile-updated",refresh);
+  return()=>{active=false;window.removeEventListener("sybano-account-profile-updated",refresh)};
+ },[accountEmail]);
  function saveProfile(e:React.FormEvent){
   e.preventDefault();setError("");
   if(!name.trim()||!email.includes("@")){setError("Enter your name and a valid email address.");return}
@@ -93,10 +110,10 @@ export function DemoAccountMenu(){
   try{await getSupabaseBrowserClient().auth.signOut()}finally{setAccountEmail(null);setMenu(false);window.location.assign("/");}
  }
  return <div className="sy-account-wrap">
-  {accountEmail?<><button className="sy-account-trigger" type="button" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open SYBANO account menu"><span className="sy-avatar"><UserRound size={18}/></span><span className="sy-user-name">My Account</span><ChevronDown size={15}/></button>
+  {accountEmail?<><button className="sy-account-trigger" type="button" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open SYBANO account menu"><span className="sy-avatar"><UserRound size={18}/></span><span className="sy-user-name">{accountName||"My Account"}</span><ChevronDown size={15}/></button>
     {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
-      <div className="sy-account-card"><span className="sy-avatar sy-avatar-large"><UserRound size={23}/></span><div><strong>SYBANO Account</strong><span>{accountEmail}</span><small><ShieldCheck size={12}/> Signed in securely</small></div></div>
-      <div className="sy-menu-links"><Link href="/" onClick={()=>setMenu(false)}><Search size={16}/> Browse marketplace</Link><Link href="/account?tab=overview" onClick={()=>setMenu(false)}><LayoutDashboard size={16}/> Account workspace (preview)</Link></div>
+      <div className="sy-account-card"><span className="sy-avatar sy-avatar-large"><UserRound size={23}/></span><div><strong>{accountName||"SYBANO Account"}</strong><span>{accountEmail}</span><small><ShieldCheck size={12}/> Signed in securely</small></div></div>
+      <div className="sy-menu-links"><Link href="/" onClick={()=>setMenu(false)}><Search size={16}/> Browse marketplace</Link><Link href="/account?tab=overview" onClick={()=>setMenu(false)}><LayoutDashboard size={16}/> My profile</Link></div>
       <button className="sy-logout-action" type="button" onClick={secureLogout}><LogOut size={16}/> Sign out</button>
     </div></>}</>:authLoading?null:!profile?<div className="sy-auth-actions"><Link href="/auth" className="sybano-secure-login">Log in</Link><Link href="/auth?mode=register" className="sy-signup-action sybano-secure-signup">Sign up</Link><button onClick={()=>begin("login")}>Try demo</button></div>:
    <><button className="sy-account-trigger" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open account menu"><span className="sy-avatar"><UserRound size={18}/></span><span className="sy-user-name">{profile.name}</span><span className="sy-account-flag" title={"Account country: "+profile.country}><CountryFlag country={profile.country} compact/></span><ChevronDown size={15}/></button>
