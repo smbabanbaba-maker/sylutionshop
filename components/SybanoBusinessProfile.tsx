@@ -88,6 +88,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
   const file=event.target.files?.[0];event.target.value="";if(!file||!company||uploading)return;
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024||file.size===0){setError("Choose JPG, PNG or WebP up to 5 MB.");return}
   if(company.verification_status!=="unverified"){setError("Images are locked while company verification is pending or approved.");return}
+  let qualityTip="";
   // Inspect the actual original rather than pretending a small image is 4K.
   // Accept global business logos of different dimensions, but guide the user
   // toward sources that will remain sharp on retina/4K displays.
@@ -105,9 +106,9 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
     if(width>8192||height>8192){setError("Maximum supported dimension is 8192 pixels per side. Please resize the image.");return}
     // Extra-wide or tall assets can be logos; never crop or stretch them.
     if(kind==="logo"&&Math.max(width,height)<1024){
-     setMessage("Quality tip: this logo is only "+width+" × "+height+" px. A 2048 px or larger original will look sharper on high-resolution screens.");
+     qualityTip="Quality tip: original logo is "+width+" × "+height+" px. Upload a 2048 px or larger source for extra-sharp results.";
     }else if(kind==="cover"&&(width<1920||height<600)){
-     setMessage("Quality tip: a wider cover photo (3840 × 1200 px recommended) will look sharper on large displays.");
+     qualityTip="Quality tip: this cover is "+width+" × "+height+" px. A 3840 × 1200 px source is recommended for large screens.";
     }
    }finally{URL.revokeObjectURL(url)}
   }catch(e){setError(e instanceof Error?e.message:"The image file could not be read.");return}
@@ -125,7 +126,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    if(dbError){await storage.remove([path]);throw dbError}
    setCompany(data as Company);
    if(old?.startsWith(user.id+"/"))void storage.remove([old]);
-   setMessage(kind==="logo"?"Company logo updated. Full original quality is preserved.":"Company cover photo updated. Full original quality is preserved.");
+   setMessage((kind==="logo"?"Company logo updated.":"Company cover photo updated.")+" Original resolution preserved."+(qualityTip?" "+qualityTip:""));
    setPhotoEditing(false);
    window.dispatchEvent(new Event("sybano-account-profile-updated"));
   }catch(e){setError(e instanceof Error?e.message:"Upload failed.")}
