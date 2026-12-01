@@ -4,6 +4,7 @@ import Link from "next/link";
 import {BadgeCheck,BriefcaseBusiness,CalendarDays,Check,ChevronRight,CircleCheck,Globe2,LockKeyhole,Mail,Pencil,RotateCcw,Save,ShieldCheck,UserRound,UsersRound,Camera,Trash2,Upload} from "lucide-react";
 import {CountryField,CountryFlag,getCountry} from "@/components/CountryFlag";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
+import {SybanoBusinessProfile} from "@/components/SybanoBusinessProfile";
 
 export type AccountProfile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
 type EditData={name:string;country:string;role:"buyer"|"supplier"};
@@ -168,16 +169,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
       {editing&&<div className="syb-profile-save"><button className="syb-profile-cancel" type="button" onClick={reset}><RotateCcw size={16}/> Cancel</button><button className="syb-profile-primary" type="submit" disabled={saving||!dirty}><Save size={16}/>{saving?"Saving…":"Save changes"}</button></div>}
      </form>
     </div>}
-    {activeTab==="business"&&<div className="syb-profile-panel">
-     <div className="syb-profile-panel-head"><div><h3>Business identity</h3><p>Your buyer or seller identity within the marketplace.</p></div><BriefcaseBusiness size={22}/></div>
-     <div className="syb-business-info">
-      <div><span>Marketplace account</span><strong>{profile.role==="supplier"?"Seller":"Buyer"}</strong></div>
-      <div><span>Registered country</span><strong>{profile.country?<><CountryFlag country={profile.country} compact/>{profile.country}</>:"Not provided"}</strong></div>
-      <div><span>Company verification</span><strong className="syb-profile-pending">Not verified</strong></div>
-     </div>
-     <div className="syb-profile-inline-note"><ShieldCheck size={19}/><p>Company details, seller approval and publishing eligibility are handled separately from personal account information. We do not mark businesses as verified without completing verification.</p></div>
-     <button type="button" className="syb-profile-secondary-button" onClick={()=>setActiveTab("personal")}><Pencil size={16}/> Update account details</button>
-    </div>}
+    {activeTab==="business"&&<SybanoBusinessProfile email={profile.email} defaultCountry={profile.country} accountType={profile.role}/>}
     {activeTab==="security"&&<div className="syb-profile-panel">
      <div className="syb-profile-panel-head"><div><h3>Account security</h3><p>Security settings for your SYBANO account.</p></div><ShieldCheck size={24}/></div>
      <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><Mail size={20}/></span><div><strong>Email one-time code</strong><p>Sign in using a code delivered to {profile.email}.</p></div><span className="syb-profile-active"><Check size={14}/> Enabled</span></div>
