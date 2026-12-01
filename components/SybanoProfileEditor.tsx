@@ -123,7 +123,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
     </div>
    </div>
    <aside className="syb-profile-aside">
-    <div className="syb-profile-score"><div className="syb-profile-score-head"><span><BadgeCheck size={17}/> Profile Score</span><strong>{score}%</strong></div><div className="syb-profile-meter" aria-label={score+" percent complete"}><span style={{width:score+"%"}}/></div><p>{score===100?"Your basic account details are complete.":"Complete your basic details to improve your marketplace profile."}</p>
+    <div className="syb-profile-score"><div className="syb-profile-score-head"><span><BadgeCheck size={17}/> Profile Score</span><strong>{score}%</strong></div><div className="syb-profile-freshdi-score-summary"><div className="syb-profile-score-ring" aria-label={score+" percent of required profile fields completed"} style={{background:`conic-gradient(#ff4747 ${score}%, #edf0f3 0)`}}><div className="syb-profile-score-ring-center">{score}%</div></div><p>{score===100?"All measured profile fields are complete.":"Complete your company and account details to improve your business profile."}</p></div>
      <div className="syb-profile-check"><CircleCheck size={17} className={profile.name?"done":""}/><span>Full name</span></div>
      <div className="syb-profile-check"><CircleCheck size={17} className={profile.email?"done":""}/><span>Email address</span></div>
      <div className="syb-profile-check"><CircleCheck size={17} className={getCountry(profile.country)?"done":""}/><span>Country / region</span></div>
