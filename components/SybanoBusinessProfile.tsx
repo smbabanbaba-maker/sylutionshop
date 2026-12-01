@@ -130,6 +130,26 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
  const approved=company?.verification_status==="verified";
  return <section className="syb-business">
   <div className="syb-business-header"><div><span className="syb-profile-overline">COMPANY INFORMATION</span><h3>Company information</h3><p>Build a credible business presence and manage your company information.</p></div><span className={"syb-business-status "+(approved?"is-verified":"")}>{approved?<ShieldCheck size={16}/>:<ShieldAlert size={16}/>} {approved?"Verified business":verificationStatus==="pending"?"Verification pending":"Not verified"}</span></div>
+  <form onSubmit={save} className="syb-business-form">
+   <div className="syb-business-form-title"><div><h4>Business information</h4><p>Use your real registered business details. Required fields are marked *.</p></div><UsersRound size={22}/></div>
+   <div className="syb-business-form-fields">
+    <label>Company name *<input id="syb-business-name" required disabled={locked||saving} maxLength={160} minLength={2} value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Registered business name"/></label>
+    <label>Country / region *<CountryField value={form.country} disabled={locked||saving} required onChange={country=>setForm(v=>({...v,country}))} label="Company country"/></label>
+    <label>Business type<select disabled={locked||saving} value={form.business_type} onChange={e=>setForm(v=>({...v,business_type:e.target.value}))}><option value="">Select business type</option>{["Manufacturer","Exporter","Importer","Wholesaler","Distributor","Retailer","Trading company","Service provider","Other"].map(t=><option value={t} key={t}>{t}</option>)}</select></label>
+    <label>Business registration number<input disabled={locked||saving} maxLength={100} value={form.registration_number} onChange={e=>setForm(v=>({...v,registration_number:e.target.value}))} placeholder="CAC / company registration ID"/></label>
+    <label>Business phone<input disabled={locked||saving} type="tel" maxLength={35} value={form.phone} onChange={e=>setForm(v=>({...v,phone:e.target.value}))} placeholder="+234…"/></label>
+    <label>Company website<input disabled={locked||saving} maxLength={220} type="url" value={form.website} onChange={e=>setForm(v=>({...v,website:e.target.value}))} placeholder="https://example.com"/></label>
+    <label>Year established<input type="number" min="1800" max={new Date().getFullYear()} disabled={locked||saving} value={form.year_established} onChange={e=>setForm(v=>({...v,year_established:e.target.value}))} placeholder="e.g. 2020"/></label>
+    <label>Number of employees<select disabled={locked||saving} value={form.employee_range} onChange={e=>setForm(v=>({...v,employee_range:e.target.value}))}><option value="">Not specified</option>{["1–10","11–50","51–200","201–500","501–1,000","1,001+"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
+    <label>Annual sales revenue (optional)<select disabled={locked||saving} value={form.annual_revenue_range} onChange={e=>setForm(v=>({...v,annual_revenue_range:e.target.value}))}><option value="">Prefer not to say</option>{["Under USD 100K","USD 100K–1M","USD 1M–10M","Over USD 10M"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
+    <label>Business categories<input disabled={locked||saving} maxLength={500} value={form.categories} onChange={e=>setForm(v=>({...v,categories:e.target.value}))} placeholder="Electronics, robotics, machinery…"/></label>
+    <label className="syb-business-full">Business address<input disabled={locked||saving} maxLength={400} value={form.address} onChange={e=>setForm(v=>({...v,address:e.target.value}))} placeholder="Street, city, state and country"/></label>
+    <label className="syb-business-full">About your company<textarea disabled={locked||saving} rows={5} maxLength={2500} value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="Tell buyers what you manufacture, supply or source…"/></label>
+   </div>
+   {!locked&&<button className="syb-business-primary" disabled={saving} type="submit"><Save size={16}/>{saving?"Saving…":company?"Save company changes":"Create business profile"}</button>}
+   {locked&&<p className="syb-business-info"><LockKeyhole size={17}/> Company details are locked during or after verification. Contact SYBANO support for changes.</p>}
+  </form>
+ 
   <div className="syb-business-brand syb-business-photo-editor" id="syb-company-images">
    <div className="syb-business-photo-heading">
     <div><span className="syb-profile-overline">BUSINESS PHOTOS</span><h4>Company Logo & Cover Photo</h4><p>Add your official business branding. Personal profile photos are not required.</p></div>
@@ -163,26 +183,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    <input ref={logoRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company logo" onChange={e=>void uploadMedia("logo",e)}/>
    <input ref={coverRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company cover photo" onChange={e=>void uploadMedia("cover",e)}/>
   </div>
-  <form onSubmit={save} className="syb-business-form">
-   <div className="syb-business-form-title"><div><h4>Business information</h4><p>Use your real registered business details. Required fields are marked *.</p></div><UsersRound size={22}/></div>
-   <div className="syb-business-form-fields">
-    <label>Company name *<input id="syb-business-name" required disabled={locked||saving} maxLength={160} minLength={2} value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Registered business name"/></label>
-    <label>Country / region *<CountryField value={form.country} disabled={locked||saving} required onChange={country=>setForm(v=>({...v,country}))} label="Company country"/></label>
-    <label>Business type<select disabled={locked||saving} value={form.business_type} onChange={e=>setForm(v=>({...v,business_type:e.target.value}))}><option value="">Select business type</option>{["Manufacturer","Exporter","Importer","Wholesaler","Distributor","Retailer","Trading company","Service provider","Other"].map(t=><option value={t} key={t}>{t}</option>)}</select></label>
-    <label>Business registration number<input disabled={locked||saving} maxLength={100} value={form.registration_number} onChange={e=>setForm(v=>({...v,registration_number:e.target.value}))} placeholder="CAC / company registration ID"/></label>
-    <label>Business phone<input disabled={locked||saving} type="tel" maxLength={35} value={form.phone} onChange={e=>setForm(v=>({...v,phone:e.target.value}))} placeholder="+234…"/></label>
-    <label>Company website<input disabled={locked||saving} maxLength={220} type="url" value={form.website} onChange={e=>setForm(v=>({...v,website:e.target.value}))} placeholder="https://example.com"/></label>
-    <label>Year established<input type="number" min="1800" max={new Date().getFullYear()} disabled={locked||saving} value={form.year_established} onChange={e=>setForm(v=>({...v,year_established:e.target.value}))} placeholder="e.g. 2020"/></label>
-    <label>Number of employees<select disabled={locked||saving} value={form.employee_range} onChange={e=>setForm(v=>({...v,employee_range:e.target.value}))}><option value="">Not specified</option>{["1–10","11–50","51–200","201–500","501–1,000","1,001+"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
-    <label>Annual sales revenue (optional)<select disabled={locked||saving} value={form.annual_revenue_range} onChange={e=>setForm(v=>({...v,annual_revenue_range:e.target.value}))}><option value="">Prefer not to say</option>{["Under USD 100K","USD 100K–1M","USD 1M–10M","Over USD 10M"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
-    <label>Business categories<input disabled={locked||saving} maxLength={500} value={form.categories} onChange={e=>setForm(v=>({...v,categories:e.target.value}))} placeholder="Electronics, robotics, machinery…"/></label>
-    <label className="syb-business-full">Business address<input disabled={locked||saving} maxLength={400} value={form.address} onChange={e=>setForm(v=>({...v,address:e.target.value}))} placeholder="Street, city, state and country"/></label>
-    <label className="syb-business-full">About your company<textarea disabled={locked||saving} rows={5} maxLength={2500} value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="Tell buyers what you manufacture, supply or source…"/></label>
-   </div>
-   {!locked&&<button className="syb-business-primary" disabled={saving} type="submit"><Save size={16}/>{saving?"Saving…":company?"Save company changes":"Create business profile"}</button>}
-   {locked&&<p className="syb-business-info"><LockKeyhole size={17}/> Company details are locked during or after verification. Contact SYBANO support for changes.</p>}
-  </form>
-  <div className="syb-business-verification">
+ <div className="syb-business-verification">
    <div className="syb-business-form-title"><div><h4>Business verification</h4><p>Company verification requires review; registering or uploading documents does not grant approval.</p></div><FileCheck2 size={22}/></div>
    {!company?<p>Create your business profile before applying for verification.</p>:approved?<p>Your company has been marked verified.</p>:verificationStatus==="pending"?<p className="syb-business-info"><ShieldAlert size={17}/> Your verification application is pending manual review.</p>:<><p>Submit a registration certificate or official business document (PDF/JPG/PNG, maximum 5 MB).</p><label className="syb-business-document">Verification document<input type="file" accept="application/pdf,image/jpeg,image/png" onChange={e=>setVerificationFile(e.target.files?.[0]||null)}/></label><button type="button" disabled={verifying||!verificationFile||!company.registration_number} onClick={()=>void submitVerification()} className="syb-business-secondary"><FileCheck2 size={16}/>{verifying?"Submitting…":"Submit for review"}</button></>}
   </div>
