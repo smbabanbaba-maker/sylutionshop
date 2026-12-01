@@ -954,3 +954,14 @@
 .syb-live-rfq-row .syb-live-rfq-details{grid-column:1/-1}
 @media(max-width:1100px){.syb-live-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.syb-live-kpi-grid{gap:8px}.syb-live-kpi{padding:11px}.syb-live-kpi strong{font-size:17px}.syb-live-report-form{padding:10px}.syb-live-panel-actions{flex-wrap:wrap}.syb-live-panel-actions>button{flex:0 1 auto}.syb-live-rfq-row>.syb-live-panel-actions{grid-column:1/-1;justify-content:flex-start}.syb-live-dashboard-shortcuts>a{flex:1 1 45%;min-height:43px;justify-content:center;text-align:center}.syb-live-activity-list>a{padding:10px 8px}}
+
+/* Verified-seller favorites are account based; sample catalog saves remain visibly separate. */
+.syb-live-favorites-page{display:grid;gap:15px;min-width:0}
+.syb-live-favorites-page .sy-panel{min-width:0}
+.syb-live-unsave{min-height:35px;display:inline-flex;justify-content:center;align-items:center;gap:7px;border:1px solid #dbeafe;background:#eff6ff;color:#2563eb;font-size:10px;font-weight:750;border-radius:7px;padding:8px;cursor:pointer;width:100%}
+.syb-live-unsave.is-saved{border-color:#fecaca;background:#fff1f2;color:#e11d48}
+.syb-live-unsave:disabled{opacity:.55;cursor:not-allowed}
+.syb-live-unsave:hover:not(:disabled){border-color:#93c5fd;background:#dbeafe}
+.syb-live-favorites-page .sy-fav-card button{min-height:40px}
+.syb-live-favorites-page .sy-fav-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:650px){.syb-live-favorites-page .sy-fav-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.syb-live-unsave{min-height:38px}}
