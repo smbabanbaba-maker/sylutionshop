@@ -169,7 +169,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
       {editing&&<div className="syb-profile-save"><button className="syb-profile-cancel" type="button" onClick={reset}><RotateCcw size={16}/> Cancel</button><button className="syb-profile-primary" type="submit" disabled={saving||!dirty}><Save size={16}/>{saving?"Saving…":"Save changes"}</button></div>}
      </form>
     </div>}
-    {activeTab==="business"&&<SybanoBusinessProfile email={profile.email} defaultCountry={profile.country} accountType={profile.role}/>}
+    {activeTab==="business"&&<SybanoBusinessProfile email={profile.email} defaultCountry={profile.country} accountType={profile.role} onCompanySaved={company=>onUpdate({...profile,company})}/>}
     {activeTab==="security"&&<div className="syb-profile-panel">
      <div className="syb-profile-panel-head"><div><h3>Account security</h3><p>Security settings for your SYBANO account.</p></div><ShieldCheck size={24}/></div>
      <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><Mail size={20}/></span><div><strong>Email one-time code</strong><p>Sign in using a code delivered to {profile.email}.</p></div><span className="syb-profile-active"><Check size={14}/> Enabled</span></div>
