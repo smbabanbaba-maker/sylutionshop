@@ -3,7 +3,7 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 
 export const dynamic="force-dynamic";
-type PublicCompany={id:string;name:string;country:string;business_type:string;description:string|null;website:string;logo_path:string|null;cover_path:string|null;verification_status:string};
+type PublicCompany={id:string;owner_id:string;name:string;country:string;business_type:string;description:string|null;website:string;logo_path:string|null;cover_path:string|null;verification_status:string};
 type PublicProduct={id:string;title:string;category:string;currency:string;unit_price:number|null;min_order_quantity:number;image_paths:string[]};
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function lookup(id:string):Promise<{company:PublicCompany,products:PublicProduct[]}|null>{
@@ -13,7 +13,7 @@ async function lookup(id:string):Promise<{company:PublicCompany,products:PublicP
  if(!base||!key)return null;
  const headers={apikey:key};
  const endpoint=base.replace(/\/$/,"")+"/rest/v1/";
- const c=await fetch(endpoint+"sybano_companies?id=eq."+encodeURIComponent(id)+"&verification_status=eq.verified&select=id,name,country,business_type,description,website,logo_path,cover_path,verification_status&limit=1",{headers,cache:"no-store"});
+ const c=await fetch(endpoint+"sybano_companies?id=eq."+encodeURIComponent(id)+"&verification_status=eq.verified&select=id,owner_id,name,country,business_type,description,website,logo_path,cover_path,verification_status&limit=1",{headers,cache:"no-store"});
  if(!c.ok)return null;
  const rows=(await c.json()) as PublicCompany[];
  const company=rows[0];
@@ -42,7 +42,7 @@ export default async function PublicBusinessPage({params}:{params:Promise<{id:st
   <div className="syb-public-business-cover">{cover?<img src={cover} alt={company.name+" cover"}/>:<div className="syb-public-business-fallback"/>}</div>
   <section className="syb-public-business-intro">
    <div className="syb-public-business-brand">{logo?<img src={logo} alt={company.name+" logo"}/>:<span>{company.name.charAt(0).toUpperCase()}</span>}</div>
-   <div><span className="syb-public-verified">Verified business</span><h1>{company.name}</h1><p>{[company.country,company.business_type].filter(Boolean).join(" · ")}</p></div>
+   <div><span className="syb-public-verified">Verified business</span><h1>{company.name}</h1><p>{[company.country,company.business_type].filter(Boolean).join(" · ")}</p><Link className="syb-public-rfq-link syb-public-contact" href={"/account?tab=messages&seller="+company.owner_id}>Contact this seller <span aria-hidden="true">→</span></Link></div>
   </section>
   <section className="syb-public-business-panel"><h2>About this company</h2><p>{company.description||"This company has not added a description yet."}</p>
    {company.website&&/^https?:\/\//i.test(company.website)&&<a href={company.website} rel="noopener noreferrer nofollow" target="_blank">Company website</a>}
