@@ -19,6 +19,7 @@ import {MessagesPreview,PostBuyingRequest,RequestManager} from "@/components/Buy
 import {BuyerProfileEditor} from "@/components/BuyerProfileEditor";
 import {VerificationPanel} from "@/components/VerificationPanel";
 import {SybanoProfileEditor} from "@/components/SybanoProfileEditor";
+import {SybanoSellerProducts} from "@/components/SybanoSellerProducts";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
 type DemoProfile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
@@ -224,12 +225,12 @@ export function DemoAccountPage(){
     {section==="verification"&&<VerificationPanel country={profile.country} role={profile.role} onProfile={()=>switchTo("profile")}/>}
     {section==="report"&&<div className="sy-panel sy-promo-panel"><LayoutDashboard size={30}/><h3>Sourcing reports</h3><p>No live traffic, messages or supplier analytics have been collected yet. After connecting Supabase and product analytics, you will see your verified sourcing history here.</p><div className="sy-supplier-teaser"><div><ClipboardList size={20}/><strong>{rfqs.length} demo RFQs</strong><small>Saved in this browser</small></div><div><Heart size={20}/><strong>{saved.length} favorites</strong><small>Local shortlist</small></div><div><MessageSquare size={20}/><strong>0 conversations</strong><small>Not connected</small></div></div></div>}
     {section==="security"&&<div className="sy-panel sy-promo-panel"><LockKeyhole size={29}/><h3>Account security</h3><p>Your SYBANO account uses secure email OTP authentication. Never share your verification code with anyone.</p><div className="sy-demo-alert">Your account session is managed securely. Seller approval and access to additional marketplace services require separate checks.</div></div>}
-    {profile.role==="supplier"&&section==="my-products"&&<SellerProducts email={profile.email}/>}
+    {profile.role==="supplier"&&section==="my-products"&&<SybanoSellerProducts mode="list"/>}
     {section==="quotations"&&<TradeWorkflow view="quotations" role={profile.role} company={profile.company}/>}
 
     {section==="safety"&&<SafetyCenter/>}
     {section==="notifications"&&<ActivityCenter email={profile.email}/>}
-    {profile.role==="supplier"&&section==="add-product"&&<SupplierProductDrafts key={profile.email} country={profile.country} email={profile.email}/>}
+    {profile.role==="supplier"&&section==="add-product"&&<SybanoSellerProducts mode="add"/>}
     {profile.role==="supplier"&&section==="incoming"&&<SupplierInboxPreview company={profile.company}/>}
     {section==="supplier"&&<AccountAnalyticsDashboard profile={profile} onNavigate={switchTo} savedCount={saved.length} rfqs={rfqs}/>}
    </div>
