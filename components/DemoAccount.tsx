@@ -60,6 +60,7 @@ export function DemoAccountMenu(){
  const [accountEmail,setAccountEmail]=useState<string|null>(null);
  const [accountName,setAccountName]=useState("");
  const [accountAvatar,setAccountAvatar]=useState("");
+ const [accountLogoFailed,setAccountLogoFailed]=useState(false);
  const accountInitials=accountName.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||"").join("")||"SY";
  const [authLoading,setAuthLoading]=useState(true);
  const [menu,setMenu]=useState(false);
@@ -87,7 +88,7 @@ export function DemoAccountMenu(){
   return()=>{active=false;unsubscribe()};
  },[]);
  useEffect(()=>{
-  if(!accountEmail){setAccountName("");setAccountAvatar("");return;}
+  if(!accountEmail){setAccountName("");setAccountAvatar("");setAccountLogoFailed(false);return;}
   let active=true;
   const refresh=async()=>{
    try{
@@ -97,11 +98,10 @@ export function DemoAccountMenu(){
     const {data}=await supabase.from("sybano_profiles").select("display_name,account_type").eq("id",user.id).maybeSingle();
     if(active){
       setAccountName(String(data?.display_name||user.user_metadata?.full_name||"").trim());
-      if(data?.account_type==="seller"){
-       const {data:companies}=await supabase.from("sybano_companies").select("logo_path").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
-       const path=typeof companies?.[0]?.logo_path==="string"?companies[0].logo_path:"";
-       if(active)setAccountAvatar(path?supabase.storage.from("sybano-company-media").getPublicUrl(path).data.publicUrl:"");
-      }else setAccountAvatar("");
+      const {data:companies}=await supabase.from("sybano_companies").select("logo_path").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+      const path=typeof companies?.[0]?.logo_path==="string"?companies[0].logo_path:"";
+      if(active){setAccountAvatar(path?supabase.storage.from("sybano-company-media").getPublicUrl(path).data.publicUrl:"");setAccountLogoFailed(false);}
+
 
     }
    }catch{}
@@ -123,9 +123,9 @@ export function DemoAccountMenu(){
   try{await getSupabaseBrowserClient().auth.signOut()}finally{setAccountEmail(null);setMenu(false);window.location.assign("/");}
  }
  return <div className="sy-account-wrap">
-  {accountEmail?<><button className="sy-account-trigger" type="button" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open SYBANO account menu"><span className="sy-avatar">{accountAvatar?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your company logo"/>:<span className="syb-account-initials">{accountInitials}</span>}</span><span className="sy-user-name">{accountName||"My Account"}</span><ChevronDown size={15}/></button>
+  {accountEmail?<><button className="sy-account-trigger" type="button" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open SYBANO account menu"><span className="sy-avatar">{accountAvatar&&!accountLogoFailed?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your company logo" onError={()=>setAccountLogoFailed(true)}/>:<span className="syb-account-initials">{accountInitials}</span>}</span><span className="sy-user-name">{accountName||"My Account"}</span><ChevronDown size={15}/></button>
     {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
-      <div className="sy-account-card"><span className="sy-avatar sy-avatar-large">{accountAvatar?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your company logo"/>:<span className="syb-account-initials">{accountInitials}</span>}</span><div><strong>{accountName||"SYBANO Account"}</strong><span>{accountEmail}</span><small><ShieldCheck size={12}/> Signed in securely</small></div></div>
+      <div className="sy-account-card"><span className="sy-avatar sy-avatar-large">{accountAvatar&&!accountLogoFailed?<img className="syb-account-avatar-img" src={accountAvatar} alt="Your company logo" onError={()=>setAccountLogoFailed(true)}/>:<span className="syb-account-initials">{accountInitials}</span>}</span><div><strong>{accountName||"SYBANO Account"}</strong><span>{accountEmail}</span><small><ShieldCheck size={12}/> Signed in securely</small></div></div>
       <div className="sy-menu-links"><Link href="/" onClick={()=>setMenu(false)}><Search size={16}/> Browse marketplace</Link><Link href="/account?tab=profile" onClick={()=>setMenu(false)}><LayoutDashboard size={16}/> My profile</Link></div>
       <button className="sy-logout-action" type="button" onClick={secureLogout}><LogOut size={16}/> Sign out</button>
     </div></>}</>:authLoading?null:!profile?<div className="sy-auth-actions"><Link href="/auth" className="sybano-secure-login">Log in</Link><Link href="/auth?mode=register" className="sy-signup-action sybano-secure-signup">Sign up</Link><button onClick={()=>begin("login")}>Try demo</button></div>:
@@ -154,6 +154,8 @@ export function DemoAccountPage(){
  const router=useRouter();
  const searchParams=useSearchParams();
  const [profile,setProfile]=useState<DemoProfile|null>(null);
+ const [dashboardLogo,setDashboardLogo]=useState("");
+ const [dashboardLogoFailed,setDashboardLogoFailed]=useState(false);
  const [authenticated,setAuthenticated]=useState(false);
  const [checkingSession,setCheckingSession]=useState(true);
  const [section,setSection]=useState<Section>("overview");
@@ -189,7 +191,10 @@ export function DemoAccountPage(){
       role:data?.account_type==="seller"?"supplier":"buyer",
       joined:String(data?.created_at||user.created_at||new Date().toISOString())
     };
-    const {data:companies}=await supabase.from("sybano_companies").select("name").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    const {data:companies}=await supabase.from("sybano_companies").select("name,logo_path").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    const logoPath=companies?.[0]?.logo_path||"";
+    setDashboardLogo(logoPath?supabase.storage.from("sybano-company-media").getPublicUrl(logoPath).data.publicUrl:"");
+    setDashboardLogoFailed(false);
     if(!active)return;
     member.company=String(companies?.[0]?.name||"");
     setProfile(member);setName(member.name);setCompany(member.company);setCountry(member.country);setAuthenticated(true);
@@ -207,6 +212,26 @@ export function DemoAccountPage(){
   else if(sections.some(s=>s.id===active))setSection(active as Section);
   else setSection(profile?.role==="supplier"?"supplier":"overview");
  },[searchParams,profile?.role]);
+ useEffect(()=>{
+  if(!authenticated)return;
+  let alive=true;
+  const refresh=async()=>{
+   try{
+    const supabase=getSupabaseBrowserClient();
+    const {data:{user}}=await supabase.auth.getUser();
+    if(!user||!alive)return;
+    const {data:companies}=await supabase.from("sybano_companies").select("name,logo_path").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    if(!alive)return;
+    const company=companies?.[0];
+    const path=company?.logo_path||"";
+    setDashboardLogo(path?supabase.storage.from("sybano-company-media").getPublicUrl(path).data.publicUrl:"");
+    setDashboardLogoFailed(false);
+    if(company?.name)setProfile(prev=>prev?{...prev,company:company.name}:prev);
+   }catch{}
+  };
+  window.addEventListener("sybano-account-profile-updated",refresh);
+  return()=>{alive=false;window.removeEventListener("sybano-account-profile-updated",refresh)};
+ },[authenticated]);
  function switchTo(id:Section){setSection(id);setNotice("");router.replace("/account?tab="+id,{scroll:false})}
  function saveDetails(e:React.FormEvent){e.preventDefault();if(!profile)return;const next={...profile,name:name.trim(),company:company.trim(),country:country.trim()};localStorage.setItem(PROFILE_KEY,JSON.stringify(next));setProfile(next);window.dispatchEvent(new Event("sylution-profile-change"));setNotice("Demo profile updated in this browser.")}
  function deleteRfq(index:number){const next=rfqs.filter((_,i)=>i!==index);localStorage.setItem(RFQ_KEY,JSON.stringify(next));setRfqs(next)}
@@ -220,7 +245,7 @@ export function DemoAccountPage(){
   <div className="sy-account-banner"><span className="sy-mini-overline">{profile?.role==="supplier"?"SYBANO SELLER WORKSPACE":"SYBANO BUYER WORKSPACE"}</span>{profile?.country&&<div className="sy-account-region"><CountryFlag country={profile.country} compact/><span>{profile.country} · Your registered region</span></div>}<h1>{profile?"Welcome back, "+profile.name:"Your SYBANO workspace"}</h1><p>Manage sourcing, saved products and business information from one place.</p><div className="sy-demo-alert"><ShieldCheck size={16}/> Your SYBANO login is secure. Some workspace tools are previews and store records only in this browser until their services are connected.</div></div>
   {!profile&&section==="messages"?<MessagesPreview onFind={()=>router.push("/#products")} onRequest={()=>router.push("/#products")}/>:!profile&&section==="requests"?<RequestManager onCreate={()=>window.location.assign("/#products")}/>:!profile?<div className="sy-account-empty"><UserRound size={36}/><h2>Explore the SYBANO member dashboard</h2><p>Use the Log in or Sign up control above to create a local demo profile and unlock the preview.</p><Link href="/#products">Browse products <ArrowRight size={16}/></Link></div>:
   <div className="sy-account-layout">
-   <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large"><UserRound size={22}/></span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming"].includes(s.id)).map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
+   <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large syb-sidebar-company-mark">{dashboardLogo&&!dashboardLogoFailed?<img className="syb-account-avatar-img" src={dashboardLogo} alt="Company logo" onError={()=>setDashboardLogoFailed(true)}/>:<span className="syb-account-initials">{profile.company.trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join("")||profile.name.trim().slice(0,2).toUpperCase()||"SY"}</span>}</span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming"].includes(s.id)).map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
    <div className="sy-dashboard-content">
     <div className="sy-content-topline"><div><span className="sy-mini-overline">ACCOUNT / {section.toUpperCase().replace("-"," ")}</span><h2>{sections.find(s=>s.id===section)?.name}</h2></div><span className="sy-preview-tag">SYBANO workspace · preview tools</span></div>
     {section==="overview"&&<AccountAnalyticsDashboard profile={profile} onNavigate={switchTo} savedCount={saved.length} rfqs={rfqs}/>}
