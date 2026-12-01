@@ -68,6 +68,7 @@ export function AccountAnalyticsDashboard({profile,onNavigate,savedCount,rfqs}:{
     <div className="sy-analytics-month-labels">{bucketNames.map((m,i)=><span key={i}>{m}</span>)}</div>
    </article>
    <article className="sy-analytics-panel sy-analytics-snapshot"><header><div><span className="sy-analytics-card-overline">WORKSPACE STATUS</span><h3>Trade snapshot</h3><p>Real figures from local demo activity</p></div><Globe2 size={19}/></header>
+    <div className="sy-analytics-ring-wrap"><div className="sy-analytics-donut" style={{background: `conic-gradient(#FF4747 0 ${Math.round((rfqPeriod.length/(rfqPeriod.length+quotesPeriod.length||1))*100)}%, #FF9320 ${Math.round((rfqPeriod.length/(rfqPeriod.length+quotesPeriod.length||1))*100)}% ${Math.round(((rfqPeriod.length+quotesPeriod.length)/(rfqPeriod.length+quotesPeriod.length||1))*100)}%, #D9D9D9 0 100%)`}}><div><strong>{rfqPeriod.length+quotesPeriod.length}</strong><small>Trade records</small></div></div><div className="sy-analytics-legend"><span><i className="sy-legend-rfq"/> RFQs <b>{rfqPeriod.length}</b></span><span><i className="sy-legend-quote"/> Quotations <b>{quotesPeriod.length}</b></span></div></div><p className="sy-analytics-disclaimer">Direct buyer–seller payment. SYBANO does not hold purchase funds.</p>
    </article>
   </div>
   <div className="sy-analytics-bottom">
