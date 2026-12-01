@@ -479,3 +479,48 @@
  .syb-business-photo-preview-logo>img{padding:9px}
  .syb-public-business-brand img{padding:2px}
 }
+
+/* Buyer-facing verified seller identities: logos are contained, never stretched. */
+.syb-live-marketplace{margin-top:24px;margin-bottom:24px;padding-top:22px;padding-bottom:24px;background:#fff;border:1px solid #e6eaf0;border-radius:16px;box-shadow:0 8px 26px #121c3108}
+.syb-live-section-title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.syb-live-section-title h2{font-size:21px;letter-spacing:-.35px;margin:5px 0;color:#1e293b}
+.syb-live-section-title p{font-size:12px;color:#64748b;line-height:1.5;margin:0}
+.syb-live-label{display:inline-flex;align-items:center;gap:6px;color:#15803d;font-size:10px;font-weight:850;letter-spacing:.4px}
+.syb-live-count{display:inline-flex;align-items:center;gap:6px;background:#eff6ff;color:#1d4ed8;border:1px solid #dbeafe;border-radius:8px;padding:8px 11px;white-space:nowrap;font-size:11px;font-weight:750}
+.syb-live-suppliers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.syb-live-supplier{min-width:0;display:flex;align-items:center;gap:10px;padding:13px 10px;background:#fff;border:1px solid #e7ebf1;border-radius:11px;text-decoration:none;color:#243044}
+.syb-live-supplier:hover{border-color:#93c5fd;background:#f8fbff}
+.syb-live-company-logo{flex:0 0 52px;width:52px;height:52px;display:grid;place-items:center;overflow:hidden;padding:4px;border-radius:10px;border:1px solid #e2e8f0;background:#fff;color:#2563eb}
+.syb-live-company-logo>img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.syb-live-company-logo>span{font-size:13px;font-weight:850;text-align:center}
+.syb-live-company-logo.is-small{width:33px;height:33px;flex-basis:33px;border-radius:7px;padding:3px}
+.syb-live-company-logo.is-small>span{font-size:10px}
+.syb-live-supplier-info{min-width:0;flex:1;display:grid;gap:4px}
+.syb-live-supplier-info strong{font-size:12px;color:#1e293b;line-height:1.35;overflow-wrap:anywhere}
+.syb-live-supplier-info small{font-size:10px;color:#64748b;display:flex;align-items:center;gap:4px}
+.syb-live-supplier-info em{display:flex;align-items:center;gap:4px;font-size:9px;color:#15803d;font-style:normal;font-weight:750}
+.syb-live-supplier-chevron{flex:0 0 auto;color:#94a3b8}
+.syb-live-products-heading{font-size:15px;font-weight:850;color:#1e293b;margin:15px 0 11px}
+.syb-live-products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.syb-live-product{min-width:0;overflow:hidden;border:1px solid #e6eaf0;border-radius:11px;background:#fff}
+.syb-live-product-image{display:grid;place-items:center;height:155px;background:#f8fafc;color:#94a3b8;overflow:hidden}
+.syb-live-product-image img{width:100%;height:100%;display:block;object-fit:contain;object-position:center}
+.syb-live-product-content{display:grid;gap:7px;padding:10px}
+.syb-live-product-name{font-size:12px;font-weight:800;color:#27354a;line-height:1.4;min-height:34px;overflow-wrap:anywhere}
+.syb-live-product-meta{font-size:10px;color:#64748b}
+.syb-live-product-price{font-size:12px;color:#1d4ed8;font-weight:800}
+.syb-live-product-seller{display:flex;align-items:center;gap:7px;padding-top:8px;border-top:1px solid #f0f3f7;color:#263248;text-decoration:none}
+.syb-live-product-seller>span:nth-child(2){flex:1;min-width:0;display:grid;gap:3px}
+.syb-live-product-seller strong{font-size:10px;line-height:1.25;overflow-wrap:anywhere}
+.syb-live-product-seller small{display:flex;align-items:center;gap:3px;font-size:9px;color:#64748b}
+.syb-live-product-seller>svg{color:#16a34a;flex-shrink:0}
+.syb-live-quote{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:#ff4747;color:#fff;padding:9px 8px;border-radius:7px;font-size:10px;font-weight:800;text-decoration:none}
+.syb-live-error{color:#b91c1c;font-size:11px}
+.syb-rfq-seller{display:flex;align-items:center;gap:11px;grid-column:1/-1;border:1px solid #dbeafe;background:#f8fbff;border-radius:10px;padding:12px;text-decoration:none}
+.syb-rfq-seller-logo{width:49px;height:49px;flex:0 0 49px;display:grid;place-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:9px;overflow:hidden;padding:4px;color:#2563eb}
+.syb-rfq-seller-logo img{width:100%;height:100%;object-fit:contain}
+.syb-rfq-seller>span:last-child{display:grid;gap:5px;min-width:0}
+.syb-rfq-seller strong{font-size:12px;color:#1e293b;overflow-wrap:anywhere}
+.syb-rfq-seller small{display:flex;align-items:center;gap:5px;font-size:10px;color:#15803d}
+@media(max-width:1050px){.syb-live-suppliers,.syb-live-products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.syb-live-marketplace{margin-top:14px;margin-bottom:14px;padding:14px 11px}.syb-live-section-title{align-items:flex-start;flex-wrap:wrap}.syb-live-section-title h2{font-size:17px}.syb-live-suppliers,.syb-live-products-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.syb-live-supplier{gap:6px;padding:8px 6px}.syb-live-company-logo{width:38px;height:38px;flex-basis:38px;padding:3px}.syb-live-supplier-info strong{font-size:10px}.syb-live-supplier-info small{font-size:9px}.syb-live-supplier-chevron{display:none}.syb-live-product-image{height:120px}.syb-live-product-content{padding:8px;gap:5px}.syb-live-product-name{font-size:11px}.syb-live-product-seller{gap:5px}.syb-live-product-seller strong{font-size:9px}.syb-live-company-logo.is-small{width:27px;height:27px;flex-basis:27px}.syb-live-product-price{font-size:11px}}
