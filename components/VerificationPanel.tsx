@@ -5,6 +5,8 @@ import {CountryField,getDialingCode,getCountry} from "@/components/CountryFlag";
 import {verificationGuide} from "@/lib/verification-guidance";
 import {useAccountDefaults} from "@/lib/account-defaults";
 import {StatusNotice} from "@/components/StatusUI";
+import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
+import Link from "next/link";
 type Status="verified"|"pending"|"unverified"|"rejected";
 type FileKind="license"|"import"|"tax";
 function VerificationStatus({status,text}:{status:Status;text?:string}){
@@ -16,6 +18,30 @@ function VerificationStatus({status,text}:{status:Status;text?:string}){
 
 export function VerificationPanel({country="",role="buyer",onProfile}:{country?:string;role?:"buyer"|"supplier";onProfile:()=>void}){
  const account=useAccountDefaults();
+ const [emailStatus,setEmailStatus]=useState<Status>("unverified");
+ const [businessStatus,setBusinessStatus]=useState<Status>("unverified");
+ const [verificationLoading,setVerificationLoading]=useState(true);
+ useEffect(()=>{
+  let alive=true;
+  const load=async()=>{
+   try{
+    const client=getSupabaseBrowserClient();
+    const {data:{user}}=await client.auth.getUser();
+    if(!user||!alive)return;
+    setEmailStatus(user.email_confirmed_at?"verified":"unverified");
+    const {data}=await client.from("sybano_companies").select("verification_status").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    if(alive){
+     const status=data?.[0]?.verification_status;
+     setBusinessStatus(status==="verified"?"verified":status==="pending"?"pending":status==="rejected"?"rejected":"unverified");
+    }
+   }catch{}finally{if(alive)setVerificationLoading(false)}
+  };
+  void load();
+  const refresh=()=>{void load()};
+  window.addEventListener("sybano-account-profile-updated",refresh);
+  return()=>{alive=false;window.removeEventListener("sybano-account-profile-updated",refresh)};
+ },[]);
+
  const companyCountry=country||account.country;
  const guide=verificationGuide(getCountry(companyCountry)?.code||"");
  const docs=[
@@ -45,8 +71,18 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  const prepared=Number(Boolean(selected.license));
  const progress=Math.round(prepared/primaryDocs*100);
  return <div className="sv-page">
-  <div className="sv-topline"><div><span className="sv-eyebrow">SYBANO TRUST CENTER</span><h2>Business Verification</h2><p>{role==="supplier"?"Prepare company credentials for business verification.":"Review account contact details and optional business identity evidence."}</p></div><span className="sv-demo-label"><LockKeyhole size={14}/> Preview only</span></div>
-  <div className="sv-progress"><div><ShieldCheck size={18}/><strong>Document preparation · Not verified</strong><span>{prepared}/{primaryDocs} registration document selected locally</span></div><div className="sv-progress-track"><div style={{width:progress+"%"}}/></div><p>Files and contact details on this page are not sent to a server. Verification remains inactive until a secure backend is connected.</p></div>
+  <div className="sv-topline"><div><span className="sv-eyebrow">SYBANO TRUST CENTER</span><h2>Verification Details</h2><p>Check which credentials are confirmed, pending review or still incomplete.</p></div><span className="sv-demo-label"><ShieldCheck size={14}/> Live account status</span></div>
+  <div className="syb-verification-status-overview">
+    <div className="syb-verification-overview-head"><div><span>VERIFICATION OVERVIEW</span><h3>Build a trusted business identity</h3><p>These statuses reflect confirmed account email and business review records. Phone and separate work-email verification are not yet connected.</p></div><span className={"syb-verification-overview-badge "+(businessStatus==="verified"?"is-verified":businessStatus==="pending"?"is-pending":"is-unverified")}>{businessStatus==="verified"?"Verified business":businessStatus==="pending"?"Review pending":"Not yet verified"}</span></div>
+    <div className="syb-verification-overview-grid">
+     <div><Mail size={19}/><strong>Account email</strong><VerificationStatus status={emailStatus}/><small>{emailStatus==="verified"?"Confirmed through authentication":"Email confirmation not recorded"}</small></div>
+     <div><Phone size={19}/><strong>Phone number</strong><VerificationStatus status="unverified"/><small>SMS confirmation not connected</small></div>
+     <div><FileText size={19}/><strong>Business documents</strong><VerificationStatus status={businessStatus}/><small>{businessStatus==="verified"?"Business review approved":businessStatus==="pending"?"Under review":businessStatus==="rejected"?"Review rejected":"No approved review"}</small></div>
+     <div><Mail size={19}/><strong>Work email</strong><VerificationStatus status="unverified"/><small>Separate confirmation not connected</small></div>
+    </div>
+    <Link className="syb-verification-company-link" href="/account?tab=profile"><Building2 size={16}/> Manage company documents in Profile <ArrowRight size={15}/></Link>
+  </div>
+  <div className="sv-progress"><div><ShieldCheck size={18}/><strong>Document preparation · {businessStatus==="verified"?"Business verified":businessStatus==="pending"?"Review pending":"Not verified"}</strong><span>{prepared}/{primaryDocs} registration document selected locally</span></div><div className="sv-progress-track"><div style={{width:progress+"%"}}/></div><p>This document-preparation form is a local preview. For live business document submission, use Company Information in your Profile. A successful upload does not automatically grant verification.</p></div>
   <div className="sv-jurisdiction-note"><strong>Registered business country: {companyCountry||"Not selected"}</strong><p>{guide.authorityNote}</p><p>These are illustrative preparation guidelines, not validated legal requirements. Your registration country is taken from your account; change it in Profile. Tax and prior-import evidence are optional here unless a future authorized review requires them.</p></div>
   <section className="sv-card">
    <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-phone"><Phone size={20}/></span><div><h3>Verify phone number</h3><p>Allow suppliers to reach a verified business phone after confirmation.</p></div></div><VerificationStatus status="unverified"/></header>
@@ -60,7 +96,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    <p className="sv-field-hint">No SMS or OTP is sent in demo mode. Never enter a one-time code into this preview.</p>
   </section>
   <section className="sv-card">
-   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-doc"><FileText size={20}/></span><div><h3>Verify business documents</h3><p>Prepare evidence of your company registration and trading history.</p></div></div><VerificationStatus status="unverified"/></header>
+   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-doc"><FileText size={20}/></span><div><h3>Verify business documents</h3><p>Prepare evidence of your company registration and trading history.</p></div></div><VerificationStatus status={businessStatus}/></header>
    <div className="sv-doc-grid">{docs.map(doc=><article className="sv-doc-card" key={doc.id}>
     <div className="sv-doc-title"><h4>{doc.title}</h4><VerificationStatus status="unverified" text="Not submitted"/></div>
     <p>{doc.description}</p>
