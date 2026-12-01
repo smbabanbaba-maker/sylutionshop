@@ -18,6 +18,7 @@ import { CountryFlag, CountryField, getCountry } from "@/components/CountryFlag"
 import {MessagesPreview,PostBuyingRequest,RequestManager} from "@/components/BuyerWorkflows";
 import {BuyerProfileEditor} from "@/components/BuyerProfileEditor";
 import {VerificationPanel} from "@/components/VerificationPanel";
+import {SybanoProfileEditor} from "@/components/SybanoProfileEditor";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
 type DemoProfile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
@@ -141,6 +142,8 @@ export function DemoAccountPage(){
  const router=useRouter();
  const searchParams=useSearchParams();
  const [profile,setProfile]=useState<DemoProfile|null>(null);
+ const [authenticated,setAuthenticated]=useState(false);
+ const [checkingSession,setCheckingSession]=useState(true);
  const [section,setSection]=useState<Section>("overview");
  const [rfqs,setRfqs]=useState<Rfq[]>([]);
  const [saved,setSaved]=useState<string[]>([]);
@@ -150,16 +153,44 @@ export function DemoAccountPage(){
  const [notice,setNotice]=useState("");
  const [range,setRange]=useState<7|30|90>(7);
  useEffect(()=>{
-  const p=readProfile();setProfile(p);setName(p?.name||"");setCompany(p?.company||"");setCountry(p?.country||"");
+  if(authenticated)return;
   setRfqs(getRfqs());setSaved(getSaves());
-  const sync=()=>{const next=readProfile();setProfile(next);setRfqs(getRfqs());setSaved(getSaves())};
-  window.addEventListener("sylution-profile-change",sync);window.addEventListener("sylution-shortlist-change",sync);window.addEventListener("sylution-rfq-change",sync);window.addEventListener("storage",sync);return()=>{window.removeEventListener("sylution-profile-change",sync);window.removeEventListener("sylution-shortlist-change",sync);window.removeEventListener("sylution-rfq-change",sync);window.removeEventListener("storage",sync)}
- },[]);
+  const sync=()=>{setRfqs(getRfqs());setSaved(getSaves())};
+  window.addEventListener("sylution-shortlist-change",sync);window.addEventListener("sylution-rfq-change",sync);window.addEventListener("storage",sync);
+  return()=>{window.removeEventListener("sylution-shortlist-change",sync);window.removeEventListener("sylution-rfq-change",sync);window.removeEventListener("storage",sync)};
+ },[authenticated]);
+ useEffect(()=>{
+  let active=true;
+  const load=async()=>{
+   try{
+    const supabase=getSupabaseBrowserClient();
+    const {data:{user},error:authError}=await supabase.auth.getUser();
+    if(!active)return;
+    if(authError||!user){router.replace("/auth?next=/account"+(searchParams.get("tab")?"%3Ftab%3D"+encodeURIComponent(searchParams.get("tab")||""):""));return;}
+    const {data,error:profileError}=await supabase.from("sybano_profiles")
+      .select("display_name,country,account_type,created_at").eq("id",user.id).maybeSingle();
+    if(!active)return;
+    if(profileError)throw profileError;
+    const fullName=String(data?.display_name||user.user_metadata?.full_name||user.email?.split("@")[0]||"SYBANO member").trim();
+    const member:DemoProfile={
+      name:fullName,email:user.email||"",company:"",country:String(data?.country||""),
+      role:data?.account_type==="seller"?"supplier":"buyer",
+      joined:String(data?.created_at||user.created_at||new Date().toISOString())
+    };
+    setProfile(member);setName(member.name);setCompany("");setCountry(member.country);setAuthenticated(true);
+   }catch(e){
+    if(active)setNotice(e instanceof Error?e.message:"Could not load your SYBANO account.");
+   }finally{if(active)setCheckingSession(false);}
+  };
+  void load();
+  return()=>{active=false};
+ // The login session is the source of identity; demo browser storage is not authentication.
+ },[router]);
  useEffect(()=>{
   const active=searchParams.get("tab");
   if(active==="overview"&&profile?.role==="supplier")setSection("supplier");
   else if(sections.some(s=>s.id===active))setSection(active as Section);
-  else setSection(readProfile()?.role==="supplier"?"supplier":"overview");
+  else setSection(profile?.role==="supplier"?"supplier":"overview");
  },[searchParams,profile?.role]);
  function switchTo(id:Section){setSection(id);setNotice("");router.replace("/account?tab="+id,{scroll:false})}
  function saveDetails(e:React.FormEvent){e.preventDefault();if(!profile)return;const next={...profile,name:name.trim(),company:company.trim(),country:country.trim()};localStorage.setItem(PROFILE_KEY,JSON.stringify(next));setProfile(next);window.dispatchEvent(new Event("sylution-profile-change"));setNotice("Demo profile updated in this browser.")}
@@ -168,24 +199,26 @@ export function DemoAccountPage(){
  const favoriteProducts=products.filter(p=>saved.includes(p.slug));
  const completeness=[!!profile?.name,!!profile?.email,!!profile?.company,!!profile?.country,!!profile?.role].filter(Boolean).length*20;
  const recentRfqs=rfqs.filter(r=>r.createdAt&&Date.now()-new Date(r.createdAt).getTime()<=range*86400000).length;
+ if(checkingSession)return <main className="sy-account-page"><div className="sy-account-banner"><h1>Loading your SYBANO workspace…</h1></div></main>;
+ if(!authenticated)return <main className="sy-account-page"><div className="sy-account-banner"><h1>Signing in to SYBANO…</h1><Link href="/auth?next=/account">Continue to login</Link>{notice&&<p role="alert">{notice}</p>}</div></main>;
  return <main className={"sy-account-page "+((section==="supplier"||profile?.role==="supplier")?"sy-supplier-theme":"sy-buyer-theme")+((section==="messages"||section==="incoming")?" sy-messages-page":"")+((["post-rfq","add-product","verification","security"].includes(section))?" sy-focus-page":"")}>
-  <div className="sy-account-banner"><span className="sy-mini-overline">{profile?.role==="supplier"?"SYBANO SELLER WORKSPACE":"SYBANO BUYER WORKSPACE"}</span>{profile?.country&&<div className="sy-account-region"><CountryFlag country={profile.country} compact/><span>{profile.country} · Your registered region</span></div>}<h1>{profile?"Welcome back, "+profile.name:"Your SYBANO workspace"}</h1><p>Manage sourcing, saved products and business information from one place.</p><div className="sy-demo-alert"><ShieldCheck size={16}/> Interactive preview: records stay in this browser. No live authentication, messaging or supplier verification yet.</div></div>
+  <div className="sy-account-banner"><span className="sy-mini-overline">{profile?.role==="supplier"?"SYBANO SELLER WORKSPACE":"SYBANO BUYER WORKSPACE"}</span>{profile?.country&&<div className="sy-account-region"><CountryFlag country={profile.country} compact/><span>{profile.country} · Your registered region</span></div>}<h1>{profile?"Welcome back, "+profile.name:"Your SYBANO workspace"}</h1><p>Manage sourcing, saved products and business information from one place.</p><div className="sy-demo-alert"><ShieldCheck size={16}/> Your SYBANO login is secure. Some workspace tools are previews and store records only in this browser until their services are connected.</div></div>
   {!profile&&section==="messages"?<MessagesPreview onFind={()=>router.push("/#products")} onRequest={()=>router.push("/#products")}/>:!profile&&section==="requests"?<RequestManager onCreate={()=>window.location.assign("/#products")}/>:!profile?<div className="sy-account-empty"><UserRound size={36}/><h2>Explore the SYBANO member dashboard</h2><p>Use the Log in or Sign up control above to create a local demo profile and unlock the preview.</p><Link href="/#products">Browse products <ArrowRight size={16}/></Link></div>:
   <div className="sy-account-layout">
    <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large"><UserRound size={22}/></span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming"].includes(s.id)).map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
    <div className="sy-dashboard-content">
-    <div className="sy-content-topline"><div><span className="sy-mini-overline">ACCOUNT / {section.toUpperCase().replace("-"," ")}</span><h2>{sections.find(s=>s.id===section)?.name}</h2></div><span className="sy-preview-tag">Demo workspace</span></div>
+    <div className="sy-content-topline"><div><span className="sy-mini-overline">ACCOUNT / {section.toUpperCase().replace("-"," ")}</span><h2>{sections.find(s=>s.id===section)?.name}</h2></div><span className="sy-preview-tag">SYBANO workspace · preview tools</span></div>
     {section==="overview"&&<AccountAnalyticsDashboard profile={profile} onNavigate={switchTo} savedCount={saved.length} rfqs={rfqs}/>}
     {section==="products"&&<div className="sy-panel sy-promo-panel"><Search size={30}/><h3>Find wholesale products</h3><p>Search the sample catalog by industry, origin or product type.</p><Link className="sy-green-action" href="/#products">Browse 48 sample listings <ArrowRight size={16}/></Link></div>}
     {section==="messages"&&(profile.role==="supplier"?<SupplierInboxPreview company={profile.company}/>:<MessagesPreview onFind={()=>switchTo("products")} onRequest={()=>switchTo("post-rfq")}/>)}
     {section==="post-rfq"&&<PostBuyingRequest onSaved={()=>{setRfqs(getRfqs());setNotice("Saved to Buying Requests");}}/>}
     {section==="requests"&&<RequestManager onCreate={()=>switchTo("post-rfq")}/>}
     {section==="contacts"&&<div className="sy-panel sy-promo-panel"><UsersRound size={29}/><h3>My supplier contacts</h3><p>There are no confirmed business contacts. Once suppliers can respond to RFQs, your supplier relationships will appear here.</p><Link href="/#products">Discover sample suppliers <ArrowRight size={16}/></Link></div>}
-    {section==="profile"&&<BuyerProfileEditor profile={profile} onUpdate={setProfile}/>}
+    {section==="profile"&&<SybanoProfileEditor profile={profile} onUpdate={setProfile}/>}
     {section==="favorites"&&<div className="sy-panel"><h3>Saved products <span className="sy-count">{favoriteProducts.length}</span></h3>{favoriteProducts.length?<div className="sy-fav-grid">{favoriteProducts.map(p=><div className="sy-fav-card" key={p.slug}><Link href={"/products/"+p.slug}><img src={responsiveImage(p.image,640)} srcSet={imageSrcSet(p.image,[320,640,960])} sizes="(max-width:720px) 46vw,22vw" alt="" loading="lazy" decoding="async"/><strong>{p.name}</strong><small><CountryFlag country={p.country} compact/> {p.country} · {p.price}</small></Link><button onClick={()=>unsave(p.slug)}>Remove from shortlist</button></div>)}</div>:<p className="sy-empty-msg">Your shortlist is empty. Save products from their detail pages to see them here.</p>}</div>}
     {section==="verification"&&<VerificationPanel country={profile.country} role={profile.role} onProfile={()=>switchTo("profile")}/>}
     {section==="report"&&<div className="sy-panel sy-promo-panel"><LayoutDashboard size={30}/><h3>Sourcing reports</h3><p>No live traffic, messages or supplier analytics have been collected yet. After connecting Supabase and product analytics, you will see your verified sourcing history here.</p><div className="sy-supplier-teaser"><div><ClipboardList size={20}/><strong>{rfqs.length} demo RFQs</strong><small>Saved in this browser</small></div><div><Heart size={20}/><strong>{saved.length} favorites</strong><small>Local shortlist</small></div><div><MessageSquare size={20}/><strong>0 conversations</strong><small>Not connected</small></div></div></div>}
-    {section==="security"&&<div className="sy-panel sy-promo-panel"><LockKeyhole size={29}/><h3>Account security</h3><p>This demonstration does not store passwords or provide real sign-in protection. Do not enter real credentials here.</p><div className="sy-demo-alert">Production: Supabase Auth, email verification, password reset, secure sessions and role-based access.</div></div>}
+    {section==="security"&&<div className="sy-panel sy-promo-panel"><LockKeyhole size={29}/><h3>Account security</h3><p>Your SYBANO account uses secure email OTP authentication. Never share your verification code with anyone.</p><div className="sy-demo-alert">Your account session is managed securely. Seller approval and access to additional marketplace services require separate checks.</div></div>}
     {profile.role==="supplier"&&section==="my-products"&&<SellerProducts email={profile.email}/>}
     {section==="quotations"&&<TradeWorkflow view="quotations" role={profile.role} company={profile.company}/>}
     {section==="orders"&&<TradeWorkflow view="orders" role={profile.role} company={profile.company}/>}
