@@ -17,6 +17,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
  const [notice,setNotice]=useState("");
  const [error,setError]=useState("");
  const [editing,setEditing]=useState(false);
+ const [activeTab,setActiveTab]=useState<"company"|"preferences">("company");
  const [businessFields,setBusinessFields]=useState(0);
  const [sourcingReady,setSourcingReady]=useState(false);
  const [verificationStatus,setVerificationStatus]=useState("unverified");
@@ -68,14 +69,14 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
  }
  return <section className="syb-profile" aria-label="SYBANO account profile">
   <header className="syb-profile-heading">
-   <div><span className="syb-profile-overline">SYBANO ACCOUNT CENTER</span><h2>My Business Profile</h2><p>One workspace for your account, company information, sourcing and verification.</p></div>
+   <div><span className="syb-profile-overline">SYBANO ACCOUNT CENTER</span><h2>My Profile</h2><p>Manage your company information and sourcing preferences in one professional business workspace.</p></div>
    <Link className="syb-profile-home" href="/"><Globe2 size={17}/> Visit marketplace <ChevronRight size={16}/></Link>
   </header>
   <div className="syb-profile-hero">
    <div className="syb-profile-identity">
-    <div className="syb-profile-avatar" aria-label="Account initials">{initials}</div>
+    <div className="syb-profile-avatar syb-profile-freshdi-mark" aria-label="Account initials">{initials}</div>
     <div className="syb-profile-identity-copy">
-     <span className="syb-profile-member-label"><CircleCheck size={14}/> Signed-in SYBANO member</span>
+     <span className="syb-profile-member-label"><CircleCheck size={14}/> {profile.role==="supplier"?"Supplier workspace":"Buyer workspace"}</span>
      <h3>{profile.name||"SYBANO member"}</h3>
      <div className="syb-profile-secondary"><Mail size={14}/><span>{profile.email}</span></div>
      <div className="syb-profile-tags">
@@ -84,18 +85,20 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
      </div>
     </div>
    </div>
-   <div className="syb-profile-since"><CalendarDays size={16}/><span>Member since<strong>{joinedLabel}</strong></span></div>
+   <div className="syb-profile-hero-actions">
+     <span className="syb-profile-hero-status">{verificationStatus==="verified"?<><ShieldCheck size={15}/> Verified business</>:verificationStatus==="pending"?<><ShieldCheck size={15}/> Verification pending</>:<><ShieldCheck size={15}/> Not verified</>}</span>
+     <button type="button" className="syb-profile-edit" onClick={()=>{setEditing(v=>!v);setError("");setNotice("");}} aria-expanded={editing} aria-controls="syb-profile-account-edit"><Pencil size={15}/>{editing?"Close edit":"Edit account"}</button>
+     <span className="syb-profile-hero-joined"><CalendarDays size={13}/> Joined {joinedLabel}</span>
+   </div>
   </div>
   <div className="syb-profile-body">
    <div className="syb-profile-main">
-    <nav className="syb-profile-unified-nav" aria-label="Profile sections">
-      <a href="#syb-profile-personal"><UserRound size={15}/> Account info</a>
-      <a href="#syb-profile-company"><BriefcaseBusiness size={15}/> Company</a>
-      {profile.role==="buyer"&&<a href="#syb-profile-sourcing"><Globe2 size={15}/> Sourcing</a>}
-      <a href="#syb-profile-verification"><ShieldCheck size={15}/> Verification</a>
-    </nav>
-        <div className="syb-profile-panel syb-profile-unified-section" id="syb-profile-personal">
-     <div className="syb-profile-panel-head"><div><h3>Personal information</h3><p>Information associated with your SYBANO marketplace account.</p></div><button type="button" className="syb-profile-edit" onClick={()=>{setEditing(v=>!v);setError("");setNotice("");}}><Pencil size={15}/>{editing?"Close editing":"Edit details"}</button></div>
+    <div className="syb-profile-freshdi-tabs" role="tablist" aria-label="Business profile sections">
+      <button type="button" role="tab" aria-selected={activeTab==="company"} aria-controls="syb-profile-company" className={activeTab==="company"?"active":""} onClick={()=>setActiveTab("company")}><BriefcaseBusiness size={16}/> Company information <span className="syb-profile-tab-count">{businessFields}/6</span></button>
+      <button type="button" role="tab" aria-selected={activeTab==="preferences"} aria-controls="syb-profile-preferences" className={activeTab==="preferences"?"active":""} onClick={()=>setActiveTab("preferences")}><Globe2 size={16}/> {profile.role==="buyer"?"Sourcing preferences":"Selling preferences"} {profile.role==="buyer"&&!sourcingReady&&<span className="syb-profile-tab-count">Incomplete</span>}</button>
+    </div>
+    {editing&&<div className="syb-profile-panel syb-profile-freshdi-account-form" id="syb-profile-account-edit">
+     <div className="syb-profile-panel-head"><div><h3>Account information</h3><p>Update your name, country and account type.</p></div></div>
      <form onSubmit={save}>
       <div className="syb-profile-fields">
        <label><span>Full name <b>*</b></span><input autoComplete="name" minLength={2} maxLength={120} required disabled={!editing} value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Your full name"/></label>
@@ -105,12 +108,14 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
       </div>
       {error&&<p className="syb-profile-feedback error" role="alert">{error}</p>}
       {notice&&<p className="syb-profile-feedback success" role="status"><Check size={17}/>{notice}</p>}
-      {editing&&<div className="syb-profile-save"><button className="syb-profile-cancel" type="button" onClick={reset}><RotateCcw size={16}/> Cancel</button><button className="syb-profile-primary" type="submit" disabled={saving||!dirty}><Save size={16}/>{saving?"Saving…":"Save changes"}</button></div>}
+      <div className="syb-profile-save"><button className="syb-profile-cancel" type="button" onClick={reset}><RotateCcw size={16}/> Cancel</button><button className="syb-profile-primary" type="submit" disabled={saving||!dirty}><Save size={16}/>{saving?"Saving…":"Save changes"}</button></div>}
      </form>
+    </div>}
+    <div id="syb-profile-company" role="tabpanel" hidden={activeTab!=="company"}><SybanoBusinessProfile email={profile.email} defaultCountry={profile.country} accountType={profile.role} onCompanySaved={company=>{onUpdate({...profile,company});void refreshBusiness();}}/></div>
+    <div id="syb-profile-preferences" role="tabpanel" hidden={activeTab!=="preferences"}>
+      {profile.role==="buyer"?<SybanoSourcingPreferences email={profile.email} onProgressChange={setSourcingReady}/>:<div className="syb-profile-unified-section syb-profile-seller-preferences"><h3>Selling preferences</h3><p>Manage the products your business offers. Product categories and company capabilities are saved in Company Information.</p><div className="syb-profile-seller-links"><Link href="/account?tab=add-product">Add product <ChevronRight size={15}/></Link><Link href="/account?tab=my-products">Manage products <ChevronRight size={15}/></Link></div></div>}
     </div>
-    <div id="syb-profile-company"><SybanoBusinessProfile email={profile.email} defaultCountry={profile.country} accountType={profile.role} onCompanySaved={company=>{onUpdate({...profile,company});void refreshBusiness();}}/></div>
-    {profile.role==="buyer"&&<SybanoSourcingPreferences email={profile.email} onProgressChange={setSourcingReady}/>}
-    <div className="syb-profile-panel syb-profile-unified-section" id="syb-profile-security">
+    <div className="syb-profile-panel syb-profile-unified-section syb-profile-freshdi-security" id="syb-profile-security">
      <div className="syb-profile-panel-head"><div><h3>Account security</h3><p>Security settings for your SYBANO account.</p></div><ShieldCheck size={24}/></div>
      <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><Mail size={20}/></span><div><strong>Email one-time code</strong><p>Sign in using a code delivered to {profile.email}.</p></div><span className="syb-profile-active"><Check size={14}/> Enabled</span></div>
      <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><LockKeyhole size={20}/></span><div><strong>Account session</strong><p>Your SYBANO session is used to protect access to this profile.</p></div><span className="syb-profile-active"><Check size={14}/> Active</span></div>
@@ -118,14 +123,14 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
     </div>
    </div>
    <aside className="syb-profile-aside">
-    <div className="syb-profile-score"><div className="syb-profile-score-head"><span><BadgeCheck size={17}/> Profile completion</span><strong>{score}%</strong></div><div className="syb-profile-meter" aria-label={score+" percent complete"}><span style={{width:score+"%"}}/></div><p>{score===100?"Your basic account details are complete.":"Complete your basic details to improve your marketplace profile."}</p>
+    <div className="syb-profile-score"><div className="syb-profile-score-head"><span><BadgeCheck size={17}/> Profile Score</span><strong>{score}%</strong></div><div className="syb-profile-meter" aria-label={score+" percent complete"}><span style={{width:score+"%"}}/></div><p>{score===100?"Your basic account details are complete.":"Complete your basic details to improve your marketplace profile."}</p>
      <div className="syb-profile-check"><CircleCheck size={17} className={profile.name?"done":""}/><span>Full name</span></div>
      <div className="syb-profile-check"><CircleCheck size={17} className={profile.email?"done":""}/><span>Email address</span></div>
      <div className="syb-profile-check"><CircleCheck size={17} className={getCountry(profile.country)?"done":""}/><span>Country / region</span></div>
      <div className="syb-profile-check"><CircleCheck size={17} className={profile.role?"done":""}/><span>Account type</span></div>
      <div className="syb-profile-check"><CircleCheck size={17} className={businessFields===6?"done":""}/><span>Company information · {businessFields}/6</span></div>
      {profile.role==="buyer"&&<div className="syb-profile-check"><CircleCheck size={17} className={sourcingReady?"done":""}/><span>Sourcing preferences</span></div>}
-     {score<100&&<a className="syb-profile-complete" href={businessFields<6?"#syb-profile-company":profile.role==="buyer"&&!sourcingReady?"#syb-profile-sourcing":"#syb-profile-personal"}>Complete profile <ChevronRight size={16}/></a>}
+     {score<100&&<button type="button" className="syb-profile-complete" onClick={()=>{if(businessFields<6){setActiveTab("company");return}if(profile.role==="buyer"&&!sourcingReady){setActiveTab("preferences");return}setEditing(true)}}>Complete profile <ChevronRight size={16}/></button>}
     </div>
     <div className="syb-profile-support" id="syb-profile-verification"><ShieldCheck size={22}/><strong>Verification status</strong><p>{verificationStatus==="verified"?"Your company is verified.":verificationStatus==="pending"?"Company verification is pending review.":"Not verified — company documents may be submitted in the Company Information section."}</p><p>Verification is reviewed by SYBANO; completing fields alone never grants a badge.</p></div>
    </aside>
