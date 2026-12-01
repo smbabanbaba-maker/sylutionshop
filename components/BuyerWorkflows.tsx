@@ -1,5 +1,6 @@
 "use client";
 import {DirectTradeNotice} from "@/components/DirectTradeNotice";
+import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 import {StatusNotice} from "@/components/StatusUI";
 import {CountryField,CountryFlag} from "@/components/CountryFlag";
 import {useAccountDefaults} from "@/lib/account-defaults";
@@ -100,6 +101,7 @@ export function PostBuyingRequest({onSaved}:{onSaved:()=>void}){
  const [rfqImages,setRfqImages]=useState<File[]>([]);
  const [rfqImageUrls,setRfqImageUrls]=useState<string[]>([]);
  const [notice,setNotice]=useState("");
+ const [submitting,setSubmitting]=useState(false);
  useEffect(()=>{const urls=rfqImages.map(file=>URL.createObjectURL(file));setRfqImageUrls(urls);return()=>urls.forEach(url=>URL.revokeObjectURL(url));},[rfqImages]);
  function chooseRfqImages(files:FileList|null){
   if(!files)return;
@@ -108,19 +110,50 @@ export function PostBuyingRequest({onSaved}:{onSaved:()=>void}){
   setRfqImages(picked);setNotice("");
  }
 
- function save(e:React.FormEvent){e.preventDefault();if(!product.trim()||!Number(quantity)||Number(quantity)<=0||!port.trim()||!destinationCountry.trim()){setNotice("Complete the product, quantity and delivery destination fields.");return}
- const rfq:StoredRfq={product:product.trim(),company:account.company,email:account.email,quantity:Number(quantity),unit,targetPrice:price?currency+" "+price:"",destinationCountry:destinationCountry.trim(),port:port.trim(),incoterm:trade,paymentTerm:payment,shippingMethod:shipping,preferredCountry:preferred,leadTime:lead,documents:docs,message:notes,attachmentNames:rfqImages.map(file=>file.name),attributes:attributes.filter(a=>a.name.trim()&&a.value.trim()),createdAt:new Date().toISOString(),status:"Draft · browser only"};
- try{const records=readStored();localStorage.setItem(KEY,JSON.stringify([...records,rfq]));window.dispatchEvent(new Event("sylution-rfq-change"));setNotice("Demo buying request saved. No supplier has been contacted.");onSaved()}catch{setNotice("Could not save. Your browser may have blocked local storage.")}}
+ async function save(e:React.FormEvent){
+  e.preventDefault();
+  if(submitting)return;
+  if(product.trim().length<3||product.trim().length>200||!Number.isFinite(Number(quantity))||Number(quantity)<=0||!port.trim()||!destinationCountry.trim()){
+   setNotice("Complete the product, quantity and delivery destination fields.");return;
+  }
+  if(rfqImages.length){setNotice("Remove the reference photos before posting. Image attachments for public buying requests are not supported yet; your text requirements will be saved.");return}
+  setSubmitting(true);setNotice("");
+  try{
+   const client=getSupabaseBrowserClient();
+   const {data:{user},error:authError}=await client.auth.getUser();
+   if(authError||!user)throw new Error("Sign in to publish your buying request.");
+   const detail=[
+    "Destination port / city: "+port,
+    "Incoterm: "+trade,
+    "Payment: "+payment,
+    "Shipping: "+shipping,
+    price.trim()?"Target price: "+currency+" "+price:"",preferred?"Preferred supplier country: "+preferred:"",lead?"Required lead time: "+lead+" days":"",
+    docs.trim()?"Required documents: "+docs.trim():"",
+    ...attributes.filter(x=>x.name.trim()&&x.value.trim()).map(x=>x.name.trim()+": "+x.value.trim()),
+    notes.trim()?"Additional requirements: "+notes.trim():""
+   ].filter(Boolean).join("\n");
+   const {error}=await client.from("sybano_rfqs").insert({
+    buyer_id:user.id,title:product.trim(),quantity:Number(quantity),
+    unit,destination_country:destinationCountry.trim(),message:detail,status:"open"
+   });
+   if(error)throw error;
+   setNotice("Buying request published to your SYBANO account. It is saved securely in the database.");
+   setProduct("");setQuantity("");setPrice("");setPort("");setNotes("");setDocs("");setAttributes([]);
+   window.dispatchEvent(new Event("sybano-rfqs-updated"));onSaved();
+  }catch(e){setNotice(e instanceof Error?e.message:"Could not publish the request.")}
+  finally{setSubmitting(false)}
+ }
+
  return <div className="sy-post-rfq">
-   <div className="sy-rfq-top"><span className="sy-mini-overline">SYBANO SOURCING</span><h2>Post a buying request</h2><p>Describe exactly what you need. Use structured requirements to compare supplier quotations later.</p><span className="sy-rfq-demo-tag">Demo · Saves only to this browser</span></div>
+   <div className="sy-rfq-top"><span className="sy-mini-overline">SYBANO SOURCING</span><h2>Post a buying request</h2><p>Describe exactly what you need. Use structured requirements to compare supplier quotations later.</p><span className="sy-rfq-demo-tag">Live · SYBANO account</span></div>
    <form className="sy-rfq-builder" onSubmit={save}>
      {account.country&&<div className="sy-account-origin-hint"><CountryFlag country={account.country} compact/> <span>Registered in <strong>{account.country}</strong>. Your delivery country and currency are pre-filled, but you can change them for international orders.</span></div>}
-     <label className="sy-rfq-full">What product are you sourcing? <span>*</span><input value={product} onChange={e=>setProduct(e.target.value)} required placeholder="e.g. Export-grade Nigerian ginger"/></label>
+     <label className="sy-rfq-full">What product are you sourcing? <span>*</span><input value={product} onChange={e=>setProduct(e.target.value)} required placeholder="Describe the product and specification you require"/></label>
      <div className="sy-rfq-image-field">
        <div className="sy-rfq-image-heading"><strong>Product reference images <span>(optional)</span></strong><small>Help suppliers understand what you need</small></div>
        <label className="sy-rfq-image-upload"><ImagePlus size={24}/><strong>Add product photos</strong><small>JPG, PNG, WebP · Up to 5 images · 5 MB each</small><input aria-label="Choose product reference photos" type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={e=>{chooseRfqImages(e.target.files);e.target.value="";}}/></label>
        {rfqImageUrls.length>0&&<div className="sy-rfq-image-grid">{rfqImageUrls.map((url,i)=><div className="sy-rfq-image-tile" key={url}><img src={url} alt={"Reference product photo "+(i+1)}/><button type="button" aria-label={"Remove photo "+(i+1)} onClick={()=>setRfqImages(prev=>prev.filter((_,j)=>j!==i))}><X size={14}/></button></div>)}</div>}
-       <small className="sy-rfq-image-disclaimer">Demo: photos are previewed here but not uploaded. Only their filenames are saved with your local request draft.</small>
+       <small className="sy-rfq-image-disclaimer">Reference images are not yet supported on published requests. Remove any selected images before submitting.</small>
      </div>
      <div className="sy-rfq-attrs"><div><strong>Custom attributes</strong><small>Grade, packaging, origin, specifications...</small></div>{attributes.map((a,i)=><div className="sy-rfq-attr-row" key={i}><input aria-label={"Attribute name "+(i+1)} placeholder="Attribute name" value={a.name} onChange={e=>setAttributes(items=>items.map((x,j)=>i===j?{...x,name:e.target.value}:x))}/><input aria-label={"Attribute value "+(i+1)} placeholder="Value" value={a.value} onChange={e=>setAttributes(items=>items.map((x,j)=>i===j?{...x,value:e.target.value}:x))}/><button type="button" onClick={()=>setAttributes(items=>items.filter((_,j)=>j!==i))} aria-label="Remove attribute"><Trash2 size={16}/></button></div>)}<button type="button" className="sy-attr-add" onClick={()=>setAttributes(items=>[...items,{name:"",value:""}])}><Plus size={16}/> Add custom attribute</button></div>
      <div className="sy-rfq-fields">
@@ -137,10 +170,10 @@ export function PostBuyingRequest({onSaved}:{onSaved:()=>void}){
        <label className="sy-rfq-full">Additional requirements<textarea rows={4} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Quality, packaging, specifications, delivery expectations..."/></label>
      </div>
      <DirectTradeNotice compact/>
-     <div className="sy-rfq-save-note"><ShieldCheck size={18}/><span>This is a local preview. Smart matching, publication and supplier responses are not yet active.</span></div>
-     <button className="sy-green-action sy-post-submit" type="submit">Save demo buying request <ArrowRight size={17}/></button>{notice&&<StatusNotice tone={/could not|complete the|choose up to/i.test(notice)?"error":/request saved/i.test(notice)?"success":"info"}>{notice}</StatusNotice>}
+     <div className="sy-rfq-save-note"><ShieldCheck size={18}/><span>Your request will be saved to SYBANO. Automatic supplier matching is not enabled yet; only enquiries linked to a listed product reach that seller directly.</span></div>
+     <button className="sy-green-action sy-post-submit" type="submit" disabled={submitting}>{submitting?"Publishing request…":"Publish buying request"} <ArrowRight size={17}/></button>{notice&&<StatusNotice tone={/could not|complete the|choose up to/i.test(notice)?"error":/request saved/i.test(notice)?"success":"info"}>{notice}</StatusNotice>}
    </form>
-   <div className="sy-rfq-how"><h3>How sourcing will work</h3><div>{[{n:"01",t:"Describe your need",d:"Add product requirements and commercial terms."},{n:"02",t:"Match suppliers",d:"Supplier matching launches with the backend."},{n:"03",t:"Compare quotations",d:"Assess price, MOQ, quality and lead time."}].map(step=><div key={step.n}><span>{step.n}</span><strong>{step.t}</strong><small>{step.d}</small></div>)}</div></div>
+   <div className="sy-rfq-how"><h3>How sourcing will work</h3><div>{[{n:"01",t:"Describe your need",d:"Add product requirements and commercial terms."},{n:"02",t:"Discover suppliers",d:"Search verified sellers to find suitable trading partners."},{n:"03",t:"Compare quotations",d:"Assess price, MOQ, quality and lead time."}].map(step=><div key={step.n}><span>{step.n}</span><strong>{step.t}</strong><small>{step.d}</small></div>)}</div></div>
  </div>;
 }
 export function RequestManager({onCreate}:{onCreate:()=>void}){
