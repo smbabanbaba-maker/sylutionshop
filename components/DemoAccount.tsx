@@ -107,7 +107,13 @@ export function DemoAccountMenu(){
       const {data:companies}=await supabase.from("sybano_companies").select("logo_path,verification_status,id").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
       const path=typeof companies?.[0]?.logo_path==="string"?companies[0].logo_path:"";
       const status=companies?.[0]?.verification_status||"unverified";
-      if(active)setAccountBusinessStatus(status);
+      let resolvedStatus=status;
+      if(companies?.[0]?.id&&status!=="verified"){
+       const {data:requests}=await supabase.from("sybano_business_verification_requests").select("status").eq("company_id",companies[0].id).order("created_at",{ascending:false}).limit(1);
+       if(requests?.[0]?.status==="pending")resolvedStatus="pending";
+       else if(requests?.[0]?.status==="rejected")resolvedStatus="rejected";
+      }
+      if(active)setAccountBusinessStatus(resolvedStatus);
       if(active){setAccountAvatar(path?supabase.storage.from("sybano-company-media").getPublicUrl(path).data.publicUrl:"");setAccountLogoFailed(false);}
 
 
