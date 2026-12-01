@@ -972,3 +972,16 @@
 .syb-live-rfq-success-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .syb-live-rfq-success-links>a{min-height:42px;display:inline-flex;align-items:center;justify-content:center}
 @media(max-width:520px){.syb-live-reply-link{width:100%;max-width:none}.syb-live-rfq-success-links>a{width:100%}}
+
+/* Phone added without OTP: compact read-only summary and accessible edit form. */
+.syb-account-phone-card{display:grid;gap:13px}
+.syb-account-phone-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid #dbeafe;background:#f8fbff;padding:13px 15px;border-radius:10px}
+.syb-account-phone-details{display:grid;gap:6px;min-width:0}
+.syb-account-phone-details>strong{font-size:11px;color:#1d4ed8;display:flex;gap:7px;align-items:center}
+.syb-account-phone-details>span{font-size:15px;color:#1e293b;font-weight:850;letter-spacing:.2px;overflow-wrap:anywhere}
+.syb-account-phone-details>small{font-size:10px;color:#b45309}
+.syb-account-phone-summary>button,.syb-account-phone-cancel{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:8px;padding:9px 12px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800;cursor:pointer}
+.syb-account-phone-cancel{border-color:#cbd5e1;color:#334155;background:#f8fafc}
+.syb-account-phone-card .sv-global-phone-action:disabled{opacity:.6;cursor:not-allowed}
+.syb-account-phone-card .sv-field-hint{font-size:10px;color:#64748b;line-height:1.6}
+@media(max-width:600px){.syb-account-phone-summary{padding:11px;gap:9px}.syb-account-phone-summary>button{width:100%}.syb-account-phone-card .sv-global-phone-row{grid-template-columns:minmax(0,1fr)!important}.syb-account-phone-card .sv-global-phone-action,.syb-account-phone-cancel{width:100%;min-height:44px}}
