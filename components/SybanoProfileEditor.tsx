@@ -105,7 +105,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
  useEffect(()=>{setForm(initial());},[profile.name,profile.country,profile.role]);
  const initials=useMemo(()=>profile.name.trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join("")||"SY",[profile.name]);
  const personalComplete=[Boolean(profile.name.trim()),Boolean(profile.email.trim()),Boolean(getCountry(profile.country)),Boolean(profile.role)].filter(Boolean).length;
- const score=Math.round((personalComplete+businessFields+(profile.role==="buyer"&&sourcingReady?1:profile.role==="supplier"?1:0))/(profile.role==="buyer"?11:11)*100);
+ const score=Math.round((personalComplete+businessFields+(profile.role==="buyer"&&sourcingReady?1:0))/(profile.role==="buyer"?11:10)*100);
  const joined=new Date(profile.joined);
  const joinedLabel=Number.isNaN(joined.getTime())?"—":joined.toLocaleDateString("en",{month:"long",year:"numeric"});
  const dirty=form.name!==profile.name||form.country!==profile.country||form.role!==profile.role;
@@ -170,7 +170,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
     <nav className="syb-profile-unified-nav" aria-label="Profile sections">
       <a href="#syb-profile-personal"><UserRound size={15}/> Account info</a>
       <a href="#syb-profile-company"><BriefcaseBusiness size={15}/> Company</a>
-      <a href="#syb-profile-sourcing"><Globe2 size={15}/> Sourcing</a>
+      {profile.role==="buyer"&&<a href="#syb-profile-sourcing"><Globe2 size={15}/> Sourcing</a>}
       <a href="#syb-profile-verification"><ShieldCheck size={15}/> Verification</a>
     </nav>
         <div className="syb-profile-panel syb-profile-unified-section" id="syb-profile-personal">
@@ -188,7 +188,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
      </form>
     </div>
     <div id="syb-profile-company"><SybanoBusinessProfile email={profile.email} defaultCountry={profile.country} accountType={profile.role} onCompanySaved={company=>{onUpdate({...profile,company});void refreshBusiness();}}/></div>
-    <SybanoSourcingPreferences email={profile.email} onProgressChange={setSourcingReady}/>
+    {profile.role==="buyer"&&<SybanoSourcingPreferences email={profile.email} onProgressChange={setSourcingReady}/>}
     <div className="syb-profile-panel syb-profile-unified-section" id="syb-profile-security">
      <div className="syb-profile-panel-head"><div><h3>Account security</h3><p>Security settings for your SYBANO account.</p></div><ShieldCheck size={24}/></div>
      <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><Mail size={20}/></span><div><strong>Email one-time code</strong><p>Sign in using a code delivered to {profile.email}.</p></div><span className="syb-profile-active"><Check size={14}/> Enabled</span></div>
