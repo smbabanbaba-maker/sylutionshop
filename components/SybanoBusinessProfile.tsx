@@ -88,7 +88,30 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
   const file=event.target.files?.[0];event.target.value="";if(!file||!company||uploading)return;
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024||file.size===0){setError("Choose JPG, PNG or WebP up to 5 MB.");return}
   if(company.verification_status!=="unverified"){setError("Images are locked while company verification is pending or approved.");return}
-  setUploading(kind);setError("");setMessage("");
+  // Inspect the actual original rather than pretending a small image is 4K.
+  // Accept global business logos of different dimensions, but guide the user
+  // toward sources that will remain sharp on retina/4K displays.
+  try{
+   const url=URL.createObjectURL(file);
+   try{
+    const image=await new Promise<HTMLImageElement>((resolve,reject)=>{
+     const img=new Image();
+     img.onload=()=>resolve(img);
+     img.onerror=()=>reject(new Error("The image could not be read."));
+     img.src=url;
+    });
+    const width=image.naturalWidth,height=image.naturalHeight;
+    if(!width||!height)throw new Error("The selected image has invalid dimensions.");
+    if(width>8192||height>8192){setError("Maximum supported dimension is 8192 pixels per side. Please resize the image.");return}
+    // Extra-wide or tall assets can be logos; never crop or stretch them.
+    if(kind==="logo"&&Math.max(width,height)<1024){
+     setMessage("Quality tip: this logo is only "+width+" × "+height+" px. A 2048 px or larger original will look sharper on high-resolution screens.");
+    }else if(kind==="cover"&&(width<1920||height<600)){
+     setMessage("Quality tip: a wider cover photo (3840 × 1200 px recommended) will look sharper on large displays.");
+    }
+   }finally{URL.revokeObjectURL(url)}
+  }catch(e){setError(e instanceof Error?e.message:"The image file could not be read.");return}
+  setUploading(kind);setError("");
   try{
    const supabase=client(),{data:{user}}=await supabase.auth.getUser();
    if(!user||user.id!==userId)throw new Error("Sign in again.");
@@ -102,7 +125,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    if(dbError){await storage.remove([path]);throw dbError}
    setCompany(data as Company);
    if(old?.startsWith(user.id+"/"))void storage.remove([old]);
-   setMessage(kind==="logo"?"Company logo updated.":"Company cover photo updated.");
+   setMessage(kind==="logo"?"Company logo updated. Full original quality is preserved.":"Company cover photo updated. Full original quality is preserved.");
    setPhotoEditing(false);
    window.dispatchEvent(new Event("sybano-account-profile-updated"));
   }catch(e){setError(e instanceof Error?e.message:"Upload failed.")}
@@ -193,7 +216,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
      <div className="syb-business-photo-preview syb-business-photo-preview-logo">{company?.logo_path?<img src={publicUrl(company.logo_path)} alt="Current company logo"/>:<Building2 size={38}/>}</div>
      <div className="syb-business-photo-tile-footer">
       <strong><ImagePlus size={16}/> Company Logo</strong>
-      <p>Square image · 1:1 ratio recommended</p>
+      <p>Sharp logo · 2048 × 2048 px recommended</p>
       <button type="button" className="syb-business-photo-upload-button" disabled={Boolean(uploading)||locked} onClick={()=>company?logoRef.current?.click():document.getElementById("syb-business-name")?.focus()}>
        <Upload size={15}/>{uploading==="logo"?"Uploading…":company?.logo_path?"Change Logo":"Upload Company Logo"}
       </button>
@@ -203,7 +226,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
      <div className="syb-business-photo-preview syb-business-photo-preview-cover">{company?.cover_path?<img src={publicUrl(company.cover_path)} alt="Current company cover photo"/>:<span><ImagePlus size={33}/> Business cover banner</span>}</div>
      <div className="syb-business-photo-tile-footer">
       <strong><ImagePlus size={16}/> Cover Photo</strong>
-      <p>Wide banner · 16:5 ratio recommended</p>
+      <p>Wide banner · 3840 × 1200 px recommended</p>
       <button type="button" className="syb-business-photo-upload-button" disabled={Boolean(uploading)||locked} onClick={()=>company?coverRef.current?.click():document.getElementById("syb-business-name")?.focus()}>
        <Upload size={15}/>{uploading==="cover"?"Uploading…":company?.cover_path?"Change Cover":"Upload Cover Photo"}
       </button>
@@ -213,7 +236,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    {company&&!photoEditing&&company.logo_path&&company.cover_path&&<div className="syb-profile-photo-summary"><img src={publicUrl(company.logo_path)} alt="Company logo"/><img src={publicUrl(company.cover_path)} alt="Company cover"/><span><CheckCircle2 size={17}/> Company branding completed</span></div>}
    {!company&&<p className="syb-business-photo-help"><ShieldAlert size={16}/> First enter your company name and country below, then click <strong>Create business profile</strong>. The photo upload buttons will become available immediately.</p>}
    {company&&locked&&(!company.logo_path||!company.cover_path)&&<p className="syb-business-photo-help"><LockKeyhole size={16}/> Photo changes are unavailable during or after verification review.</p>}
-   {(!company||photoEditing)&&<p className="syb-business-photo-hint">Accepted: JPG, PNG, WebP · Maximum 5 MB per photo. Both images are optional.</p>}
+   {(!company||photoEditing)&&<p className="syb-business-photo-hint">Use original high-resolution JPG, PNG or WebP (up to 5 MB). We preserve your original image without reducing its resolution.</p>}
    <input ref={logoRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company logo" onChange={e=>void uploadMedia("logo",e)}/>
    <input ref={coverRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company cover photo" onChange={e=>void uploadMedia("cover",e)}/>
   </div>
