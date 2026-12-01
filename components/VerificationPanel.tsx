@@ -21,6 +21,11 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  const [emailStatus,setEmailStatus]=useState<Status>("unverified");
  const [businessStatus,setBusinessStatus]=useState<Status>("unverified");
  const [verificationLoading,setVerificationLoading]=useState(true);
+ const [savedPhone,setSavedPhone]=useState<{country:string;national:string}|null>(null);
+ const [editingPhone,setEditingPhone]=useState(false);
+ const [savingPhone,setSavingPhone]=useState(false);
+ const [phoneError,setPhoneError]=useState("");
+ const [phoneNotice,setPhoneNotice]=useState("");
  const [companyRecord,setCompanyRecord]=useState<{id:string;registration_number:string|null}|null>(null);
  const [registrationFile,setRegistrationFile]=useState<File|null>(null);
  const [submittingDocument,setSubmittingDocument]=useState(false);
@@ -34,6 +39,14 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
     const {data:{user}}=await client.auth.getUser();
     if(!user||!alive)return;
     setEmailStatus(user.email_confirmed_at?"verified":"unverified");
+    const {data:profile,error:profileError}=await client.from("sybano_profiles").select("phone_country,phone_national").eq("id",user.id).maybeSingle();
+    if(profileError)throw profileError;
+    if(alive){
+     const national=String(profile?.phone_national||"");
+     const region=String(profile?.phone_country||"");
+     setSavedPhone(national?{country:region,national}:null);
+     if(national){setPhone(national);setPhoneCountry(region||country||account.country);setEditingPhone(false)}
+    }
     const {data}=await client.from("sybano_companies").select("id,verification_status,registration_number").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
     if(alive)setCompanyRecord(data?.[0]?{id:data[0].id,registration_number:data[0].registration_number}:null);
     if(alive){
@@ -87,35 +100,63 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  const companyCountry=country||account.country;
  const guide=verificationGuide(getCountry(companyCountry)?.code||"");
  const [phoneCountry,setPhoneCountry]=useState(companyCountry);
- useEffect(()=>{setPhoneCountry(companyCountry)},[companyCountry]);
+ useEffect(()=>{setPhoneCountry(current=>current||companyCountry)},[companyCountry]);
  const [workEmail,setWorkEmail]=useState("");
  useEffect(()=>{if(account.email)setWorkEmail(current=>current||account.email)},[account.email]);
  const [notice,setNotice]=useState("");
  const [phone,setPhone]=useState("");
  const [previewResult,setPreviewResult]=useState(false);
+ async function savePhone(){
+  if(savingPhone)return;
+  setPhoneError("");setPhoneNotice("");
+  const region=getCountry(phoneCountry);
+  if(!region||!getDialingCode(phoneCountry)){setPhoneError("Select a valid phone country or region.");return}
+  const entered=phone.trim();
+  if(!/^[+()\d\s-]+$/.test(entered)){setPhoneError("Enter digits only, with optional spaces, brackets or hyphens.");return}
+  const digits=entered.replace(/\D/g,"");
+  if(!/^[0-9]{5,15}$/.test(digits)){setPhoneError("Enter a valid national phone number between 5 and 15 digits.");return}
+  if(entered.includes("+")){setPhoneError("Enter the national phone number only. The country dialling code is selected above.");return}
+  setSavingPhone(true);
+  try{
+   const client=getSupabaseBrowserClient(),{data:{user},error:authError}=await client.auth.getUser();
+   if(authError||!user)throw new Error("Sign in to save your phone number.");
+   const {data,error}=await client.from("sybano_profiles").update({phone_country:region.name,phone_national:digits,updated_at:new Date().toISOString()}).eq("id",user.id).select("phone_country,phone_national").single();
+   if(error)throw error;
+   setSavedPhone({country:data.phone_country,national:data.phone_national});setPhone(data.phone_national);setPhoneCountry(data.phone_country);
+   setEditingPhone(false);setPhoneNotice("Phone number saved to your account. It is not verified; SMS OTP will be added later.");
+   window.dispatchEvent(new Event("sybano-account-profile-updated"));
+  }catch(e){setPhoneError(e instanceof Error?e.message:"Unable to save the phone number.");}
+  finally{setSavingPhone(false)}
+ }
+
  return <div className="sv-page">
   <div className="sv-topline"><div><span className="sv-eyebrow">SYBANO TRUST CENTER</span><h2>Verification Details</h2><p>Check which credentials are confirmed, pending review or still incomplete.</p></div><span className="sv-demo-label"><ShieldCheck size={14}/> Live account status</span></div>
   <div className="syb-verification-status-overview">
-    <div className="syb-verification-overview-head"><div><span>VERIFICATION OVERVIEW</span><h3>Build a trusted business identity</h3><p>These statuses reflect confirmed account email and business review records. Phone and separate work-email verification are not yet connected.</p></div><span className={"syb-verification-overview-badge "+(businessStatus==="verified"?"is-verified":businessStatus==="pending"?"is-pending":"is-unverified")}>{businessStatus==="verified"?"Verified business":businessStatus==="pending"?"Review pending":"Not yet verified"}</span></div>
+    <div className="syb-verification-overview-head"><div><span>VERIFICATION OVERVIEW</span><h3>Build a trusted business identity</h3><p>These statuses reflect confirmed account email and business review records. You can save a contact phone number now. SMS OTP and separate work-email verification will be available later.</p></div><span className={"syb-verification-overview-badge "+(businessStatus==="verified"?"is-verified":businessStatus==="pending"?"is-pending":"is-unverified")}>{businessStatus==="verified"?"Verified business":businessStatus==="pending"?"Review pending":"Not yet verified"}</span></div>
     <div className="syb-verification-overview-grid">
      <div><Mail size={19}/><strong>Account email</strong><VerificationStatus status={emailStatus}/><small>{emailStatus==="verified"?"Confirmed through authentication":"Email confirmation not recorded"}</small></div>
-     <div><Phone size={19}/><strong>Phone number</strong><VerificationStatus status="unverified"/><small>SMS confirmation not connected</small></div>
+     <div><Phone size={19}/><strong>Phone number</strong><VerificationStatus status="unverified" text={savedPhone?"Added · Not verified":"Not added"}/><small>{savedPhone?"Number saved. OTP verification not enabled.":"Add your phone now; OTP can be completed later."}</small></div>
      <div><FileText size={19}/><strong>Business documents</strong><VerificationStatus status={businessStatus}/><small>{businessStatus==="verified"?"Business review approved":businessStatus==="pending"?"Under review":businessStatus==="rejected"?"Review rejected":"No approved review"}</small></div>
      <div><Mail size={19}/><strong>Work email</strong><VerificationStatus status="unverified"/><small>Separate confirmation not connected</small></div>
     </div>
     <Link className="syb-verification-company-link" href="/account?tab=profile"><Building2 size={16}/> Manage company documents in Profile <ArrowRight size={15}/></Link>
   </div>
   <div className="sv-jurisdiction-note"><strong>Registered business country: {companyCountry||"Not selected"}</strong><p>{guide.authorityNote}</p><p>Business document requirements vary by country and legal entity. SYBANO requests official registration evidence; any additional documentation will be assessed against the applicable jurisdiction.</p></div>
-  <section className="sv-card">
-   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-phone"><Phone size={20}/></span><div><h3>Verify phone number</h3><p>Allow suppliers to reach a verified business phone after confirmation.</p></div></div><VerificationStatus status="unverified"/></header>
-   <div className="sv-global-phone-row">
-    <label className="sv-global-country"><span>Phone country / region</span><CountryField value={phoneCountry} onChange={value=>{setPhoneCountry(value);setPhone("");setNotice("");}} label="Phone country or region"/></label>
+  <section className="sv-card syb-account-phone-card">
+   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-phone"><Phone size={20}/></span><div><h3>Phone number</h3><p>Add your contact number now. SMS OTP verification will be introduced later.</p></div></div><VerificationStatus status="unverified" text={savedPhone?"Added · Not verified":"Not verified"}/></header>
+   {savedPhone&&!editingPhone?<div className="syb-account-phone-summary">
+     <div className="syb-account-phone-details"><strong><Phone size={17}/> Number saved</strong><span>{getDialingCode(savedPhone.country)} {savedPhone.national}</span><small>{savedPhone.country} · Not verified (OTP not enabled)</small></div>
+     <button type="button" onClick={()=>{setEditingPhone(true);setPhoneError("");setPhoneNotice("");}}><ArrowRight size={15}/> Edit number</button>
+   </div>:<div className="sv-global-phone-row">
+    <label className="sv-global-country"><span>Phone country / region</span><CountryField value={phoneCountry} onChange={value=>{setPhoneCountry(value);setPhone("");setPhoneError("");setPhoneNotice("");}} label="Phone country or region"/></label>
     <label className="sv-global-dial"><span>Dialling code</span><output>{phoneCountry?(getDialingCode(phoneCountry)||"Not listed"):"Select country"}</output></label>
-    <label className="sv-global-number"><span>Business phone number</span><input type="tel" inputMode="tel" autoComplete="tel-national" value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Local phone number" aria-label="Business phone number"/></label>
-    <button type="button" className="sv-global-phone-action" onClick={()=>setNotice(!getCountry(phoneCountry)?"Select a valid country or region first.":!phone.trim()?"Enter a business phone number first.":"SMS/OTP verification requires the secure backend. No message has been sent.")}>Verify phone</button>
-   </div>
-   <p className="sv-field-hint">Select any supported country or territory. Dialling codes follow international telephone data. The selected phone country can differ from the company's registration country.</p>
-   <p className="sv-field-hint">No SMS or OTP is sent in demo mode. Never enter a one-time code into this preview.</p>
+    <label className="sv-global-number"><span>Phone number (national format)</span><input type="tel" inputMode="tel" autoComplete="tel-national" maxLength={28} value={phone} onChange={e=>setPhone(e.target.value)} placeholder="Enter local phone number" aria-label="Phone number"/></label>
+    <button type="button" className="sv-global-phone-action" disabled={savingPhone} onClick={()=>void savePhone()}>{savingPhone?"Saving…":"Save number"}</button>
+    {savedPhone&&<button type="button" className="syb-account-phone-cancel" disabled={savingPhone} onClick={()=>{setEditingPhone(false);setPhone(savedPhone.national);setPhoneCountry(savedPhone.country);setPhoneError("");}}>Cancel</button>}
+   </div>}
+   {phoneError&&<p className="syb-profile-feedback error" role="alert">{phoneError}</p>}
+   {phoneNotice&&<p className="syb-profile-feedback success" role="status">{phoneNotice}</p>}
+   <p className="sv-field-hint">Choose your country or region and save your national phone number. We do not send an SMS, grant a phone-verified badge, or use the number to sign you in at this stage.</p>
   </section>
   <section className="sv-card syb-live-verification-document">
    <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-doc"><FileText size={20}/></span><div><h3>Verify business documents</h3><p>Securely submit official company registration evidence for review.</p></div></div><VerificationStatus status={businessStatus}/></header>
