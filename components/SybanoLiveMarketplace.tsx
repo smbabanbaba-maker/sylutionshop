@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {Building2,ChevronRight,Globe2,Package,ShieldCheck} from "lucide-react";
+import {Building2,ChevronRight,Globe2,Package,ShieldCheck,Heart} from "lucide-react";
 import {CountryFlag} from "@/components/CountryFlag";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
@@ -16,6 +16,36 @@ function CompanyLogo({url,name,size="normal"}:{url:string;name:string;size?:"nor
 export function SybanoLiveMarketplace(){
  const [companies,setCompanies]=useState<Company[]>([]),[products,setProducts]=useState<Product[]>([]);
  const [loaded,setLoaded]=useState(false),[error,setError]=useState("");
+ const [favoriteIds,setFavoriteIds]=useState<string[]>([]);
+ const [favoriteBusy,setFavoriteBusy]=useState("");
+ const [favoriteMessage,setFavoriteMessage]=useState("");
+ useEffect(()=>{
+  let active=true;
+  const load=async()=>{
+   try{
+    const client=getSupabaseBrowserClient(),{data:{user}}=await client.auth.getUser();
+    if(!user||!active)return;
+    const {data}=await client.from("sybano_saved_products").select("product_id").eq("user_id",user.id).limit(200);
+    if(active)setFavoriteIds((data||[]).map(x=>x.product_id));
+   }catch{}
+  };void load();const refresh=()=>void load();window.addEventListener("sybano-favorites-updated",refresh);
+  return()=>{active=false;window.removeEventListener("sybano-favorites-updated",refresh)}
+ },[]);
+ async function toggleFavorite(id:string){
+  if(favoriteBusy)return;
+  setFavoriteBusy(id);setFavoriteMessage("");
+  try{
+   const client=getSupabaseBrowserClient(),{data:{user}}=await client.auth.getUser();
+   if(!user){window.location.assign("/auth?next="+encodeURIComponent("/"));return}
+   const saved=favoriteIds.includes(id);
+   const result=saved?await client.from("sybano_saved_products").delete().eq("user_id",user.id).eq("product_id",id):await client.from("sybano_saved_products").insert({user_id:user.id,product_id:id});
+   if(result.error)throw result.error;
+   setFavoriteIds(old=>saved?old.filter(x=>x!==id):[...old,id]);
+   setFavoriteMessage(saved?"Product removed from your saved list.":"Product saved to your SYBANO account.");
+  }catch(e){setFavoriteMessage(e instanceof Error?e.message:"Unable to update saved products.")}
+  finally{setFavoriteBusy("")}
+ }
+
  useEffect(()=>{
   let active=true;
   async function load(){
@@ -46,6 +76,7 @@ export function SybanoLiveMarketplace(){
  return <section className="container syb-live-marketplace" aria-label="Verified sellers and real products">
   <header className="syb-live-section-title"><div><span className="syb-live-label"><ShieldCheck size={14}/> VERIFIED BUSINESSES</span><h2>Shop from SYBANO businesses</h2><p>Real seller profiles and published products. Business verification is required for public listings.</p></div><span className="syb-live-count"><Globe2 size={15}/> Global marketplace</span></header>
   {error&&<p className="syb-live-error" role="status">Some listings could not be loaded.</p>}
+  {favoriteMessage&&<p className="syb-live-note" role="status">{favoriteMessage}</p>}
   {companies.length>0&&<div className="syb-live-suppliers">
    {companies.slice(0,8).map(company=><Link className="syb-live-supplier" href={"/business/"+company.id} key={company.id}>
      <CompanyLogo url={fileUrl(company.logo_path,"logo")} name={company.name}/>
@@ -68,6 +99,7 @@ export function SybanoLiveMarketplace(){
        <span className="syb-live-product-price">{product.unit_price===null?"Request quotation":product.currency+" "+Number(product.unit_price).toLocaleString("en")}</span>
        <Link className="syb-live-product-seller" href={"/business/"+company.id}><CompanyLogo url={fileUrl(company.logo_path,"logo")} name={company.name} size="small"/><span><strong>{company.name}</strong><small><CountryFlag country={company.country} compact/> {company.country}</small></span><ShieldCheck size={14}/></Link>
        <Link className="syb-live-quote" href={"/rfq?product="+product.id}>Request quotation <ChevronRight size={14}/></Link>
+       <button className={"syb-live-unsave"+(favoriteIds.includes(product.id)?" is-saved":"")} aria-pressed={favoriteIds.includes(product.id)} disabled={favoriteBusy===product.id} type="button" onClick={()=>void toggleFavorite(product.id)}><Heart size={14} fill={favoriteIds.includes(product.id)?"currentColor":"none"}/>{favoriteBusy===product.id?"Saving…":favoriteIds.includes(product.id)?"Saved":"Save product"}</button>
       </div>
      </article>;
    })}
