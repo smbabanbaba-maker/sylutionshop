@@ -78,12 +78,36 @@ export function SybanoLiveMessages({sellerMode=false}:{sellerMode?:boolean}){
   async function startFromLink(){
    const params=new URLSearchParams(window.location.search);
    const seller=params.get("seller");
-   if(!seller||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(seller))return;
+   const rfq=params.get("rfq");
+   const validId=(value:string)=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+   if(!rfq&&(!seller||!validId(seller)))return;
+   if(rfq&&!validId(rfq)){setError("Invalid quotation request reference.");return}
+
    setStarting(true);
    try{
     const client=getSupabaseBrowserClient();
     const {data:{user}}=await client.auth.getUser();
     if(!user)throw new Error("Sign in to contact a seller.");
+    if(rfq){
+     if(!sellerMode)throw new Error("This reply option is only available to the registered seller.");
+     const {data:request,error:requestError}=await client.from("sybano_rfqs").select("id,buyer_id,product_id,status").eq("id",rfq).maybeSingle();
+     if(requestError||!request||request.status!=="open"||!request.product_id)throw new Error("The buyer's RFQ is no longer open or accessible.");
+     const {data:product,error:productError}=await client.from("sybano_products").select("id,owner_id,status").eq("id",request.product_id).eq("owner_id",user.id).maybeSingle();
+     if(productError||!product||product.status!=="published")throw new Error("Only the owner of a published product can reply to this RFQ.");
+     const {data:existing,error:readError}=await client.from("sybano_conversations").select("id").eq("buyer_id",request.buyer_id).eq("seller_id",user.id).eq("product_id",request.product_id).limit(1);
+     if(readError)throw readError;
+     let id=existing?.[0]?.id;
+     if(!id){
+      const {data:created,error:insertError}=await client.from("sybano_conversations").insert({buyer_id:request.buyer_id,seller_id:user.id,product_id:request.product_id}).select("id").single();
+      if(insertError)throw insertError;
+      id=created.id;
+     }
+     if(cancelled)return;
+     await load();
+     setActiveId(id||null);setMobileOpen(true);
+     const url=new URL(window.location.href);url.searchParams.delete("rfq");window.history.replaceState(null,"",url.pathname+url.search);
+     return;
+    }
     if(seller===user.id)throw new Error("You cannot message your own business.");
     const {data:verified,error:verifiedError}=await client.from("sybano_companies").select("id").eq("owner_id",seller).eq("verification_status","verified").limit(1);
     if(verifiedError)throw verifiedError;
@@ -103,7 +127,7 @@ export function SybanoLiveMessages({sellerMode=false}:{sellerMode?:boolean}){
    finally{if(!cancelled)setStarting(false)}
   }
   void startFromLink();return()=>{cancelled=true};
- },[load]);
+ },[load,sellerMode]);
  const active=conversations.find(x=>x.id===activeId);
  const companyByOwner=useMemo(()=>new Map(companies.map(x=>[x.owner_id,x])),[companies]);
  const sorted=conversations.map(x=>({...x,last:messages.filter(m=>m.conversation_id===x.id).at(-1)})).sort((a,b)=>(b.last?.created_at||b.created_at).localeCompare(a.last?.created_at||a.created_at));
