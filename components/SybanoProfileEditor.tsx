@@ -108,7 +108,7 @@ export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;o
       </div>
       {error&&<p className="syb-profile-feedback error" role="alert">{error}</p>}
       {notice&&<p className="syb-profile-feedback success" role="status"><Check size={17}/>{notice}</p>}
-      <div className="syb-profile-save"><button className="syb-profile-cancel" type="button" onClick={reset}><RotateCcw size={16}/> Cancel</button><button className="syb-profile-primary" type="submit" disabled={saving||!dirty}><Save size={16}/>{saving?"Saving…":"Save changes"}</button></div>}
+      <div className="syb-profile-save"><button className="syb-profile-cancel" type="button" onClick={reset}><RotateCcw size={16}/> Cancel</button><button className="syb-profile-primary" type="submit" disabled={saving||!dirty}><Save size={16}/>{saving?"Saving…":"Save changes"}</button></div>
      </form>
     </div>}
     <div id="syb-profile-company" role="tabpanel" hidden={activeTab!=="company"}><SybanoBusinessProfile email={profile.email} defaultCountry={profile.country} accountType={profile.role} onCompanySaved={company=>{onUpdate({...profile,company});void refreshBusiness();}}/></div>
