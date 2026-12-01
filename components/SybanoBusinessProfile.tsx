@@ -1,7 +1,7 @@
 "use client";
 import {ChangeEvent,FormEvent,useEffect,useRef,useState} from "react";
 import Link from "next/link";
-import {Building2,Check,ExternalLink,FileCheck2,ImagePlus,LockKeyhole,Save,ShieldAlert,ShieldCheck,Upload,UsersRound} from "lucide-react";
+import {Building2,Check,ExternalLink,FileCheck2,ImagePlus,LockKeyhole,Save,ShieldAlert,ShieldCheck,Upload,UsersRound,Pencil,ChevronDown,CheckCircle2} from "lucide-react";
 import {CountryField,CountryFlag,getCountry} from "@/components/CountryFlag";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
@@ -19,6 +19,9 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
  const [form,setForm]=useState<Form>({...empty,country:defaultCountry});
  const [loading,setLoading]=useState(true);
  const [saving,setSaving]=useState(false);
+ const [editing,setEditing]=useState(false);
+ const [photoEditing,setPhotoEditing]=useState(false);
+ const [showVerification,setShowVerification]=useState(false);
  const [uploading,setUploading]=useState<"logo"|"cover"|null>(null);
  const [verifying,setVerifying]=useState(false);
  const [verificationStatus,setVerificationStatus]=useState<string>("");
@@ -43,10 +46,11 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
     const item=companies?.[0] as Company|undefined;
     if(item){
      setCompany(item);
+     setEditing(false);
      setForm({name:item.name,country:item.country,business_type:item.business_type||"",description:item.description||"",registration_number:item.registration_number||"",address:item.address||"",phone:item.phone||"",website:item.website||"",year_established:item.year_established?String(item.year_established):"",employee_range:item.employee_range||"",annual_revenue_range:item.annual_revenue_range||"",categories:item.categories||""});
      const {data:requests}=await supabase.from("sybano_business_verification_requests").select("status").eq("company_id",item.id).order("created_at",{ascending:false}).limit(1);
      if(active)setVerificationStatus(requests?.[0]?.status||"");
-    }else setForm({...empty,country:defaultCountry});
+    }else {setForm({...empty,country:defaultCountry});setEditing(true)}
    }catch(e){if(active)setError(e instanceof Error?e.message:"Could not load business details.");}
    finally{if(active)setLoading(false)}
   }
@@ -75,7 +79,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
     const {data,error:dbError}=await supabase.from("sybano_companies").insert({...fields,owner_id:user.id,verification_status:"unverified"}).select("id,name,country,description,registration_number,business_type,address,phone,website,year_established,employee_range,annual_revenue_range,categories,logo_path,cover_path,verification_status").single();
     if(dbError)throw dbError;setCompany(data as Company);
    }
-   setForm(v=>({...v,name}));onCompanySaved?.(name);
+   setForm(v=>({...v,name}));setEditing(false);onCompanySaved?.(name);
    setMessage("Business details saved securely to SYBANO.");
   }catch(e){setError(e instanceof Error?e.message:"Could not save company.");}
   finally{setSaving(false)}
@@ -99,6 +103,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    setCompany(data as Company);
    if(old?.startsWith(user.id+"/"))void storage.remove([old]);
    setMessage(kind==="logo"?"Company logo updated.":"Company cover photo updated.");
+   setPhotoEditing(false);
    window.dispatchEvent(new Event("sybano-account-profile-updated"));
   }catch(e){setError(e instanceof Error?e.message:"Upload failed.")}
   finally{setUploading(null)}
@@ -128,34 +133,62 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
  if(loading)return <div className="syb-biz-empty">Loading your SYBANO business profile…</div>;
  const locked=Boolean(company&&(company.verification_status!=="unverified"||verificationStatus==="pending"));
  const approved=company?.verification_status==="verified";
+ const companyDetails=[
+  {label:"Company name",value:company?.name||""},
+  {label:"Business type",value:company?.business_type||""},
+  {label:"Country / region",value:company?.country||"",country:true},
+  {label:"Registration ID",value:company?.registration_number||""},
+  {label:"Business phone",value:company?.phone||""},
+  {label:"Company website",value:company?.website||""},
+  {label:"Year established",value:company?.year_established?String(company.year_established):""},
+  {label:"Employees",value:company?.employee_range||""},
+  {label:"Annual revenue",value:company?.annual_revenue_range||""},
+  {label:"Business categories",value:company?.categories||""},
+  {label:"Business address",value:company?.address||""},
+  {label:"About company",value:company?.description||""}
+ ];
+ const completedFields=companyDetails.filter(f=>Boolean(f.value.trim())).length;
  return <section className="syb-business">
   <div className="syb-business-header"><div><span className="syb-profile-overline">COMPANY INFORMATION</span><h3>Company information</h3><p>Build a credible business presence and manage your company information.</p></div><span className={"syb-business-status "+(approved?"is-verified":"")}>{approved?<ShieldCheck size={16}/>:<ShieldAlert size={16}/>} {approved?"Verified business":verificationStatus==="pending"?"Verification pending":"Not verified"}</span></div>
-  <form onSubmit={save} className="syb-business-form">
+  <div className="syb-business-compact-head">
+   <div><span className="syb-profile-section-kicker"><Building2 size={14}/> COMPANY DETAILS</span><h4>Business information</h4><p>{company?`${completedFields} of ${companyDetails.length} details provided`:"Enter the required information to create your business profile."}</p></div>
+   {company&&!locked&&<button type="button" className="syb-profile-edit syb-profile-edit-blue" aria-expanded={editing} onClick={()=>{setEditing(v=>!v);setError("");setMessage("")}}><Pencil size={15}/>{editing?"Close editor":"Edit information"}</button>}
+  </div>
+  {company&&!editing&&<div className="syb-profile-readonly-grid">
+   {companyDetails.map(d=><div key={d.label} className={"syb-profile-readonly-item "+(!d.value?"is-empty":"")}>
+    <span>{d.label}</span>
+    <strong>{d.country&&d.value?<><CountryFlag country={d.value} compact/> {d.value}</>:d.value||"Not added"}</strong>
+   </div>)}
+  </div>}
+  {(!company||editing)&&  <form onSubmit={save} className="syb-business-form">
    <div className="syb-business-form-title"><div><h4>Business information</h4><p>Use your real registered business details. Required fields are marked *.</p></div><UsersRound size={22}/></div>
    <div className="syb-business-form-fields">
     <label>Company name *<input id="syb-business-name" required disabled={locked||saving} maxLength={160} minLength={2} value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Registered business name"/></label>
     <label>Country / region *<CountryField value={form.country} disabled={locked||saving} required onChange={country=>setForm(v=>({...v,country}))} label="Company country"/></label>
     <label>Business type<select disabled={locked||saving} value={form.business_type} onChange={e=>setForm(v=>({...v,business_type:e.target.value}))}><option value="">Select business type</option>{["Manufacturer","Exporter","Importer","Wholesaler","Distributor","Retailer","Trading company","Service provider","Other"].map(t=><option value={t} key={t}>{t}</option>)}</select></label>
-    <label>Business registration number<input disabled={locked||saving} maxLength={100} value={form.registration_number} onChange={e=>setForm(v=>({...v,registration_number:e.target.value}))} placeholder="CAC / company registration ID"/></label>
-    <label>Business phone<input disabled={locked||saving} type="tel" maxLength={35} value={form.phone} onChange={e=>setForm(v=>({...v,phone:e.target.value}))} placeholder="+234…"/></label>
+    <label>Business registration number<input disabled={locked||saving} maxLength={100} value={form.registration_number} onChange={e=>setForm(v=>({...v,registration_number:e.target.value}))} placeholder="Official registration number"/></label>
+    <label>Business phone<input disabled={locked||saving} type="tel" maxLength={35} value={form.phone} onChange={e=>setForm(v=>({...v,phone:e.target.value}))} placeholder="International format, e.g. + country code"/></label>
     <label>Company website<input disabled={locked||saving} maxLength={220} type="url" value={form.website} onChange={e=>setForm(v=>({...v,website:e.target.value}))} placeholder="https://example.com"/></label>
     <label>Year established<input type="number" min="1800" max={new Date().getFullYear()} disabled={locked||saving} value={form.year_established} onChange={e=>setForm(v=>({...v,year_established:e.target.value}))} placeholder="e.g. 2020"/></label>
     <label>Number of employees<select disabled={locked||saving} value={form.employee_range} onChange={e=>setForm(v=>({...v,employee_range:e.target.value}))}><option value="">Not specified</option>{["1–10","11–50","51–200","201–500","501–1,000","1,001+"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
     <label>Annual sales revenue (optional)<select disabled={locked||saving} value={form.annual_revenue_range} onChange={e=>setForm(v=>({...v,annual_revenue_range:e.target.value}))}><option value="">Prefer not to say</option>{["Under USD 100K","USD 100K–1M","USD 1M–10M","Over USD 10M"].map(v=><option key={v} value={v}>{v}</option>)}</select></label>
     <label>Business categories<input disabled={locked||saving} maxLength={500} value={form.categories} onChange={e=>setForm(v=>({...v,categories:e.target.value}))} placeholder="Electronics, robotics, machinery…"/></label>
-    <label className="syb-business-full">Business address<input disabled={locked||saving} maxLength={400} value={form.address} onChange={e=>setForm(v=>({...v,address:e.target.value}))} placeholder="Street, city, state and country"/></label>
+    <label className="syb-business-full">Business address<input disabled={locked||saving} maxLength={400} value={form.address} onChange={e=>setForm(v=>({...v,address:e.target.value}))} placeholder="Street, city, region and country"/></label>
     <label className="syb-business-full">About your company<textarea disabled={locked||saving} rows={5} maxLength={2500} value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="Tell buyers what you manufacture, supply or source…"/></label>
    </div>
-   {!locked&&<button className="syb-business-primary" disabled={saving} type="submit"><Save size={16}/>{saving?"Saving…":company?"Save company changes":"Create business profile"}</button>}
-   {locked&&<p className="syb-business-info"><LockKeyhole size={17}/> Company details are locked during or after verification. Contact SYBANO support for changes.</p>}
+   <div className="syb-profile-edit-actions">{company&&<button type="button" className="syb-profile-cancel" onClick={()=>{setEditing(false);setError("");setForm({name:company.name,country:company.country,business_type:company.business_type||"",description:company.description||"",registration_number:company.registration_number||"",address:company.address||"",phone:company.phone||"",website:company.website||"",year_established:company.year_established?String(company.year_established):"",employee_range:company.employee_range||"",annual_revenue_range:company.annual_revenue_range||"",categories:company.categories||""})}}>Cancel</button>}{!locked&&<button className="syb-business-primary" disabled={saving} type="submit"><Save size={16}/>{saving?"Saving…":company?"Save changes":"Create company"}</button>}</div>
+
   </form>
+   
+  
+  }
  
   <div className="syb-business-brand syb-business-photo-editor" id="syb-company-images">
    <div className="syb-business-photo-heading">
     <div><span className="syb-profile-overline">BUSINESS PHOTOS</span><h4>Company Logo & Cover Photo</h4><p>Add your official business branding. Personal profile photos are not required.</p></div>
-    <span className="syb-business-photo-count">{Number(Boolean(company?.logo_path))+Number(Boolean(company?.cover_path))}/2 photos</span>
+    <div className="syb-profile-section-tools"><span className="syb-business-photo-count">{Number(Boolean(company?.logo_path))+Number(Boolean(company?.cover_path))}/2 photos</span>{company&&!locked&&<button type="button" className="syb-profile-edit syb-profile-edit-blue" onClick={()=>setPhotoEditing(v=>!v)} aria-expanded={photoEditing}><Pencil size={15}/>{photoEditing?"Close":"Edit photos"}</button>}</div>
    </div>
-   <div className="syb-business-photo-grid">
+   {(!company||photoEditing||!company.logo_path||!company.cover_path)&&<div className="syb-business-photo-grid">
     <div className="syb-business-photo-tile">
      <div className="syb-business-photo-preview syb-business-photo-preview-logo">{company?.logo_path?<img src={publicUrl(company.logo_path)} alt="Current company logo"/>:<Building2 size={38}/>}</div>
      <div className="syb-business-photo-tile-footer">
@@ -176,16 +209,19 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
       </button>
      </div>
     </div>
-   </div>
+   </div>}
+   {company&&!photoEditing&&company.logo_path&&company.cover_path&&<div className="syb-profile-photo-summary"><img src={publicUrl(company.logo_path)} alt="Company logo"/><img src={publicUrl(company.cover_path)} alt="Company cover"/><span><CheckCircle2 size={17}/> Company branding completed</span></div>}
    {!company&&<p className="syb-business-photo-help"><ShieldAlert size={16}/> First enter your company name and country below, then click <strong>Create business profile</strong>. The photo upload buttons will become available immediately.</p>}
-   {company&&locked&&<p className="syb-business-photo-help"><LockKeyhole size={16}/> Photo changes are unavailable during or after verification review.</p>}
-   <p className="syb-business-photo-hint">Accepted: JPG, PNG, WebP · Maximum 5 MB per photo. Both images are optional.</p>
+   {company&&locked&&(!company.logo_path||!company.cover_path)&&<p className="syb-business-photo-help"><LockKeyhole size={16}/> Photo changes are unavailable during or after verification review.</p>}
+   {(!company||photoEditing)&&<p className="syb-business-photo-hint">Accepted: JPG, PNG, WebP · Maximum 5 MB per photo. Both images are optional.</p>}
    <input ref={logoRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company logo" onChange={e=>void uploadMedia("logo",e)}/>
    <input ref={coverRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company cover photo" onChange={e=>void uploadMedia("cover",e)}/>
   </div>
- <div className="syb-business-verification">
-   <div className="syb-business-form-title"><div><h4>Business verification</h4><p>Company verification requires review; registering or uploading documents does not grant approval.</p></div><FileCheck2 size={22}/></div>
+ <div className="syb-business-verification syb-profile-disclosure">
+   <button type="button" className="syb-profile-disclosure-trigger" aria-expanded={showVerification} onClick={()=>setShowVerification(v=>!v)}><span><FileCheck2 size={19}/><strong>Business verification</strong><small>{approved?"Verified":verificationStatus==="pending"?"Pending review":"Not verified · Documents required for review"}</small></span><ChevronDown size={18} className={showVerification?"rotated":""}/></button>
+   {showVerification&&<div className="syb-profile-disclosure-content">
    {!company?<p>Create your business profile before applying for verification.</p>:approved?<p>Your company has been marked verified.</p>:verificationStatus==="pending"?<p className="syb-business-info"><ShieldAlert size={17}/> Your verification application is pending manual review.</p>:<><p>Submit a registration certificate or official business document (PDF/JPG/PNG, maximum 5 MB).</p><label className="syb-business-document">Verification document<input type="file" accept="application/pdf,image/jpeg,image/png" onChange={e=>setVerificationFile(e.target.files?.[0]||null)}/></label><button type="button" disabled={verifying||!verificationFile||!company.registration_number} onClick={()=>void submitVerification()} className="syb-business-secondary"><FileCheck2 size={16}/>{verifying?"Submitting…":"Submit for review"}</button></>}
+  </div>}
   </div>
   {company&&<div className="syb-business-public"><ExternalLink size={17}/><div><strong>Public seller store</strong><p>{approved?"Your approved business can appear publicly.":"Your store is private until business verification is approved."}</p></div>{approved&&<Link href={"/business/"+company.id}>View store <ExternalLink size={14}/></Link>}</div>}
   {message&&<p className="syb-profile-feedback success" role="status"><Check size={16}/>{message}</p>}
