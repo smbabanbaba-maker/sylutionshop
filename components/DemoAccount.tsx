@@ -25,6 +25,7 @@ import {SybanoLiveBuyerRequests,SybanoLiveMessages,SybanoLiveContacts} from "@/c
 import {SybanoLiveQuotations} from "@/components/SybanoLiveQuotations";
 import {SybanoLiveSafety} from "@/components/SybanoLiveSafety";
 import {SybanoLiveDashboard,SybanoLiveActivity} from "@/components/SybanoLiveDashboard";
+import {SybanoLiveFavorites} from "@/components/SybanoLiveFavorites";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
 type DemoProfile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
@@ -294,7 +295,7 @@ export function DemoAccountPage(){
     {section==="requests"&&<SybanoLiveBuyerRequests onCreate={()=>switchTo("post-rfq")}/>}
     {section==="contacts"&&<SybanoLiveContacts/>}
     {section==="profile"&&<SybanoProfileEditor profile={profile} onUpdate={setProfile}/>}
-    {section==="favorites"&&<div className="sy-panel"><h3>Saved products <span className="sy-count">{favoriteProducts.length}</span></h3>{favoriteProducts.length?<div className="sy-fav-grid">{favoriteProducts.map(p=><div className="sy-fav-card" key={p.slug}><Link href={"/products/"+p.slug}><img src={responsiveImage(p.image,640)} srcSet={imageSrcSet(p.image,[320,640,960])} sizes="(max-width:720px) 46vw,22vw" alt="" loading="lazy" decoding="async"/><strong>{p.name}</strong><small><CountryFlag country={p.country} compact/> {p.country} · {p.price}</small></Link><button onClick={()=>unsave(p.slug)}>Remove from shortlist</button></div>)}</div>:<p className="sy-empty-msg">Your shortlist is empty. Save products from their detail pages to see them here.</p>}</div>}
+    {section==="favorites"&&<div className="syb-live-favorites-page"><SybanoLiveFavorites/><div className="sy-panel"><h3>Saved demo catalog products <span className="sy-count">{favoriteProducts.length}</span></h3><p className="syb-live-note">Sample catalog favorites are saved only in this browser. Real verified-seller favorites above sync with your account.</p>{favoriteProducts.length?<div className="sy-fav-grid">{favoriteProducts.map(p=><div className="sy-fav-card" key={p.slug}><Link href={"/products/"+p.slug}><img src={responsiveImage(p.image,640)} srcSet={imageSrcSet(p.image,[320,640,960])} sizes="(max-width:720px) 46vw,22vw" alt="" loading="lazy" decoding="async"/><strong>{p.name}</strong><small><CountryFlag country={p.country} compact/> {p.country} · {p.price}</small></Link><button onClick={()=>unsave(p.slug)}>Remove from shortlist</button></div>)}</div>:<p className="sy-empty-msg">No sample catalog favorites yet.</p>}</div></div>}
     {section==="verification"&&<VerificationPanel country={profile.country} role={profile.role} onProfile={()=>switchTo("profile")}/>}
     {section==="report"&&<SybanoLiveDashboard role={profile.role}/>}
     {section==="security"&&<div className="sy-panel sy-promo-panel"><LockKeyhole size={29}/><h3>Account security</h3><p>Your SYBANO account uses secure email OTP authentication. Never share your verification code with anyone.</p><div className="sy-demo-alert">Your account session is managed securely. Seller approval and access to additional marketplace services require separate checks.</div></div>}
