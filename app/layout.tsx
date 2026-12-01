@@ -28,6 +28,7 @@ import "./styles/status-meaning-final.css";
 import "./styles/sybano-brand-final.css";
 import "./styles/sybano-auth.css";
 import "./styles/sybano-profile-pro.css";
+import "./styles/sybano-neutral-premium.css";
 export const viewport: Viewport = {width:"device-width",initialScale:1,viewportFit:"cover"};
 export const metadata: Metadata = {
   metadataBase: new URL("https://sybano.com"),
