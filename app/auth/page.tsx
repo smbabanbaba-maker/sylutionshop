@@ -16,8 +16,8 @@ function AccountForm(){
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
   const [notice,setNotice]=useState("");
-  const requestedNext=params.get("next")||"/member";
-  const next=requestedNext.startsWith("/")&&!requestedNext.startsWith("//")?requestedNext:"/member";
+  const requestedNext=params.get("next")||"/";
+  const next=requestedNext==="/member"?"/":requestedNext.startsWith("/")&&!requestedNext.startsWith("//")?requestedNext:"/";
 
   useEffect(()=>{
     let active=true;
