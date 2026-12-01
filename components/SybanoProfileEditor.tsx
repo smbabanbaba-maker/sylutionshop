@@ -1,51 +1,121 @@
 "use client";
-import {FormEvent,useEffect,useState} from "react";
+import {FormEvent,useEffect,useMemo,useState} from "react";
+import Link from "next/link";
+import {BadgeCheck,BriefcaseBusiness,CalendarDays,Check,ChevronRight,CircleCheck,Globe2,LockKeyhole,Mail,Pencil,RotateCcw,Save,ShieldCheck,UserRound,UsersRound} from "lucide-react";
+import {CountryField,CountryFlag,getCountry} from "@/components/CountryFlag";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
-export type AccountProfile = {name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
+export type AccountProfile={name:string;email:string;company:string;country:string;role:"buyer"|"supplier";joined:string};
+type EditData={name:string;country:string;role:"buyer"|"supplier"};
 
 export function SybanoProfileEditor({profile,onUpdate}:{profile:AccountProfile;onUpdate:(profile:AccountProfile)=>void}){
- const [name,setName]=useState(profile.name);
- const [country,setCountry]=useState(profile.country);
- const [role,setRole]=useState<"buyer"|"supplier">(profile.role);
+ const initial=():EditData=>({name:profile.name,country:profile.country,role:profile.role});
+ const [form,setForm]=useState<EditData>(initial);
  const [saving,setSaving]=useState(false);
+ const [notice,setNotice]=useState("");
  const [error,setError]=useState("");
- const [message,setMessage]=useState("");
- useEffect(()=>{setName(profile.name);setCountry(profile.country);setRole(profile.role)},[profile.name,profile.country,profile.role]);
- async function save(event:FormEvent<HTMLFormElement>){
-  event.preventDefault();
+ const [editing,setEditing]=useState(false);
+ const [activeTab,setActiveTab]=useState<"personal"|"business"|"security">("personal");
+ useEffect(()=>{setForm(initial());},[profile.name,profile.country,profile.role]);
+ const initials=useMemo(()=>profile.name.trim().split(/\s+/).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join("")||"SY",[profile.name]);
+ const complete=[Boolean(profile.name.trim()),Boolean(profile.email.trim()),Boolean(getCountry(profile.country)),Boolean(profile.role)].filter(Boolean).length;
+ const score=Math.round(complete/4*100);
+ const joined=new Date(profile.joined);
+ const joinedLabel=Number.isNaN(joined.getTime())?"—":joined.toLocaleDateString("en",{month:"long",year:"numeric"});
+ const dirty=form.name!==profile.name||form.country!==profile.country||form.role!==profile.role;
+ function reset(){setForm(initial());setEditing(false);setError("");setNotice("");}
+ async function save(e:FormEvent<HTMLFormElement>){
+  e.preventDefault();
   if(saving)return;
-  const cleanName=name.trim(),cleanCountry=country.trim();
-  if(cleanName.length<2||cleanName.length>120){setError("Enter a valid name between 2 and 120 characters.");return}
-  if(cleanCountry.length>100){setError("Country name is too long.");return}
-  setSaving(true);setError("");setMessage("");
+  const cleanName=form.name.trim();
+  if(cleanName.length<2||cleanName.length>120){setError("Please enter your full name (2–120 characters).");return}
+  if(!getCountry(form.country)){setError("Select a country or region from the country list.");return}
+  setSaving(true);setError("");setNotice("");
   try{
-   const client=getSupabaseBrowserClient();
-   const {data:{user},error:authError}=await client.auth.getUser();
-   if(authError||!user)throw new Error("Sign in again to update your account.");
-   const {error:saveError}=await client.from("sybano_profiles").upsert({
-    id:user.id,display_name:cleanName,country:cleanCountry,
-    account_type:role==="supplier"?"seller":"buyer",updated_at:new Date().toISOString()
+   const supabase=getSupabaseBrowserClient();
+   const {data:{user},error:authError}=await supabase.auth.getUser();
+   if(authError||!user||user.email?.toLowerCase()!==profile.email.toLowerCase())throw new Error("Your session has expired. Please sign in again.");
+   const {error:dbError}=await supabase.from("sybano_profiles").upsert({
+    id:user.id,display_name:cleanName,country:form.country,
+    account_type:form.role==="supplier"?"seller":"buyer",
+    updated_at:new Date().toISOString()
    },{onConflict:"id"});
-   if(saveError)throw saveError;
-   onUpdate({...profile,name:cleanName,country:cleanCountry,role});
+   if(dbError)throw dbError;
+   onUpdate({...profile,name:cleanName,country:form.country,role:form.role});
    window.dispatchEvent(new Event("sybano-account-profile-updated"));
-   setMessage("Your SYBANO profile has been saved successfully.");
-  }catch(e){setError(e instanceof Error?e.message:"Could not save profile.");}
-  finally{setSaving(false);}
+   setEditing(false);
+   setNotice("Your profile changes have been saved.");
+  }catch(e){setError(e instanceof Error?e.message:"Unable to save your profile.");}
+  finally{setSaving(false)}
  }
- return <section className="sy-panel" style={{maxWidth:760}}>
-  <h3>My SYBANO Profile</h3>
-  <p>Your name, country and account type are securely saved to your SYBANO account.</p>
-  <form className="sybano-auth-form" onSubmit={save} style={{maxWidth:560}}>
-   <label>Full name<input required maxLength={120} minLength={2} value={name} onChange={e=>setName(e.target.value)} autoComplete="name"/></label>
-   <label>Email address<input readOnly disabled type="email" value={profile.email}/></label>
-   <label>Country / region<input maxLength={100} value={country} onChange={e=>setCountry(e.target.value)} placeholder="e.g. Nigeria" autoComplete="country-name"/></label>
-   <label>Account type<select value={role} onChange={e=>setRole(e.target.value==="supplier"?"supplier":"buyer")}><option value="buyer">Buyer</option><option value="supplier">Seller</option></select></label>
-   {error&&<p role="alert" className="sybano-auth-error">{error}</p>}
-   {message&&<p role="status" className="sybano-auth-notice">{message}</p>}
-   <button type="submit" className="sybano-auth-submit" disabled={saving}>{saving?"Saving…":"Save profile"}</button>
-  </form>
-  <p className="sybano-auth-disclaimer">Seller verification, live product publishing and marketplace transactions are separate features. Choosing Seller does not approve your store automatically.</p>
+ return <section className="syb-profile" aria-label="SYBANO account profile">
+  <header className="syb-profile-heading">
+   <div><span className="syb-profile-overline">SYBANO ACCOUNT CENTER</span><h2>My Profile</h2><p>Manage your personal details, business identity and account security.</p></div>
+   <Link className="syb-profile-home" href="/"><Globe2 size={17}/> Visit marketplace <ChevronRight size={16}/></Link>
+  </header>
+  <div className="syb-profile-hero">
+   <div className="syb-profile-identity">
+    <div className="syb-profile-avatar" aria-label="Profile initials">{initials}</div>
+    <div className="syb-profile-identity-copy">
+     <span className="syb-profile-member-label"><CircleCheck size={14}/> Signed-in SYBANO member</span>
+     <h3>{profile.name||"SYBANO member"}</h3>
+     <div className="syb-profile-secondary"><Mail size={14}/><span>{profile.email}</span></div>
+     <div className="syb-profile-tags">
+      <span><BriefcaseBusiness size={13}/>{profile.role==="supplier"?"Seller account":"Buyer account"}</span>
+      {getCountry(profile.country)&&<span><CountryFlag country={profile.country} compact/>{profile.country}</span>}
+     </div>
+    </div>
+   </div>
+   <div className="syb-profile-since"><CalendarDays size={16}/><span>Member since<strong>{joinedLabel}</strong></span></div>
+  </div>
+  <div className="syb-profile-body">
+   <div className="syb-profile-main">
+    <nav className="syb-profile-tabs" aria-label="Profile sections">
+     <button type="button" className={activeTab==="personal"?"active":""} aria-current={activeTab==="personal"?"page":undefined} onClick={()=>setActiveTab("personal")}><UserRound size={16}/> Personal details</button>
+     <button type="button" className={activeTab==="business"?"active":""} aria-current={activeTab==="business"?"page":undefined} onClick={()=>setActiveTab("business")}><BriefcaseBusiness size={16}/> Business profile</button>
+     <button type="button" className={activeTab==="security"?"active":""} aria-current={activeTab==="security"?"page":undefined} onClick={()=>setActiveTab("security")}><LockKeyhole size={16}/> Security</button>
+    </nav>
+    {activeTab==="personal"&&<div className="syb-profile-panel">
+     <div className="syb-profile-panel-head"><div><h3>Personal information</h3><p>Information associated with your SYBANO marketplace account.</p></div><button type="button" className="syb-profile-edit" onClick={()=>{setEditing(v=>!v);setError("");setNotice("");}}><Pencil size={15}/>{editing?"Close editing":"Edit details"}</button></div>
+     <form onSubmit={save}>
+      <div className="syb-profile-fields">
+       <label><span>Full name <b>*</b></span><input autoComplete="name" minLength={2} maxLength={120} required disabled={!editing} value={form.name} onChange={e=>setForm(v=>({...v,name:e.target.value}))} placeholder="Your full name"/></label>
+       <label><span>Email address</span><div className="syb-profile-email"><Mail size={16}/><input type="email" value={profile.email} readOnly disabled aria-label="Verified sign-in email"/></div><small>Your sign-in email cannot be changed here.</small></label>
+       <label><span>Country / region <b>*</b></span><div className="syb-profile-country"><CountryField required disabled={!editing} value={form.country} onChange={country=>setForm(v=>({...v,country}))} label="Country or region"/></div></label>
+       <label><span>Account type</span><select disabled={!editing} value={form.role} onChange={e=>setForm(v=>({...v,role:e.target.value==="supplier"?"supplier":"buyer"}))}><option value="buyer">Buyer — source products</option><option value="supplier">Seller — offer products</option></select><small>Choosing Seller does not automatically verify your business.</small></label>
+      </div>
+      {error&&<p className="syb-profile-feedback error" role="alert">{error}</p>}
+      {notice&&<p className="syb-profile-feedback success" role="status"><Check size={17}/>{notice}</p>}
+      {editing&&<div className="syb-profile-save"><button className="syb-profile-cancel" type="button" onClick={reset}><RotateCcw size={16}/> Cancel</button><button className="syb-profile-primary" type="submit" disabled={saving||!dirty}><Save size={16}/>{saving?"Saving…":"Save changes"}</button></div>}
+     </form>
+    </div>}
+    {activeTab==="business"&&<div className="syb-profile-panel">
+     <div className="syb-profile-panel-head"><div><h3>Business identity</h3><p>Your buyer or seller identity within the marketplace.</p></div><BriefcaseBusiness size={22}/></div>
+     <div className="syb-business-info">
+      <div><span>Marketplace account</span><strong>{profile.role==="supplier"?"Seller":"Buyer"}</strong></div>
+      <div><span>Registered country</span><strong>{profile.country?<><CountryFlag country={profile.country} compact/>{profile.country}</>:"Not provided"}</strong></div>
+      <div><span>Company verification</span><strong className="syb-profile-pending">Not verified</strong></div>
+     </div>
+     <div className="syb-profile-inline-note"><ShieldCheck size={19}/><p>Company details, seller approval and publishing eligibility are handled separately from personal account information. We do not mark businesses as verified without completing verification.</p></div>
+     <button type="button" className="syb-profile-secondary-button" onClick={()=>setActiveTab("personal")}><Pencil size={16}/> Update account details</button>
+    </div>}
+    {activeTab==="security"&&<div className="syb-profile-panel">
+     <div className="syb-profile-panel-head"><div><h3>Account security</h3><p>Security settings for your SYBANO account.</p></div><ShieldCheck size={24}/></div>
+     <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><Mail size={20}/></span><div><strong>Email one-time code</strong><p>Sign in using a code delivered to {profile.email}.</p></div><span className="syb-profile-active"><Check size={14}/> Enabled</span></div>
+     <div className="syb-profile-security-row"><span className="syb-profile-security-icon"><LockKeyhole size={20}/></span><div><strong>Account session</strong><p>Your SYBANO session is used to protect access to this profile.</p></div><span className="syb-profile-active"><Check size={14}/> Active</span></div>
+     <p className="syb-profile-security-tip">Never share your verification code with anyone, including people claiming to represent SYBANO.</p>
+    </div>}
+   </div>
+   <aside className="syb-profile-aside">
+    <div className="syb-profile-score"><div className="syb-profile-score-head"><span><BadgeCheck size={17}/> Profile completion</span><strong>{score}%</strong></div><div className="syb-profile-meter" aria-label={score+" percent complete"}><span style={{width:score+"%"}}/></div><p>{score===100?"Your basic account details are complete.":"Complete your basic details to improve your marketplace profile."}</p>
+     <div className="syb-profile-check"><CircleCheck size={17} className={profile.name?"done":""}/><span>Full name</span></div>
+     <div className="syb-profile-check"><CircleCheck size={17} className={profile.email?"done":""}/><span>Email address</span></div>
+     <div className="syb-profile-check"><CircleCheck size={17} className={getCountry(profile.country)?"done":""}/><span>Country / region</span></div>
+     <div className="syb-profile-check"><CircleCheck size={17} className={profile.role?"done":""}/><span>Account type</span></div>
+     {score<100&&<button type="button" className="syb-profile-complete" onClick={()=>{setActiveTab("personal");setEditing(true)}}>Complete profile <ChevronRight size={16}/></button>}
+    </div>
+    <div className="syb-profile-support"><ShieldCheck size={22}/><strong>Your information stays under your control</strong><p>Only your own authenticated account can update your saved profile details.</p></div>
+   </aside>
+  </div>
  </section>;
 }
