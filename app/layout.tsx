@@ -33,6 +33,7 @@ import "./styles/sybano-shop-chat.css";
 import "./styles/sybano-workspace-clean.css";
 import "./styles/sybano-global-clarity.css";
 import "./styles/sybano-real-commerce.css";
+import "./styles/sybano-seller-preview.css";
 export const viewport: Viewport = {width:"device-width",initialScale:1,viewportFit:"cover"};
 export const metadata: Metadata = {
   metadataBase: new URL("https://sybano.com"),
