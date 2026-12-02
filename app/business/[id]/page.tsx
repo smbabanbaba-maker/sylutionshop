@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
+import {SybanoStoreVisitTracker} from "@/components/SybanoStoreVisitTracker";
 
 export const dynamic="force-dynamic";
 type PublicCompany={id:string;owner_id:string;name:string;country:string;business_type:string;description:string|null;website:string;logo_path:string|null;cover_path:string|null;verification_status:string};
@@ -38,6 +39,7 @@ export default async function PublicBusinessPage({params}:{params:Promise<{id:st
  const base=process.env.NEXT_PUBLIC_SYBANO_SUPABASE_URL||"";
  const cover=photo(base,company.cover_path,"sybano-company-media"),logo=photo(base,company.logo_path,"sybano-company-media");
  return <main className="syb-public-business">
+  <SybanoStoreVisitTracker companyId={company.id}/>
   <header className="syb-public-business-nav"><Link href="/"><img src="/sybano-logo.webp" width={150} height={45} alt="SYBANO"/></Link><Link href="/">Browse marketplace</Link></header>
   <div className="syb-public-business-cover">{cover?<img src={cover} alt={company.name+" cover"}/>:<div className="syb-public-business-fallback"/>}</div>
   <section className="syb-public-business-intro">

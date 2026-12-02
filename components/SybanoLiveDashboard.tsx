@@ -3,6 +3,7 @@ import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
 import {ArrowRight,Bell,ClipboardList,FileText,Heart,LayoutDashboard,MessageSquare,Package,RefreshCw,ShieldCheck,Store,UsersRound} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
+import {SybanoBuyerInsights} from "@/components/SybanoBuyerInsights";
 type Role="buyer"|"supplier";
 type R={id:string;title:string;status:string;created_at:string};
 type P={id:string;title:string;status:string;created_at:string};
@@ -16,6 +17,7 @@ export function SybanoLiveDashboard({role}:{role:Role}){
  const [summary,setSummary]=useState<Summary>(empty),[loading,setLoading]=useState(true),[error,setError]=useState("");
  const seller=role==="supplier";
  async function load(){
+  setLoading(true);
   try{
    const client=getSupabaseBrowserClient(),{data:{user},error:authError}=await client.auth.getUser();
    if(authError||!user)throw new Error("Sign in to see your account dashboard.");
@@ -31,7 +33,8 @@ export function SybanoLiveDashboard({role}:{role:Role}){
    if(firstError)throw firstError;
    const [{data:companies},{data:products},{data:requests},{data:quotes},{data:conversations},{data:reports}]=queryResults;
    const ids=(conversations||[]).map(x=>x.id);
-   const {data:msgs}=ids.length?await client.from("sybano_messages").select("id,body,created_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(100):{data:[]};
+   const {data:msgs,error:msgError}=ids.length?await client.from("sybano_messages").select("id,body,created_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(100):{data:[],error:null};
+   if(msgError)throw msgError;
    setSummary({rfqs:(requests||[]) as R[],products:(products||[]) as P[],quotes:(quotes||[]) as Q[],messages:(msgs||[]) as M[],conversations:ids.length,business:companies?.[0]?.verification_status||"unverified",companyId:companies?.[0]?.id||"",reportCount:reports?.length||0});
    setError("");
   }catch(e){setError(e instanceof Error?e.message:"Could not load dashboard data.")}
@@ -52,8 +55,9 @@ export function SybanoLiveDashboard({role}:{role:Role}){
  return <section className="syb-live-panel syb-live-dashboard">
   <header className="syb-live-panel-head"><div><span className="syb-profile-overline">SYBANO · {seller?"SELLER":"BUYER"} WORKSPACE</span><h3>Dashboard Overview</h3><p>Activity linked to your authenticated SYBANO account.</p></div><button type="button" onClick={()=>void load()}><RefreshCw size={16}/> Refresh</button></header>
   {error&&<p role="alert" className="syb-profile-feedback error">{error}</p>}
+  {!seller&&<SybanoBuyerInsights/>}
   {loading?<p className="syb-live-empty">Loading account summary…</p>:<>
-   <div className="syb-live-kpi-grid">{links.map(({label,count,icon:Icon,href,help})=><Link key={label} href={href} className="syb-live-kpi"><Icon size={21}/><small>{label}</small><strong>{count}</strong><span>{help} <ArrowRight size={13}/></span></Link>)}</div>
+   {seller&&<div className="syb-live-kpi-grid">{links.map(({label,count,icon:Icon,href,help})=><Link key={label} href={href} className="syb-live-kpi"><Icon size={21}/><small>{label}</small><strong>{count}</strong><span>{help} <ArrowRight size={13}/></span></Link>)}</div>}
    {seller&&<div className="syb-live-panel-actions syb-live-dashboard-shortcuts"><Link href="/account?tab=shop"><Store size={16}/> My Shop</Link>{summary.companyId&&summary.business==="verified"&&<Link href={"/business/"+summary.companyId}><Store size={16}/> View public shop</Link>}</div>}
    <div className="syb-live-panel-actions syb-live-dashboard-shortcuts"><Link href="/#products"><Store size={16}/> Browse marketplace</Link><Link href={"/account?tab="+(seller?"add-product":"post-rfq")}><Package size={16}/>{seller?"Add product":"Post buying request"}</Link><Link href="/account?tab=profile"><UsersRound size={16}/> Company profile</Link><Link href="/account?tab=notifications"><Bell size={16}/> Activity Center</Link></div>
    <h4>Recent account activity</h4>

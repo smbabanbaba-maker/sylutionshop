@@ -25,6 +25,9 @@ import {SybanoLiveBuyerRequests,SybanoLiveMessages,SybanoLiveContacts} from "@/c
 import {SybanoLiveQuotations} from "@/components/SybanoLiveQuotations";
 import {SybanoLiveSafety} from "@/components/SybanoLiveSafety";
 import {SybanoLiveDashboard,SybanoLiveActivity} from "@/components/SybanoLiveDashboard";
+import {SybanoBuyerInsights} from "@/components/SybanoBuyerInsights";
+import {SybanoBuyerReviews} from "@/components/SybanoBuyerReviews";
+import {SybanoBuyerHistory} from "@/components/SybanoBuyerHistory";
 import {SybanoMyShop} from "@/components/SybanoMyShop";
 import {SybanoLiveFavorites} from "@/components/SybanoLiveFavorites";
 import {SybanoLiveMarketplace} from "@/components/SybanoLiveMarketplace";
@@ -42,10 +45,12 @@ const sections=[
  {id:"post-rfq",name:"Post buying request",Icon:Send},
  {id:"requests",name:"My Requests",Icon:ClipboardList},
  {id:"contacts",name:"My contacts",Icon:UsersRound},
+ {id:"reviews",name:"Manage Reviews",Icon:ShieldCheck},
+ {id:"history",name:"Browsing History",Icon:Search},
  {id:"profile",name:"Profile",Icon:PenSquare},
  {id:"favorites",name:"Favorites",Icon:Heart},
  {id:"verification",name:"Verification",Icon:ShieldCheck},
- {id:"report",name:"Report",Icon:LayoutDashboard},
+ {id:"report",name:"Performance Report",Icon:LayoutDashboard},
  {id:"security",name:"Account security",Icon:LockKeyhole},
  {id:"my-products",name:"My Products",Icon:Package},
  {id:"shop",name:"My Shop",Icon:Store},
@@ -55,7 +60,7 @@ const sections=[
  {id:"safety",name:"Report & Safety",Icon:ShieldCheck},
  {id:"add-product",name:"Add Product",Icon:Package},
  {id:"incoming",name:"Incoming Requests",Icon:ClipboardList},
- {id:"supplier",name:"Go to supplier site",Icon:Store},
+ {id:"supplier",name:"Switch to Supplier Site",Icon:Store},
 ] as const;
 type Section=typeof sections[number]["id"];
 function readProfile():DemoProfile|null{
@@ -113,7 +118,7 @@ export function DemoAccountMenu(){
     if(active){
       setAccountName(String(data?.display_name||user.user_metadata?.full_name||"").trim());
       setAccountCountry(String(data?.country||""));
-      setAccountType(data?.account_type==="supplier"?"supplier":"buyer");
+      setAccountType(data?.account_type==="seller"?"supplier":"buyer");
       setAccountVerifiedEmail(Boolean(user.email_confirmed_at));
       setAccountPhoneSaved(Boolean(String(data?.phone_national||"").trim()));
       const {data:companies}=await supabase.from("sybano_companies").select("logo_path,verification_status,id").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
@@ -184,6 +189,8 @@ export function DemoAccountMenu(){
        <Link href="/account?tab=post-rfq" onClick={()=>setMenu(false)}><Send size={16}/> Post Buying Request</Link>
        <Link href="/account?tab=requests" onClick={()=>setMenu(false)}><ClipboardList size={16}/> My Requests</Link>
        <Link href="/account?tab=contacts" onClick={()=>setMenu(false)}><UsersRound size={16}/> My Contacts</Link>
+       <Link href="/account?tab=reviews" onClick={()=>setMenu(false)}><ShieldCheck size={16}/> Manage Reviews</Link>
+       <Link href="/account?tab=history" onClick={()=>setMenu(false)}><Search size={16}/> Browsing History</Link>
        <Link href="/account?tab=favorites" onClick={()=>setMenu(false)}><Heart size={16}/> Saved Products</Link>
        <Link href="/account?tab=quotations" onClick={()=>setMenu(false)}><ClipboardList size={16}/> Quotations</Link>
       </div>
@@ -326,7 +333,7 @@ export function DemoAccountPage(){
   <div className="sy-account-banner"><span className="sy-mini-overline">{profile?.role==="supplier"?"SYBANO SELLER WORKSPACE":"SYBANO BUYER WORKSPACE"}</span>{profile?.country&&<div className="sy-account-region"><CountryFlag country={profile.country} compact/><span>{profile.country} · Your registered region</span></div>}<h1>{profile?"Welcome back, "+profile.name:"Your SYBANO workspace"}</h1><p>Manage sourcing, saved products and business information from one place.</p><div className="sy-demo-alert"><ShieldCheck size={16}/> Your SYBANO account is connected to Supabase. Real business actions are saved to your account. Sample catalog items remain demonstrations and do not represent verified sellers.</div></div>
   {!profile&&section==="messages"?<MessagesPreview onFind={()=>router.push("/#products")} onRequest={()=>router.push("/#products")}/>:!profile&&section==="requests"?<RequestManager onCreate={()=>window.location.assign("/#products")}/>:!profile?<div className="sy-account-empty"><UserRound size={36}/><h2>Explore the SYBANO member dashboard</h2><p>Use the Log in or Sign up control above to create a local demo profile and unlock the preview.</p><Link href="/#products">Browse products <ArrowRight size={16}/></Link></div>:
   <div className="sy-account-layout">
-   <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large syb-sidebar-company-mark">{dashboardLogo&&!dashboardLogoFailed?<img className="syb-account-avatar-img" src={dashboardLogo} alt="Company logo" onError={()=>setDashboardLogoFailed(true)}/>:<span className="syb-account-initials">{profile.company.trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join("")||profile.name.trim().slice(0,2).toUpperCase()||"SY"}</span>}</span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming","shop","supplier"].includes(s.id)).map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
+   <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large syb-sidebar-company-mark">{dashboardLogo&&!dashboardLogoFailed?<img className="syb-account-avatar-img" src={dashboardLogo} alt="Company logo" onError={()=>setDashboardLogoFailed(true)}/>:<span className="syb-account-initials">{profile.company.trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join("")||profile.name.trim().slice(0,2).toUpperCase()||"SY"}</span>}</span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming","shop","supplier"].includes(s.id)).map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id==="supplier"&&profile.role==="buyer"?"profile":id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
    <div className="sy-dashboard-content">
     <div className="sy-content-topline"><div><span className="sy-mini-overline">ACCOUNT / {section.toUpperCase().replace("-"," ")}</span><h2>{sections.find(s=>s.id===section)?.name}</h2></div><span className="sy-preview-tag">SYBANO · signed-in account</span></div>
     {section==="overview"&&<SybanoLiveDashboard role={profile.role}/>}
@@ -335,10 +342,12 @@ export function DemoAccountPage(){
     {section==="post-rfq"&&<PostBuyingRequest onSaved={()=>{setNotice("Buying request saved to your SYBANO account.");}}/>}
     {section==="requests"&&<SybanoLiveBuyerRequests onCreate={()=>switchTo("post-rfq")}/>}
     {section==="contacts"&&<SybanoLiveContacts/>}
+    {section==="reviews"&&<SybanoBuyerReviews/>}
+    {section==="history"&&<SybanoBuyerHistory/>}
     {section==="profile"&&<SybanoProfileEditor profile={profile} onUpdate={setProfile}/>}
     {section==="favorites"&&<div className="syb-live-favorites-page"><SybanoLiveFavorites/><div className="sy-panel"><h3>Saved demo catalog products <span className="sy-count">{favoriteProducts.length}</span></h3><p className="syb-live-note">Sample catalog favorites are saved only in this browser. Real verified-seller favorites above sync with your account.</p>{favoriteProducts.length?<div className="sy-fav-grid">{favoriteProducts.map(p=><div className="sy-fav-card" key={p.slug}><Link href={"/products/"+p.slug}><img src={responsiveImage(p.image,640)} srcSet={imageSrcSet(p.image,[320,640,960])} sizes="(max-width:720px) 46vw,22vw" alt="" loading="lazy" decoding="async"/><strong>{p.name}</strong><small><CountryFlag country={p.country} compact/> {p.country} · {p.price}</small></Link><button onClick={()=>unsave(p.slug)}>Remove from shortlist</button></div>)}</div>:<p className="sy-empty-msg">No sample catalog favorites yet.</p>}</div></div>}
     {section==="verification"&&<VerificationPanel country={profile.country} role={profile.role} onProfile={()=>switchTo("profile")}/>}
-    {section==="report"&&<SybanoLiveDashboard role={profile.role}/>}
+    {section==="report"&&(profile.role==="buyer"?<SybanoBuyerInsights/>:<SybanoLiveDashboard role={profile.role}/>)}
     {section==="security"&&<div className="sy-panel sy-promo-panel"><LockKeyhole size={29}/><h3>Account security</h3><p>Your SYBANO account uses secure email OTP authentication. Never share your verification code with anyone.</p><div className="sy-demo-alert">Your account session is managed securely. Seller approval and access to additional marketplace services require separate checks.</div></div>}
     {profile.role==="supplier"&&section==="my-products"&&<SybanoSellerProducts mode="list"/>}
     {profile.role==="supplier"&&section==="shop"&&<SybanoMyShop/>}
