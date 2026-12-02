@@ -12,6 +12,28 @@ type Product={
 };
 type Editor={title:string;description:string;category:string;currency:string;unit:string;min_order_quantity:string;unit_price:string};
 const initial:Editor={title:"",description:"",category:"",currency:"USD",unit:"piece",min_order_quantity:"1",unit_price:""};
+
+type TestPhoto={src:string;page:string;credit:string;description:string};
+function previewReference(item:Product):TestPhoto|null{
+ if(!item.title.startsWith("[TEST / NOT FOR SALE]"))return null;
+ if(item.title.includes("ESP32-C3"))return {
+   src:"https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/ESP32-C3_RISC-V_NodeMCU_board.jpg/330px-ESP32-C3_RISC-V_NodeMCU_board.jpg",
+   page:"https://commons.wikimedia.org/wiki/File:ESP32-C3_RISC-V_NodeMCU_board.jpg",
+   credit:"Popolon · CC BY-SA 4.0",description:"Illustration of a related ESP32-C3 board; not the DevKitM-1 item or a SYLUTION seller photo"
+ };
+ if(item.title.includes("HC-SR04"))return {
+   src:"https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/HC-SR04_ultrasonic_distance_sensor_module_pcb.jpg/960px-HC-SR04_ultrasonic_distance_sensor_module_pcb.jpg",
+   page:"https://commons.wikimedia.org/wiki/File:HC-SR04_ultrasonic_distance_sensor_module_pcb.jpg",
+   credit:"Suyash Dwivedi · CC BY-SA 4.0",description:"Reference photo of an HC-SR04 type sensor, not SYLUTION inventory"
+ };
+ if(item.title.includes("NEMA17"))return {
+   src:"https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Nema_17_Stepper_Motor.jpg/960px-Nema_17_Stepper_Motor.jpg",
+   page:"https://commons.wikimedia.org/wiki/File:Nema_17_Stepper_Motor.jpg",
+   credit:"oomlout · CC BY-SA 2.0",description:"Reference photo of a NEMA 17 motor family, not proof of the exact vendor's motor"
+ };
+ return null;
+}
+
 export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
  const [userId,setUserId]=useState("");
  const [company,setCompany]=useState<Company|null>(null);
@@ -141,6 +163,7 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
  }
  const image=(path:string)=>getSupabaseBrowserClient().storage.from("sybano-product-media").getPublicUrl(path).data.publicUrl;
  const previewItem=items.find(p=>p.id===previewId);
+ const testPhoto=previewItem?previewReference(previewItem):null;
  if(loading)return <div className="syb-biz-empty">Loading product management…</div>;
  if(!company)return <div className="syb-business-verification"><h3>Create your business profile first</h3><p>Go to Profile → Business profile to register your company before adding products.</p><Link className="syb-business-primary" href="/account?tab=profile">Open Business Profile <ArrowRight size={16}/></Link></div>;
  return <section className="syb-seller-products">
@@ -184,6 +207,7 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
     <div className="syb-product-preview-body">
      <div className="syb-product-preview-photo">
       {previewItem.image_paths?.[0]?<img src={image(previewItem.image_paths[0])} alt={previewItem.title}/>:
+       testPhoto?<div className="syb-test-reference-photo"><img src={testPhoto.src} alt={testPhoto.description}/><span>Example image only · Not the seller's stock photo</span><a href={testPhoto.page} target="_blank" rel="noopener noreferrer">{testPhoto.credit} · source & licence</a></div>:
        <div className="syb-product-preview-no-photo"><ImagePlus size={30}/><strong>No product photo uploaded</strong><span>Add a genuine product photo in Edit Product to replace this placeholder.</span></div>}
      </div>
      <div className="syb-product-preview-details">
