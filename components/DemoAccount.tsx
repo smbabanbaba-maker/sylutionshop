@@ -25,6 +25,7 @@ import {SybanoLiveBuyerRequests,SybanoLiveMessages,SybanoLiveContacts} from "@/c
 import {SybanoLiveQuotations} from "@/components/SybanoLiveQuotations";
 import {SybanoLiveSafety} from "@/components/SybanoLiveSafety";
 import {SybanoLiveDashboard,SybanoLiveActivity} from "@/components/SybanoLiveDashboard";
+import {SybanoBuyerInsights} from "@/components/SybanoBuyerInsights";
 import {SybanoMyShop} from "@/components/SybanoMyShop";
 import {SybanoLiveFavorites} from "@/components/SybanoLiveFavorites";
 import {SybanoLiveMarketplace} from "@/components/SybanoLiveMarketplace";
@@ -45,7 +46,7 @@ const sections=[
  {id:"profile",name:"Profile",Icon:PenSquare},
  {id:"favorites",name:"Favorites",Icon:Heart},
  {id:"verification",name:"Verification",Icon:ShieldCheck},
- {id:"report",name:"Report",Icon:LayoutDashboard},
+ {id:"report",name:"Performance Report",Icon:LayoutDashboard},
  {id:"security",name:"Account security",Icon:LockKeyhole},
  {id:"my-products",name:"My Products",Icon:Package},
  {id:"shop",name:"My Shop",Icon:Store},
@@ -113,7 +114,7 @@ export function DemoAccountMenu(){
     if(active){
       setAccountName(String(data?.display_name||user.user_metadata?.full_name||"").trim());
       setAccountCountry(String(data?.country||""));
-      setAccountType(data?.account_type==="supplier"?"supplier":"buyer");
+      setAccountType(data?.account_type==="seller"?"supplier":"buyer");
       setAccountVerifiedEmail(Boolean(user.email_confirmed_at));
       setAccountPhoneSaved(Boolean(String(data?.phone_national||"").trim()));
       const {data:companies}=await supabase.from("sybano_companies").select("logo_path,verification_status,id").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
@@ -338,7 +339,7 @@ export function DemoAccountPage(){
     {section==="profile"&&<SybanoProfileEditor profile={profile} onUpdate={setProfile}/>}
     {section==="favorites"&&<div className="syb-live-favorites-page"><SybanoLiveFavorites/><div className="sy-panel"><h3>Saved demo catalog products <span className="sy-count">{favoriteProducts.length}</span></h3><p className="syb-live-note">Sample catalog favorites are saved only in this browser. Real verified-seller favorites above sync with your account.</p>{favoriteProducts.length?<div className="sy-fav-grid">{favoriteProducts.map(p=><div className="sy-fav-card" key={p.slug}><Link href={"/products/"+p.slug}><img src={responsiveImage(p.image,640)} srcSet={imageSrcSet(p.image,[320,640,960])} sizes="(max-width:720px) 46vw,22vw" alt="" loading="lazy" decoding="async"/><strong>{p.name}</strong><small><CountryFlag country={p.country} compact/> {p.country} · {p.price}</small></Link><button onClick={()=>unsave(p.slug)}>Remove from shortlist</button></div>)}</div>:<p className="sy-empty-msg">No sample catalog favorites yet.</p>}</div></div>}
     {section==="verification"&&<VerificationPanel country={profile.country} role={profile.role} onProfile={()=>switchTo("profile")}/>}
-    {section==="report"&&<SybanoLiveDashboard role={profile.role}/>}
+    {section==="report"&&(profile.role==="buyer"?<SybanoBuyerInsights/>:<SybanoLiveDashboard role={profile.role}/>)}
     {section==="security"&&<div className="sy-panel sy-promo-panel"><LockKeyhole size={29}/><h3>Account security</h3><p>Your SYBANO account uses secure email OTP authentication. Never share your verification code with anyone.</p><div className="sy-demo-alert">Your account session is managed securely. Seller approval and access to additional marketplace services require separate checks.</div></div>}
     {profile.role==="supplier"&&section==="my-products"&&<SybanoSellerProducts mode="list"/>}
     {profile.role==="supplier"&&section==="shop"&&<SybanoMyShop/>}
