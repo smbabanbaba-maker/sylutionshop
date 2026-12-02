@@ -34,3 +34,8 @@
  .syb-product-preview-details h3{font-size:18px}
  .syb-product-preview-price{font-size:21px}
 }
+
+.syb-test-reference-photo{height:100%;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;padding:8px;background:#F8F9FA}
+.syb-test-reference-photo img{max-height:calc(100% - 48px);max-width:100%;flex:1;min-height:0;object-fit:contain}
+.syb-test-reference-photo span{display:block;font-weight:800;color:#93611B;font-size:10px;text-align:center}
+.syb-test-reference-photo a{font-size:10px;color:#394F70;text-decoration:underline;text-align:center}
