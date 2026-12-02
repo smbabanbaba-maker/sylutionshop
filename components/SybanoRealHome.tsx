@@ -36,7 +36,7 @@ export function SybanoRealHome(){
    <section className="syb-real-home-listings" id="products">
     <SybanoLiveMarketplace showEmpty externalSearch={search}/>
    </section>
-   <section className="syb-real-home-bottom" id="suppliers">
+   <section className="syb-real-home-bottom" id="sell-on-sybano">
     <div><h2>Sell worldwide with your own SYBANO store</h2><p>Create your business profile, upload products, and share one public shop link. Your verification status is displayed accurately.</p></div>
     <Link href="/shop">Open My Shop <ArrowRight size={17}/></Link>
    </section>
