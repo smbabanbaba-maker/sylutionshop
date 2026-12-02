@@ -1,7 +1,7 @@
 "use client";
 import {ChangeEvent,FormEvent,useEffect,useState} from "react";
 import Link from "next/link";
-import {ArrowRight,Box,Check,ImagePlus,Package,Save,Send,Trash2} from "lucide-react";
+import {ArrowRight,Box,Check,Eye,ImagePlus,Package,Save,Send,Trash2,X} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 import {CountryFlag} from "@/components/CountryFlag";
 import {ALL_CURRENCIES,POPULAR_CURRENCIES,getCountryCurrencies,getCurrencyLabel} from "@/lib/countryCurrencies";
@@ -20,6 +20,7 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
  const [preferredCurrencies,setPreferredCurrencies]=useState<string[]>([]);
  const [form,setForm]=useState<Editor>(initial);
  const [editingId,setEditingId]=useState<string|null>(null);
+ const [previewId,setPreviewId]=useState<string|null>(null);
  const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[uploading,setUploading]=useState(false);
  const [notice,setNotice]=useState(""),[error,setError]=useState("");
  const [showEditor,setShowEditor]=useState(mode==="add");
@@ -107,6 +108,9 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
  }
  async function submit(item:Product){
   if(item.status!=="draft"||saving)return;
+  if(item.title.startsWith("[TEST / NOT FOR SALE]")){setError("TEST products are private previews and cannot be submitted.");return;}
+  if(!item.image_paths?.length){setError("Upload at least one genuine product photo before submission.");return;}
+  if(!item.description.trim()||item.description.trim().length<30){setError("Write a complete product description before submission.");return;}
   setSaving(true);setError("");setNotice("");
   try{
    const supabase=getSupabaseBrowserClient();
@@ -136,6 +140,7 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
   finally{setSaving(false)}
  }
  const image=(path:string)=>getSupabaseBrowserClient().storage.from("sybano-product-media").getPublicUrl(path).data.publicUrl;
+ const previewItem=items.find(p=>p.id===previewId);
  if(loading)return <div className="syb-biz-empty">Loading product management…</div>;
  if(!company)return <div className="syb-business-verification"><h3>Create your business profile first</h3><p>Go to Profile → Business profile to register your company before adding products.</p><Link className="syb-business-primary" href="/account?tab=profile">Open Business Profile <ArrowRight size={16}/></Link></div>;
  return <section className="syb-seller-products">
@@ -167,9 +172,34 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
   </form>}
   {notice&&<p className="syb-profile-feedback success" role="status"><Check size={16}/>{notice}</p>}
   {error&&<p className="syb-profile-feedback error" role="alert">{error}</p>}
-  <div className="syb-business-form"><div className="syb-business-form-title"><div><h4>Saved product listings ({items.length})</h4><p>Drafts and review submissions are stored in Supabase, not browser storage.</p></div></div>
-   {!items.length?<p>No products have been added yet.</p>:<div className="syb-seller-list">{items.map(item=><article key={item.id}><div className="syb-seller-thumbnail">{item.image_paths?.[0]?<img src={image(item.image_paths[0])} alt=""/>:<Box size={24}/>}</div><div><strong>{item.title}</strong><p>{item.category} · {item.currency} {item.unit_price??"Quote on request"}</p><small>{item.status==="published"?"Published":item.status==="submitted"?"Under review":item.status==="draft"?"Draft":"Status: "+item.status}</small></div><div className="syb-seller-actions">{["draft","submitted","rejected"].includes(item.status)&&<button onClick={()=>edit(item)}>Edit</button>}{item.status==="draft"&&<button onClick={()=>void submit(item)}><Send size={13}/> Submit</button>}{item.status==="draft"&&<button aria-label="Delete product" onClick={()=>void remove(item)}><Trash2 size={15}/></button>}</div></article>)}</div>}
+  <div className="syb-business-form"><div className="syb-business-form-title"><div><h4>Saved product listings ({items.length})</h4><p>Drafts and review submissions are stored in Supabase, not browser storage. Use Preview to check each card before submitting.</p></div></div>
+   {!items.length?<p>No products have been added yet.</p>:<div className="syb-seller-list">{items.map(item=><article key={item.id}><div className="syb-seller-thumbnail">{item.image_paths?.[0]?<img src={image(item.image_paths[0])} alt=""/>:<Box size={24}/>}</div><div><strong>{item.title}</strong><p>{item.category} · {item.currency} {item.unit_price??"Quote on request"}</p><small>{item.status==="published"?"Published":item.status==="submitted"?"Under review":item.status==="draft"?"Draft":"Status: "+item.status}</small></div><div className="syb-seller-actions"><button type="button" onClick={()=>setPreviewId(item.id)} aria-label={"Preview "+item.title}><Eye size={13}/> Preview</button>{["draft","submitted","rejected"].includes(item.status)&&<button onClick={()=>edit(item)}>Edit</button>}{item.status==="draft"&&<button onClick={()=>void submit(item)}><Send size={13}/> Submit</button>}{item.status==="draft"&&<button aria-label="Delete product" onClick={()=>void remove(item)}><Trash2 size={15}/></button>}</div></article>)}</div>}
   </div>
+  {previewItem&&<div className="syb-product-preview-scrim" role="presentation">
+   <section className="syb-product-preview-panel" role="dialog" aria-modal="true" aria-labelledby="syb-preview-heading">
+    <div className="syb-product-preview-header">
+     <div><small>SELLER-ONLY PREVIEW</small><h4 id="syb-preview-heading">How this product will appear</h4></div>
+     <button type="button" className="syb-product-preview-close" onClick={()=>setPreviewId(null)} aria-label="Close product preview"><X size={20}/></button>
+    </div>
+    <div className="syb-product-preview-body">
+     <div className="syb-product-preview-photo">
+      {previewItem.image_paths?.[0]?<img src={image(previewItem.image_paths[0])} alt={previewItem.title}/>:
+       <div className="syb-product-preview-no-photo"><ImagePlus size={30}/><strong>No product photo uploaded</strong><span>Add a genuine product photo in Edit Product to replace this placeholder.</span></div>}
+     </div>
+     <div className="syb-product-preview-details">
+      <span className="syb-product-preview-badge">DRAFT · NOT VISIBLE TO BUYERS</span>
+      <h3>{previewItem.title}</h3>
+      <p className="syb-product-preview-category">{previewItem.category}</p>
+      <strong className="syb-product-preview-price">{previewItem.unit_price===null?"Request quotation":previewItem.currency+" "+Number(previewItem.unit_price).toLocaleString("en")}</strong>
+      <p className="syb-product-preview-moq">MOQ: {previewItem.min_order_quantity} {previewItem.unit}{previewItem.min_order_quantity===1?"":"s"}</p>
+      <h4>Product description</h4>
+      <p className="syb-product-preview-description">{previewItem.description||"No description added yet."}</p>
+      <p className="syb-product-preview-warning">This is a private preview. SYBANO does not show draft products to marketplace buyers.</p>
+     </div>
+    </div>
+    <div className="syb-product-preview-footer"><button type="button" className="syb-business-primary" onClick={()=>{edit(previewItem);setPreviewId(null)}}><Save size={15}/> Edit this draft</button><button type="button" onClick={()=>setPreviewId(null)}>Close</button></div>
+   </section>
+  </div>}
   <p className="syb-business-info">SYBANO does not collect purchase payments. Product publication requires platform review and an approved company.</p>
  </section>;
 }
