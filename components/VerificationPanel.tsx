@@ -61,7 +61,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
      }
      if(!alive)return;
      setVerificationSubmittedAt(latestRequest?.created_at||"");
-     const status=companyStatus==="verified"||latestRequest?.status==="approved"?"verified":latestRequest?.status==="pending"?"pending":latestRequest?.status==="rejected"?"rejected":"unverified";
+     const status=companyStatus==="verified"?"verified":latestRequest?.status==="approved"||latestRequest?.status==="pending"?"pending":latestRequest?.status==="rejected"?"rejected":"unverified";
      setBusinessStatus(status);
     }
    }catch{}finally{if(alive)setVerificationLoading(false)}
@@ -175,7 +175,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
     <div><strong><LockKeyhole size={17}/> Document privacy</strong><span>Private storage; not visible to marketplace buyers</span></div>
    </div>
    {businessStatus==="verified"?<div className="syb-live-doc-state is-verified"><CheckCircle2 size={21}/><div><strong>Business verification approved</strong><p>There is no need to upload another registration certificate.</p></div></div>:
-   businessStatus==="pending"?<div className="syb-live-doc-state is-pending"><CircleAlert size={21}/><div><strong>Submitted — pending review</strong><p>Your business remains unverified until authorized review is completed. Further submissions are disabled while it is pending.</p>{verificationSubmittedAt&&<p>Submitted: {new Date(verificationSubmittedAt).toLocaleDateString(undefined,{dateStyle:"medium"})}</p>}</div></div>:
+   businessStatus==="pending"?<div className="syb-live-doc-state is-pending"><CircleAlert size={21}/><div><strong>Submitted — pending review</strong><p>Business verification is not complete until the company status is approved. Further submissions are disabled while a review is pending.</p>{verificationSubmittedAt&&<p>Submitted: {new Date(verificationSubmittedAt).toLocaleDateString(undefined,{dateStyle:"medium"})}</p>}</div></div>:
    <div className="syb-live-document-form">
     {businessStatus==="rejected"&&<p className="syb-live-doc-state is-rejected"><CircleAlert size={16}/> The previous request was rejected. Review your documents before resubmitting.</p>}
     <h4>{guide.registrationLabel}</h4><p>{guide.registrationHelp}</p>
