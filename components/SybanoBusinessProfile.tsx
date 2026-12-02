@@ -165,7 +165,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
  }
  if(loading)return <div className="syb-biz-empty">Loading your SYBANO business profile…</div>;
  const locked=Boolean(company&&(company.verification_status!=="unverified"||verificationStatus==="pending"||verificationStatus==="approved"));
- const approved=company?.verification_status==="verified"||verificationStatus==="approved";
+ const approved=company?.verification_status==="verified";
  const companyDetails=[
   {label:"Company name",value:company?.name||""},
   {label:"Business type",value:company?.business_type||""},
@@ -257,7 +257,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    <input ref={coverRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company cover photo" onChange={e=>void uploadMedia("cover",e)}/>
   </div>
  <div className="syb-business-verification syb-profile-disclosure">
-   <button type="button" className="syb-profile-disclosure-trigger" aria-expanded={showVerification} onClick={()=>setShowVerification(v=>!v)}><span><FileCheck2 size={19}/><strong>Business verification</strong><small>{approved?"Verified":verificationStatus==="pending"?"Pending review":verificationStatus==="rejected"?"Rejected · Resubmission available":"Not verified · Documents required for review"}</small></span><ChevronDown size={18} className={showVerification?"rotated":""}/></button>
+   <button type="button" className="syb-profile-disclosure-trigger" aria-expanded={showVerification} onClick={()=>setShowVerification(v=>!v)}><span><FileCheck2 size={19}/><strong>Business verification</strong><small>{approved?"Verified":verificationStatus==="pending"||verificationStatus==="approved"?"Pending review":verificationStatus==="rejected"?"Rejected · Resubmission available":"Not verified · Documents required for review"}</small></span><ChevronDown size={18} className={showVerification?"rotated":""}/></button>
    {showVerification&&<div className="syb-profile-disclosure-content">
    {!company?<p>Create your business profile before applying for verification.</p>:approved?<p>Your company has been marked verified.</p>:verificationStatus==="pending"?<p className="syb-business-info"><ShieldAlert size={17}/> Your verification application is pending manual review.{verificationSubmittedAt&&<> Submitted on {new Date(verificationSubmittedAt).toLocaleDateString(undefined,{dateStyle:"medium"})}.</>}</p>:<><p>{verificationStatus==="rejected"?"Your previous document was rejected. You may submit a corrected registration document.":"Submit a registration certificate or official business document (PDF/JPG/PNG, maximum 5 MB)."}</p><label className="syb-business-document">Verification document<input type="file" accept="application/pdf,image/jpeg,image/png" onChange={e=>{setVerificationFile(e.target.files?.[0]||null);setError("")}}/></label><button type="button" disabled={verifying||!verificationFile||!company.registration_number} onClick={()=>void submitVerification()} className="syb-business-secondary"><FileCheck2 size={16}/>{verifying?"Submitting…":"Submit for review"}</button></>}
   </div>}
