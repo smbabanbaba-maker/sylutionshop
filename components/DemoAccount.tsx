@@ -296,10 +296,11 @@ export function DemoAccountPage(){
  },[router]);
  useEffect(()=>{
   const active=searchParams.get("tab");
+  if(active==="shop"&&profile?.role==="supplier"){router.replace("/shop");return;}
   if(active==="supplier")setSection("overview");
   else if(sections.some(s=>s.id===active))setSection(active as Section);
   else setSection("overview");
- },[searchParams,profile?.role]);
+ },[searchParams,profile?.role,router]);
  useEffect(()=>{
   if(!authenticated)return;
   let alive=true;
