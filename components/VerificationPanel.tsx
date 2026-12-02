@@ -121,7 +121,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    const {data,error}=await client.from("sybano_profiles").update({phone_country:phoneCountry,phone_national:digits,updated_at:new Date().toISOString()}).eq("id",user.id).select("phone_country,phone_national").single();
    if(error)throw error;
    setSavedPhone({country:data.phone_country,national:data.phone_national});setPhone(data.phone_national);setPhoneCountry(data.phone_country);
-   setEditingPhone(false);setPhoneNotice("Phone number saved to your account. It is not verified; SMS OTP will be added later.");
+   setEditingPhone(false);setPhoneNotice("Phone number added to your account. Your login remains email-based.");
    window.dispatchEvent(new Event("sybano-account-profile-updated"));
   }catch(e){setPhoneError(e instanceof Error?e.message:"Unable to save the phone number.");}
   finally{setSavingPhone(false)}
@@ -130,19 +130,19 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  return <div className="sv-page">
   <div className="sv-topline"><div><span className="sv-eyebrow">SYBANO TRUST CENTER</span><h2>Verification Details</h2><p>Check which credentials are confirmed, pending review or still incomplete.</p></div><span className="sv-demo-label"><ShieldCheck size={14}/> Live account status</span></div>
   <div className="syb-verification-status-overview">
-    <div className="syb-verification-overview-head"><div><span>VERIFICATION OVERVIEW</span><h3>Build a trusted business identity</h3><p>Account email is verified during sign-up. Phone numbers can be saved now; phone OTP will be introduced later. Business verification requires document review.</p></div><span className={"syb-verification-overview-badge "+(businessStatus==="verified"?"is-verified":businessStatus==="pending"?"is-pending":"is-unverified")}>{businessStatus==="verified"?"Verified business":businessStatus==="pending"?"Review pending":"Not yet verified"}</span></div>
+    <div className="syb-verification-overview-head"><div><span>VERIFICATION OVERVIEW</span><h3>Build a trusted business identity</h3><p>Account email is verified during sign-up. Phone numbers can be added as account contact details. Account access remains email-based; business verification still requires document review. Business verification requires document review.</p></div><span className={"syb-verification-overview-badge "+(businessStatus==="verified"?"is-verified":businessStatus==="pending"?"is-pending":"is-unverified")}>{businessStatus==="verified"?"Verified business":businessStatus==="pending"?"Review pending":"Not yet verified"}</span></div>
     <div className="syb-verification-overview-grid">
      <div><Mail size={19}/><strong>Account email</strong><VerificationStatus status={emailStatus}/><small>{emailStatus==="verified"?"Confirmed through authentication":"Email confirmation not recorded"}</small></div>
-     <div><Phone size={19}/><strong>Phone number</strong><VerificationStatus status="unverified" text={savedPhone?"Added · Not verified":"Not added"}/><small>{savedPhone?"Number saved. OTP verification not enabled.":"Add your phone now; OTP can be completed later."}</small></div>
+     <div><Phone size={19}/><strong>Phone number</strong><span className={savedPhone?"sv-status sv-status-verified":"sv-status sv-status-unverified"}>{savedPhone?<CheckCircle2 size={16}/>:<CircleAlert size={16}/>} {savedPhone?"Added":"Not added"}</span><small>{savedPhone?"Number added to this account. Not used for sign-in.":"Add a contact number for your profile."}</small></div>
      <div><FileText size={19}/><strong>Business documents</strong><VerificationStatus status={businessStatus}/><small>{businessStatus==="verified"?"Business review approved":businessStatus==="pending"?"Under review":businessStatus==="rejected"?"Review rejected":"No approved review"}</small></div>
     </div>
     <Link className="syb-verification-company-link" href="/account?tab=profile"><Building2 size={16}/> Manage company documents in Profile <ArrowRight size={15}/></Link>
   </div>
   <div className="sv-jurisdiction-note"><strong>Registered business country: {companyCountry||"Not selected"}</strong><p>{guide.authorityNote}</p><p>Business document requirements vary by country and legal entity. SYBANO requests official registration evidence; any additional documentation will be assessed against the applicable jurisdiction.</p></div>
   <section className="sv-card syb-account-phone-card">
-   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-phone"><Phone size={20}/></span><div><h3>Phone number</h3><p>Add your contact number now. SMS OTP verification will be introduced later.</p></div></div><VerificationStatus status="unverified" text={savedPhone?"Added · Not verified":"Not verified"}/></header>
+   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-phone"><Phone size={20}/></span><div><h3>Phone number</h3><p>Add a contact number to your profile. It will not be used to sign in.</p></div></div><span className={savedPhone?"sv-status sv-status-verified":"sv-status sv-status-unverified"}>{savedPhone?<CheckCircle2 size={16}/>:<CircleAlert size={16}/>} {savedPhone?"Added":"Not added"}</span></header>
    {savedPhone&&!editingPhone?<div className="syb-account-phone-summary">
-     <div className="syb-account-phone-details"><strong><Phone size={17}/> Number saved</strong><span>{getDialingCode(savedPhone.country)} {savedPhone.national}</span><small>{savedPhone.country} · Not verified (OTP not enabled)</small></div>
+     <div className="syb-account-phone-details"><strong><Phone size={17}/> Number saved</strong><span>{getDialingCode(savedPhone.country)} {savedPhone.national}</span><small>{savedPhone.country} · Saved as contact information</small></div>
      <button type="button" onClick={()=>{setEditingPhone(true);setPhoneError("");setPhoneNotice("");}}><ArrowRight size={15}/> Edit number</button>
    </div>:<div className="sv-global-phone-row">
     <label className="sv-global-country"><span>Phone country / region</span><CountryField value={phoneCountry} onChange={value=>{setPhoneCountry(value);setPhone("");setPhoneError("");setPhoneNotice("");}} label="Phone country or region"/></label>
@@ -153,7 +153,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    </div>}
    {phoneError&&<p className="syb-profile-feedback error" role="alert">{phoneError}</p>}
    {phoneNotice&&<p className="syb-profile-feedback success" role="status">{phoneNotice}</p>}
-   <p className="sv-field-hint">Choose your country or region and save your national phone number. We do not send an SMS, grant a phone-verified badge, or use the number to sign you in at this stage.</p>
+   <p className="sv-field-hint">Save your contact phone number. No OTP is required to add it. The number is not verified as owned, and cannot be used to sign in or register a new SYBANO account through this feature.</p>
   </section>
   <section className="sv-card syb-live-verification-document">
    <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-doc"><FileText size={20}/></span><div><h3>Verify business documents</h3><p>Securely submit official company registration evidence for review.</p></div></div><VerificationStatus status={businessStatus}/></header>
