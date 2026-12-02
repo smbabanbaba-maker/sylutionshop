@@ -60,7 +60,7 @@ const sections=[
  {id:"safety",name:"Report & Safety",Icon:ShieldCheck},
  {id:"add-product",name:"Add Product",Icon:Package},
  {id:"incoming",name:"Incoming Requests",Icon:ClipboardList},
- {id:"supplier",name:"Switch to Supplier Site",Icon:Store},
+ {id:"supplier",name:"Seller Dashboard",Icon:Store},
 ] as const;
 type Section=typeof sections[number]["id"];
 function readProfile():DemoProfile|null{
@@ -201,7 +201,7 @@ export function DemoAccountMenu(){
        <Link href="/account?tab=supplier" onClick={()=>setMenu(false)}><Store size={16}/> Seller Dashboard</Link>
        <Link href="/account?tab=add-product" onClick={()=>setMenu(false)}><Package size={16}/> Add Product</Link>
        <Link href="/account?tab=my-products" onClick={()=>setMenu(false)}><Package size={16}/> My Products</Link>
-       <Link href="/account?tab=shop" onClick={()=>setMenu(false)}><Store size={16}/> My Shop</Link>
+       <Link href="/shop" onClick={()=>setMenu(false)}><Store size={16}/> My Shop</Link>
        <Link href="/account?tab=incoming" onClick={()=>setMenu(false)}><ClipboardList size={16}/> Incoming Requests</Link>
       </div>
      </div>}
@@ -220,7 +220,7 @@ export function DemoAccountMenu(){
    <><button className="sy-account-trigger" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open account menu"><span className="sy-avatar"><UserRound size={18}/></span><span className="sy-user-name">{profile.name}</span><span className="sy-account-flag" title={"Account country: "+profile.country}><CountryFlag country={profile.country} compact/></span><ChevronDown size={15}/></button>
    {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
     <div className="sy-account-card"><span className="sy-avatar sy-avatar-large"><UserRound size={23}/></span><div><strong>{profile.name}</strong><span>{profile.email} · <CountryFlag country={profile.country} compact/> {profile.country}</span><small><ShieldCheck size={12}/> Demo account · Not verified</small></div></div>
-    <div className="sy-menu-links">{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming","shop","supplier"].includes(s.id)).map(({id,name,Icon})=><Link key={id} onClick={()=>setMenu(false)} href={"/account?tab="+id}><Icon size={16}/>{name}</Link>)}</div>
+    <div className="sy-menu-links">{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming","shop","supplier"].includes(s.id)).map(({id,name,Icon})=><Link key={id} onClick={()=>setMenu(false)} href={id==="shop"?"/shop":"/account?tab="+id}><Icon size={16}/>{name}</Link>)}</div>
     <button className="sy-logout-action" onClick={logout}><LogOut size={16}/> Sign out of demo</button>
    </div></>}</>}
   {modal&&createPortal(<div className="sy-auth-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(null)}}><form className="sy-auth-modal" onSubmit={saveProfile}>
@@ -296,9 +296,9 @@ export function DemoAccountPage(){
  },[router]);
  useEffect(()=>{
   const active=searchParams.get("tab");
-  if(active==="overview"&&profile?.role==="supplier")setSection("supplier");
+  if(active==="supplier")setSection("overview");
   else if(sections.some(s=>s.id===active))setSection(active as Section);
-  else setSection(profile?.role==="supplier"?"supplier":"overview");
+  else setSection("overview");
  },[searchParams,profile?.role]);
  useEffect(()=>{
   if(!authenticated)return;
@@ -320,7 +320,7 @@ export function DemoAccountPage(){
   window.addEventListener("sybano-account-profile-updated",refresh);
   return()=>{alive=false;window.removeEventListener("sybano-account-profile-updated",refresh)};
  },[authenticated]);
- function switchTo(id:Section){setSection(id);setNotice("");router.replace("/account?tab="+id,{scroll:false})}
+ function switchTo(id:Section){if(id==="shop"){router.push("/shop");return;}setSection(id==="supplier"?"overview":id);setNotice("");router.replace("/account?tab="+(id==="supplier"?"overview":id),{scroll:false})}
  function saveDetails(e:React.FormEvent){e.preventDefault();if(!profile)return;const next={...profile,name:name.trim(),company:company.trim(),country:country.trim()};localStorage.setItem(PROFILE_KEY,JSON.stringify(next));setProfile(next);window.dispatchEvent(new Event("sylution-profile-change"));setNotice("Demo profile updated in this browser.")}
  function deleteRfq(index:number){const next=rfqs.filter((_,i)=>i!==index);localStorage.setItem(RFQ_KEY,JSON.stringify(next));setRfqs(next)}
  function unsave(slug:string){const next=saved.filter(s=>s!==slug);localStorage.setItem(SAVE_KEY,JSON.stringify(next));setSaved(next);window.dispatchEvent(new Event("sylution-shortlist-change"))}
@@ -333,7 +333,7 @@ export function DemoAccountPage(){
   <div className="sy-account-banner"><span className="sy-mini-overline">{profile?.role==="supplier"?"SYBANO SELLER WORKSPACE":"SYBANO BUYER WORKSPACE"}</span>{profile?.country&&<div className="sy-account-region"><CountryFlag country={profile.country} compact/><span>{profile.country} · Your registered region</span></div>}<h1>{profile?"Welcome back, "+profile.name:"Your SYBANO workspace"}</h1><p>Manage sourcing, saved products and business information from one place.</p><div className="sy-demo-alert"><ShieldCheck size={16}/> Your SYBANO account is connected to Supabase. Real business actions are saved to your account. Sample catalog items remain demonstrations and do not represent verified sellers.</div></div>
   {!profile&&section==="messages"?<MessagesPreview onFind={()=>router.push("/#products")} onRequest={()=>router.push("/#products")}/>:!profile&&section==="requests"?<RequestManager onCreate={()=>window.location.assign("/#products")}/>:!profile?<div className="sy-account-empty"><UserRound size={36}/><h2>Explore the SYBANO member dashboard</h2><p>Use the Log in or Sign up control above to create a local demo profile and unlock the preview.</p><Link href="/#products">Browse products <ArrowRight size={16}/></Link></div>:
   <div className="sy-account-layout">
-   <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large syb-sidebar-company-mark">{dashboardLogo&&!dashboardLogoFailed?<img className="syb-account-avatar-img" src={dashboardLogo} alt="Company logo" onError={()=>setDashboardLogoFailed(true)}/>:<span className="syb-account-initials">{profile.company.trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join("")||profile.name.trim().slice(0,2).toUpperCase()||"SY"}</span>}</span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming","shop","supplier"].includes(s.id)).map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id==="supplier"&&profile.role==="buyer"?"profile":id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
+   <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large syb-sidebar-company-mark">{dashboardLogo&&!dashboardLogoFailed?<img className="syb-account-avatar-img" src={dashboardLogo} alt="Company logo" onError={()=>setDashboardLogoFailed(true)}/>:<span className="syb-account-initials">{profile.company.trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join("")||profile.name.trim().slice(0,2).toUpperCase()||"SY"}</span>}</span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{profile.role==="supplier"&&<Link className="sy-sidebar-shop-link" href="/shop"><Store size={18}/> Open My Shop <ArrowRight size={15}/></Link>}{sections.filter(s=>(profile.role==="supplier"||!["add-product","my-products","incoming","shop","supplier"].includes(s.id))&&s.id!=="shop"&&s.id!=="supplier").map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id==="supplier"&&profile.role==="buyer"?"profile":id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
    <div className="sy-dashboard-content">
     <div className="sy-content-topline"><div><span className="sy-mini-overline">ACCOUNT / {section.toUpperCase().replace("-"," ")}</span><h2>{sections.find(s=>s.id===section)?.name}</h2></div><span className="sy-preview-tag">SYBANO · signed-in account</span></div>
     {section==="overview"&&<SybanoLiveDashboard role={profile.role}/>}
