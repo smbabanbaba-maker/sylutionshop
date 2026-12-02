@@ -1,0 +1,303 @@
+/*
+ SYBANO Workspace Design System
+ Reference-informed: quiet grey canvas, white metric cards, restrained red actions.
+ Applied to Buyer and Seller dashboard alike. Existing functional/semantic status
+ colours remain intentionally separate. Keep this last in CSS import order.
+*/
+:root {
+ --syb-workspace-canvas:#F7F8FA;
+ --syb-workspace-sidebar:#F1F3F5;
+ --syb-workspace-card:#FFFFFF;
+ --syb-workspace-ink:#222222;
+ --syb-workspace-subtext:#6B7280;
+ --syb-workspace-line:#E5E7EB;
+ --syb-workspace-accent:#FF4747;
+ --syb-workspace-soft:#FFF1F0;
+ --syb-workspace-radius:12px;
+}
+.sy-account-page{
+ background:var(--syb-workspace-canvas)!important;
+ color:var(--syb-workspace-ink)!important;
+}
+.sy-account-page .sy-account-layout{
+ gap:14px;
+ align-items:stretch;
+}
+.sy-account-page .sy-account-sidebar{
+ background:var(--syb-workspace-sidebar)!important;
+ color:var(--syb-workspace-ink)!important;
+ border:1px solid var(--syb-workspace-line)!important;
+ box-shadow:none!important;
+ border-radius:12px;
+ padding:12px 9px;
+}
+.sy-account-page .sy-account-sidebar .sy-account-identity{
+ border-color:#DDE2E6!important;
+ padding:12px 10px 17px;
+}
+.sy-account-page .sy-account-sidebar .sy-account-identity strong,
+.sy-account-page .sy-account-sidebar .sy-dashboard-side-brand strong{
+ color:#222!important;
+ font-weight:800;
+}
+.sy-account-page .sy-account-sidebar .sy-account-identity small,
+.sy-account-page .sy-account-sidebar .sy-dashboard-side-brand small{color:#68717B!important}
+.sy-account-page .sy-account-sidebar .sy-side-mark{background:#FF4747!important;color:white!important}
+.sy-account-page .sy-account-sidebar>button:not(.sy-sidebar-primary){
+ border:0!important;
+ border-left:3px solid transparent!important;
+ border-radius:9px!important;
+ background:transparent!important;
+ color:#424951!important;
+ font-size:13px;
+ font-weight:600;
+ min-height:43px;
+ padding:11px 12px!important;
+ gap:11px;
+}
+.sy-account-page .sy-account-sidebar>button:not(.sy-sidebar-primary):hover{
+ background:#FFFFFF!important;color:#CF3030!important;
+}
+.sy-account-page .sy-account-sidebar>button.active:not(.sy-sidebar-primary){
+ background:#FFFFFF!important;
+ color:#D43838!important;
+ border-left-color:#FF4747!important;
+ box-shadow:0 1px 5px #1F293708!important;
+ font-weight:800!important;
+}
+.sy-account-page .sy-account-sidebar>button.active:not(.sy-sidebar-primary) svg{
+ color:#FF4747!important;
+}
+.sy-account-page .sy-account-sidebar .sy-sidebar-primary{
+ background:#FF4747!important;color:#FFFFFF!important;
+ border:1px solid #FF4747!important;
+ box-shadow:none!important;border-radius:9px!important;
+ font-weight:800!important;
+}
+.sy-account-page .sy-dashboard-content{
+ background:var(--syb-workspace-canvas)!important;
+ min-width:0;
+ gap:14px;
+}
+.sy-account-page .sy-account-banner{
+ background:#FFFFFF!important;
+ margin:0 -6px 13px;
+ padding:17px 20px!important;
+ border-bottom:1px solid var(--syb-workspace-line);
+}
+.sy-account-page .sy-account-banner h1{
+ color:#222!important;
+ font-size:clamp(20px,2.2vw,27px);
+ line-height:1.25;
+ letter-spacing:-.4px;
+ margin:6px 0;
+}
+.sy-account-page .sy-account-banner>p{color:#6B7280!important}
+.sy-account-page .sy-demo-alert{
+ background:#FFF1F0!important;
+ border:1px solid #FFD8D6!important;
+ border-left:4px solid #FF4747!important;
+ color:#803535!important;
+ box-shadow:none!important;
+ line-height:1.5;
+ border-radius:9px;
+ padding:12px 14px;
+}
+.sy-account-page .sy-demo-alert svg{color:#C93636!important}
+.sy-account-page .sy-content-topline{
+ padding:4px 1px 2px;
+ flex-wrap:wrap;
+ gap:6px 12px;
+}
+.sy-account-page .sy-content-topline h2{
+ font-size:clamp(18px,2vw,23px)!important;
+ letter-spacing:-.35px;
+ color:#222!important;
+ margin:4px 0 0;
+}
+.sy-account-page .sy-mini-overline,
+.sy-account-page .syb-profile-overline{
+ color:#5B646E!important;
+ font-weight:750;
+}
+.sy-account-page .sy-preview-tag{
+ background:#F0F1F3!important;
+ color:#646D76!important;
+ border:1px solid #E5E7EB;
+ font-size:10px;
+}
+.sy-account-page :where(.sy-panel,.syb-live-panel,.syb-live-kpi,.sy-profile-detail-card,
+.sy-profile-summary-card,.sy-profile-score-card,.sv-card,.syb-profile-panel,.syb-profile-hero,
+.syb-verification-status-overview,.sy-trade-card,.sy-analytics-stat,.syb-live-rfq-row){
+ background:#FFFFFF!important;
+ border:1px solid var(--syb-workspace-line)!important;
+ border-radius:12px!important;
+ box-shadow:0 2px 8px #161D2B07!important;
+ color:#222!important;
+}
+.sy-account-page .syb-live-panel{
+ padding:18px!important;
+ min-width:0;
+}
+.sy-account-page .syb-live-panel-head{
+ align-items:flex-start;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.sy-account-page .syb-live-panel-head h3{
+ font-size:clamp(17px,1.7vw,21px)!important;
+ font-weight:800!important;
+ letter-spacing:-.4px;
+ margin:4px 0 3px!important;
+ color:#222!important;
+}
+.sy-account-page .syb-live-panel-head p{
+ color:#6B7280!important;
+ font-size:12px!important;
+ line-height:1.5;
+}
+.sy-account-page .syb-live-panel-head button,
+.sy-account-page .syb-live-panel-actions button:not(.syb-live-primary){
+ background:#FFFFFF!important;color:#4B5563!important;
+ border:1px solid #E0E4E8!important;
+ border-radius:9px!important;
+ box-shadow:none!important;
+ font-weight:650;
+}
+.sy-account-page .syb-live-panel-head button:hover,
+.sy-account-page .syb-live-panel-actions button:not(.syb-live-primary):hover{
+ border-color:#FFAFAB!important;background:#FFF5F4!important;color:#C73131!important;
+}
+.sy-account-page .syb-live-kpi-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:10px;
+}
+.sy-account-page .syb-live-kpi{
+ padding:15px!important;
+ min-width:0;
+ border:1px solid #E7E9ED!important;
+ box-shadow:none!important;
+ border-radius:11px!important;
+ display:flex;
+ flex-direction:column;
+ gap:7px;
+ background:white!important;
+ text-align:left;
+ transition:border-color .15s,box-shadow .15s;
+}
+.sy-account-page .syb-live-kpi:hover{
+ border-color:#FFC8C5!important;
+ box-shadow:0 4px 13px #0000000B!important;
+}
+.sy-account-page .syb-live-kpi svg{color:#FF4747!important}
+.sy-account-page .syb-live-kpi small{
+ color:#535B65!important;
+ font-size:12px!important;
+ font-weight:600!important;
+ line-height:1.4;
+}
+.sy-account-page .syb-live-kpi strong{
+ color:#171717!important;
+ font-size:clamp(22px,2.5vw,29px)!important;
+ font-weight:850!important;
+ line-height:1.16;
+ overflow-wrap:anywhere;
+}
+.sy-account-page .syb-live-kpi span{
+ color:#C63333!important;
+ font-size:11px!important;
+ font-weight:650;
+ margin-top:auto;
+}
+.sy-account-page :where(.syb-live-panel,.sy-panel) h4{color:#222!important}
+.sy-account-page .syb-live-note{
+ color:#75808B!important;
+ font-size:11px!important;
+ line-height:1.6;
+}
+.sy-account-page .syb-live-dashboard-shortcuts a{
+ background:#FFFFFF!important;
+ color:#3C434C!important;
+ border:1px solid #E2E6E9!important;
+ border-radius:9px!important;
+ box-shadow:none!important;
+}
+.sy-account-page .syb-live-dashboard-shortcuts a:hover{
+ background:#FFF3F2!important;
+ color:#C63333!important;
+ border-color:#FFC8C4!important;
+}
+.sy-account-page :where(input:not([type=checkbox]),textarea,select){
+ border-color:#DCE1E6!important;
+ color:#222!important;
+}
+.sy-account-page :where(input,textarea,select):focus-visible{
+ outline:2px solid #FF4747!important;outline-offset:2px;
+}
+.sy-account-page .syb-live-primary,
+.sy-account-page :where(.sy-green-action,.sy-post-submit,.sy-profile-save-bar .sy-green-action):not(:disabled){
+ background:#FF4747!important;
+ border-color:#FF4747!important;
+ color:#FFFFFF!important;
+}
+.sy-account-page .syb-buyer-insights .syb-live-kpi-grid + div{
+ background:#FFFFFF!important;border-color:#E5E7EB!important;
+ border-radius:12px;
+}
+.sy-account-page .syb-buyer-insights .syb-live-kpi-grid + div [role=img] >div>div{
+ background:#FF4747!important;
+}
+.sy-account-page .syb-buyer-insights [style*="background: rgb(255, 245, 242)"],
+.sy-account-page .syb-buyer-insights [style*="background:#fff5f2"]{
+ background:#FFF0EF!important;
+ border-color:#FFD8D5!important;
+}
+.sy-account-page .syb-profile-tabs button.active{
+ background:#FFF5F4!important;
+ color:#C63131!important;
+ border-bottom-color:#FF4747!important;
+}
+.sy-account-page .syb-profile-score-card button:not(:disabled){
+ background:#FF4747!important;color:#fff!important;
+}
+.sy-account-page .sy-dashboard-side-brand{border-color:#E1E5E9!important}
+.sy-account-page .sy-dashboard-content .syb-live-chat-messages{
+ background:#F7F8FA!important;
+}
+.sy-account-page .syb-live-bubble.mine{background:#FFF0EF!important}
+.sy-account-page .syb-live-bubble.theirs{background:#FFFFFF!important}
+.sy-account-page :where(.syb-public-verified,.sv-status-verified){color:#148A51!important}
+.sy-account-page :where(.sv-status-pending,.syb-live-doc-state.is-pending){color:#9F6D12!important}
+.sy-account-page :where(.sv-status-rejected,.syb-live-doc-state.is-rejected){color:#B62929!important}
+@media(min-width:961px){
+ .sy-account-page .sy-account-layout{grid-template-columns:232px minmax(0,1fr)}
+ .sy-account-page .sy-account-sidebar{position:relative}
+}
+@media(max-width:1050px){
+ .sy-account-page .syb-live-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .sy-account-page{padding-left:10px!important;padding-right:10px!important;overflow-x:clip}
+ .sy-account-page .sy-account-layout{display:block}
+ .sy-account-page .sy-account-sidebar{border-radius:11px;padding:9px}
+ .sy-account-page .sy-account-banner{margin:0 -10px 12px;padding:14px 12px!important}
+ .sy-account-page .sy-content-topline{padding:0}
+ .sy-account-page .sy-dashboard-content{gap:10px}
+ .sy-account-page .syb-live-panel{padding:13px!important}
+ .sy-account-page .syb-live-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .sy-account-page .syb-live-kpi{padding:12px!important;min-height:115px}
+ .sy-account-page .syb-live-kpi strong{font-size:23px!important}
+ .sy-account-page .syb-live-kpi small{font-size:11px!important}
+ .sy-account-page .syb-live-kpi span{font-size:10px!important}
+ .sy-account-page .syb-live-panel-head{gap:8px}
+ .sy-account-page .syb-live-panel-head h3{font-size:18px!important}
+ .sy-account-page .syb-live-panel-actions{flex-wrap:wrap}
+ .sy-account-page .sy-preview-tag{white-space:normal}
+ .sy-account-page .syb-live-dashboard-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .sy-account-page .syb-live-dashboard-shortcuts a{min-width:0;justify-content:center;text-align:center;padding:11px 7px}
+ .sy-account-page .syb-buyer-insights{overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){
+ .sy-account-page .syb-live-kpi{transition:none}
+}
