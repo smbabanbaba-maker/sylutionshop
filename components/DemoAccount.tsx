@@ -25,6 +25,7 @@ import {SybanoLiveBuyerRequests,SybanoLiveMessages,SybanoLiveContacts} from "@/c
 import {SybanoLiveQuotations} from "@/components/SybanoLiveQuotations";
 import {SybanoLiveSafety} from "@/components/SybanoLiveSafety";
 import {SybanoLiveDashboard,SybanoLiveActivity} from "@/components/SybanoLiveDashboard";
+import {SybanoMyShop} from "@/components/SybanoMyShop";
 import {SybanoLiveFavorites} from "@/components/SybanoLiveFavorites";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
@@ -46,6 +47,7 @@ const sections=[
  {id:"report",name:"Report",Icon:LayoutDashboard},
  {id:"security",name:"Account security",Icon:LockKeyhole},
  {id:"my-products",name:"My Products",Icon:Package},
+ {id:"shop",name:"My Shop",Icon:Store},
  {id:"quotations",name:"Quotations",Icon:ClipboardList},
 
  {id:"notifications",name:"Activity Center",Icon:Bell},
@@ -191,6 +193,7 @@ export function DemoAccountMenu(){
        <Link href="/account?tab=supplier" onClick={()=>setMenu(false)}><Store size={16}/> Seller Dashboard</Link>
        <Link href="/account?tab=add-product" onClick={()=>setMenu(false)}><Package size={16}/> Add Product</Link>
        <Link href="/account?tab=my-products" onClick={()=>setMenu(false)}><Package size={16}/> My Products</Link>
+       <Link href="/account?tab=shop" onClick={()=>setMenu(false)}><Store size={16}/> My Shop</Link>
        <Link href="/account?tab=incoming" onClick={()=>setMenu(false)}><ClipboardList size={16}/> Incoming Requests</Link>
       </div>
      </div>}
@@ -209,7 +212,7 @@ export function DemoAccountMenu(){
    <><button className="sy-account-trigger" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open account menu"><span className="sy-avatar"><UserRound size={18}/></span><span className="sy-user-name">{profile.name}</span><span className="sy-account-flag" title={"Account country: "+profile.country}><CountryFlag country={profile.country} compact/></span><ChevronDown size={15}/></button>
    {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
     <div className="sy-account-card"><span className="sy-avatar sy-avatar-large"><UserRound size={23}/></span><div><strong>{profile.name}</strong><span>{profile.email} · <CountryFlag country={profile.country} compact/> {profile.country}</span><small><ShieldCheck size={12}/> Demo account · Not verified</small></div></div>
-    <div className="sy-menu-links">{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming"].includes(s.id)).map(({id,name,Icon})=><Link key={id} onClick={()=>setMenu(false)} href={"/account?tab="+id}><Icon size={16}/>{name}</Link>)}</div>
+    <div className="sy-menu-links">{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming","shop","supplier"].includes(s.id)).map(({id,name,Icon})=><Link key={id} onClick={()=>setMenu(false)} href={"/account?tab="+id}><Icon size={16}/>{name}</Link>)}</div>
     <button className="sy-logout-action" onClick={logout}><LogOut size={16}/> Sign out of demo</button>
    </div></>}</>}
   {modal&&createPortal(<div className="sy-auth-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(null)}}><form className="sy-auth-modal" onSubmit={saveProfile}>
@@ -322,7 +325,7 @@ export function DemoAccountPage(){
   <div className="sy-account-banner"><span className="sy-mini-overline">{profile?.role==="supplier"?"SYBANO SELLER WORKSPACE":"SYBANO BUYER WORKSPACE"}</span>{profile?.country&&<div className="sy-account-region"><CountryFlag country={profile.country} compact/><span>{profile.country} · Your registered region</span></div>}<h1>{profile?"Welcome back, "+profile.name:"Your SYBANO workspace"}</h1><p>Manage sourcing, saved products and business information from one place.</p><div className="sy-demo-alert"><ShieldCheck size={16}/> Your SYBANO login is secure. Some workspace tools are previews and store records only in this browser until their services are connected.</div></div>
   {!profile&&section==="messages"?<MessagesPreview onFind={()=>router.push("/#products")} onRequest={()=>router.push("/#products")}/>:!profile&&section==="requests"?<RequestManager onCreate={()=>window.location.assign("/#products")}/>:!profile?<div className="sy-account-empty"><UserRound size={36}/><h2>Explore the SYBANO member dashboard</h2><p>Use the Log in or Sign up control above to create a local demo profile and unlock the preview.</p><Link href="/#products">Browse products <ArrowRight size={16}/></Link></div>:
   <div className="sy-account-layout">
-   <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large syb-sidebar-company-mark">{dashboardLogo&&!dashboardLogoFailed?<img className="syb-account-avatar-img" src={dashboardLogo} alt="Company logo" onError={()=>setDashboardLogoFailed(true)}/>:<span className="syb-account-initials">{profile.company.trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join("")||profile.name.trim().slice(0,2).toUpperCase()||"SY"}</span>}</span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming"].includes(s.id)).map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
+   <nav className="sy-account-sidebar" aria-label="Account navigation"><div className="sy-account-identity"><span className="sy-avatar sy-avatar-large syb-sidebar-company-mark">{dashboardLogo&&!dashboardLogoFailed?<img className="syb-account-avatar-img" src={dashboardLogo} alt="Company logo" onError={()=>setDashboardLogoFailed(true)}/>:<span className="syb-account-initials">{profile.company.trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0).toUpperCase()).join("")||profile.name.trim().slice(0,2).toUpperCase()||"SY"}</span>}</span><div><strong>{profile.name}</strong><small><CountryFlag country={profile.country} compact/> {profile.country} · {profile.company||"Member account"}</small></div></div><div className="sy-dashboard-side-brand"><span className="sy-side-mark">S</span><span><strong>SYBANO</strong><small>TRADE WORKSPACE</small></span></div><button className="sy-sidebar-primary" onClick={()=>switchTo(profile.role==="supplier"?"add-product":"post-rfq")}><span className="sy-plus-sign">＋</span> {profile.role==="supplier"?"Add Product":"Post Buying Request"}</button>{sections.filter(s=>profile.role==="supplier"||!["add-product","my-products","incoming","shop","supplier"].includes(s.id)).map(({id,name,Icon})=><button key={id} type="button" aria-current={section===id?"page":undefined} className={section===id?"active":""} onClick={()=>switchTo(id)}><Icon size={17} aria-hidden="true"/>{name}</button>)}</nav>
    <div className="sy-dashboard-content">
     <div className="sy-content-topline"><div><span className="sy-mini-overline">ACCOUNT / {section.toUpperCase().replace("-"," ")}</span><h2>{sections.find(s=>s.id===section)?.name}</h2></div><span className="sy-preview-tag">SYBANO · signed-in account</span></div>
     {section==="overview"&&<SybanoLiveDashboard role={profile.role}/>}
@@ -337,6 +340,7 @@ export function DemoAccountPage(){
     {section==="report"&&<SybanoLiveDashboard role={profile.role}/>}
     {section==="security"&&<div className="sy-panel sy-promo-panel"><LockKeyhole size={29}/><h3>Account security</h3><p>Your SYBANO account uses secure email OTP authentication. Never share your verification code with anyone.</p><div className="sy-demo-alert">Your account session is managed securely. Seller approval and access to additional marketplace services require separate checks.</div></div>}
     {profile.role==="supplier"&&section==="my-products"&&<SybanoSellerProducts mode="list"/>}
+    {profile.role==="supplier"&&section==="shop"&&<SybanoMyShop/>}
     {section==="quotations"&&<SybanoLiveQuotations sellerMode={profile.role==="supplier"}/>}
 
     {section==="safety"&&<SybanoLiveSafety/>}
