@@ -32,11 +32,12 @@ import "./styles/sybano-neutral-premium.css";
 import "./styles/sybano-shop-chat.css";
 import "./styles/sybano-workspace-clean.css";
 import "./styles/sybano-global-clarity.css";
+import "./styles/sybano-real-commerce.css";
 export const viewport: Viewport = {width:"device-width",initialScale:1,viewportFit:"cover"};
 export const metadata: Metadata = {
   metadataBase: new URL("https://sybano.com"),
   title: {default:"SYBANO | Global B2B Marketplace",template:"%s | SYBANO"},
-  description: "Explore international wholesale products, compare suppliers and prepare sourcing requests in the SYBANO B2B Marketplace demo.",
+  description: "Discover real B2B suppliers, browse published wholesale products and request quotations through SYBANO.",
   applicationName:"SYBANO",
   icons:{icon:[{url:"/sybano-icon.webp",type:"image/webp"}],shortcut:"/sybano-icon.webp",apple:"/sybano-icon.webp"},
   appleWebApp:{title:"SYBANO",capable:true,statusBarStyle:"default"},
