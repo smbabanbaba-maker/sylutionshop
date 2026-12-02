@@ -2,6 +2,7 @@ import type {Metadata} from "next";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {SybanoStoreVisitTracker} from "@/components/SybanoStoreVisitTracker";
+import {SybanoPublicStoreCatalog} from "@/components/SybanoPublicStoreCatalog";
 
 export const dynamic="force-dynamic";
 type PublicCompany={id:string;owner_id:string;name:string;country:string;business_type:string;description:string|null;website:string;logo_path:string|null;cover_path:string|null;verification_status:string};
@@ -40,7 +41,7 @@ export default async function PublicBusinessPage({params}:{params:Promise<{id:st
  const cover=photo(base,company.cover_path,"sybano-company-media"),logo=photo(base,company.logo_path,"sybano-company-media");
  return <main className="syb-public-business">
   <SybanoStoreVisitTracker companyId={company.id}/>
-  <header className="syb-public-business-nav"><Link href="/"><img src="/sybano-logo.webp" width={150} height={45} alt="SYBANO"/></Link><Link href="/">Browse marketplace</Link></header>
+  <header className="syb-public-business-nav"><Link href="/"><img src="/sybano-logo.webp" width={150} height={45} alt="SYBANO"/></Link><div><span className="syb-public-nav-store">Verified Seller Shop</span><Link href="/">Browse marketplace</Link></div></header>
   <div className="syb-public-business-cover">{cover?<img src={cover} alt={company.name+" cover"}/>:<div className="syb-public-business-fallback"/>}</div>
   <section className="syb-public-business-intro">
    <div className="syb-public-business-brand">{logo?<img src={logo} alt={company.name+" logo"}/>:<span>{company.name.charAt(0).toUpperCase()}</span>}</div>
@@ -49,9 +50,7 @@ export default async function PublicBusinessPage({params}:{params:Promise<{id:st
   <section className="syb-public-business-panel"><h2>About this company</h2><p>{company.description||"This company has not added a description yet."}</p>
    {company.website&&/^https?:\/\//i.test(company.website)&&<a href={company.website} rel="noopener noreferrer nofollow" target="_blank">Company website</a>}
   </section>
-  <section className="syb-public-business-panel"><h2>Published products</h2>
-   {products.length?<div className="syb-public-products">{products.map(p=><article key={p.id}>{p.image_paths?.[0]&&<img className="syb-public-product-image" src={photo(base,p.image_paths[0],"sybano-product-media")} alt={p.title} loading="lazy"/>}<h3>{p.title}</h3><p>{p.category}</p><span>{p.unit_price===null?"Request quotation":p.currency+" "+Number(p.unit_price).toLocaleString("en")}</span><small>Minimum order: {p.min_order_quantity}</small><Link className="syb-public-rfq-link" href={"/rfq?product="+p.id}>Contact seller · Request quote</Link></article>)}</div>:<p>No published product listings yet. This store does not accept checkout or payment through SYBANO.</p>}
-  </section>
+  <SybanoPublicStoreCatalog companyId={company.id} ownerId={company.owner_id} products={products} base={base}/>
   <p className="syb-public-business-footer">Business verification confirms the company has passed the platform's review. It does not guarantee any transaction. Verify details independently before trading.</p>
  </main>;
 }

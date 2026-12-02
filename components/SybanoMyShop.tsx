@@ -1,16 +1,16 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {ArrowRight,Building2,ExternalLink,Package,RefreshCw,ShieldCheck,Store} from "lucide-react";
+import {ArrowRight,Building2,ChevronDown,ClipboardList,ExternalLink,Grid2X2,Heart,MessageSquare,Package,Plus,RefreshCw,Search,ShieldCheck,Store} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
-
-type Company={id:string;name:string;country:string;description:string|null;logo_path:string|null;cover_path:string|null;verification_status:string};
-type Product={id:string;title:string;status:string;category:string;currency:string;unit_price:number|null;image_paths:string[]};
+type Company={id:string;name:string;country:string;description:string|null;logo_path:string|null;cover_path:string|null;verification_status:string;business_type:string;categories:string;website:string};
+type Product={id:string;title:string;status:string;category:string;currency:string;unit_price:number|null;image_paths:string[];created_at:string;min_order_quantity:number};
+type Tab="home"|"items"|"new"|"contact";
 export function SybanoMyShop(){
  const [company,setCompany]=useState<Company|null>(null);
  const [products,setProducts]=useState<Product[]>([]);
- const [loading,setLoading]=useState(true);
- const [error,setError]=useState("");
+ const [loading,setLoading]=useState(true),[error,setError]=useState("");
+ const [tab,setTab]=useState<Tab>("home"),[search,setSearch]=useState(""),[sort,setSort]=useState("new");
  async function load(){
   setLoading(true);setError("");
   try{
@@ -18,45 +18,62 @@ export function SybanoMyShop(){
    const {data:{user},error:authError}=await supabase.auth.getUser();
    if(authError||!user)throw new Error("Sign in to access your own shop.");
    const {data:companies,error:companyError}=await supabase.from("sybano_companies")
-    .select("id,name,country,description,logo_path,cover_path,verification_status")
+    .select("id,name,country,description,logo_path,cover_path,verification_status,business_type,categories,website")
     .eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
    if(companyError)throw companyError;
    const own=(companies?.[0]||null) as Company|null;
    setCompany(own);
    if(!own){setProducts([]);return}
    const {data:items,error:productsError}=await supabase.from("sybano_products")
-    .select("id,title,status,category,currency,unit_price,image_paths")
+    .select("id,title,status,category,currency,unit_price,image_paths,created_at,min_order_quantity")
     .eq("owner_id",user.id).eq("company_id",own.id)
-    .order("created_at",{ascending:false}).limit(100);
+    .order("created_at",{ascending:false}).limit(200);
    if(productsError)throw productsError;
    setProducts((items||[]) as Product[]);
   }catch(e){setError(e instanceof Error?e.message:"Could not load your shop.")}
   finally{setLoading(false)}
  }
- useEffect(()=>{void load();const refresh=()=>{void load()};window.addEventListener("sybano-account-profile-updated",refresh);return()=>window.removeEventListener("sybano-account-profile-updated",refresh)},[]);
+ useEffect(()=>{void load();const refresh=()=>void load();window.addEventListener("sybano-account-profile-updated",refresh);return()=>window.removeEventListener("sybano-account-profile-updated",refresh)},[]);
  const client=getSupabaseBrowserClient();
  const media=(bucket:string,path:string|null)=>path?client.storage.from(bucket).getPublicUrl(path).data.publicUrl:"";
  const verified=company?.verification_status==="verified";
- return <section className="syb-live-panel syb-my-shop">
-  <header className="syb-live-panel-head"><div><span className="syb-profile-overline">SELLER CENTER / MY SHOP</span><h3>My Shop</h3><p>Manage and preview your own company storefront from this dashboard.</p></div><button type="button" onClick={()=>void load()} disabled={loading}><RefreshCw size={16}/> Refresh</button></header>
+ const visible=useMemo(()=>{
+  let list=products.filter(item=>(item.title+" "+item.category).toLowerCase().includes(search.trim().toLowerCase()));
+  if(tab==="new")list=list.filter(item=>Date.now()-new Date(item.created_at).getTime()<=30*86400000);
+  if(sort==="low")list=[...list].sort((a,b)=>(a.unit_price??Infinity)-(b.unit_price??Infinity));
+  if(sort==="high")list=[...list].sort((a,b)=>(b.unit_price??-1)-(a.unit_price??-1));
+  if(sort==="popular")list=[...list].sort((a,b)=>(a.title||"").localeCompare(b.title||""));
+  return list;
+ },[products,search,sort,tab]);
+ return <section className="syb-my-store" aria-label="Your own seller shop">
+  <header className="syb-my-store-toolbar"><div><span className="syb-profile-overline">SELLER CENTER / SHOP STOREFRONT</span><h2>My Shop</h2><p>Preview and manage your real SYBANO seller storefront.</p></div><button type="button" onClick={()=>void load()} disabled={loading}><RefreshCw size={16}/> Refresh</button></header>
   {error&&<p className="syb-profile-feedback error" role="alert">{error}</p>}
-  {loading?<p className="syb-live-empty">Loading your shop…</p>:!company?<div className="syb-live-empty"><Building2 size={27}/><p>You do not have a company shop yet. Create your business profile to start.</p><Link href="/account?tab=profile">Create company profile <ArrowRight size={16}/></Link></div>:<>
-   <div className="syb-my-shop-banner" style={{border:"1px solid #dce5ed",borderRadius:14,overflow:"hidden",background:"#fff"}}>
-    <div style={{height:130,background:"#ecf2f6"}}>{company.cover_path&&<img src={media("sybano-company-media",company.cover_path)} alt="" style={{width:"100%",height:"100%",objectFit:"cover"}}/>}</div>
-    <div style={{padding:"16px",display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
-     {company.logo_path?<img src={media("sybano-company-media",company.logo_path)} alt={company.name+" logo"} style={{width:56,height:56,objectFit:"contain",borderRadius:9}}/>:<Store size={35}/>}
-     <div style={{flex:"1 1 180px"}}><h4 style={{margin:0}}>{company.name}</h4><p style={{margin:"4px 0 0"}}>{company.country} · {verified?"Verified seller":"Private shop preview"}</p></div>
-     {verified?<Link href={"/business/"+company.id} className="syb-business-primary"><ExternalLink size={16}/> View public shop</Link>:<Link href="/account?tab=verification" className="syb-business-secondary"><ShieldCheck size={16}/> Verify business</Link>}
+  {loading?<p className="syb-live-empty">Loading your shop…</p>:!company?<div className="syb-live-empty"><Building2 size={27}/><p>You do not have a company shop yet. Create a business profile first.</p><Link href="/account?tab=profile">Create company profile <ArrowRight size={16}/></Link></div>:<>
+   <div className="syb-store-head">
+    <div className="syb-store-cover">{company.cover_path?<img src={media("sybano-company-media",company.cover_path)} alt={company.name+" shop cover"}/>:<div className="syb-store-cover-pattern"><Store size={44}/><span>SYBANO GLOBAL TRADE</span></div>}</div>
+    <div className="syb-store-identity">
+     <div className="syb-store-logo">{company.logo_path?<img src={media("sybano-company-media",company.logo_path)} alt={company.name+" logo"}/>:<Store size={27}/>}</div>
+     <div className="syb-store-title"><h3>{company.name}</h3><small>{company.country}{company.business_type?" · "+company.business_type:""}</small><div className={"syb-store-verified"+(verified?" yes":"")}><ShieldCheck size={13}/>{verified?"Verified business":"Shop preview · Not yet verified"}</div></div>
+     <div className="syb-store-actions"><Link href="/account?tab=profile"><Building2 size={15}/> Edit shop</Link>{verified&&<Link className="syb-store-cta" href={"/business/"+company.id}><ExternalLink size={15}/> Public shop</Link>}</div>
     </div>
+    {!verified&&<div className="syb-store-review-warning"><ShieldCheck size={17}/> You can preview your shop privately. Public access and verified badges require document approval. <Link href="/account?tab=verification">Verification Center <ArrowRight size={13}/></Link></div>}
    </div>
-   {!verified&&<p className="syb-live-note">Only you can see this shop preview. Your public shop becomes available after SYBANO approves your business documents.</p>}
-   <div className="syb-live-panel-actions syb-live-dashboard-shortcuts">
-    <Link href="/account?tab=add-product"><Package size={16}/> Add product</Link>
-    <Link href="/account?tab=my-products"><Package size={16}/> Manage products</Link>
-    <Link href="/account?tab=profile"><Building2 size={16}/> Company profile</Link>
-   </div>
-   <h4>My products ({products.length})</h4>
-   {products.length?<div className="syb-live-activity-list">{products.map(item=><Link key={item.id} href="/account?tab=my-products"><Package size={17}/><span><strong>{item.title}</strong><small>{item.category} · {item.status} · {item.unit_price==null?"Request quotation":item.currency+" "+Number(item.unit_price).toLocaleString("en")}</small></span><ArrowRight size={15}/></Link>)}</div>:<p className="syb-live-empty">Your shop has no products yet. Add your first product to get started.</p>}
+   <nav className="syb-store-tabs" aria-label="Your shop sections">
+    {([["home","Home"],["items","All items"],["new","New arrivals"],["contact","Contact"]] as [Tab,string][]).map(([id,name])=><button type="button" key={id} aria-current={tab===id?"page":undefined} className={tab===id?"active":""} onClick={()=>setTab(id)}>{name}</button>)}
+   </nav>
+   {tab==="contact"?<div className="syb-store-contact"><h3>Customer enquiries</h3><p>Buyers contact your verified shop through SYBANO private messaging. Check and reply from your seller dashboard.</p><Link href="/account?tab=messages"><MessageSquare size={17}/> Open Messages</Link><Link href="/account?tab=incoming"><ClipboardList size={17}/> Incoming Requests</Link><Link href="/account?tab=quotations"><ClipboardList size={17}/> Quotations</Link></div>:<>
+    {tab==="home"&&<div className="syb-store-summary"><strong>{products.length} products</strong><span>{products.filter(x=>x.status==="published").length} published</span><span>{products.filter(x=>x.status==="submitted").length} under review</span></div>}
+    <div className="syb-store-filters">
+     <label className="syb-store-search"><Search size={19}/><input aria-label="Search products in your shop" placeholder="Search your shop products…" value={search} onChange={e=>setSearch(e.target.value)}/></label>
+     <label className="syb-store-sort">Sort <ChevronDown size={13}/><select value={sort} aria-label="Sort your products" onChange={e=>setSort(e.target.value)}><option value="new">Newest</option><option value="popular">Name A–Z</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></label>
+    </div>
+    <div className="syb-store-tags"><span><Grid2X2 size={14}/> Best matches</span><span>{tab==="new"?"Added in the last 30 days":"All categories"}</span><Link href="/account?tab=add-product"><Plus size={14}/> Add new product</Link></div>
+    {visible.length?<div className="syb-store-products-grid">{visible.map(item=><article key={item.id} className="syb-store-product-card">
+     <Link href="/account?tab=my-products" className="syb-store-product-photo">{item.image_paths?.[0]?<img src={media("sybano-product-media",item.image_paths[0])} alt={item.title} loading="lazy"/>:<Package size={37}/>}<span>{item.status}</span></Link>
+     <div className="syb-store-product-details"><strong>{item.title}</strong><small>{item.category} · Minimum {item.min_order_quantity}</small><b>{item.unit_price===null?"Request quotation":item.currency+" "+Number(item.unit_price).toLocaleString("en")}</b><Link href="/account?tab=my-products">Manage listing <ArrowRight size={13}/></Link></div>
+    </article>)}</div>:<div className="syb-live-empty"><Package size={27}/><p>{products.length?"No products match this filter.":"Your shop has no products yet."}</p><Link href="/account?tab=add-product">Add your first product <ArrowRight size={15}/></Link></div>}
+   </>}
+   <div className="syb-store-mobile-dock" aria-label="Shop shortcuts"><button type="button" onClick={()=>setTab("home")}><Store size={19}/> Home</button><button type="button" onClick={()=>setTab("items")}><Package size={19}/> Items</button><Link href="/account?tab=add-product"><Plus size={19}/> Add</Link><button type="button" onClick={()=>setTab("contact")}><MessageSquare size={19}/> Contact</button></div>
   </>}
  </section>;
 }

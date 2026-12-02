@@ -1,7 +1,7 @@
 "use client";
 import {useCallback,useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {ArrowRight,Building2,CheckCircle2,ClipboardList,Globe2,MessageSquare,RefreshCw,Search,Send,ShieldCheck,UsersRound} from "lucide-react";
+import {ArrowLeft,ArrowRight,Building2,CheckCircle2,ClipboardList,Globe2,MessageSquare,Plus,RefreshCw,Search,Send,ShieldCheck,Smile,Store,UsersRound,X} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 import {CountryFlag} from "@/components/CountryFlag";
 
@@ -100,6 +100,7 @@ export function SybanoLiveMessages({sellerMode=false}:{sellerMode?:boolean}){
  const [activeId,setActiveId]=useState<string|null>(null),[draft,setDraft]=useState("");
  const [loading,setLoading]=useState(true),[sending,setSending]=useState(false),[starting,setStarting]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const [mobileOpen,setMobileOpen]=useState(false);
+ const [showEmoji,setShowEmoji]=useState(false),[showActions,setShowActions]=useState(false);
  const load=useCallback(async()=>{
   try{
    const client=getSupabaseBrowserClient();
@@ -112,9 +113,10 @@ export function SybanoLiveMessages({sellerMode=false}:{sellerMode?:boolean}){
    setConversations(list);
    const sellerIds=[...new Set(list.map(x=>x.seller_id))];
    if(sellerIds.length){
-    const {data:businesses}=await client.from("sybano_companies").select("id,owner_id,name,country,logo_path,verification_status").in("owner_id",sellerIds);
+    const {data:businesses,error:businessError}=await client.from("sybano_companies").select("id,owner_id,name,country,logo_path,verification_status").in("owner_id",sellerIds);
+    if(businessError)throw businessError;
     setCompanies((businesses||[]) as Company[]);
-   }
+   }else setCompanies([]);
    if(list.length){
     const {data:rows,error:msgError}=await client.from("sybano_messages").select("id,conversation_id,sender_id,body,created_at").in("conversation_id",list.map(x=>x.id)).order("created_at",{ascending:true}).limit(1000);
     if(msgError)throw msgError;
@@ -185,6 +187,9 @@ export function SybanoLiveMessages({sellerMode=false}:{sellerMode?:boolean}){
  const companyByOwner=useMemo(()=>new Map(companies.map(x=>[x.owner_id,x])),[companies]);
  const sorted=conversations.map(x=>({...x,last:messages.filter(m=>m.conversation_id===x.id).at(-1)})).sort((a,b)=>(b.last?.created_at||b.created_at).localeCompare(a.last?.created_at||a.created_at));
  const activeMessages=messages.filter(x=>x.conversation_id===activeId);
+ const activeSeller=active?companyByOwner.get(active.seller_id):null;
+ const storeHref=activeSeller?.verification_status==="verified"?"/business/"+activeSeller.id:null;
+ const storeLogo=activeSeller?.logo_path?getSupabaseBrowserClient().storage.from("sybano-company-media").getPublicUrl(activeSeller.logo_path).data.publicUrl:"";
  async function send(e:React.FormEvent){
   e.preventDefault();const body=draft.trim();if(!active||!body||sending)return;
   if(body.length>10000){setError("Message is too long.");return}
@@ -195,7 +200,7 @@ export function SybanoLiveMessages({sellerMode=false}:{sellerMode?:boolean}){
    if(!user||user.id!==userId)throw new Error("Sign in again to send messages.");
    const {error}=await client.from("sybano_messages").insert({conversation_id:active.id,sender_id:user.id,body});
    if(error)throw error;
-   setDraft("");setNotice("Message sent and stored securely.");await load();
+   setDraft("");setShowEmoji(false);setShowActions(false);setNotice("Message sent and stored securely.");await load();
   }catch(e){setError(currentError(e))}
   finally{setSending(false)}
  }
@@ -203,20 +208,47 @@ export function SybanoLiveMessages({sellerMode=false}:{sellerMode?:boolean}){
   if(c.buyer_id===userId){return companyByOwner.get(c.seller_id)?.name||"Seller"}
   return "Buyer · "+c.buyer_id.slice(0,8);
  };
- return <section className="syb-live-panel syb-live-chat" aria-label="Live SYBANO messages">
-  <header className="syb-live-panel-head"><div><span className="syb-profile-overline">SECURE MESSAGES</span><h3>{sellerMode?"Seller Inbox":"Messages"}</h3><p>Buyer–seller conversations attached to your signed-in account.</p></div><button type="button" onClick={()=>void load()}><RefreshCw size={16}/> Refresh</button></header>
+ return <section className="syb-live-panel syb-live-chat syb-premium-chat" aria-label="Live SYBANO messages">
+  <header className="syb-live-panel-head syb-chat-topbar"><div><span className="syb-profile-overline">SYBANO PRIVATE CHAT</span><h3>{sellerMode?"Seller Inbox":"Messages"}</h3><p>Secure account-to-account conversations.</p></div><button type="button" onClick={()=>void load()} disabled={loading}><RefreshCw size={16}/> Refresh</button></header>
   {error&&<p role="alert" className="syb-profile-feedback error">{error}</p>}
   {starting&&<p className="syb-live-note">Opening supplier conversation…</p>}
-  {loading?<p className="syb-live-empty">Loading messages…</p>:!sorted.length?<div className="syb-live-empty"><MessageSquare size={31}/><strong>No conversations yet</strong><p>Visit a verified seller's public profile and choose Contact Seller to begin a private conversation.</p><Link href="/#products">Find sellers <ArrowRight size={15}/></Link></div>:
+  {loading?<p className="syb-live-empty">Loading messages…</p>:!sorted.length?<div className="syb-live-empty"><MessageSquare size={31}/><strong>No conversations yet</strong><p>Open a verified seller store and tap Contact Seller to begin a private chat.</p><Link href="/account?tab=products">Find verified sellers <ArrowRight size={15}/></Link></div>:
   <div className={"syb-live-chat-layout"+(mobileOpen?" is-open":"")}>
-   <div className="syb-live-chat-threads">{sorted.map(c=><button type="button" key={c.id} className={c.id===activeId?"active":""} onClick={()=>{setActiveId(c.id);setNotice("");setMobileOpen(true)}}><Building2 size={20}/><span><strong>{label(c)}</strong><small>{c.last?.body||"Conversation started"}</small></span></button>)}</div>
-   <div className="syb-live-chat-main">{active&&<><div className="syb-live-chat-contact"><button type="button" className="syb-live-chat-back" onClick={()=>setMobileOpen(false)}>Back</button><div><strong>{label(active)}</strong><small><ShieldCheck size={12}/> Account conversation</small></div></div>
-    <div className="syb-live-chat-messages" aria-live="polite">{activeMessages.map(m=><div key={m.id} className={"syb-live-bubble "+(m.sender_id===userId?"mine":"theirs")}><p>{m.body}</p><small>{friendlyDate(m.created_at)}</small></div>)}{!activeMessages.length&&<p className="syb-live-note">Write the first message to start your conversation.</p>}</div>
-    <form onSubmit={send} className="syb-live-chat-compose"><label htmlFor="syb-live-chat-body">Message</label><textarea id="syb-live-chat-body" value={draft} onChange={e=>setDraft(e.target.value)} maxLength={10000} rows={2} placeholder="Write your message to this trading partner…"/><button className="syb-live-primary" type="submit" disabled={sending||!draft.trim()}><Send size={15}/>{sending?"Sending…":"Send message"}</button></form>
+   <div className="syb-live-chat-threads" aria-label="Message conversations">{sorted.map(c=><button type="button" key={c.id} className={c.id===activeId?"active":""} onClick={()=>{setActiveId(c.id);setNotice("");setShowEmoji(false);setShowActions(false);setMobileOpen(true)}}>
+    <span className="syb-chat-thread-avatar">{companyByOwner.get(c.seller_id)?.logo_path?<img alt="" src={getSupabaseBrowserClient().storage.from("sybano-company-media").getPublicUrl(companyByOwner.get(c.seller_id)?.logo_path||"").data.publicUrl}/>:<Building2 size={20}/>}</span>
+    <span><strong>{label(c)}</strong><small>{c.last?.body||"Conversation started"}</small></span></button>)}</div>
+   <div className="syb-live-chat-main">{active&&<>
+    <div className="syb-live-chat-contact syb-chat-contact-bar">
+     <button type="button" aria-label="Back to conversations" className="syb-live-chat-back" onClick={()=>setMobileOpen(false)}><ArrowLeft size={20}/></button>
+     <span className="syb-chat-contact-avatar">{storeLogo?<img src={storeLogo} alt="" />:<Building2 size={22}/>}</span>
+     <div className="syb-chat-contact-details"><strong>{label(active)}</strong><small><ShieldCheck size={12}/>{activeSeller?.verification_status==="verified"?"Verified company · SYBANO messaging":"Private SYBANO conversation"}</small></div>
+     {storeHref&&<Link href={storeHref} className="syb-chat-store-link" aria-label={"View "+(activeSeller?.name||"seller")+" shop"} title="View seller shop"><Store size={21}/></Link>}
+    </div>
+    <div className="syb-live-chat-messages" aria-live="polite" aria-label="Conversation messages">
+     {activeMessages.map(m=><div key={m.id} className={"syb-live-bubble "+(m.sender_id===userId?"mine":"theirs")}><p>{m.body}</p><small>{friendlyDate(m.created_at)}</small></div>)}
+     {!activeMessages.length&&<div className="syb-chat-start-prompt"><MessageSquare size={25}/><strong>Start your conversation</strong><p>Messages here are private to the buyer and seller. Never share verification codes.</p></div>}
+    </div>
+    <div className="syb-chat-bottom">
+     {showEmoji&&<div className="syb-chat-emoji-panel" aria-label="Choose an emoji">{["😀","😊","👍","❤️","🙏","🎉","📦","🤝","✅","👋","💬","⭐"].map(emoji=><button type="button" aria-label={"Insert "+emoji} key={emoji} onClick={()=>{setDraft(v=>v+emoji);setShowEmoji(false)}}>{emoji}</button>)}</div>}
+     {showActions&&<div className="syb-chat-quick-panel">
+      {storeHref&&<Link href={storeHref}><Store size={16}/> View seller shop</Link>}
+      {active.product_id&&!sellerMode&&<Link href={"/rfq?product="+active.product_id}><ClipboardList size={16}/> Request product quotation</Link>}
+      {sellerMode&&<Link href="/account?tab=quotations"><ClipboardList size={16}/> Create quotation</Link>}
+      {sellerMode&&<Link href="/account?tab=shop"><Store size={16}/> My Shop</Link>}
+      <p>Image and document attachments are not supported in chat yet.</p>
+     </div>}
+     <form onSubmit={send} className="syb-live-chat-compose syb-chat-compose-mobile">
+      <label htmlFor="syb-live-chat-body" className="syb-chat-sr">Type your message</label>
+      <textarea id="syb-live-chat-body" value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();if(draft.trim()&&!sending)void send(e as unknown as React.FormEvent)}}} maxLength={10000} rows={1} placeholder="Type your message here…" aria-label="Type your message here"/>
+      <button type="button" className="syb-chat-round" aria-label={showEmoji?"Close emoji picker":"Choose an emoji"} aria-expanded={showEmoji} onClick={()=>{setShowEmoji(v=>!v);setShowActions(false)}}><Smile size={22}/></button>
+      <button type="button" className="syb-chat-round" aria-label={showActions?"Close chat actions":"More chat actions"} aria-expanded={showActions} onClick={()=>{setShowActions(v=>!v);setShowEmoji(false)}}>{showActions?<X size={22}/>:<Plus size={23}/>}</button>
+      <button className="syb-live-primary syb-chat-send" aria-label="Send message" type="submit" disabled={sending||!draft.trim()}><Send size={18}/><span>{sending?"Sending…":"Send"}</span></button>
+     </form>
+    </div>
    </>}</div>
   </div>}
   {notice&&<p role="status" className="syb-profile-feedback success">{notice}</p>}
-  <p className="syb-live-note">Messages are visible only to conversation participants. Attachments are not yet supported in secure chat.</p>
+  <p className="syb-live-note syb-chat-privacy">Messages sync with your account. Store links are available only for verified companies. File attachments are not yet enabled.</p>
  </section>;
 }
 
