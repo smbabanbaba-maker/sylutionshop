@@ -125,8 +125,8 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  },[]);
  async function workEmailAction(action:"send"|"verify"){
   if(workBusy)return;setWorkError("");setWorkNotice("");
-  if(action==="send"&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(workEmail.trim())){setWorkError("Enter a valid work email address.");return}
-  if(action==="verify"&&!/^\\d{6}$/.test(workOtp.trim())){setWorkError("Enter the six-digit email code.");return}
+  if(action==="send"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail.trim())){setWorkError("Enter a valid work email address.");return}
+  if(action==="verify"&&!/^\d{6}$/.test(workOtp.trim())){setWorkError("Enter the six-digit email code.");return}
   setWorkBusy(true);
   try{
    const client=getSupabaseBrowserClient();
@@ -230,7 +230,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-mail"><Mail size={20}/></span><div><h3>Verify work email</h3><p>Receive a six-digit verification code at your work email address.</p></div></div><VerificationStatus status={workEmailVerified?"verified":"unverified"}/></header>
    {workEmailVerified&&!workEdit?<div className="syb-work-email-verified"><div><CheckCircle2 size={19}/><span><strong>Work email verified</strong><small>{verifiedWorkEmail}</small></span></div><button type="button" onClick={()=>{setWorkEdit(true);setWorkOtpSent(false);setWorkError("");setWorkNotice("")}}>Change email</button></div>:<>
     <div className="sv-inline-field sv-email-field"><Mail size={18}/><input type="email" autoComplete="email" value={workEmail} onChange={e=>{setWorkEmail(e.target.value);setWorkOtpSent(false);setWorkOtp("");setWorkNotice("");setWorkError("")}} placeholder="name@yourcompany.com" aria-label="Work email address"/><button type="button" disabled={workBusy||!workEmail.trim()} onClick={()=>void workEmailAction("send")}>{workBusy?"Processing…":workOtpSent?"Resend OTP":"Send OTP"}</button></div>
-    {workOtpSent&&<div className="syb-work-otp-entry"><label htmlFor="syb-work-otp-input">Enter six-digit OTP</label><div><input id="syb-work-otp-input" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={workOtp} onChange={e=>setWorkOtp(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="000000"/><button type="button" disabled={workBusy||workOtp.length!==6} onClick={()=>void workEmailAction("verify")}>Verify code</button></div><small>Expires after 10 minutes. Check Spam if necessary. Five attempts per code.</small></div>}
+    {workOtpSent&&<div className="syb-work-otp-entry"><label htmlFor="syb-work-otp-input">Enter six-digit OTP</label><div><input id="syb-work-otp-input" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={workOtp} onChange={e=>setWorkOtp(e.target.value.replace(/\D/g,"").slice(0,6))} placeholder="000000"/><button type="button" disabled={workBusy||workOtp.length!==6} onClick={()=>void workEmailAction("verify")}>Verify code</button></div><small>Expires after 10 minutes. Check Spam if necessary. Five attempts per code.</small></div>}
     {workEdit&&<button type="button" className="syb-work-email-cancel" onClick={()=>{setWorkEdit(false);setWorkEmail(verifiedWorkEmail);setWorkOtpSent(false);setWorkError("");setWorkNotice("")}}>Cancel</button>}
    </>}
    {workError&&<p className="syb-profile-feedback error" role="alert">{workError}</p>}
