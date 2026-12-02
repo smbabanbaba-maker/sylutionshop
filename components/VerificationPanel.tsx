@@ -26,7 +26,8 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  const [savingPhone,setSavingPhone]=useState(false);
  const [phoneError,setPhoneError]=useState("");
  const [phoneNotice,setPhoneNotice]=useState("");
- const [companyRecord,setCompanyRecord]=useState<{id:string;registration_number:string|null}|null>(null);
+ const [companyRecord,setCompanyRecord]=useState<{id:string;registration_number:string|null;country:string}|null>(null);
+ const [verificationSubmittedAt,setVerificationSubmittedAt]=useState("");
  const [registrationFile,setRegistrationFile]=useState<File|null>(null);
  const [submittingDocument,setSubmittingDocument]=useState(false);
  const [documentNotice,setDocumentNotice]=useState("");
@@ -47,16 +48,21 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
      setSavedPhone(national?{country:region,national}:null);
      if(national){setPhone(national);setPhoneCountry(region||country||account.country);setEditingPhone(false)}
     }
-    const {data}=await client.from("sybano_companies").select("id,verification_status,registration_number").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
-    if(alive)setCompanyRecord(data?.[0]?{id:data[0].id,registration_number:data[0].registration_number}:null);
+    const {data,error:companyError}=await client.from("sybano_companies").select("id,verification_status,registration_number,country").eq("owner_id",user.id).order("created_at",{ascending:true}).limit(1);
+    if(companyError)throw companyError;
+    if(alive)setCompanyRecord(data?.[0]?{id:data[0].id,registration_number:data[0].registration_number,country:data[0].country}:null);
     if(alive){
-     let status=data?.[0]?.verification_status;
-     if(data?.[0]?.id&&status!=="verified"){
-      const {data:requests}=await client.from("sybano_business_verification_requests").select("status").eq("company_id",data[0].id).order("created_at",{ascending:false}).limit(1);
-      if(requests?.[0]?.status==="pending")status="pending";
-      else if(requests?.[0]?.status==="rejected")status="rejected";
+     const companyStatus=data?.[0]?.verification_status;
+     let latestRequest:{status:string;created_at:string}|undefined;
+     if(data?.[0]?.id){
+      const {data:requests,error:requestsError}=await client.from("sybano_business_verification_requests").select("status,created_at").eq("company_id",data[0].id).eq("owner_id",user.id).order("created_at",{ascending:false}).limit(1);
+      if(requestsError)throw requestsError;
+      latestRequest=requests?.[0];
      }
-     setBusinessStatus(status==="verified"?"verified":status==="pending"?"pending":status==="rejected"?"rejected":"unverified");
+     if(!alive)return;
+     setVerificationSubmittedAt(latestRequest?.created_at||"");
+     const status=companyStatus==="verified"||latestRequest?.status==="approved"?"verified":latestRequest?.status==="pending"?"pending":latestRequest?.status==="rejected"?"rejected":"unverified";
+     setBusinessStatus(status);
     }
    }catch{}finally{if(alive)setVerificationLoading(false)}
   };
@@ -80,7 +86,8 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    const client=getSupabaseBrowserClient();
    const {data:{user},error:authError}=await client.auth.getUser();
    if(authError||!user)throw new Error("Please sign in again.");
-   const {data:existing}=await client.from("sybano_business_verification_requests").select("status").eq("company_id",companyRecord.id).eq("owner_id",user.id).order("created_at",{ascending:false}).limit(1);
+   const {data:existing,error:existingError}=await client.from("sybano_business_verification_requests").select("status").eq("company_id",companyRecord.id).eq("owner_id",user.id).order("created_at",{ascending:false}).limit(1);
+   if(existingError)throw existingError;
    if(existing?.[0]?.status==="pending")throw new Error("Your previous document is already pending review.");
    const ext=file.type==="application/pdf"?"pdf":file.type==="image/png"?"png":"jpg";
    const path=user.id+"/"+companyRecord.id+"/verification-"+crypto.randomUUID()+"."+ext;
@@ -91,13 +98,18 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    if(requestError){await storage.remove([path]);throw requestError}
    setRegistrationFile(null);
    setBusinessStatus("pending");
+   setVerificationSubmittedAt(new Date().toISOString());
    setDocumentNotice("Document submitted securely. Status: Pending review. Your business is not verified until an authorized review approves it.");
    window.dispatchEvent(new Event("sybano-account-profile-updated"));
-  }catch(e){setDocumentError(e instanceof Error?e.message:"Could not submit the document.")}
+  }catch(e){
+   const msg=e instanceof Error?e.message:"Could not submit the document.";
+   setDocumentError(msg.includes("duplicate key")?"Your business already has a pending review request. Refresh this page to check its status.":msg);
+   window.dispatchEvent(new Event("sybano-account-profile-updated"));
+  }
   finally{setSubmittingDocument(false)}
  }
 
- const companyCountry=country||account.country;
+ const companyCountry=companyRecord?.country||country||account.country;
  const guide=verificationGuide(getCountry(companyCountry)?.code||"");
  const [phoneCountry,setPhoneCountry]=useState(companyCountry);
  useEffect(()=>{setPhoneCountry(current=>current||companyCountry)},[companyCountry]);
@@ -163,7 +175,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
     <div><strong><LockKeyhole size={17}/> Document privacy</strong><span>Private storage; not visible to marketplace buyers</span></div>
    </div>
    {businessStatus==="verified"?<div className="syb-live-doc-state is-verified"><CheckCircle2 size={21}/><div><strong>Business verification approved</strong><p>There is no need to upload another registration certificate.</p></div></div>:
-   businessStatus==="pending"?<div className="syb-live-doc-state is-pending"><CircleAlert size={21}/><div><strong>Submitted — pending review</strong><p>Your business remains unverified until authorized review is completed. Further submissions are disabled while it is pending.</p></div></div>:
+   businessStatus==="pending"?<div className="syb-live-doc-state is-pending"><CircleAlert size={21}/><div><strong>Submitted — pending review</strong><p>Your business remains unverified until authorized review is completed. Further submissions are disabled while it is pending.</p>{verificationSubmittedAt&&<p>Submitted: {new Date(verificationSubmittedAt).toLocaleDateString(undefined,{dateStyle:"medium"})}</p>}</div></div>:
    <div className="syb-live-document-form">
     {businessStatus==="rejected"&&<p className="syb-live-doc-state is-rejected"><CircleAlert size={16}/> The previous request was rejected. Review your documents before resubmitting.</p>}
     <h4>{guide.registrationLabel}</h4><p>{guide.registrationHelp}</p>
@@ -179,7 +191,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    <div className="syb-live-doc-other"><strong>Other documents (only when applicable)</strong><p>{guide.taxLabel}: {guide.taxHelp} Prior trading records are optional for businesses with existing trading history. No additional files are required in this submission form.</p></div>
    <p className="sv-private-note"><LockKeyhole size={16}/> Registration files are stored in a private Supabase bucket. Selecting a file does not verify a company; the approval process is separate.</p>
   </section>
-  <section className="sv-card sv-identity-card"><div className="sv-title-with-icon"><span className="sv-icon sv-identity"><Building2 size={20}/></span><div><h3>Company identity review</h3><p>Registration data, company address and ownership checks.</p></div></div><VerificationStatus status="unverified" text="Not started"/><button type="button" onClick={onProfile}>Complete company profile <ArrowRight size={16}/></button></section>
+  <section className="sv-card sv-identity-card"><div className="sv-title-with-icon"><span className="sv-icon sv-identity"><Building2 size={20}/></span><div><h3>Company identity review</h3><p>Registration data, company address and ownership checks.</p></div></div><VerificationStatus status={businessStatus} text={businessStatus==="verified"?"Approved":businessStatus==="pending"?"Pending review":businessStatus==="rejected"?"Review rejected":companyRecord?"Profile on file":"Not started"}/><button type="button" onClick={onProfile}>{companyRecord?"View company profile":"Complete company profile"} <ArrowRight size={16}/></button></section>
   <div className="sv-legend"><strong>Status color guide</strong><div><VerificationStatus status="verified"/><span>Confirmed by a real verification process</span></div><div><VerificationStatus status="pending"/><span>Submitted and awaiting review</span></div><div><VerificationStatus status="unverified"/><span>No valid confirmation yet</span></div><div><VerificationStatus status="rejected"/><span>Rejected after review</span></div></div>
   {notice&&<StatusNotice tone={/exceeds|use pdf|choose a smaller|invalid|select a valid|enter a business|failed|error/i.test(notice)?"error":/selected locally/i.test(notice)?"info":"warning"}>{notice}</StatusNotice>}
  </div>
