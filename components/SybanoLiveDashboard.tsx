@@ -57,7 +57,7 @@ export function SybanoLiveDashboard({role}:{role:Role}){
   {error&&<p role="alert" className="syb-profile-feedback error">{error}</p>}
   {!seller&&<SybanoBuyerInsights/>}
   {loading?<p className="syb-live-empty">Loading account summary…</p>:<>
-   <div className="syb-live-kpi-grid">{links.map(({label,count,icon:Icon,href,help})=><Link key={label} href={href} className="syb-live-kpi"><Icon size={21}/><small>{label}</small><strong>{count}</strong><span>{help} <ArrowRight size={13}/></span></Link>)}</div>
+   {seller&&<div className="syb-live-kpi-grid">{links.map(({label,count,icon:Icon,href,help})=><Link key={label} href={href} className="syb-live-kpi"><Icon size={21}/><small>{label}</small><strong>{count}</strong><span>{help} <ArrowRight size={13}/></span></Link>)}</div>}
    {seller&&<div className="syb-live-panel-actions syb-live-dashboard-shortcuts"><Link href="/account?tab=shop"><Store size={16}/> My Shop</Link>{summary.companyId&&summary.business==="verified"&&<Link href={"/business/"+summary.companyId}><Store size={16}/> View public shop</Link>}</div>}
    <div className="syb-live-panel-actions syb-live-dashboard-shortcuts"><Link href="/#products"><Store size={16}/> Browse marketplace</Link><Link href={"/account?tab="+(seller?"add-product":"post-rfq")}><Package size={16}/>{seller?"Add product":"Post buying request"}</Link><Link href="/account?tab=profile"><UsersRound size={16}/> Company profile</Link><Link href="/account?tab=notifications"><Bell size={16}/> Activity Center</Link></div>
    <h4>Recent account activity</h4>
