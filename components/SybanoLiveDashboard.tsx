@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {ArrowRight,Bell,ClipboardList,FileText,Heart,LayoutDashboard,MessageSquare,Package,RefreshCw,ShieldCheck,Store,UsersRound} from "lucide-react";
+import {ArrowRight,Bell,ClipboardList,ExternalLink,FileText,Heart,LayoutDashboard,MessageSquare,Package,RefreshCw,ShieldCheck,Store,UsersRound} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 import {SybanoBuyerInsights} from "@/components/SybanoBuyerInsights";
 type Role="buyer"|"supplier";
@@ -57,8 +57,13 @@ export function SybanoLiveDashboard({role}:{role:Role}){
   {error&&<p role="alert" className="syb-profile-feedback error">{error}</p>}
   {!seller&&<SybanoBuyerInsights/>}
   {loading?<p className="syb-live-empty">Loading account summary…</p>:<>
+   {seller&&<div className="syb-dashboard-myshop-cta">
+    <div className="syb-dashboard-myshop-icon"><Store size={23}/></div>
+    <div><strong>Your own SYBANO Shop</strong><p>Open your storefront, manage products and share your shop link with customers.</p></div>
+    <Link href="/shop"><Store size={16}/> Open My Shop <ArrowRight size={15}/></Link>
+    {summary.companyId&&<Link href={"/business/"+summary.companyId} className="syb-dashboard-myshop-public"><ExternalLink size={15}/> Buyer view</Link>}
+   </div>}
    {seller&&<div className="syb-live-kpi-grid">{links.map(({label,count,icon:Icon,href,help})=><Link key={label} href={href} className="syb-live-kpi"><Icon size={21}/><small>{label}</small><strong>{count}</strong><span>{help} <ArrowRight size={13}/></span></Link>)}</div>}
-   {seller&&<div className="syb-live-panel-actions syb-live-dashboard-shortcuts"><Link href="/account?tab=shop"><Store size={16}/> My Shop</Link>{summary.companyId&&summary.business==="verified"&&<Link href={"/business/"+summary.companyId}><Store size={16}/> View public shop</Link>}</div>}
    <div className="syb-live-panel-actions syb-live-dashboard-shortcuts"><Link href="/#products"><Store size={16}/> Browse marketplace</Link><Link href={"/account?tab="+(seller?"add-product":"post-rfq")}><Package size={16}/>{seller?"Add product":"Post buying request"}</Link><Link href="/account?tab=profile"><UsersRound size={16}/> Company profile</Link><Link href="/account?tab=notifications"><Bell size={16}/> Activity Center</Link></div>
    <h4>Recent account activity</h4>
    {!activity.length?<p className="syb-live-empty">No activity yet. Your submitted products, messages and requests will appear here.</p>:<div className="syb-live-activity-list">{activity.map(x=>{const Icon=iconFor(x.kind);return <Link key={x.id} href={x.href}><Icon size={17}/><span><strong>{x.title}</strong><small>{when(x.date)} · {x.status}</small></span><ArrowRight size={15}/></Link>})}</div>}

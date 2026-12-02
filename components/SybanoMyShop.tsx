@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {ArrowRight,Building2,ChevronDown,ClipboardList,ExternalLink,Grid2X2,Heart,MessageSquare,Package,Plus,RefreshCw,Search,ShieldCheck,Store} from "lucide-react";
+import {ArrowRight,Building2,ChevronDown,ClipboardList,Copy,ExternalLink,Grid2X2,MessageSquare,Package,Plus,RefreshCw,Search,Share2,ShieldCheck,Store} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 type Company={id:string;name:string;country:string;description:string|null;logo_path:string|null;cover_path:string|null;verification_status:string;business_type:string;categories:string;website:string};
 type Product={id:string;title:string;status:string;category:string;currency:string;unit_price:number|null;image_paths:string[];created_at:string;min_order_quantity:number};
@@ -9,7 +9,7 @@ type Tab="home"|"items"|"new"|"contact";
 export function SybanoMyShop(){
  const [company,setCompany]=useState<Company|null>(null);
  const [products,setProducts]=useState<Product[]>([]);
- const [loading,setLoading]=useState(true),[error,setError]=useState("");
+ const [loading,setLoading]=useState(true),[error,setError]=useState(""),[shareMessage,setShareMessage]=useState("");
  const [tab,setTab]=useState<Tab>("home"),[search,setSearch]=useState(""),[sort,setSort]=useState("new");
  async function load(){
   setLoading(true);setError("");
@@ -37,6 +37,24 @@ export function SybanoMyShop(){
  const client=getSupabaseBrowserClient();
  const media=(bucket:string,path:string|null)=>path?client.storage.from(bucket).getPublicUrl(path).data.publicUrl:"";
  const verified=company?.verification_status==="verified";
+ const shopLink=company?"https://sybano.com/business/"+company.id:"";
+ async function copyLink(){
+  if(!shopLink)return;
+  try{
+   await navigator.clipboard.writeText(shopLink);
+   setShareMessage("Shop link copied. You can send it to customers.");
+  }catch{
+   setShareMessage("Copy the shop link shown below to share with customers.");
+  }
+ }
+ async function shareLink(){
+  if(!shopLink)return;
+  if(typeof navigator.share==="function"){
+   try{await navigator.share({title:company?.name+" | SYBANO shop",text:"Visit our SYBANO store",url:shopLink});setShareMessage("Shop share dialog opened.");return;}
+   catch(e){if((e as Error)?.name==="AbortError")return;}
+  }
+  await copyLink();
+ }
  const visible=useMemo(()=>{
   let list=products.filter(item=>(item.title+" "+item.category).toLowerCase().includes(search.trim().toLowerCase()));
   if(tab==="new")list=list.filter(item=>Date.now()-new Date(item.created_at).getTime()<=30*86400000);
@@ -46,17 +64,29 @@ export function SybanoMyShop(){
   return list;
  },[products,search,sort,tab]);
  return <section className="syb-my-store" aria-label="Your own seller shop">
-  <header className="syb-my-store-toolbar"><div><span className="syb-profile-overline">SELLER CENTER / SHOP STOREFRONT</span><h2>My Shop</h2><p>Preview and manage your real SYBANO seller storefront.</p></div><button type="button" onClick={()=>void load()} disabled={loading}><RefreshCw size={16}/> Refresh</button></header>
+  <header className="syb-my-store-toolbar"><div><span className="syb-profile-overline">SELLER CENTER / SHOP STOREFRONT</span><h2>My Shop</h2><p>Your own shareable shop, with products from your registered company account.</p></div><button type="button" onClick={()=>void load()} disabled={loading}><RefreshCw size={16}/> Refresh</button></header>
   {error&&<p className="syb-profile-feedback error" role="alert">{error}</p>}
+  {error&&<Link href="/auth?next=%2Fshop" className="syb-store-action">Sign in to your shop <ArrowRight size={15}/></Link>}
   {loading?<p className="syb-live-empty">Loading your shop…</p>:!company?<div className="syb-live-empty"><Building2 size={27}/><p>You do not have a company shop yet. Create a business profile first.</p><Link href="/account?tab=profile">Create company profile <ArrowRight size={16}/></Link></div>:<>
    <div className="syb-store-head">
     <div className="syb-store-cover">{company.cover_path?<img src={media("sybano-company-media",company.cover_path)} alt={company.name+" shop cover"}/>:<div className="syb-store-cover-pattern"><Store size={44}/><span>SYBANO GLOBAL TRADE</span></div>}</div>
     <div className="syb-store-identity">
      <div className="syb-store-logo">{company.logo_path?<img src={media("sybano-company-media",company.logo_path)} alt={company.name+" logo"}/>:<Store size={27}/>}</div>
      <div className="syb-store-title"><h3>{company.name}</h3><small>{company.country}{company.business_type?" · "+company.business_type:""}</small><div className={"syb-store-verified"+(verified?" yes":"")}><ShieldCheck size={13}/>{verified?"Verified business":"Shop preview · Not yet verified"}</div></div>
-     <div className="syb-store-actions"><Link href="/account?tab=profile"><Building2 size={15}/> Edit shop</Link>{verified&&<Link className="syb-store-cta" href={"/business/"+company.id}><ExternalLink size={15}/> Public shop</Link>}</div>
+     <div className="syb-store-actions">
+      <Link href="/account?tab=profile"><Building2 size={15}/> Edit shop</Link>
+      <Link className="syb-store-cta" href={"/business/"+company.id}><ExternalLink size={15}/> View public shop</Link>
+      <button type="button" className="syb-store-action" onClick={()=>void copyLink()}><Copy size={15}/> Copy link</button>
+      <button type="button" className="syb-store-action" onClick={()=>void shareLink()}><Share2 size={15}/> Share Shop</button>
+     </div>
     </div>
-    {!verified&&<div className="syb-store-review-warning"><ShieldCheck size={17}/> You can preview your shop privately. Public access and verified badges require document approval. <Link href="/account?tab=verification">Verification Center <ArrowRight size={13}/></Link></div>}
+    {!verified&&<div className="syb-store-review-warning"><ShieldCheck size={17}/> Your shop can be viewed by anyone with its link, but it is marked Not Verified until SYBANO approves your documents. New buyer chats and quotation requests require verification. <Link href="/account?tab=verification">Verification Center <ArrowRight size={13}/></Link></div>}
+   </div>
+   <div className="syb-store-share-bar">
+    <span>Share this shop with buyers</span>
+    <div><input aria-label="Your public shop link" type="text" readOnly value={shopLink} onFocus={e=>e.currentTarget.select()}/>
+    <button type="button" onClick={()=>void copyLink()}><Copy size={15}/> Copy</button></div>
+    {shareMessage&&<small role="status">{shareMessage}</small>}
    </div>
    <nav className="syb-store-tabs" aria-label="Your shop sections">
     {([["home","Home"],["items","All items"],["new","New arrivals"],["contact","Contact"]] as [Tab,string][]).map(([id,name])=><button type="button" key={id} aria-current={tab===id?"page":undefined} className={tab===id?"active":""} onClick={()=>setTab(id)}>{name}</button>)}
