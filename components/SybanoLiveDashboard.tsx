@@ -8,8 +8,8 @@ type R={id:string;title:string;status:string;created_at:string};
 type P={id:string;title:string;status:string;created_at:string};
 type Q={id:string;description:string;status:string;created_at:string};
 type M={id:string;body:string;created_at:string};
-type Summary={rfqs:R[];products:P[];quotes:Q[];messages:M[];conversations:number;business:string;reportCount:number};
-const empty:Summary={rfqs:[],products:[],quotes:[],messages:[],conversations:0,business:"unverified",reportCount:0};
+type Summary={rfqs:R[];products:P[];quotes:Q[];messages:M[];conversations:number;business:string;companyId:string;reportCount:number};
+const empty:Summary={rfqs:[],products:[],quotes:[],messages:[],conversations:0,business:"unverified",companyId:"",reportCount:0};
 function when(iso:string){const d=new Date(iso);return Number.isNaN(d.getTime())?"":d.toLocaleDateString(undefined,{dateStyle:"medium"})}
 function iconFor(kind:string){return kind==="product"?Package:kind==="quote"?FileText:kind==="message"?MessageSquare:ClipboardList}
 export function SybanoLiveDashboard({role}:{role:Role}){
@@ -32,7 +32,7 @@ export function SybanoLiveDashboard({role}:{role:Role}){
    const [{data:companies},{data:products},{data:requests},{data:quotes},{data:conversations},{data:reports}]=queryResults;
    const ids=(conversations||[]).map(x=>x.id);
    const {data:msgs}=ids.length?await client.from("sybano_messages").select("id,body,created_at").in("conversation_id",ids).order("created_at",{ascending:false}).limit(100):{data:[]};
-   setSummary({rfqs:(requests||[]) as R[],products:(products||[]) as P[],quotes:(quotes||[]) as Q[],messages:(msgs||[]) as M[],conversations:ids.length,business:companies?.[0]?.verification_status||"unverified",reportCount:reports?.length||0});
+   setSummary({rfqs:(requests||[]) as R[],products:(products||[]) as P[],quotes:(quotes||[]) as Q[],messages:(msgs||[]) as M[],conversations:ids.length,business:companies?.[0]?.verification_status||"unverified",companyId:companies?.[0]?.id||"",reportCount:reports?.length||0});
    setError("");
   }catch(e){setError(e instanceof Error?e.message:"Could not load dashboard data.")}
   finally{setLoading(false)}
@@ -54,6 +54,7 @@ export function SybanoLiveDashboard({role}:{role:Role}){
   {error&&<p role="alert" className="syb-profile-feedback error">{error}</p>}
   {loading?<p className="syb-live-empty">Loading account summary…</p>:<>
    <div className="syb-live-kpi-grid">{links.map(({label,count,icon:Icon,href,help})=><Link key={label} href={href} className="syb-live-kpi"><Icon size={21}/><small>{label}</small><strong>{count}</strong><span>{help} <ArrowRight size={13}/></span></Link>)}</div>
+   {seller&&<div className="syb-live-panel-actions syb-live-dashboard-shortcuts"><Link href="/account?tab=shop"><Store size={16}/> My Shop</Link>{summary.companyId&&summary.business==="verified"&&<Link href={"/business/"+summary.companyId}><Store size={16}/> View public shop</Link>}</div>}
    <div className="syb-live-panel-actions syb-live-dashboard-shortcuts"><Link href="/#products"><Store size={16}/> Browse marketplace</Link><Link href={"/account?tab="+(seller?"add-product":"post-rfq")}><Package size={16}/>{seller?"Add product":"Post buying request"}</Link><Link href="/account?tab=profile"><UsersRound size={16}/> Company profile</Link><Link href="/account?tab=notifications"><Bell size={16}/> Activity Center</Link></div>
    <h4>Recent account activity</h4>
    {!activity.length?<p className="syb-live-empty">No activity yet. Your submitted products, messages and requests will appear here.</p>:<div className="syb-live-activity-list">{activity.map(x=>{const Icon=iconFor(x.kind);return <Link key={x.id} href={x.href}><Icon size={17}/><span><strong>{x.title}</strong><small>{when(x.date)} · {x.status}</small></span><ArrowRight size={15}/></Link>})}</div>}
