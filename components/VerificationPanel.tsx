@@ -21,6 +21,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  const [emailStatus,setEmailStatus]=useState<Status>("unverified");
  const [businessStatus,setBusinessStatus]=useState<Status>("unverified");
  const [verificationLoading,setVerificationLoading]=useState(true);
+ const [verificationLoadError,setVerificationLoadError]=useState("");
  const [savedPhone,setSavedPhone]=useState<{country:string;national:string}|null>(null);
  const [editingPhone,setEditingPhone]=useState(false);
  const [savingPhone,setSavingPhone]=useState(false);
@@ -36,6 +37,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
   let alive=true;
   const load=async()=>{
    try{
+    if(alive)setVerificationLoadError("");
     const client=getSupabaseBrowserClient();
     const {data:{user}}=await client.auth.getUser();
     if(!user||!alive)return;
@@ -64,7 +66,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
      const status=companyStatus==="verified"?"verified":latestRequest?.status==="approved"||latestRequest?.status==="pending"?"pending":latestRequest?.status==="rejected"?"rejected":"unverified";
      setBusinessStatus(status);
     }
-   }catch{}finally{if(alive)setVerificationLoading(false)}
+   }catch(e){if(alive)setVerificationLoadError(e instanceof Error?e.message:"Could not load verification status. Please refresh and try again.");}finally{if(alive)setVerificationLoading(false)}
   };
   void load();
   const refresh=()=>{void load()};
@@ -88,7 +90,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    if(authError||!user)throw new Error("Please sign in again.");
    const {data:existing,error:existingError}=await client.from("sybano_business_verification_requests").select("status").eq("company_id",companyRecord.id).eq("owner_id",user.id).order("created_at",{ascending:false}).limit(1);
    if(existingError)throw existingError;
-   if(existing?.[0]?.status==="pending")throw new Error("Your previous document is already pending review.");
+   if(existing?.[0]?.status==="pending"||existing?.[0]?.status==="approved")throw new Error("Your company already has a pending or approved document review.");
    const ext=file.type==="application/pdf"?"pdf":file.type==="image/png"?"png":"jpg";
    const path=user.id+"/"+companyRecord.id+"/verification-"+crypto.randomUUID()+"."+ext;
    const storage=client.storage.from("sybano-verification-docs");
@@ -167,6 +169,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    {phoneNotice&&<p className="syb-profile-feedback success" role="status">{phoneNotice}</p>}
    <p className="sv-field-hint">Save your contact phone number. No OTP is required to add it. The number is not verified as owned, and cannot be used to sign in or register a new SYBANO account through this feature.</p>
   </section>
+  {verificationLoadError&&<p className="syb-profile-feedback error" role="alert">Unable to confirm the latest business verification status: {verificationLoadError} <button type="button" onClick={()=>window.dispatchEvent(new Event("sybano-account-profile-updated"))}>Retry</button></p>}
   <section className="sv-card syb-live-verification-document">
    <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-doc"><FileText size={20}/></span><div><h3>Verify business documents</h3><p>Securely submit official company registration evidence for review.</p></div></div><VerificationStatus status={businessStatus}/></header>
    <div className="syb-live-document-requirements">
@@ -174,7 +177,7 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
     <div><strong><FileText size={17}/> Registration number</strong><span>{companyRecord?.registration_number?"Saved in company profile":"Missing registration number"}</span></div>
     <div><strong><LockKeyhole size={17}/> Document privacy</strong><span>Private storage; not visible to marketplace buyers</span></div>
    </div>
-   {businessStatus==="verified"?<div className="syb-live-doc-state is-verified"><CheckCircle2 size={21}/><div><strong>Business verification approved</strong><p>There is no need to upload another registration certificate.</p></div></div>:
+   {verificationLoading?<div className="syb-live-doc-state">Loading the latest verification status…</div>:verificationLoadError?<div className="syb-live-doc-state is-pending">Document submission is temporarily unavailable until your current review status can be confirmed.</div>:businessStatus==="verified"?<div className="syb-live-doc-state is-verified"><CheckCircle2 size={21}/><div><strong>Business verification approved</strong><p>There is no need to upload another registration certificate.</p></div></div>:
    businessStatus==="pending"?<div className="syb-live-doc-state is-pending"><CircleAlert size={21}/><div><strong>Submitted — pending review</strong><p>Business verification is not complete until the company status is approved. Further submissions are disabled while a review is pending.</p>{verificationSubmittedAt&&<p>Submitted: {new Date(verificationSubmittedAt).toLocaleDateString(undefined,{dateStyle:"medium"})}</p>}</div></div>:
    <div className="syb-live-document-form">
     {businessStatus==="rejected"&&<p className="syb-live-doc-state is-rejected"><CircleAlert size={16}/> The previous request was rejected. Review your documents before resubmitting.</p>}
