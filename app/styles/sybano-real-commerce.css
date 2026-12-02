@@ -1,0 +1,169 @@
+/* SYBANO real trade storefront: clean shopping layout, no demo product cards. */
+.syb-real-home{
+ --sh-red:#FF4747;
+ --sh-ink:#222222;
+ --sh-muted:#68707B;
+ --sh-line:#E8E9EC;
+ background:#F7F8FA;
+ color:#222;
+ min-height:100vh;
+}
+.syb-real-home a,.syb-real-home button{transition:background-color .15s,border-color .15s,color .15s}
+.syb-real-home-header{
+ height:auto;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+ padding:10px max(16px,calc((100vw - 1300px)/2));
+ background:#fff;border-bottom:1px solid #E9EAEC;
+}
+.syb-real-home-logo{display:flex;align-items:center;flex-shrink:0}
+.syb-real-home-logo img{max-width:155px;height:auto;object-fit:contain}
+.syb-real-home-header nav{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.syb-real-home-header nav a{font-size:13px;color:#343943;font-weight:650}
+.syb-real-home-header nav a:hover{color:#D62F2F}
+.syb-real-home-account{display:flex;align-items:center}
+.syb-real-home-hero{
+ margin:0 auto;max-width:1320px;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,295px);
+ gap:18px;padding:28px 18px 15px;
+}
+.syb-real-home-hero-main{
+ background:#fff;border:1px solid #ECEDEF;border-radius:15px;
+ padding:clamp(21px,4vw,45px);min-width:0;
+}
+.syb-real-home-eyebrow{display:flex;align-items:center;gap:7px;font-size:11px;color:#D73535;font-weight:850;letter-spacing:.75px}
+.syb-real-home-hero-main h1{
+ margin:15px 0 12px;color:#171717;font-weight:850;
+ font-size:clamp(27px,3.7vw,46px);letter-spacing:-1.2px;line-height:1.16;
+}
+.syb-real-home-hero-main>p{margin:0 0 23px;color:#68717A;line-height:1.6;font-size:13px;max-width:690px}
+.syb-real-home-search{
+ display:flex;align-items:center;gap:11px;background:#fff;
+ border:2px solid #FF4747;border-radius:12px;min-height:53px;padding:4px 4px 4px 14px;
+ max-width:790px;
+}
+.syb-real-home-search>svg{color:#858A91;flex:0 0 auto}
+.syb-real-home-search input{min-width:0;flex:1;border:0!important;outline:none!important;box-shadow:none!important;background:transparent!important;color:#222!important;font-size:14px}
+.syb-real-home-search input:focus-visible{outline:0!important}
+.syb-real-home-search button{
+ background:#FF4747;border:1px solid #FF4747;border-radius:8px;color:#fff;
+ font-weight:800;padding:11px 23px;min-height:43px;
+}
+.syb-real-home-search button:hover{background:#DB3434}
+.syb-real-home-hero-links{margin-top:15px;display:flex;gap:15px;flex-wrap:wrap;align-items:center}
+.syb-real-home-hero-links a{display:inline-flex;align-items:center;gap:6px;color:#383B40;font-size:12px;font-weight:750}
+.syb-real-home-hero-links a:hover{color:#D63535}
+.syb-real-home-hero-links svg{color:#FF4747}
+.syb-real-home-benefits{
+ background:#fff;border:1px solid #E9EBEF;border-radius:15px;padding:18px;display:grid;align-content:center;gap:17px;
+}
+.syb-real-home-benefits>div{display:grid;grid-template-columns:32px minmax(0,1fr);gap:2px 8px;align-items:start}
+.syb-real-home-benefits svg{color:#FF4747;grid-row:span 2}
+.syb-real-home-benefits strong{font-size:13px;color:#262626}
+.syb-real-home-benefits span{font-size:11px;color:#7A8189;line-height:1.6}
+.syb-real-home-quick{
+ max-width:1284px;margin:2px auto 16px;padding:10px 18px;display:flex;align-items:center;gap:11px;flex-wrap:wrap;
+}
+.syb-real-home-quick>span{font-weight:800;font-size:12px;margin-right:6px;color:#2A3038}
+.syb-real-home-quick a{
+ display:inline-flex;align-items:center;gap:6px;background:#fff;
+ border:1px solid #E5E7EB;border-radius:9px;padding:9px 12px;color:#424850;
+ font-size:12px;font-weight:650;white-space:nowrap;
+}
+.syb-real-home-quick a:hover{border-color:#FFBAB5;color:#C93333;background:#FFF4F3}
+.syb-real-home-listings{background:#fff;border-top:1px solid #E9EDF0;padding:19px 0 28px}
+.syb-real-home-listings .syb-live-marketplace{max-width:1290px;margin:auto}
+.syb-real-home-listings .syb-live-section-title h2{font-size:clamp(19px,2.3vw,26px);color:#171717!important}
+.syb-real-home-listings .syb-live-section-title p{color:#737C86;font-size:12px}
+.syb-real-home-listings .syb-live-suppliers{margin-bottom:20px}
+.syb-real-home-listings .syb-live-supplier{
+ background:#fff!important;border:1px solid #E6E9ED!important;
+ border-radius:11px!important;box-shadow:none!important;
+}
+.syb-real-home-listings .syb-live-product{
+ background:#fff!important;border:1px solid #E6E9ED!important;
+ border-radius:12px!important;overflow:hidden;box-shadow:none!important;
+}
+.syb-real-home-listings .syb-live-product-image{background:#F8F9FA!important}
+.syb-real-home-listings .syb-live-product-image>img{width:100%;height:100%;object-fit:contain}
+.syb-real-home-listings .syb-live-product-name{color:#212121!important;font-size:13px;font-weight:700;line-height:1.4}
+.syb-real-home-listings .syb-live-product-price{color:#181818!important;font-weight:850}
+.syb-real-home-listings .syb-live-product-meta{color:#7A8088!important}
+.syb-real-home-listings .syb-live-quote{background:#FF4747!important;color:#fff!important;border-color:#FF4747!important}
+.syb-real-home-listings .syb-live-unsave{background:#fff;color:#424A51;border:1px solid #E3E6E9}
+.syb-real-home-listings .syb-live-unsave.is-saved{color:#C82D2D;border-color:#FFC6C2}
+.syb-real-home-listings .syb-live-empty{
+ background:#fff;border:1px dashed #DDE1E6;border-radius:13px;margin:16px 0;padding:28px;color:#6D737C;
+}
+.syb-real-home-bottom{
+ max-width:1284px;margin:20px auto;background:#fff;border:1px solid #E9EBEF;border-radius:14px;
+ padding:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+}
+.syb-real-home-bottom h2{font-size:22px;margin:0 0 9px;color:#181818}
+.syb-real-home-bottom p{font-size:13px;color:#717984;margin:0;max-width:630px}
+.syb-real-home-bottom>a{background:#FF4747;color:#fff;padding:12px 18px;display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:9px;white-space:nowrap}
+.syb-real-home-help{max-width:1284px;margin:20px auto;padding:18px;color:#6E7680}
+.syb-real-home-help h2{font-size:18px;color:#202020;margin:0 0 8px}
+.syb-real-home-help p{font-size:13px;max-width:920px;margin:0 0 11px}
+.syb-real-home-help a{display:inline-flex;align-items:center;gap:5px;font-weight:750;font-size:13px;color:#C93131}
+.syb-real-home-footer{background:#fff;border-top:1px solid #E9EAEC;padding:26px max(18px,calc((100vw - 1284px)/2));display:flex;gap:15px;align-items:center;flex-wrap:wrap;color:#6A717A;font-size:12px}
+.syb-real-home-footer strong{font-size:20px;color:#222}
+.syb-real-home :where(button,a,input):focus-visible{outline:2px solid #FF4747!important;outline-offset:2px}
+/* Store exactly follows the same neutral/red shopping language. */
+.syb-owner-shop-page,.syb-public-business{background:#fff!important}
+.syb-owner-shop-page .syb-my-store,.syb-public-business .syb-public-store-products{background:#fff!important}
+.syb-owner-shop-page .syb-store-cover{background:linear-gradient(120deg,#FBE5E2,#E53C3C);border-radius:0}
+.syb-owner-shop-page .syb-store-identity{background:#fff}
+.syb-owner-shop-page .syb-store-title h3{font-weight:850;color:#1B1C1F!important;letter-spacing:-.35px}
+.syb-owner-shop-page .syb-store-product-card,.syb-public-business .syb-store-product-card{border:1px solid #E9EAEC!important;box-shadow:none!important;border-radius:10px!important;background:#fff!important}
+.syb-owner-shop-page .syb-store-product-photo,.syb-public-business .syb-store-product-photo{background:#F8F9FA!important}
+.syb-owner-shop-page .syb-store-product-photo img,.syb-public-business .syb-store-product-photo img{object-fit:contain}
+.syb-owner-shop-page .syb-store-product-details strong,.syb-public-business .syb-store-product-details strong{font-size:12px;color:#222!important}
+.syb-owner-shop-page .syb-store-product-details b,.syb-public-business .syb-store-product-details b{font-size:17px;color:#1C1C1C!important}
+.syb-owner-shop-page .syb-store-product-details>a,.syb-public-business .syb-store-product-details>a{color:#C32B2B!important}
+.syb-owner-shop-page .syb-store-verified:not(.yes){color:#8B5C25}
+.syb-owner-shop-page .syb-store-actions .syb-store-cta,.syb-owner-shop-page .syb-store-share-bar button{background:#FF4747!important;color:#fff!important;border-color:#FF4747!important}
+.syb-public-business .syb-public-business-intro{background:#fff}
+.syb-public-business .syb-public-business-cover{background:#F7F7F7}
+.syb-public-business .syb-store-tabs{background:#fff;border-bottom:1px solid #E8EAED}
+.syb-public-business .syb-store-tabs button.active{border-color:#FF4747!important;color:#D52F2F!important}
+@media(max-width:960px){
+ .syb-real-home-header nav{gap:12px}
+ .syb-real-home-hero{grid-template-columns:1fr}
+ .syb-real-home-benefits{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+ .syb-real-home-benefits>div{display:block}
+ .syb-real-home-benefits svg{display:block;margin-bottom:8px}
+}
+@media(max-width:720px){
+ .syb-real-home-header{padding:8px 12px;min-height:58px;gap:8px}
+ .syb-real-home-logo img{max-width:123px}
+ .syb-real-home-header nav{display:none}
+ .syb-real-home-hero{padding:11px 9px 7px;gap:8px}
+ .syb-real-home-hero-main{padding:19px 15px;border-radius:11px}
+ .syb-real-home-hero-main h1{font-size:27px;letter-spacing:-.7px;margin:10px 0 8px}
+ .syb-real-home-hero-main>p{font-size:12px;line-height:1.55;margin-bottom:15px}
+ .syb-real-home-search{min-height:46px;padding:3px 3px 3px 8px;gap:7px}
+ .syb-real-home-search button{font-size:12px;padding:8px 12px;min-height:38px}
+ .syb-real-home-search input{font-size:16px}
+ .syb-real-home-benefits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:11px;gap:8px;border-radius:10px}
+ .syb-real-home-benefits>div{min-width:0}
+ .syb-real-home-benefits strong{font-size:11px;line-height:1.3;display:block}
+ .syb-real-home-benefits span{font-size:10px;line-height:1.4;display:block;margin-top:3px}
+ .syb-real-home-benefits svg{width:20px}
+ .syb-real-home-quick{padding:7px 9px;gap:7px;overflow-x:auto;flex-wrap:nowrap}
+ .syb-real-home-quick>span{white-space:nowrap}
+ .syb-real-home-quick a{padding:8px 10px;font-size:11px}
+ .syb-real-home-listings{padding-top:10px}
+ .syb-real-home-listings .syb-live-marketplace{padding:12px 9px}
+ .syb-real-home-listings .syb-live-products-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .syb-real-home-listings .syb-live-product{min-width:0}
+ .syb-real-home-listings .syb-live-product-content{padding:9px!important}
+ .syb-real-home-listings .syb-live-product-name{font-size:12px!important}
+ .syb-real-home-listings .syb-live-product-price{font-size:15px}
+ .syb-real-home-listings .syb-live-product-meta{font-size:10px}
+ .syb-real-home-listings .syb-live-quote{font-size:11px;padding:7px!important}
+ .syb-real-home-bottom{padding:14px;margin:10px 9px}
+ .syb-real-home-bottom h2{font-size:18px}
+ .syb-real-home-bottom>a{font-size:12px}
+ .syb-real-home-help{padding:14px;margin:0 9px 20px}
+ .syb-real-home-footer{padding:15px 12px 70px}
+ .syb-owner-shop-page .syb-store-products-grid,.syb-public-business .syb-store-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .syb-owner-shop-page .syb-store-product-details,.syb-public-business .syb-store-product-details{padding:8px}
+}
