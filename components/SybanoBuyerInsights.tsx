@@ -12,8 +12,9 @@ type BuyerData={
  requests:Request[];quotes:Quote[];conversations:Conversation[];messages:Message[];
  profile:{display_name:string|null;country:string|null;phone_national:string|null}|null;
  sourcing:boolean;
+ visits:{id:string;name:string;viewedAt:string}[];
 };
-const initial:BuyerData={requests:[],quotes:[],conversations:[],messages:[],profile:null,sourcing:false};
+const initial:BuyerData={requests:[],quotes:[],conversations:[],messages:[],profile:null,sourcing:false,visits:[]};
 const DAY=24*60*60*1000;
 export function SybanoBuyerInsights(){
  const [range,setRange]=useState<7|30|90>(30);
@@ -34,11 +35,20 @@ export function SybanoBuyerInsights(){
      client.from("sybano_quotations").select("id,description,created_at,status").eq("buyer_id",user.id).neq("status","draft").gte("created_at",start).order("created_at",{ascending:false}).limit(500),
      client.from("sybano_conversations").select("id,created_at").eq("buyer_id",user.id).order("created_at",{ascending:false}).limit(500),
      client.from("sybano_profiles").select("display_name,country,phone_national").eq("id",user.id).maybeSingle(),
-     client.from("sybano_sourcing_preferences").select("user_id").eq("user_id",user.id).maybeSingle()
+     client.from("sybano_sourcing_preferences").select("user_id").eq("user_id",user.id).maybeSingle(),
+     client.from("sybano_recent_sellers").select("company_id,viewed_at").eq("user_id",user.id).order("viewed_at",{ascending:false}).limit(10)
     ]);
     const failed=results.find(x=>x.error)?.error;
     if(failed)throw failed;
-    const [rfqResult,quoteResult,conversationResult,profileResult,sourcingResult]=results;
+    const [rfqResult,quoteResult,conversationResult,profileResult,sourcingResult,visitsResult]=results;
+    const views=(visitsResult.data||[]) as {company_id:string;viewed_at:string}[];
+    let visits:{id:string;name:string;viewedAt:string}[]=[];
+    if(views.length){
+     const {data:companyList,error:companyError}=await client.from("sybano_companies").select("id,name").in("id",views.map(x=>x.company_id)).eq("verification_status","verified");
+     if(companyError)throw companyError;
+     const names=new Map((companyList||[]).map(x=>[x.id,x.name]));
+     visits=views.filter(x=>names.has(x.company_id)).map(x=>({id:x.company_id,name:names.get(x.company_id)||"Seller",viewedAt:x.viewed_at}));
+    }
     const conversations=(conversationResult.data||[]) as Conversation[];
     let messages:Message[]=[];
     if(conversations.length){
@@ -54,7 +64,7 @@ export function SybanoBuyerInsights(){
      quotes:(quoteResult.data||[]) as Quote[],
      conversations,messages,
      profile:profileResult.data as BuyerData["profile"],
-     sourcing:Boolean(sourcingResult.data)
+     sourcing:Boolean(sourcingResult.data),visits
     });
    }catch(e){if(active)setError(e instanceof Error?e.message:"Could not load buyer performance.")}
    finally{if(active)setLoading(false)}
@@ -127,8 +137,9 @@ export function SybanoBuyerInsights(){
      <Link href="/account?tab=verification"><ShieldCheck size={14} style={{display:"inline"}}/> Verification Center</Link>
     </div>
     <div style={{border:"1px solid #e3e8ee",padding:14,borderRadius:12}}>
-     <h4>Find products</h4><p>Discover verified sellers and real published products.</p>
-     <Link href="/account?tab=products"><Search size={14} style={{display:"inline"}}/> Search products <ArrowRight size={14} style={{display:"inline"}}/></Link>
+     <h4>Browsing history</h4>
+     {data.visits.length?<div>{data.visits.slice(0,3).map(item=><p key={item.id}><Link href={"/business/"+item.id}>{item.name} <ArrowRight size={13} style={{display:"inline"}}/></Link></p>)}</div>:<p>No verified seller stores visited from your account yet.</p>}
+     <Link href="/account?tab=history">View history</Link> · <Link href="/account?tab=products"><Search size={14} style={{display:"inline"}}/> Find products</Link>
     </div>
    </div>
    <p className="syb-live-note">Counts cover the selected period and at most 500 recent records per category. A conversation needs a reply when its most recent message was sent by the other participant; this is not an unread-message counter.</p>
