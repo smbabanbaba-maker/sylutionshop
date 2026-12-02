@@ -25,6 +25,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
  const [uploading,setUploading]=useState<"logo"|"cover"|null>(null);
  const [verifying,setVerifying]=useState(false);
  const [verificationStatus,setVerificationStatus]=useState<string>("");
+ const [verificationSubmittedAt,setVerificationSubmittedAt]=useState("");
  const [verificationFile,setVerificationFile]=useState<File|null>(null);
  const [message,setMessage]=useState("");
  const [error,setError]=useState("");
@@ -48,8 +49,9 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
      setCompany(item);
      setEditing(false);
      setForm({name:item.name,country:item.country,business_type:item.business_type||"",description:item.description||"",registration_number:item.registration_number||"",address:item.address||"",phone:item.phone||"",website:item.website||"",year_established:item.year_established?String(item.year_established):"",employee_range:item.employee_range||"",annual_revenue_range:item.annual_revenue_range||"",categories:item.categories||""});
-     const {data:requests}=await supabase.from("sybano_business_verification_requests").select("status").eq("company_id",item.id).order("created_at",{ascending:false}).limit(1);
-     if(active)setVerificationStatus(requests?.[0]?.status||"");
+     const {data:requests,error:requestsError}=await supabase.from("sybano_business_verification_requests").select("status,created_at").eq("company_id",item.id).eq("owner_id",user.id).order("created_at",{ascending:false}).limit(1);
+     if(requestsError)throw requestsError;
+     if(active){setVerificationStatus(requests?.[0]?.status||"");setVerificationSubmittedAt(requests?.[0]?.created_at||"")}
     }else {setForm({...empty,country:defaultCountry});setEditing(true)}
    }catch(e){if(active)setError(e instanceof Error?e.message:"Could not load business details.");}
    finally{if(active)setLoading(false)}
@@ -134,7 +136,7 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
  }
  async function submitVerification(){
   if(!company||!verificationFile||verifying)return;
-  if(verificationStatus==="pending"){setError("A verification request is already pending.");return}
+  if(verificationStatus==="pending"||verificationStatus==="approved"||company.verification_status==="verified"){setError("Your business already has a pending or approved verification.");return}
   const file=verificationFile;
   if(!["application/pdf","image/jpeg","image/png"].includes(file.type)||!file.size||file.size>5*1024*1024){setError("Verification document must be PDF, JPG or PNG up to 5 MB.");return}
   if(!company.registration_number?.trim()){setError("Save your business registration number before submitting.");return}
@@ -145,18 +147,25 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    const ext=file.type==="application/pdf"?"pdf":file.type==="image/png"?"png":"jpg";
    const path=user.id+"/"+company.id+"/verification-"+crypto.randomUUID()+"."+ext;
    const bucket=supabase.storage.from("sybano-verification-docs");
+   const {data:prior,error:priorError}=await supabase.from("sybano_business_verification_requests").select("status").eq("company_id",company.id).eq("owner_id",user.id).order("created_at",{ascending:false}).limit(1);
+   if(priorError)throw priorError;
+   if(prior?.[0]?.status==="pending"||prior?.[0]?.status==="approved")throw new Error("This company already has a pending or approved verification request.");
    const {error:uploadError}=await bucket.upload(path,file,{contentType:file.type,upsert:false});
    if(uploadError)throw uploadError;
    const {error:requestError}=await supabase.from("sybano_business_verification_requests").insert({owner_id:user.id,company_id:company.id,document_path:path,status:"pending"});
    if(requestError){await bucket.remove([path]);throw requestError}
-   setVerificationStatus("pending");setVerificationFile(null);
+   setVerificationStatus("pending");setVerificationSubmittedAt(new Date().toISOString());setVerificationFile(null);
+   window.dispatchEvent(new Event("sybano-account-profile-updated"));
    setMessage("Verification request received. Your business is not verified until reviewed and approved.");
-  }catch(e){setError(e instanceof Error?e.message:"Could not submit verification request.")}
+  }catch(e){
+   const msg=e instanceof Error?e.message:"Could not submit verification request.";
+   setError(msg.includes("duplicate key")?"A verification request is already pending. Open Verification Center for status.":msg);
+  }
   finally{setVerifying(false)}
  }
  if(loading)return <div className="syb-biz-empty">Loading your SYBANO business profile…</div>;
- const locked=Boolean(company&&(company.verification_status!=="unverified"||verificationStatus==="pending"));
- const approved=company?.verification_status==="verified";
+ const locked=Boolean(company&&(company.verification_status!=="unverified"||verificationStatus==="pending"||verificationStatus==="approved"));
+ const approved=company?.verification_status==="verified"||verificationStatus==="approved";
  const companyDetails=[
   {label:"Company name",value:company?.name||""},
   {label:"Business type",value:company?.business_type||""},
@@ -248,9 +257,9 @@ export function SybanoBusinessProfile({email,defaultCountry,accountType,onCompan
    <input ref={coverRef} type="file" accept="image/png,image/jpeg,image/webp" hidden aria-label="Choose company cover photo" onChange={e=>void uploadMedia("cover",e)}/>
   </div>
  <div className="syb-business-verification syb-profile-disclosure">
-   <button type="button" className="syb-profile-disclosure-trigger" aria-expanded={showVerification} onClick={()=>setShowVerification(v=>!v)}><span><FileCheck2 size={19}/><strong>Business verification</strong><small>{approved?"Verified":verificationStatus==="pending"?"Pending review":"Not verified · Documents required for review"}</small></span><ChevronDown size={18} className={showVerification?"rotated":""}/></button>
+   <button type="button" className="syb-profile-disclosure-trigger" aria-expanded={showVerification} onClick={()=>setShowVerification(v=>!v)}><span><FileCheck2 size={19}/><strong>Business verification</strong><small>{approved?"Verified":verificationStatus==="pending"?"Pending review":verificationStatus==="rejected"?"Rejected · Resubmission available":"Not verified · Documents required for review"}</small></span><ChevronDown size={18} className={showVerification?"rotated":""}/></button>
    {showVerification&&<div className="syb-profile-disclosure-content">
-   {!company?<p>Create your business profile before applying for verification.</p>:approved?<p>Your company has been marked verified.</p>:verificationStatus==="pending"?<p className="syb-business-info"><ShieldAlert size={17}/> Your verification application is pending manual review.</p>:<><p>Submit a registration certificate or official business document (PDF/JPG/PNG, maximum 5 MB).</p><label className="syb-business-document">Verification document<input type="file" accept="application/pdf,image/jpeg,image/png" onChange={e=>setVerificationFile(e.target.files?.[0]||null)}/></label><button type="button" disabled={verifying||!verificationFile||!company.registration_number} onClick={()=>void submitVerification()} className="syb-business-secondary"><FileCheck2 size={16}/>{verifying?"Submitting…":"Submit for review"}</button></>}
+   {!company?<p>Create your business profile before applying for verification.</p>:approved?<p>Your company has been marked verified.</p>:verificationStatus==="pending"?<p className="syb-business-info"><ShieldAlert size={17}/> Your verification application is pending manual review.{verificationSubmittedAt&&<> Submitted on {new Date(verificationSubmittedAt).toLocaleDateString(undefined,{dateStyle:"medium"})}.</>}</p>:<><p>{verificationStatus==="rejected"?"Your previous document was rejected. You may submit a corrected registration document.":"Submit a registration certificate or official business document (PDF/JPG/PNG, maximum 5 MB)."}</p><label className="syb-business-document">Verification document<input type="file" accept="application/pdf,image/jpeg,image/png" onChange={e=>{setVerificationFile(e.target.files?.[0]||null);setError("")}}/></label><button type="button" disabled={verifying||!verificationFile||!company.registration_number} onClick={()=>void submitVerification()} className="syb-business-secondary"><FileCheck2 size={16}/>{verifying?"Submitting…":"Submit for review"}</button></>}
   </div>}
   </div>
   {company&&<div className="syb-business-public"><ExternalLink size={17}/><div><strong>Public seller store</strong><p>{approved?"Your approved business can appear publicly.":"Your store is private until business verification is approved."}</p></div>{approved&&<Link href={"/business/"+company.id}>View store <ExternalLink size={14}/></Link>}</div>}
