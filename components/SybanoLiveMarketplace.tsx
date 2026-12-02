@@ -78,7 +78,7 @@ export function SybanoLiveMarketplace({showEmpty=false,externalSearch}:{showEmpt
  const keyword=(externalSearch??search).trim().toLowerCase();
  const shownCompanies=companies.filter(x=>(x.name+" "+x.country+" "+x.business_type).toLowerCase().includes(keyword));
  const shownProducts=products.filter(x=>(x.title+" "+x.category+" "+(map.get(x.company_id)?.name||"")).toLowerCase().includes(keyword));
- return <section className="container syb-live-marketplace" aria-label="Verified sellers and real products">
+ return <section className="container syb-live-marketplace" id="suppliers" aria-label="Verified sellers and real products">
   <header className="syb-live-section-title"><div><span className="syb-live-label"><ShieldCheck size={14}/> VERIFIED BUSINESSES</span><h2>Shop from SYBANO businesses</h2><p>Real seller profiles and published products. Business verification is required for public listings.</p></div><span className="syb-live-count"><Globe2 size={15}/> Global marketplace</span></header>
   {error&&<p className="syb-live-error" role="status">Some listings could not be loaded.</p>}
   {favoriteMessage&&<p className="syb-live-note" role="status">{favoriteMessage}</p>}
