@@ -13,7 +13,7 @@ function CompanyLogo({url,name,size="normal"}:{url:string;name:string;size?:"nor
  const [failed,setFailed]=useState(false);
  return <span className={"syb-live-company-logo "+(size==="small"?"is-small":"")} aria-label={name+" company logo"}>{url&&!failed?<img src={url} alt={name+" logo"} loading="lazy" onError={()=>setFailed(true)}/>:<span aria-hidden="true">{initials(name)}</span>}</span>;
 }
-export function SybanoLiveMarketplace({showEmpty=false}:{showEmpty?:boolean}){
+export function SybanoLiveMarketplace({showEmpty=false,externalSearch}:{showEmpty?:boolean;externalSearch?:string}){
  const [companies,setCompanies]=useState<Company[]>([]),[products,setProducts]=useState<Product[]>([]);
  const [loaded,setLoaded]=useState(false),[error,setError]=useState("");
  const [search,setSearch]=useState("");
@@ -74,18 +74,18 @@ export function SybanoLiveMarketplace({showEmpty=false}:{showEmpty?:boolean}){
   return client.storage.from(kind==="logo"?bucket:"sybano-product-media").getPublicUrl(path).data.publicUrl;
  };
  if(!loaded)return showEmpty?<p className="syb-live-empty">Loading verified sellers and real products…</p>:null;
- if(!showEmpty&&!companies.length&&!products.length)return null;
- const keyword=search.trim().toLowerCase();
+ if(!showEmpty&&!companies.length&&!products.length&&!error)return null;
+ const keyword=(externalSearch??search).trim().toLowerCase();
  const shownCompanies=companies.filter(x=>(x.name+" "+x.country+" "+x.business_type).toLowerCase().includes(keyword));
  const shownProducts=products.filter(x=>(x.title+" "+x.category+" "+(map.get(x.company_id)?.name||"")).toLowerCase().includes(keyword));
  return <section className="container syb-live-marketplace" aria-label="Verified sellers and real products">
   <header className="syb-live-section-title"><div><span className="syb-live-label"><ShieldCheck size={14}/> VERIFIED BUSINESSES</span><h2>Shop from SYBANO businesses</h2><p>Real seller profiles and published products. Business verification is required for public listings.</p></div><span className="syb-live-count"><Globe2 size={15}/> Global marketplace</span></header>
   {error&&<p className="syb-live-error" role="status">Some listings could not be loaded.</p>}
   {favoriteMessage&&<p className="syb-live-note" role="status">{favoriteMessage}</p>}
-  {showEmpty&&<label className="syb-live-search"><Search size={17}/><input type="search" aria-label="Search verified sellers and real products" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search real products and verified suppliers"/></label>}
+  {showEmpty&&externalSearch===undefined&&<label className="syb-live-search"><Search size={17}/><input type="search" aria-label="Search verified sellers and real products" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search real products and verified suppliers"/></label>}
   {showEmpty&&(!companies.length&&!products.length)&&!error&&<p className="syb-live-empty">No verified sellers or published products yet. Listings will appear once business verification and product approval are completed.</p>}
   {showEmpty&&keyword&&shownCompanies.length===0&&shownProducts.length===0&&<p className="syb-live-empty">No real listings match your search.</p>}
-  {shownCompanies.length>0&&<div className="syb-live-suppliers">
+  {shownCompanies.length>0&&<div className="syb-live-suppliers" id="verified-suppliers">
    {shownCompanies.slice(0,showEmpty?24:8).map(company=><Link className="syb-live-supplier" href={"/business/"+company.id} key={company.id}>
      <CompanyLogo url={fileUrl(company.logo_path,"logo")} name={company.name}/>
      <span className="syb-live-supplier-info"><strong>{company.name}</strong><small><CountryFlag country={company.country} compact/> {company.country||"Global seller"}</small><em><ShieldCheck size={12}/> Verified business</em></span>
