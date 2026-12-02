@@ -4,7 +4,6 @@ import {useState} from "react";
 import {ArrowRight,Building2,Globe2,MessageSquare,Package,Search,ShieldCheck,Store} from "lucide-react";
 import {DemoAccountMenu} from "@/components/DemoAccount";
 import {SybanoLiveMarketplace} from "@/components/SybanoLiveMarketplace";
-import {SybanoSourcingResearch} from "@/components/SybanoSourcingResearch";
 
 export function SybanoRealHome(){
  const [search,setSearch]=useState("");
@@ -19,7 +18,7 @@ export function SybanoRealHome(){
     <div className="syb-real-home-hero-main">
      <span className="syb-real-home-eyebrow"><Globe2 size={16}/> GLOBAL BUSINESS-TO-BUSINESS MARKETPLACE</span>
      <h1>Find real suppliers.<br/>Grow your business worldwide.</h1>
-     <p>Explore real product types from external markets, compare available retailer information and discover approved SYBANO sellers. Research references are not offers from SYLUTION.</p>
+     <p>Discover published products from verified SYBANO sellers, connect directly and request quotations. Only approved listings appear in the marketplace.</p>
      <form onSubmit={e=>{e.preventDefault();document.getElementById("products")?.scrollIntoView({behavior:"smooth"})}} className="syb-real-home-search" role="search">
       <Search size={21}/>
       <input type="search" aria-label="Search real products and suppliers" placeholder="Search products or suppliers" value={search} onChange={e=>setSearch(e.target.value)}/>
@@ -35,7 +34,6 @@ export function SybanoRealHome(){
    </section>
    <div className="syb-real-home-quick"><span>Explore SYBANO</span><a href="#products"><Package size={16}/> Real Products</a><a href="#suppliers"><Building2 size={16}/> Suppliers</a><Link href="/account?tab=favorites">My Favorites</Link><Link href="/account?tab=requests">Buying Requests</Link></div>
    <section className="syb-real-home-listings" id="products">
-    <SybanoSourcingResearch externalSearch={search}/>
     <SybanoLiveMarketplace showEmpty externalSearch={search}/>
    </section>
    <section className="syb-real-home-bottom" id="sell-on-sybano">
