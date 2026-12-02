@@ -37,7 +37,7 @@ export const viewport: Viewport = {width:"device-width",initialScale:1,viewportF
 export const metadata: Metadata = {
   metadataBase: new URL("https://sybano.com"),
   title: {default:"SYBANO | Global B2B Marketplace",template:"%s | SYBANO"},
-  description: "Explore international wholesale products, compare suppliers and prepare sourcing requests in the SYBANO B2B Marketplace demo.",
+  description: "Discover real B2B suppliers, browse published wholesale products and request quotations through SYBANO.",
   applicationName:"SYBANO",
   icons:{icon:[{url:"/sybano-icon.webp",type:"image/webp"}],shortcut:"/sybano-icon.webp",apple:"/sybano-icon.webp"},
   appleWebApp:{title:"SYBANO",capable:true,statusBarStyle:"default"},
