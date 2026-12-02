@@ -46,10 +46,10 @@ export default async function PublicBusinessPage({params}:{params:Promise<{id:st
    <div className="syb-public-business-brand">{logo?<img src={logo} alt={company.name+" logo"}/>:<span>{company.name.charAt(0).toUpperCase()}</span>}</div>
    <div><span className={company.verification_status==="verified"?"syb-public-verified":"syb-public-unverified"}>{company.verification_status==="verified"?"Verified business":"Not yet verified by SYBANO"}</span><h1>{company.name}</h1><p>{[company.country,company.business_type].filter(Boolean).join(" · ")}</p>{company.verification_status==="verified"?<Link className="syb-public-rfq-link syb-public-contact" href={"/account?tab=messages&seller="+company.owner_id}>Contact this seller <span aria-hidden="true">→</span></Link>:<small className="syb-store-unverified-hint">Seller messaging opens after the company passes verification.</small>}</div>
   </section>
+  <SybanoPublicStoreCatalog companyId={company.id} ownerId={company.owner_id} products={products} base={base} verified={company.verification_status==="verified"}/>
   <section className="syb-public-business-panel"><h2>About this company</h2><p>{company.description||"This company has not added a description yet."}</p>
    {company.website&&/^https?:\/\//i.test(company.website)&&<a href={company.website} rel="noopener noreferrer nofollow" target="_blank">Company website</a>}
   </section>
-  <SybanoPublicStoreCatalog companyId={company.id} ownerId={company.owner_id} products={products} base={base} verified={company.verification_status==="verified"}/>
-  <p className="syb-public-business-footer">Business verification confirms the company has passed the platform's review. It does not guarantee any transaction. Verify details independently before trading.</p>
+  <p className="syb-public-business-footer">{company.verification_status==="verified"?"This company has passed SYBANO document review. It does not guarantee any transaction. Verify details before trading.":"This shop is not verified by SYBANO. Its public listing is not an endorsement. Buyer messaging and quotation requests require company approval."}</p>
  </main>;
 }
