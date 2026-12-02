@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {Building2,ChevronRight,Globe2,Package,ShieldCheck,Heart} from "lucide-react";
+import {Building2,ChevronRight,Globe2,Package,ShieldCheck,Heart,Search} from "lucide-react";
 import {CountryFlag} from "@/components/CountryFlag";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 
@@ -13,9 +13,10 @@ function CompanyLogo({url,name,size="normal"}:{url:string;name:string;size?:"nor
  const [failed,setFailed]=useState(false);
  return <span className={"syb-live-company-logo "+(size==="small"?"is-small":"")} aria-label={name+" company logo"}>{url&&!failed?<img src={url} alt={name+" logo"} loading="lazy" onError={()=>setFailed(true)}/>:<span aria-hidden="true">{initials(name)}</span>}</span>;
 }
-export function SybanoLiveMarketplace(){
+export function SybanoLiveMarketplace({showEmpty=false}:{showEmpty?:boolean}){
  const [companies,setCompanies]=useState<Company[]>([]),[products,setProducts]=useState<Product[]>([]);
  const [loaded,setLoaded]=useState(false),[error,setError]=useState("");
+ const [search,setSearch]=useState("");
  const [favoriteIds,setFavoriteIds]=useState<string[]>([]);
  const [favoriteBusy,setFavoriteBusy]=useState("");
  const [favoriteMessage,setFavoriteMessage]=useState("");
@@ -72,20 +73,27 @@ export function SybanoLiveMarketplace(){
   const client=getSupabaseBrowserClient();
   return client.storage.from(kind==="logo"?bucket:"sybano-product-media").getPublicUrl(path).data.publicUrl;
  };
- if(!loaded||(!companies.length&&!products.length))return null;
+ if(!loaded)return showEmpty?<p className="syb-live-empty">Loading verified sellers and real products…</p>:null;
+ if(!showEmpty&&!companies.length&&!products.length)return null;
+ const keyword=search.trim().toLowerCase();
+ const shownCompanies=companies.filter(x=>(x.name+" "+x.country+" "+x.business_type).toLowerCase().includes(keyword));
+ const shownProducts=products.filter(x=>(x.title+" "+x.category+" "+(map.get(x.company_id)?.name||"")).toLowerCase().includes(keyword));
  return <section className="container syb-live-marketplace" aria-label="Verified sellers and real products">
   <header className="syb-live-section-title"><div><span className="syb-live-label"><ShieldCheck size={14}/> VERIFIED BUSINESSES</span><h2>Shop from SYBANO businesses</h2><p>Real seller profiles and published products. Business verification is required for public listings.</p></div><span className="syb-live-count"><Globe2 size={15}/> Global marketplace</span></header>
   {error&&<p className="syb-live-error" role="status">Some listings could not be loaded.</p>}
   {favoriteMessage&&<p className="syb-live-note" role="status">{favoriteMessage}</p>}
-  {companies.length>0&&<div className="syb-live-suppliers">
-   {companies.slice(0,8).map(company=><Link className="syb-live-supplier" href={"/business/"+company.id} key={company.id}>
+  {showEmpty&&<label className="syb-live-search"><Search size={17}/><input type="search" aria-label="Search verified sellers and real products" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search real products and verified suppliers"/></label>}
+  {showEmpty&&(!companies.length&&!products.length)&&!error&&<p className="syb-live-empty">No verified sellers or published products yet. Listings will appear once business verification and product approval are completed.</p>}
+  {showEmpty&&keyword&&shownCompanies.length===0&&shownProducts.length===0&&<p className="syb-live-empty">No real listings match your search.</p>}
+  {shownCompanies.length>0&&<div className="syb-live-suppliers">
+   {shownCompanies.slice(0,showEmpty?24:8).map(company=><Link className="syb-live-supplier" href={"/business/"+company.id} key={company.id}>
      <CompanyLogo url={fileUrl(company.logo_path,"logo")} name={company.name}/>
      <span className="syb-live-supplier-info"><strong>{company.name}</strong><small><CountryFlag country={company.country} compact/> {company.country||"Global seller"}</small><em><ShieldCheck size={12}/> Verified business</em></span>
      <ChevronRight size={17} className="syb-live-supplier-chevron"/>
    </Link>)}
   </div>}
-  {products.length>0&&<><h3 className="syb-live-products-heading">Published products</h3><div className="syb-live-products-grid">
-   {products.slice(0,12).map(product=>{
+  {shownProducts.length>0&&<><h3 className="syb-live-products-heading">Published products</h3><div className="syb-live-products-grid">
+   {shownProducts.slice(0,showEmpty?24:12).map(product=>{
     const company=map.get(product.company_id);
     if(!company)return null;
     const photo=fileUrl(product.image_paths?.[0]||null,"product");

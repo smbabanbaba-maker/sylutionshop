@@ -14,28 +14,81 @@ function friendlyDate(date:string){const d=new Date(date);return Number.isNaN(d.
 function currentError(e:unknown){return e instanceof Error?e.message:"The request could not be completed."}
 
 export function SybanoLiveBuyerRequests({onCreate}:{onCreate:()=>void}){
- const [items,setItems]=useState<LiveRfq[]>([]);
+ const [items,setItems]=useState<(LiveRfq & {product_id:string|null})[]>([]);
  const [query,setQuery]=useState(""),[expanded,setExpanded]=useState<string|null>(null);
- const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState("");
+ const [editing,setEditing]=useState<string|null>(null);
+ const [draft,setDraft]=useState({title:"",quantity:"",unit:"",destination_country:"",message:""});
+ const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  const load=useCallback(async()=>{
   try{
    const client=getSupabaseBrowserClient();
-   const {data:{user}}=await client.auth.getUser();
-   if(!user)throw new Error("Sign in to view your buying requests.");
-   const {data,error}=await client.from("sybano_rfqs").select("id,title,quantity,unit,destination_country,message,status,created_at").eq("buyer_id",user.id).order("created_at",{ascending:false}).limit(100);
+   const {data:{user},error:authError}=await client.auth.getUser();
+   if(authError||!user)throw new Error("Sign in to view your buying requests.");
+   const {data,error}=await client.from("sybano_rfqs").select("id,product_id,title,quantity,unit,destination_country,message,status,created_at").eq("buyer_id",user.id).order("created_at",{ascending:false}).limit(100);
    if(error)throw error;
    setItems(data||[]);setError("");
   }catch(e){setError(currentError(e))}
   finally{setLoading(false);setBusy(false)}
  },[]);
  useEffect(()=>{void load();const refresh=()=>void load();window.addEventListener("sybano-rfqs-updated",refresh);return()=>window.removeEventListener("sybano-rfqs-updated",refresh)},[load]);
+ async function mutate(request:LiveRfq & {product_id:string|null},kind:"save"|"close"|"reopen"|"delete"){
+  if(busy||request.product_id!==null)return;
+  if(kind==="delete"&&!window.confirm("Permanently delete this buying request?"))return;
+  let fields:Record<string,string|number>={};
+  if(kind==="save"){
+   if(draft.title.trim().length<3||draft.title.trim().length>200||!Number.isFinite(Number(draft.quantity))||Number(draft.quantity)<=0||!draft.unit.trim()||!draft.destination_country.trim()){
+    setError("Enter a valid product title (3–200 characters), quantity, unit and destination.");return;
+   }
+   fields={title:draft.title.trim(),quantity:Number(draft.quantity),unit:draft.unit.trim(),destination_country:draft.destination_country.trim(),message:draft.message.trim()};
+  }else if(kind==="close"){fields={status:"closed"}}
+  else if(kind==="reopen"){fields={status:"open"}}
+  setBusy(true);setError("");setNotice("");
+  try{
+   const client=getSupabaseBrowserClient();
+   const {data:{user},error:authError}=await client.auth.getUser();
+   if(authError||!user)throw new Error("Sign in again.");
+   if(kind==="delete"){
+    const {data,error}=await client.from("sybano_rfqs").delete().eq("id",request.id).eq("buyer_id",user.id).is("product_id",null).select("id");
+    if(error)throw error;
+    if(!data?.length)throw new Error("Request not deleted. Check your permissions.");
+    setItems(current=>current.filter(x=>x.id!==request.id));
+   }else{
+    const {data,error}=await client.from("sybano_rfqs").update(fields).eq("id",request.id).eq("buyer_id",user.id).is("product_id",null).select("id,product_id,title,quantity,unit,destination_country,message,status,created_at").single();
+    if(error)throw error;
+    setItems(current=>current.map(x=>x.id===request.id?data:x));
+   }
+   setEditing(null);setNotice(kind==="save"?"Request updated in your SYBANO account.":kind==="delete"?"Request deleted.":kind==="close"?"Request closed.":"Request reopened.");
+   window.dispatchEvent(new Event("sybano-rfqs-updated"));
+  }catch(e){setError(currentError(e))}
+  finally{setBusy(false)}
+ }
  const visible=items.filter(x=>(x.title+" "+x.destination_country).toLowerCase().includes(query.toLowerCase()));
  return <section className="syb-live-panel">
   <header className="syb-live-panel-head"><div><span className="syb-profile-overline">LIVE BUYING REQUESTS</span><h3>My Requests</h3><p>{items.length} requests saved to your SYBANO account, accessible on your devices.</p></div><div className="syb-live-panel-actions"><button type="button" disabled={busy} onClick={()=>{setBusy(true);void load()}}><RefreshCw size={15}/> Refresh</button><button type="button" className="syb-live-primary" onClick={onCreate}>New request <ArrowRight size={15}/></button></div></header>
   {error&&<p role="alert" className="syb-profile-feedback error">{error}</p>}
+  {notice&&<p role="status" className="syb-profile-feedback success">{notice}</p>}
   {items.length>0&&<label className="syb-live-search"><Search size={17}/><input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search my buying requests"/></label>}
-  {loading?<p className="syb-live-empty">Loading requests…</p>:!visible.length?<div className="syb-live-empty"><ClipboardList size={30}/><strong>{items.length?"No matching requests":"No buying requests yet"}</strong><p>Use New request to publish a real buying request.</p></div>:<div className="syb-live-rfq-list">{visible.map(request=><article className="syb-live-rfq-row" key={request.id}><div><strong>{request.title}</strong><small>{request.quantity} {request.unit} · <Globe2 size={12}/> {request.destination_country}</small><small>{friendlyDate(request.created_at)}</small></div><span className={"syb-live-status "+(request.status==="open"?"is-open":"")}>{request.status}</span><button type="button" className="syb-live-detail" aria-expanded={expanded===request.id} onClick={()=>setExpanded(expanded===request.id?null:request.id)}>{expanded===request.id?"Hide details":"View details"}</button>{expanded===request.id&&<p className="syb-live-rfq-details">{request.message||"No additional information."}</p>}</article>)}</div>}
-  <p className="syb-live-note">Only your authenticated account can read its private requests. Requests without a linked product are not automatically sent to sellers.</p>
+  {loading?<p className="syb-live-empty">Loading requests…</p>:!visible.length?<div className="syb-live-empty"><ClipboardList size={30}/><strong>{items.length?"No matching requests":"No buying requests yet"}</strong><p>Use New request to create a real buying request.</p></div>:<div className="syb-live-rfq-list">{visible.map(request=><article className="syb-live-rfq-row" key={request.id}>
+    <div><strong>{request.title}</strong><small>{request.quantity} {request.unit} · <Globe2 size={12}/> {request.destination_country}</small><small>{friendlyDate(request.created_at)}</small></div>
+    <span className={"syb-live-status "+(request.status==="open"?"is-open":"")}>{request.status}</span>
+    <button type="button" className="syb-live-detail" aria-expanded={expanded===request.id} onClick={()=>setExpanded(expanded===request.id?null:request.id)}>{expanded===request.id?"Hide details":"View details"}</button>
+    {expanded===request.id&&<p className="syb-live-rfq-details">{request.message||"No additional information."}</p>}
+    {request.product_id===null&&<div className="syb-live-panel-actions" style={{flexWrap:"wrap"}}>
+     <button type="button" disabled={busy} onClick={()=>{setEditing(request.id);setDraft({title:request.title,quantity:String(request.quantity),unit:request.unit,destination_country:request.destination_country,message:request.message});setError("");setNotice("")}}>Edit</button>
+     <button type="button" disabled={busy||request.status!=="open"} onClick={()=>void mutate(request,"close")}>Close</button>
+     <button type="button" disabled={busy||request.status!=="closed"} onClick={()=>void mutate(request,"reopen")}>Reopen</button>
+     <button type="button" disabled={busy} onClick={()=>void mutate(request,"delete")}>Delete</button>
+    </div>}
+    {editing===request.id&&<form onSubmit={e=>{e.preventDefault();void mutate(request,"save")}} className="syb-business-form">
+     <label>Product title<input required minLength={3} maxLength={200} value={draft.title} onChange={e=>setDraft(v=>({...v,title:e.target.value}))}/></label>
+     <label>Quantity<input required type="number" min="0.001" step="any" value={draft.quantity} onChange={e=>setDraft(v=>({...v,quantity:e.target.value}))}/></label>
+     <label>Unit<input required maxLength={60} value={draft.unit} onChange={e=>setDraft(v=>({...v,unit:e.target.value}))}/></label>
+     <label>Destination country<input required maxLength={100} value={draft.destination_country} onChange={e=>setDraft(v=>({...v,destination_country:e.target.value}))}/></label>
+     <label>Requirements<textarea maxLength={10000} value={draft.message} onChange={e=>setDraft(v=>({...v,message:e.target.value}))}/></label>
+     <div className="syb-live-panel-actions"><button type="submit" disabled={busy}>Save changes</button><button type="button" disabled={busy} onClick={()=>setEditing(null)}>Cancel</button></div>
+    </form>}
+   </article>)}</div>}
+  <p className="syb-live-note">Only your account can manage its requests. Product-linked requests remain immutable to preserve seller quotations. Unlinked requests are not automatically sent to sellers.</p>
  </section>;
 }
 
