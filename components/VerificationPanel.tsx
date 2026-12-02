@@ -102,10 +102,54 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  const [phoneCountry,setPhoneCountry]=useState(companyCountry);
  useEffect(()=>{setPhoneCountry(current=>current||companyCountry)},[companyCountry]);
  const [workEmail,setWorkEmail]=useState("");
+ const [verifiedWorkEmail,setVerifiedWorkEmail]=useState("");
+ const [workEmailVerified,setWorkEmailVerified]=useState(false);
+ const [workOtp,setWorkOtp]=useState("");
+ const [workOtpSent,setWorkOtpSent]=useState(false);
+ const [workBusy,setWorkBusy]=useState(false);
+ const [workNotice,setWorkNotice]=useState("");
+ const [workError,setWorkError]=useState("");
+ const [workEdit,setWorkEdit]=useState(false);
  useEffect(()=>{if(account.email)setWorkEmail(current=>current||account.email)},[account.email]);
+ useEffect(()=>{
+  let active=true;
+  async function loadWorkStatus(){
+   try{
+    const client=getSupabaseBrowserClient();
+    const {data,error}=await client.functions.invoke("sybano-work-email-otp",{body:{action:"status"}});
+    if(error||!active)return;
+    if(data?.email){setVerifiedWorkEmail(String(data.email));setWorkEmailVerified(Boolean(data.verified));setWorkEmail(String(data.email))}
+   }catch{}
+  }
+  void loadWorkStatus();return()=>{active=false};
+ },[]);
+ async function workEmailAction(action:"send"|"verify"){
+  if(workBusy)return;setWorkError("");setWorkNotice("");
+  if(action==="send"&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(workEmail.trim())){setWorkError("Enter a valid work email address.");return}
+  if(action==="verify"&&!/^\\d{6}$/.test(workOtp.trim())){setWorkError("Enter the six-digit email code.");return}
+  setWorkBusy(true);
+  try{
+   const client=getSupabaseBrowserClient();
+   const {data,error}=await client.functions.invoke("sybano-work-email-otp",{body:action==="send"?{action:"send",email:workEmail.trim()}:{action:"verify",code:workOtp.trim()}});
+   if(error){
+    const response=error.context as Response|undefined;let message="Could not process work email verification.";
+    if(response&&typeof response.json==="function"){try{const result=await response.json();message=String(result?.message||message)}catch{}}
+    throw new Error(message);
+   }
+   if(data?.message)setWorkNotice(String(data.message));
+   if(action==="send"){
+    if(data?.alreadyVerified){setWorkEmailVerified(true);setVerifiedWorkEmail(String(data.email||workEmail).toLowerCase());setWorkOtpSent(false)}
+    else{setWorkOtpSent(true);setWorkOtp("");setWorkEmailVerified(false)}
+   }else if(data?.verified){
+    setWorkEmailVerified(true);setVerifiedWorkEmail(String(data.email||workEmail).toLowerCase());setWorkOtpSent(false);setWorkEdit(false);setWorkOtp("");
+   }
+  }catch(e){setWorkError(e instanceof Error?e.message:"Verification request failed.")}
+  finally{setWorkBusy(false)}
+ }
+
  const [notice,setNotice]=useState("");
  const [phone,setPhone]=useState("");
- const [previewResult,setPreviewResult]=useState(false);
+
  async function savePhone(){
   if(savingPhone)return;
   setPhoneError("");setPhoneNotice("");
@@ -132,12 +176,12 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
  return <div className="sv-page">
   <div className="sv-topline"><div><span className="sv-eyebrow">SYBANO TRUST CENTER</span><h2>Verification Details</h2><p>Check which credentials are confirmed, pending review or still incomplete.</p></div><span className="sv-demo-label"><ShieldCheck size={14}/> Live account status</span></div>
   <div className="syb-verification-status-overview">
-    <div className="syb-verification-overview-head"><div><span>VERIFICATION OVERVIEW</span><h3>Build a trusted business identity</h3><p>These statuses reflect confirmed account email and business review records. You can save a contact phone number now. SMS OTP and separate work-email verification will be available later.</p></div><span className={"syb-verification-overview-badge "+(businessStatus==="verified"?"is-verified":businessStatus==="pending"?"is-pending":"is-unverified")}>{businessStatus==="verified"?"Verified business":businessStatus==="pending"?"Review pending":"Not yet verified"}</span></div>
+    <div className="syb-verification-overview-head"><div><span>VERIFICATION OVERVIEW</span><h3>Build a trusted business identity</h3><p>These statuses reflect confirmed account email and business review records. Phone OTP will be added later. Work email confirmation uses a separate one-time email code.</p></div><span className={"syb-verification-overview-badge "+(businessStatus==="verified"?"is-verified":businessStatus==="pending"?"is-pending":"is-unverified")}>{businessStatus==="verified"?"Verified business":businessStatus==="pending"?"Review pending":"Not yet verified"}</span></div>
     <div className="syb-verification-overview-grid">
      <div><Mail size={19}/><strong>Account email</strong><VerificationStatus status={emailStatus}/><small>{emailStatus==="verified"?"Confirmed through authentication":"Email confirmation not recorded"}</small></div>
      <div><Phone size={19}/><strong>Phone number</strong><VerificationStatus status="unverified" text={savedPhone?"Added · Not verified":"Not added"}/><small>{savedPhone?"Number saved. OTP verification not enabled.":"Add your phone now; OTP can be completed later."}</small></div>
      <div><FileText size={19}/><strong>Business documents</strong><VerificationStatus status={businessStatus}/><small>{businessStatus==="verified"?"Business review approved":businessStatus==="pending"?"Under review":businessStatus==="rejected"?"Review rejected":"No approved review"}</small></div>
-     <div><Mail size={19}/><strong>Work email</strong><VerificationStatus status="unverified"/><small>Separate confirmation not connected</small></div>
+     <div><Mail size={19}/><strong>Work email</strong><VerificationStatus status={workEmailVerified?"verified":"unverified"}/><small>{workEmailVerified?"Confirmed with one-time email code":"Confirm company email with OTP"}</small></div>
     </div>
     <Link className="syb-verification-company-link" href="/account?tab=profile"><Building2 size={16}/> Manage company documents in Profile <ArrowRight size={15}/></Link>
   </div>
@@ -182,10 +226,16 @@ export function VerificationPanel({country="",role="buyer",onProfile}:{country?:
    <div className="syb-live-doc-other"><strong>Other documents (only when applicable)</strong><p>{guide.taxLabel}: {guide.taxHelp} Prior trading records are optional for businesses with existing trading history. No additional files are required in this submission form.</p></div>
    <p className="sv-private-note"><LockKeyhole size={16}/> Registration files are stored in a private Supabase bucket. Selecting a file does not verify a company; the approval process is separate.</p>
   </section>
-  <section className="sv-card">
-   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-mail"><Mail size={20}/></span><div><h3>Verify work email</h3><p>Use an email associated with your company to build buyer confidence.</p></div></div><VerificationStatus status="unverified"/></header>
-   <div className="sv-inline-field sv-email-field"><Mail size={18}/><input type="email" value={workEmail} onChange={e=>setWorkEmail(e.target.value)} placeholder="name@yourcompany.com" aria-label="Work email address"/><button type="button" onClick={()=>{setPreviewResult(true);setNotice("Email verification is not connected. No verification link has been sent.")}}>Verify email</button></div>
-   {previewResult&&<p className="sv-field-hint">No verification email has been sent. This requires authentication and an email service.</p>}
+  <section className="sv-card syb-work-email-card">
+   <header className="sv-section-header"><div className="sv-title-with-icon"><span className="sv-icon sv-mail"><Mail size={20}/></span><div><h3>Verify work email</h3><p>Receive a six-digit verification code at your work email address.</p></div></div><VerificationStatus status={workEmailVerified?"verified":"unverified"}/></header>
+   {workEmailVerified&&!workEdit?<div className="syb-work-email-verified"><div><CheckCircle2 size={19}/><span><strong>Work email verified</strong><small>{verifiedWorkEmail}</small></span></div><button type="button" onClick={()=>{setWorkEdit(true);setWorkOtpSent(false);setWorkError("");setWorkNotice("")}}>Change email</button></div>:<>
+    <div className="sv-inline-field sv-email-field"><Mail size={18}/><input type="email" autoComplete="email" value={workEmail} onChange={e=>{setWorkEmail(e.target.value);setWorkOtpSent(false);setWorkOtp("");setWorkNotice("");setWorkError("")}} placeholder="name@yourcompany.com" aria-label="Work email address"/><button type="button" disabled={workBusy||!workEmail.trim()} onClick={()=>void workEmailAction("send")}>{workBusy?"Processing…":workOtpSent?"Resend OTP":"Send OTP"}</button></div>
+    {workOtpSent&&<div className="syb-work-otp-entry"><label htmlFor="syb-work-otp-input">Enter six-digit OTP</label><div><input id="syb-work-otp-input" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} value={workOtp} onChange={e=>setWorkOtp(e.target.value.replace(/\\D/g,"").slice(0,6))} placeholder="000000"/><button type="button" disabled={workBusy||workOtp.length!==6} onClick={()=>void workEmailAction("verify")}>Verify code</button></div><small>Expires after 10 minutes. Check Spam if necessary. Five attempts per code.</small></div>}
+    {workEdit&&<button type="button" className="syb-work-email-cancel" onClick={()=>{setWorkEdit(false);setWorkEmail(verifiedWorkEmail);setWorkOtpSent(false);setWorkError("");setWorkNotice("")}}>Cancel</button>}
+   </>}
+   {workError&&<p className="syb-profile-feedback error" role="alert">{workError}</p>}
+   {workNotice&&<p className="syb-profile-feedback success" role="status">{workNotice}</p>}
+   <p className="sv-field-hint">Work-email verification does not change your login email and does not approve business registration documents.</p>
   </section>
   <section className="sv-card sv-identity-card"><div className="sv-title-with-icon"><span className="sv-icon sv-identity"><Building2 size={20}/></span><div><h3>Company identity review</h3><p>Registration data, company address and ownership checks.</p></div></div><VerificationStatus status="unverified" text="Not started"/><button type="button" onClick={onProfile}>Complete company profile <ArrowRight size={16}/></button></section>
   <div className="sv-legend"><strong>Status color guide</strong><div><VerificationStatus status="verified"/><span>Confirmed by a real verification process</span></div><div><VerificationStatus status="pending"/><span>Submitted and awaiting review</span></div><div><VerificationStatus status="unverified"/><span>No valid confirmation yet</span></div><div><VerificationStatus status="rejected"/><span>Rejected after review</span></div></div>
