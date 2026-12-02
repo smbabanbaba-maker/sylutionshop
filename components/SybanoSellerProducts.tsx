@@ -165,6 +165,7 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
  const previewItem=items.find(p=>p.id===previewId);
  const testPhoto=previewItem?previewReference(previewItem):null;
  if(loading)return <div className="syb-biz-empty">Loading product management…</div>;
+ if(!company&&error)return <div className="syb-business-verification" role="alert"><h3>Could not load your products</h3><p>{error}</p><Link className="syb-business-primary" href="/account?tab=overview">Return to dashboard <ArrowRight size={16}/></Link></div>;
  if(!company)return <div className="syb-business-verification"><h3>Create your business profile first</h3><p>Go to Profile → Business profile to register your company before adding products.</p><Link className="syb-business-primary" href="/account?tab=profile">Open Business Profile <ArrowRight size={16}/></Link></div>;
  return <section className="syb-seller-products">
   <header className="syb-business-header"><div><span className="syb-profile-overline">SYBANO / SELLER CENTER</span><h3>{mode==="add"?"Add product":"My products"}</h3><p>Manage product drafts for {company.name}. Only approved listings can become public.</p></div><button type="button" className="syb-business-primary" onClick={fresh}><Package size={16}/> Add product</button></header>
