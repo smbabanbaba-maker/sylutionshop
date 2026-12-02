@@ -6,7 +6,7 @@ import {SybanoPublicStoreCatalog} from "@/components/SybanoPublicStoreCatalog";
 
 export const dynamic="force-dynamic";
 type PublicCompany={id:string;owner_id:string;name:string;country:string;business_type:string;description:string|null;website:string;logo_path:string|null;cover_path:string|null;verification_status:string};
-type PublicProduct={id:string;title:string;category:string;currency:string;unit_price:number|null;min_order_quantity:number;image_paths:string[]};
+type PublicProduct={id:string;title:string;category:string;currency:string;unit_price:number|null;min_order_quantity:number;image_paths:string[];created_at:string};
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function lookup(id:string):Promise<{company:PublicCompany,products:PublicProduct[]}|null>{
  if(!UUID.test(id))return null;
