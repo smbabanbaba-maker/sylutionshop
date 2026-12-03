@@ -251,6 +251,13 @@ a:hover{text-decoration-color:#008934}
 #home-products .trade-product .trade-prod-body{display:flex;flex-direction:column}
 #all-products .trade-product .trade-supplier-meta{margin-top:10px}
 @media(max-width:600px){.trade-supplier-meta{gap:4px 7px;font-size:10px}.trade-country-flag{font-size:14px}.trade-rating strong,.trade-tier strong{font-size:10px}.trade-meta-demo{font-size:8px}.trade-demo-label{font-size:9px}}
+
+/* True ISO country flags: consistent 24×18 assets for all recognized countries */
+.country-flag-img{display:inline-block;object-fit:cover;width:22px;height:16px;flex:0 0 22px;vertical-align:middle;border-radius:2px;box-shadow:0 0 0 1px rgba(16,24,40,.10)}
+.country-flag-empty{display:inline-block;font-size:17px;min-width:22px}
+.trade-country{display:inline-flex;align-items:center;gap:6px}
+.supplier-meta .country-flag-img{margin-right:5px}
+@media(max-width:600px){.country-flag-img{width:19px;height:14px;flex-basis:19px}}
 </style></head>
 <body>
 <header class="header"><div class="header-inner">
@@ -302,14 +309,51 @@ const suppliers=[{name:'Sample Electronics Supplier',category:'Electronics & Com
 const getSaved=(key,defaultVal)=>{try{return JSON.parse(localStorage.getItem('sybano_ui_'+key))??defaultVal}catch{return defaultVal}};let favorites=getSaved('favorites',[]),rfqs=getSaved('rfqs',[]),drafts=getSaved('drafts',[]),profile=getSaved('profile',{name:'',email:'',phone:'',country:'',company:''});
 const save=(k,v)=>{try{localStorage.setItem('sybano_ui_'+k,JSON.stringify(v))}catch{toast('Browser storage unavailable')}};
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const demoCountryFlags={France:'🇫🇷',Thailand:'🇹🇭',Egypt:'🇪🇬',Belgium:'🇧🇪',China:'🇨🇳',India:'🇮🇳',Vietnam:'🇻🇳',Iran:'🇮🇷',Nigeria:'🇳🇬',Ghana:'🇬🇭',Germany:'🇩🇪'};
+/* ISO 3166-1 country recognition. Every recognized country gets its own flag asset. */
+const countryAliases={
+ 'usa':'US','united states of america':'US','united states':'US','uk':'GB','united kingdom':'GB','great britain':'GB',
+ 'russia':'RU','south korea':'KR','north korea':'KP','uae':'AE','united arab emirates':'AE','vietnam':'VN',
+ 'viet nam':'VN','iran':'IR','iran islamic republic of':'IR','turkey':'TR','türkiye':'TR',
+ 'ivory coast':'CI','cote d ivoire':'CI','côte d’ivoire':'CI','côte d\'ivoire':'CI',
+ 'tanzania':'TZ','bolivia':'BO','venezuela':'VE','syria':'SY','laos':'LA','brunei':'BN',
+ 'moldova':'MD','czech republic':'CZ','czechia':'CZ','democratic republic of the congo':'CD',
+ 'dr congo':'CD','drc':'CD','congo kinshasa':'CD','republic of the congo':'CG','congo brazzaville':'CG',
+ 'palestine':'PS','kosovo':'XK','taiwan':'TW','hong kong':'HK','macau':'MO','macao':'MO',
+ 'cape verde':'CV','cabo verde':'CV','swaziland':'SZ','eswatini':'SZ',
+ 'burma':'MM','myanmar':'MM','east timor':'TL','timor leste':'TL','micronesia':'FM',
+ 'the bahamas':'BS','bahamas':'BS','the gambia':'GM','gambia':'GM'
+};
+const countryFlagFallbacks={Nigeria:'NG',China:'CN',India:'IN',Ghana:'GH',France:'FR',Thailand:'TH',Egypt:'EG',Belgium:'BE',Germany:'DE',Vietnam:'VN',Iran:'IR'};
+const regionDisplay=(typeof Intl!=='undefined'&&Intl.DisplayNames)?new Intl.DisplayNames(['en'],{type:'region',fallback:'none'}):null;
+const isoCountryLookup=new Map();
+if(regionDisplay){
+ for(let a=65;a<=90;a++)for(let b=65;b<=90;b++){
+  const code=String.fromCharCode(a,b),name=regionDisplay.of(code);
+  if(name&&name!==code&&name!=='Unknown Region')isoCountryLookup.set(name.toLocaleLowerCase('en'),code);
+ }
+}
+const isoCodeForCountry=(value)=>{
+ const name=String(value||'').replace(/^Sample\s*·\s*/i,'').replace(/^[^A-Za-z]+/,'').trim();
+ const normalized=name.toLocaleLowerCase('en').replace(/[.,]/g,'').replace(/\s+/g,' ');
+ if(/^[A-Za-z]{2}$/.test(name))return name.toUpperCase();
+ return countryAliases[normalized]||isoCountryLookup.get(normalized)||countryFlagFallbacks[name]||null;
+};
+const flagEmojiForCode=code=>code&&/^[A-Z]{2}$/.test(code)?String.fromCodePoint(...code.split('').map(c=>127397+c.charCodeAt(0))):'🌐';
+function flagForCountry(value){
+ const country=String(value||'').replace(/^Sample\s*·\s*/i,'').replace(/^[^A-Za-z]+/,'').trim();
+ const code=isoCodeForCountry(country);
+ return {country:country||'Country not specified',code,flag:flagEmojiForCode(code)};
+}
+function countryFlagMarkup(value){
+ const d=flagForCountry(value);
+ if(!d.code)return '<span class="country-flag-empty" aria-hidden="true">🌐</span>';
+ return `<img class="country-flag-img" src="https://flagcdn.com/24x18/${d.code.toLowerCase()}.png" width="24" height="18" loading="lazy" decoding="async" alt="" onerror="this.replaceWith(document.createTextNode('${d.flag}'))"/>`;
+}
 function demoSupplierMeta(x){
-  const raw=String(x.country||'').replace(/^Sample\s*·\s*/i,'').trim();
-  const plain=raw.replace(/^[^A-Za-z]+/,'').trim();
-  const flag=demoCountryFlags[plain]||'🌐';
-  const tier=['L1','L2','L3'][(Number(x.id)||0)%3];
-  const rating=(4+((Number(x.id)||0)%9)/10).toFixed(1);
-  return {country:plain||'Country not specified',flag,tier,rating}
+ const where=flagForCountry(x.country);
+ const tier=['L1','L2','L3'][(Number(x.id)||0)%3];
+ const rating=(4+((Number(x.id)||0)%9)/10).toFixed(1);
+ return {...where,tier,rating};
 }
 function productCard(x){
  const meta=demoSupplierMeta(x);
@@ -320,7 +364,7 @@ function productCard(x){
  <div class="trade-prod-price"><strong>${escapeHtml(x.samplePrice||'Quote Required')}</strong><small>/ ${escapeHtml(x.unit||'Unit')}</small></div>
  <div class="trade-prod-moq">Min. order: ${escapeHtml(x.moq)}</div>
  <div class="trade-supplier-meta" aria-label="Demo supplier location, illustrative rating and verification level">
-  <div class="trade-country"><span class="trade-country-flag" aria-hidden="true">${meta.flag}</span><span>${escapeHtml(meta.country)}</span></div>
+  <div class="trade-country">${countryFlagMarkup(meta.country)}<span>${escapeHtml(meta.country)}</span></div>
   <div class="trade-rating"><span class="trade-star" aria-hidden="true">★</span><strong>${meta.rating}</strong><span class="trade-meta-demo">demo</span></div>
   <div class="trade-tier"><span class="trade-shield" aria-hidden="true">${icon('shield',15)}</span><strong>${meta.tier}</strong><span class="trade-meta-demo">demo</span></div>
  </div>
@@ -328,10 +372,15 @@ function productCard(x){
  <button class="trade-contact" data-demo-inquiry="${x.id}">Contact Supplier</button>
  </div></article>`
 }
-function supplierCard(s){return `<article class="supplier card"><div class="supplier-logo">${s.icon}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.category)}</small><div class="supplier-meta">🌐 ${escapeHtml(s.country)} · <span class="badge amber">Demonstration only</span></div><button class="text-link" data-demo-supplier="${escapeHtml(s.name)}">View Supplier →</button></div></article>`}
+function supplierCard(s){return `<article class="supplier card"><div class="supplier-logo">${s.icon}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.category)}</small><div class="supplier-meta">${countryFlagMarkup(s.country)} ${escapeHtml(s.country)} · <span class="badge amber">Demonstration only</span></div><button class="text-link" data-demo-supplier="${escapeHtml(s.name)}">View Supplier →</button></div></article>`}
 
 function renderProducts(){document.getElementById('home-products').innerHTML=demos.slice(0,24).map(productCard).join('');const q=document.getElementById('product-search').value.toLowerCase(),cat=document.getElementById('product-category').value,order=document.getElementById('product-sort').value;let list=demos.filter(x=>(cat==='all'||x.category===cat)&&(x.title+' '+x.category).toLowerCase().includes(q));if(order==='az')list.sort((a,b)=>a.title.localeCompare(b.title));if(order==='za')list.sort((a,b)=>b.title.localeCompare(a.title));document.getElementById('all-products').innerHTML=list.length?list.map(productCard).join(''):'<div class="card" style="padding:25px;grid-column:1/-1">No samples match your search.</div>';document.getElementById('product-count').textContent=list.length+' sample results';document.getElementById('buyer-fav-count').textContent=favorites.length}
 const catSelect=document.getElementById('product-category');categories.forEach(([name])=>catSelect.insertAdjacentHTML('beforeend',`<option>${escapeHtml(name)}</option>`));
+const supplierCountryPicker=document.getElementById('supplier-country');
+if(supplierCountryPicker){
+ const activeCountries=[...new Set(suppliers.map(x=>x.country))].sort((a,b)=>a.localeCompare(b));
+ supplierCountryPicker.innerHTML='<option value="all">All countries</option>'+activeCountries.map(name=>`<option value="${escapeHtml(name)}">${flagForCountry(name).flag} ${escapeHtml(name)}</option>`).join('');
+}
 function renderSuppliers(){const q=document.getElementById('supplier-search').value.toLowerCase(),country=document.getElementById('supplier-country').value;const list=suppliers.filter(s=>(country==='all'||s.country===country)&&(s.name+' '+s.category+' '+s.country).toLowerCase().includes(q));document.getElementById('all-suppliers').innerHTML=list.map(supplierCard).join('')||'<div class="card" style="padding:25px;grid-column:1/-1">No sample suppliers match your search.</div>';document.getElementById('supplier-count').textContent=list.length+' sample results';document.getElementById('home-suppliers').innerHTML=suppliers.slice(0,3).map(supplierCard).join('')}
 function renderWorkspaces(){document.getElementById('buyer-rfq-count').textContent=rfqs.length;document.getElementById('seller-product-count').textContent=drafts.length;document.getElementById('buyer-requests-list').outerHTML=`<div id="buyer-requests-list" class="${rfqs.length?'':'empty'}">${rfqs.length?rfqs.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.quantity)} · ${escapeHtml(x.country)} · Draft only</small></div><span class="badge neutral">Demo draft</span></div>`).join(''):'No requests yet. Start with your first buying request.'}</div>`;document.getElementById('seller-drafts').outerHTML=`<div id="seller-drafts" class="${drafts.length?'':'empty'}">${drafts.length?drafts.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.category)} · MOQ ${escapeHtml(x.moq)} · Browser-only</small></div><span class="badge neutral">Draft</span></div>`).join(''):'No product drafts yet. Add your first product to preview the workflow.'}</div>`;document.getElementById('profile-name').textContent=profile.name||'Not provided';document.getElementById('profile-display-name').textContent=profile.name||'SYBANO Member';document.getElementById('profile-display-country').textContent=profile.country||'Your account information';document.getElementById('profile-email').textContent=profile.email||'Not provided';document.getElementById('profile-phone').textContent=profile.phone||'Not provided';document.getElementById('profile-country').textContent=profile.country||'Not provided';document.getElementById('profile-company').textContent=profile.company||'Not provided';}
 const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','profile']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-modal="product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}sidebar(navs,'buyer-menu');sidebar(sellerNav,'seller-menu');
