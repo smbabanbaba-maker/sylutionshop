@@ -235,6 +235,22 @@ a:hover{text-decoration-color:#008934}
 @media(max-width:1250px){.trade-showcase{grid-template-columns:repeat(4,minmax(0,1fr))}.trade-cats{grid-row:span 2}.trade-network{grid-column:span 3;flex-direction:row;text-align:left;flex-wrap:wrap}.trade-network>button{width:auto}.trade-network-icons{width:140px}.trade-network small{width:100%}#home-products.home-feed{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.trade-showcase{grid-template-columns:repeat(3,minmax(0,1fr))}.trade-cats{grid-column:span 3;grid-row:auto}.trade-cats{padding:12px 0}.trade-cats button{display:inline-flex;width:48%}.trade-network{grid-column:span 3}#home-products.home-feed{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.trade-showcase{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.trade-cats{grid-column:span 2}.trade-cats h2{font-size:15px}.trade-cats button{width:50%;font-size:10px;padding:9px 7px}.trade-cats button span:last-child{display:none}.trade-frequency{padding:10px 7px}.trade-freq-head h3{font-size:12px}.trade-freq-head p{font-size:10px}.trade-freq-grid strong{font-size:10px}.trade-network{grid-column:span 2;flex-direction:column;text-align:center;min-height:150px}.trade-network h3{font-size:18px}.trade-network-icons{width:100%;justify-content:center;gap:15px}.trade-network>button{width:100%}.trade-why{min-height:180px}.trade-why-body{padding:15px 12px}.trade-why h2{font-size:25px;margin-bottom:12px}.trade-why-values{flex-direction:column;gap:7px}.trade-why-values>span{max-width:none}.trade-why-values i{width:27px;height:27px}.trade-why-values i svg{width:15px;height:15px}.trade-why-values b{font-size:10px}.trade-why-photo{width:28%}.trade-why>button{font-size:10px;right:6px;bottom:6px;padding:7px}.trade-catalog-title{padding:10px}.trade-catalog-title>div{display:block}.trade-catalog-title strong{font-size:16px}.trade-catalog-title span{font-size:10px}.trade-catalog-title button{font-size:11px}#home-products.home-feed{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px}.trade-prod-body{padding:7px;gap:4px}.trade-prod-name{font-size:11px}.trade-prod-price strong{font-size:13px}.trade-prod-moq,.trade-prod-origin{font-size:10px}.trade-demo-label{font-size:8px}.trade-contact{font-size:10px;padding:6px 3px}}
+
+/* Supplier origin, star rating and verification tier on each wholesale product */
+.trade-supplier-meta{margin-top:auto;padding-top:9px;display:flex;flex-wrap:wrap;gap:5px 10px;align-items:center;color:#253448;font-size:11px;line-height:1.3;min-height:35px}
+.trade-country,.trade-rating,.trade-tier{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.trade-country{font-weight:650}.trade-country-flag{font-size:16px;line-height:1}
+.trade-rating strong,.trade-tier strong{font-size:11px;font-weight:800;color:#1d2939}
+.trade-star{color:#eea415;font-size:16px;line-height:1}
+.trade-shield{display:inline-flex;align-items:center;justify-content:center;color:#008934}
+.trade-shield svg{width:15px;height:15px;stroke-width:2}
+.trade-tier{background:#eff9f2;border:1px solid #cae9d5;border-radius:5px;padding:2px 4px}
+.trade-tier strong{color:#00752e}
+.trade-meta-demo{font-size:9px;color:#8a621c;font-weight:700}
+.trade-demo-label{margin-top:2px;color:#946b28;font-size:10px}
+#home-products .trade-product .trade-prod-body{display:flex;flex-direction:column}
+#all-products .trade-product .trade-supplier-meta{margin-top:10px}
+@media(max-width:600px){.trade-supplier-meta{gap:4px 7px;font-size:10px}.trade-country-flag{font-size:14px}.trade-rating strong,.trade-tier strong{font-size:10px}.trade-meta-demo{font-size:8px}.trade-demo-label{font-size:9px}}
 </style></head>
 <body>
 <header class="header"><div class="header-inner">
@@ -286,7 +302,32 @@ const suppliers=[{name:'Sample Electronics Supplier',category:'Electronics & Com
 const getSaved=(key,defaultVal)=>{try{return JSON.parse(localStorage.getItem('sybano_ui_'+key))??defaultVal}catch{return defaultVal}};let favorites=getSaved('favorites',[]),rfqs=getSaved('rfqs',[]),drafts=getSaved('drafts',[]),profile=getSaved('profile',{name:'',email:'',phone:'',country:'',company:''});
 const save=(k,v)=>{try{localStorage.setItem('sybano_ui_'+k,JSON.stringify(v))}catch{toast('Browser storage unavailable')}};
 const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function productCard(x){return `<article class="prod trade-product"><div class="prod-visual ${x.style}"><span class="trade-new">Sample</span><img class="sample-image" src="${escapeHtml(x.image)}" alt="Sample photograph for ${escapeHtml(x.title)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="illustration" style="display:none">${x.emoji||'📦'}</span><button class="fav ${favorites.includes(x.id)?'active':''}" data-fav="${x.id}" aria-label="Save ${escapeHtml(x.title)}">${icon('heart',17)}</button></div><div class="trade-prod-body"><div class="trade-prod-name" title="${escapeHtml(x.title)}">${escapeHtml(x.title)}</div><div class="trade-prod-price"><strong>${escapeHtml(x.samplePrice||'Quote Required')}</strong><small>/ ${escapeHtml(x.unit||'Unit')}</small></div><div class="trade-prod-moq">Min. order: ${escapeHtml(x.moq)}</div><div class="trade-prod-origin">${escapeHtml(x.country)}</div><div class="trade-demo-label">DEMO · No verified supplier</div><button class="trade-contact" data-demo-inquiry="${x.id}">Contact Supplier</button></div></article>`}
+const demoCountryFlags={France:'🇫🇷',Thailand:'🇹🇭',Egypt:'🇪🇬',Belgium:'🇧🇪',China:'🇨🇳',India:'🇮🇳',Vietnam:'🇻🇳',Iran:'🇮🇷',Nigeria:'🇳🇬',Ghana:'🇬🇭',Germany:'🇩🇪'};
+function demoSupplierMeta(x){
+  const raw=String(x.country||'').replace(/^Sample\s*·\s*/i,'').trim();
+  const plain=raw.replace(/^[^A-Za-z]+/,'').trim();
+  const flag=demoCountryFlags[plain]||'🌐';
+  const tier=['L1','L2','L3'][(Number(x.id)||0)%3];
+  const rating=(4+((Number(x.id)||0)%9)/10).toFixed(1);
+  return {country:plain||'Country not specified',flag,tier,rating}
+}
+function productCard(x){
+ const meta=demoSupplierMeta(x);
+ return `<article class="prod trade-product">
+ <div class="prod-visual ${x.style}"><span class="trade-new">Sample</span><img class="sample-image" src="${escapeHtml(x.image)}" alt="Sample photograph for ${escapeHtml(x.title)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="illustration" style="display:none">${x.emoji||'📦'}</span><button class="fav ${favorites.includes(x.id)?'active':''}" data-fav="${x.id}" aria-label="Save ${escapeHtml(x.title)}">${icon('heart',17)}</button></div>
+ <div class="trade-prod-body">
+ <div class="trade-prod-name" title="${escapeHtml(x.title)}">${escapeHtml(x.title)}</div>
+ <div class="trade-prod-price"><strong>${escapeHtml(x.samplePrice||'Quote Required')}</strong><small>/ ${escapeHtml(x.unit||'Unit')}</small></div>
+ <div class="trade-prod-moq">Min. order: ${escapeHtml(x.moq)}</div>
+ <div class="trade-supplier-meta" aria-label="Demo supplier location, illustrative rating and verification level">
+  <div class="trade-country"><span class="trade-country-flag" aria-hidden="true">${meta.flag}</span><span>${escapeHtml(meta.country)}</span></div>
+  <div class="trade-rating"><span class="trade-star" aria-hidden="true">★</span><strong>${meta.rating}</strong><span class="trade-meta-demo">demo</span></div>
+  <div class="trade-tier"><span class="trade-shield" aria-hidden="true">${icon('shield',15)}</span><strong>${meta.tier}</strong><span class="trade-meta-demo">demo</span></div>
+ </div>
+ <div class="trade-demo-label">Sample seller · Not verified</div>
+ <button class="trade-contact" data-demo-inquiry="${x.id}">Contact Supplier</button>
+ </div></article>`
+}
 function supplierCard(s){return `<article class="supplier card"><div class="supplier-logo">${s.icon}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.category)}</small><div class="supplier-meta">🌐 ${escapeHtml(s.country)} · <span class="badge amber">Demonstration only</span></div><button class="text-link" data-demo-supplier="${escapeHtml(s.name)}">View Supplier →</button></div></article>`}
 
 function renderProducts(){document.getElementById('home-products').innerHTML=demos.slice(0,24).map(productCard).join('');const q=document.getElementById('product-search').value.toLowerCase(),cat=document.getElementById('product-category').value,order=document.getElementById('product-sort').value;let list=demos.filter(x=>(cat==='all'||x.category===cat)&&(x.title+' '+x.category).toLowerCase().includes(q));if(order==='az')list.sort((a,b)=>a.title.localeCompare(b.title));if(order==='za')list.sort((a,b)=>b.title.localeCompare(a.title));document.getElementById('all-products').innerHTML=list.length?list.map(productCard).join(''):'<div class="card" style="padding:25px;grid-column:1/-1">No samples match your search.</div>';document.getElementById('product-count').textContent=list.length+' sample results';document.getElementById('buyer-fav-count').textContent=favorites.length}
