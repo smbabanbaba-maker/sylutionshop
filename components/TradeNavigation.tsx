@@ -1,11 +1,13 @@
 import Link from "next/link";
-import {ClipboardList, MessageSquare, Search, UserRound} from "lucide-react";
+import {House, LayoutDashboard, MessageSquare, UserRound} from "lucide-react";
 
+// Keep primary navigation simple on mobile and desktop.
+// My Shop remains available inside Seller Dashboard rather than in this main row.
 const destinations = [
-  {label: "Browse", href: "/#products", Icon: Search},
-  {label: "Requests", href: "/account?tab=requests", Icon: ClipboardList},
+  {label: "Home", href: "/", Icon: House},
   {label: "Messages", href: "/account?tab=messages", Icon: MessageSquare},
-  {label: "Account", href: "/account?tab=overview", Icon: UserRound},
+  {label: "Dashboard", href: "/account?tab=overview", Icon: LayoutDashboard},
+  {label: "Profile", href: "/account?tab=profile", Icon: UserRound},
 ];
 
 export function TradeNavigation({mobile = false}: {mobile?: boolean}) {
