@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {ArrowRight,Building2,ChevronDown,ClipboardList,Copy,ExternalLink,Grid2X2,MessageSquare,Package,Plus,RefreshCw,Search,Share2,ShieldCheck,Store} from "lucide-react";
+import {ArrowRight,Building2,ChevronDown,ClipboardList,Copy,ExternalLink,MessageSquare,Package,Plus,RefreshCw,Search,Share2,ShieldCheck,Store} from "lucide-react";
 import {getSupabaseBrowserClient} from "@/lib/supabase/browser";
 type Company={id:string;name:string;country:string;description:string|null;logo_path:string|null;cover_path:string|null;verification_status:string;business_type:string;categories:string;website:string};
 type Product={id:string;title:string;status:string;category:string;currency:string;unit_price:number|null;image_paths:string[];created_at:string;min_order_quantity:number};
@@ -76,7 +76,6 @@ export function SybanoMyShop(){
      <div className="syb-store-actions">
       <Link href="/account?tab=profile"><Building2 size={15}/> Edit shop</Link>
       <Link className="syb-store-cta" href={"/business/"+company.id}><ExternalLink size={15}/> View public shop</Link>
-      <button type="button" className="syb-store-action" onClick={()=>void copyLink()}><Copy size={15}/> Copy link</button>
       <button type="button" className="syb-store-action" onClick={()=>void shareLink()}><Share2 size={15}/> Share Shop</button>
      </div>
     </div>
@@ -97,7 +96,7 @@ export function SybanoMyShop(){
      <label className="syb-store-search"><Search size={19}/><input aria-label="Search products in your shop" placeholder="Search your shop products…" value={search} onChange={e=>setSearch(e.target.value)}/></label>
      <label className="syb-store-sort">Sort <ChevronDown size={13}/><select value={sort} aria-label="Sort your products" onChange={e=>setSort(e.target.value)}><option value="new">Newest</option><option value="popular">Name A–Z</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></label>
     </div>
-    <div className="syb-store-tags"><span><Grid2X2 size={14}/> Best matches</span><span>{tab==="new"?"Added in the last 30 days":"All categories"}</span><Link href="/account?tab=add-product"><Plus size={14}/> Add new product</Link></div>
+    <div className="syb-store-tags"><span>{tab==="new"?"Added in the last 30 days":"All categories"}</span><Link href="/account?tab=add-product"><Plus size={14}/> Add new product</Link></div>
     {visible.length?<div className="syb-store-products-grid">{visible.map(item=><article key={item.id} className="syb-store-product-card">
      <Link href="/account?tab=my-products" className="syb-store-product-photo">{item.image_paths?.[0]?<img src={media("sybano-product-media",item.image_paths[0])} alt={item.title} loading="lazy"/>:<Package size={37}/>}<span>{item.status}</span></Link>
      <div className="syb-store-product-details"><strong>{item.title}</strong><small>{item.category} · Minimum {item.min_order_quantity}</small><b>{item.unit_price===null?"Request quotation":item.currency+" "+Number(item.unit_price).toLocaleString("en")}</b><Link href="/account?tab=my-products">Manage listing <ArrowRight size={13}/></Link></div>
