@@ -447,6 +447,212 @@ body.sy-rfq-view{background:white}
 @media(max-width:1440px){.sy-subnav-right{gap:6px}.sy-subnav .desktop-nav{gap:8px}.sy-subnav .nav-link{font-size:12px}.sy-top-logo small{display:none}.sy-site-search{max-width:530px}.sy-rfq-card-meta{gap:5px}.sy-rfq-excerpt p{font-size:11px}}
 @media(max-width:1050px){.sy-topbar{gap:9px}.sy-top-links{gap:7px}.sy-top-links button{font-size:11px}.sy-subnav-inner{overflow-x:auto}.sy-subnav-right{display:none}.sy-rfq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sy-rfq-heading-main h1{font-size:29px}}
 @media(max-width:650px){.sy-topbar{padding:8px 11px;gap:8px;flex-wrap:wrap}.sy-top-logo strong{font-size:22px}.sy-symbol{width:29px;height:29px;font-size:19px}.sy-site-search{order:3;max-width:none;flex:1 1 100%;height:40px}.sy-site-search input{font-size:12px}.sy-site-search button{padding-inline:15px}.sy-top-links{margin-left:auto}.sy-top-links button:not(.sy-join){display:none}.sy-top-links .sy-join{padding:8px 10px}.sy-subnav-inner{min-height:43px;gap:10px;padding-inline:12px}.sy-all-categories{font-size:0;padding:7px 0}.sy-all-categories [data-icon] svg{width:18px;height:18px}.sy-subnav .desktop-nav{display:flex;gap:14px}.sy-subnav .nav-link{font-size:11px;white-space:nowrap;padding:13px 0}.sy-rfq-heading-main h1{font-size:26px}.sy-rfq-heading-main h1:before{height:27px}.sy-rfq-heading-main p{font-size:11px;margin-left:16px}.sy-rfq-tabs{gap:5px}.sy-rfq-tabs button{font-size:10px;padding:8px}.sy-rfq-grid{grid-template-columns:1fr;gap:9px}.sy-rfq-card{padding:11px}.sy-rfq-excerpt img{width:61px;height:60px;flex-basis:61px}.sy-rfq-card-meta>span{font-size:10px}.sy-rfq-card-title h3{font-size:13px}.sy-rfq-actions{gap:4px}.sy-rfq-actions button{height:30px;width:30px}#page-rfqs.sy-rfq-page{padding:17px 9px 70px}}
+
+/* SYBANO MOBILE-FIRST CONSOLIDATION — applies after all legacy media rules */
+/* Prevent desktop-width content, keep touch controls accessible and type legible */
+html,body{width:100%;max-width:100%}
+body{overflow-x:clip}
+img,svg,video{max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+.page,.wrap,.ws-main,.trade-showcase,.sy-rfq-card{min-width:0}
+#page-home{overflow:clip}
+.sy-topbar,.sy-subnav-inner,.sy-home-content{min-width:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #008934;outline-offset:2px}
+@media(max-width:1024px){
+ .sy-topbar{padding:10px 16px;gap:12px}
+ .sy-top-logo small{display:none}
+ .sy-top-links button:first-child{display:none}
+ .sy-subnav-inner{padding:0 15px;gap:13px}
+ .sy-subnav-right{display:none}
+ .sy-subnav .desktop-nav{display:flex;min-width:max-content;gap:16px}
+ .sy-subnav{overflow:hidden}
+ .sy-subnav-inner{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+ .sy-subnav-inner::-webkit-scrollbar{display:none}
+ .sy-all-categories{flex-shrink:0}
+ .sy-subnav .nav-link{flex-shrink:0}
+ .page:not(#page-home){padding:17px 14px 95px}
+ .syb-home-content{padding:0 12px 80px}
+ .sy-rfq-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trade-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .trade-cats{grid-column:span 2;grid-row:auto}
+ .trade-cats button{width:50%;display:inline-flex}
+ .trade-network{grid-column:span 2;flex-direction:column;text-align:center}
+ .trade-network-icons{width:100%;justify-content:center;gap:18px}
+ .trade-network>button{width:auto}
+ .trade-network small{width:auto}
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .sidebar{position:static;display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ .sidebar::-webkit-scrollbar{display:none}
+ .side-heading,.side-sep{display:none}
+ .side-link{flex:0 0 auto;width:auto;white-space:nowrap}
+}
+@media(max-width:768px){
+ body{font-size:14px}
+ .sy-new-header{position:sticky;top:0;z-index:80}
+ .sy-topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 12px;min-height:0}
+ .sy-top-logo{grid-column:1;gap:8px;min-width:0}
+ .sy-symbol{width:32px;height:32px;font-size:20px;flex-shrink:0}
+ .sy-top-logo strong{font-size:22px;letter-spacing:-.6px}
+ .sy-top-links{grid-column:2;margin:0;gap:5px}
+ .sy-top-links button:not(.sy-join){display:none}
+ .sy-top-links .sy-join{height:35px;min-width:84px;padding:0 11px;font-size:12px;border-radius:7px}
+ .sy-site-search{grid-column:1/-1;grid-row:2;width:100%;height:43px;max-width:none;min-width:0;order:unset}
+ .sy-site-search input{font-size:16px;min-width:0;flex:1}
+ .sy-site-search button{padding:0 15px;font-size:12px}
+ .sy-subnav{height:43px;overflow:hidden}
+ .sy-subnav-inner{padding:0 11px;min-height:43px;gap:15px;justify-content:flex-start}
+ .sy-all-categories{font-size:0;min-height:42px;padding:0 4px}
+ .sy-all-categories [data-icon]:last-child{display:none}
+ .sy-subnav .desktop-nav{display:flex;align-items:center;gap:18px}
+ .sy-subnav .nav-link{font-size:12px;min-height:43px;padding:12px 0}
+ .sy-subnav-right{display:none}
+ .bottom-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:70;background:#fff;border-top:1px solid #e3e8ed;box-shadow:0 -4px 18px rgba(16,24,40,.07);padding:6px 7px max(7px,env(safe-area-inset-bottom))}
+ .bottom-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:49px;color:#667085;background:none;border:0;border-radius:8px;font-weight:650;font-size:10px}
+ .bottom-nav button.active{color:#008934;background:#eef8f2}
+ .bottom-nav svg{width:20px;height:20px}
+ .sy-faq-shell,.sy-footer{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(80px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:none}
+ .syb-chat{bottom:calc(79px + env(safe-area-inset-bottom));width:48px;height:48px;border-width:4px;right:10px}
+ .syb-floating{display:none}
+ .syb-home-content{padding:0 9px 88px}
+ .syb-notice{padding:9px 11px;min-height:68px;align-items:center;gap:8px}
+ .syb-notice-body{gap:8px}
+ .syb-notice .not-icon{width:33px;height:33px;flex:0 0 33px}
+ .syb-notice strong{font-size:12px;line-height:1.3}
+ .syb-notice p{font-size:10px;line-height:1.35}
+ .syb-notice .notice-update{min-height:38px;padding:7px 9px;font-size:10px;max-width:110px;line-height:1.25;flex-shrink:0}
+ .syb-notice .notice-x{min-width:30px}
+ .syb-search-hero{min-height:196px;padding:17px 8px}
+ .syb-search-stack{width:100%}
+ .syb-search-tabs{height:40px}
+ .syb-search-tabs button{font-size:16px;width:120px}
+ .syb-search-box{padding:8px;border-radius:9px}
+ .syb-search-row{gap:5px;height:45px}
+ .syb-category-toggle{min-width:45px;width:45px;padding:0 11px}
+ .syb-category-toggle .cat-label,.syb-category-toggle [data-icon]:last-child{display:none}
+ .syb-search-form{min-width:0;flex:1}
+ .syb-search-form input{font-size:16px;padding:0 9px;min-width:0}
+ .syb-search-form .syb-search-submit{min-width:76px;padding:0 9px;gap:5px;font-size:12px!important}
+ .syb-popular{flex-wrap:nowrap;gap:5px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+ .syb-popular::-webkit-scrollbar{display:none}
+ .syb-popular>span{white-space:nowrap;font-size:11px}
+ .syb-popular button{font-size:11px;flex:0 0 auto;padding:6px 9px}
+ .syb-welcome{padding:11px 4px;align-items:flex-start;gap:7px}
+ .syb-welcome>span{font-size:12px}
+ .syb-shortcuts{width:100%;display:flex;gap:10px;flex-wrap:wrap}
+ .syb-shortcuts button{font-size:11px;gap:5px}
+ .trade-showcase{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .trade-cats{grid-column:span 2;padding:11px 0}
+ .trade-cats h2{font-size:15px}
+ .trade-cats button{width:50%;padding:10px 8px;min-height:41px;font-size:11px;gap:6px}
+ .trade-frequency{min-width:0;padding:10px 8px}
+ .trade-freq-head h3{font-size:13px}
+ .trade-freq-head p{font-size:11px}
+ .trade-freq-grid{gap:5px}
+ .trade-network{grid-column:span 2;display:flex;flex-direction:column;text-align:center;padding:15px;gap:8px}
+ .trade-network h3{font-size:20px}
+ .trade-network>button{width:100%;max-width:320px;min-height:39px}
+ .trade-why{min-height:190px}
+ .trade-why-body{padding:16px 13px}
+ .trade-why h2{font-size:27px;margin:0 0 17px}
+ .trade-why-values{flex-direction:column;gap:8px}
+ .trade-why-values>span{max-width:none}
+ .trade-why-values i{width:29px;height:29px;flex-basis:29px}
+ .trade-why-values i svg{width:16px;height:16px}
+ .trade-why-values b{font-size:11px}
+ .trade-why-photo{width:34%}
+ .trade-why>button{font-size:10px;padding:7px;bottom:7px;right:7px}
+ .trade-catalog-title>div{display:block}
+ .trade-catalog-title strong{font-size:17px}
+ .trade-catalog-title span{display:block;font-size:11px}
+ .syb-feed-tabs{overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+ .syb-feed-tabs button{flex:0 0 auto;font-size:12px}
+ .syb-filter-bar{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;overscroll-behavior-x:contain}
+ .syb-filter-bar button{white-space:nowrap;flex:0 0 auto}
+ #home-products.home-feed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:7px}
+ #home-products .trade-product .prod-visual{aspect-ratio:1.08;margin:6px 6px 0}
+ #home-products .trade-product .trade-prod-body{padding:8px;gap:4px}
+ .trade-prod-price{flex-wrap:wrap;gap:1px 5px}
+ .trade-prod-price strong{font-size:13px}
+ .trade-prod-price small{font-size:10px}
+ .trade-prod-name{font-size:12px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.35;min-height:32px}
+ .trade-prod-moq,.trade-prod-origin{font-size:10px}
+ .trade-country{font-size:10px}
+ .trade-supplier-meta{gap:4px 6px}
+ .trade-contact{min-height:34px;font-size:11px}
+ .sy-region-grid{grid-template-columns:1fr}
+ .sy-region-title strong{font-size:16px}
+ .sy-region-tile{aspect-ratio:1.75}
+ .sy-lead-grid{grid-template-columns:1fr}
+ .sy-rfq-grid{grid-template-columns:1fr;gap:10px}
+ .sy-rfq-card{padding:12px;gap:9px}
+ .sy-rfq-heading{align-items:flex-start}
+ .sy-rfq-heading-main h1{font-size:27px}
+ .sy-rfq-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+ .sy-rfq-tabs button{white-space:nowrap;flex:0 0 auto;font-size:11px}
+ .sy-rfq-card-title h3{font-size:13px}
+ .sy-rfq-card-meta{gap:6px}
+ .sy-rfq-card-meta>span{font-size:10px}
+ .sy-rfq-excerpt p{font-size:11px}
+ .sy-rfq-card-footer{gap:7px}
+ .sy-rfq-actions{gap:5px}
+ .sy-rfq-actions button{height:32px;width:32px}
+ .page:not(#page-home){max-width:100%;padding:16px 10px calc(95px + env(safe-area-inset-bottom))}
+ #page-rfqs.sy-rfq-page{max-width:100%;padding:18px 10px calc(95px + env(safe-area-inset-bottom))}
+ .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .toolbar .search-small{grid-column:1/-1;min-width:0}
+ .toolbar .select{min-width:0;width:100%;font-size:12px}
+ .toolbar .view-note{grid-column:1/-1;margin-left:0}
+ .page:not(#page-home) .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .supplier-grid{grid-template-columns:1fr}
+ .workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+ .workspace .sidebar{position:static;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;padding:7px;scrollbar-width:none;min-width:0}
+ .sidebar .side-link{flex:0 0 auto;min-height:41px;font-size:11px;padding:9px 11px}
+ .ws-intro{padding:14px;gap:10px;align-items:flex-start;flex-wrap:wrap}
+ .ws-intro h1{font-size:22px}
+ .ws-intro p{font-size:12px;color:#475467}
+ .ws-intro .btn{min-height:42px}
+ .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .kpi{padding:13px;min-width:0}
+ .kpi strong{font-size:22px}
+ .panel-grid,.profile-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .panel{padding:14px}
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick{min-width:0;padding:11px}
+ .profile-top{flex-wrap:wrap;gap:10px}
+ .info-row{align-items:flex-start}
+ .info-row strong{text-align:right;overflow-wrap:anywhere}
+ .record{align-items:flex-start}
+ .modal-shade{padding:9px;align-items:center}
+ .modal{max-height:calc(100dvh - 22px);width:100%;padding:15px;overflow-y:auto;border-radius:13px}
+ .form-grid{grid-template-columns:1fr}
+ .field input,.field textarea,.field select,.modal input,.modal textarea,.modal select{font-size:16px;min-height:43px}
+ .btn,.quick,button{scroll-margin-top:130px}
+ .sy-upgrade{grid-template-columns:1fr 1fr;gap:12px}
+ .sy-faq-grid{grid-template-columns:1fr}
+ .sy-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sy-footer-brand{grid-column:span 2}
+ .sy-footer{padding-bottom:calc(87px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ .sy-topbar{padding:7px 8px}
+ .sy-top-logo strong{font-size:20px}
+ .sy-site-search input{font-size:16px;padding:0 7px}
+ .sy-site-search button{padding-inline:10px}
+ .sy-subnav .desktop-nav{gap:12px}
+ .syb-notice{flex-wrap:wrap}
+ .syb-notice-body{flex:1 1 100%}
+ .syb-notice .notice-update{max-width:none}
+ .syb-search-hero{padding-inline:5px}
+ .syb-search-form .syb-search-submit{min-width:44px;padding-inline:8px}
+ .syb-search-form .syb-search-submit span:last-child{display:none}
+ .syb-home-content{padding-inline:5px}
+ .trade-freq-grid strong{font-size:10px}
+ .sy-rfq-card-meta>i{display:none}
+ .sy-rfq-actions button{width:30px;height:30px}
+ .bottom-nav button{font-size:9px}
+}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
