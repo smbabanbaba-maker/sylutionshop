@@ -10,7 +10,7 @@ export function SybanoRealHome(){
  return <div className="syb-real-home" id="home-top">
   <header className="syb-real-home-header">
    <Link href="/" aria-label="SYBANO home" className="syb-real-home-logo"><img src="/sybano-logo.webp" width={170} height={48} alt="SYBANO global B2B marketplace"/></Link>
-   <nav aria-label="Marketplace navigation"><a href="#products">Products</a><a href="#suppliers">Suppliers</a><Link href="/account?tab=post-rfq">Post Buying Request</Link></nav>
+   <nav aria-label="Marketplace navigation"><a href="#products">Products</a><a href="#suppliers">Suppliers</a></nav>
    <div className="syb-real-home-account"><DemoAccountMenu/></div>
   </header>
   <main>
@@ -24,7 +24,7 @@ export function SybanoRealHome(){
       <input type="search" aria-label="Search real products and suppliers" placeholder="Search products or suppliers" value={search} onChange={e=>setSearch(e.target.value)}/>
       <button type="submit">Search</button>
      </form>
-     <div className="syb-real-home-hero-links"><Link href="/account?tab=post-rfq"><Package size={17}/> Post Buying Request</Link><Link href="/shop"><Store size={17}/> My Shop</Link></div>
+     <div className="syb-real-home-hero-links"><Link href="/account?tab=post-rfq"><Package size={17}/> Post Buying Request</Link></div>
     </div>
     <div className="syb-real-home-benefits" aria-label="How SYBANO trade works">
      <div><ShieldCheck size={22}/><strong>Clear verification</strong><span>Know whether a business is approved.</span></div>
@@ -32,7 +32,7 @@ export function SybanoRealHome(){
      <div><Building2 size={22}/><strong>Your own seller shop</strong><span>Share your shop link with buyers.</span></div>
     </div>
    </section>
-   <div className="syb-real-home-quick"><span>Explore SYBANO</span><a href="#products"><Package size={16}/> Real Products</a><a href="#suppliers"><Building2 size={16}/> Suppliers</a><Link href="/account?tab=favorites">My Favorites</Link><Link href="/account?tab=requests">Buying Requests</Link></div>
+   <div className="syb-real-home-quick"><span>Explore SYBANO</span><Link href="/account?tab=favorites">My Favorites</Link><Link href="/account?tab=requests">Buying Requests</Link></div>
    <section className="syb-real-home-listings" id="products">
     <SybanoLiveMarketplace showEmpty externalSearch={search}/>
    </section>
