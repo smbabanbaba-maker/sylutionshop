@@ -673,7 +673,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .sy-mobile-menu-panel button{border:0;background:white;text-align:left;min-height:43px;border-radius:7px;padding:10px 13px;color:#172a21;font-size:13px;font-weight:600}
  .sy-mobile-menu-panel button:hover{background:#eaf7ee;color:#008934}
  #page-home .syb-notice{display:none}
- .syb-search-hero{background:linear-gradient(112deg,#03152aeb,#062b46d4),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1400&q=83') center/cover!important;min-height:250px!important;padding:14px 12px 12px!important;display:flex;flex-direction:column;gap:6px}
+ .syb-search-hero{background:linear-gradient(112deg,#03152aeb,#062b46d4),url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=900&q=68') center/cover!important;min-height:250px!important;padding:14px 12px 12px!important;display:flex;flex-direction:column;gap:6px}
  .sy-mobile-hero-title{display:block;text-align:center;color:#fff;font-size:clamp(18px,5vw,27px);line-height:1.25;font-weight:850;letter-spacing:-.45px;margin:0 0 3px;text-shadow:0 1px 3px #0006}
  .syb-search-stack{width:100%!important;max-width:720px;margin:0 auto;background:white;border-radius:14px;padding:9px!important;box-shadow:0 6px 25px #0002}
  .syb-search-tabs{height:0!important;min-height:0!important;visibility:hidden;overflow:hidden}
@@ -785,6 +785,74 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  #page-home #home-products .trade-product .trade-prod-price strong{font-size:13px!important}
  #page-home #home-products .trade-product .trade-country>span{max-width:90px}
 }
+
+/* SYBANO refined design system: compact rhythm, consistent typography, original brand detail */
+:root{--sy-brand:#008934;--sy-ink:#172027;--sy-soft:#f5f7f8;--sy-border:#e5e9ed;--sy-radius:10px}
+body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
+.sy-top-logo .sy-symbol,.sy-mobile-brand .sy-symbol{background:linear-gradient(145deg,#04a64d,#007633);box-shadow:0 2px 7px #00893422}
+.sy-top-logo strong,.sy-mobile-brand strong{letter-spacing:-.7px}
+.syb-home-content{max-width:1480px}
+.syb-home-content .trade-catalog-title{margin-top:8px}
+#home-products.home-feed .trade-product{border:1px solid var(--sy-border);border-radius:var(--sy-radius);box-shadow:0 2px 9px rgba(16,24,40,.035);transition:border-color .18s,box-shadow .18s}
+#home-products.home-feed .trade-product:hover{border-color:#b5d9c2;box-shadow:0 5px 17px #173d2320}
+#home-products .trade-product .prod-visual{overflow:hidden}
+#home-products .trade-product .sample-image{transition:transform .25s;object-position:center}
+#home-products .trade-product:hover .sample-image{transform:scale(1.025)}
+#home-products .trade-product .trade-prod-name{letter-spacing:-.015em;line-height:1.4}
+#home-products .trade-product .trade-prod-price strong{letter-spacing:-.02em}
+#home-products .trade-product .trade-country{display:flex;align-items:center;gap:5px}
+#home-products .trade-product .country-flag-img{border-radius:2px}
+.syb-home-content .syb-more-heading{margin:20px 0 9px}
+.syb-home-content .syb-more-heading h2,.syb-home-content .sy-section-heading h2{letter-spacing:-.03em}
+.sy-rfq-card,.sy-lead-card,.sy-region-section,.sy-mobile-freq-card{box-shadow:0 2px 8px rgba(16,24,40,.035)}
+.sy-rfq-card:focus-within,.trade-product:focus-within{border-color:#78bd90}
+@media(max-width:768px){
+ .sy-mobile-brandbar{min-height:56px;padding:7px 11px}
+ .sy-mobile-brand .sy-symbol{width:29px;height:29px}
+ .sy-mobile-brand strong{font-size:20px}
+ .sy-mobile-menu-panel:not(.hidden){top:56px}
+ .syb-search-hero{min-height:0!important;padding:14px 10px 13px!important;gap:5px!important}
+ .sy-mobile-hero-title{font-size:clamp(17px,4.6vw,22px)!important;margin:0 0 5px!important;letter-spacing:-.5px}
+ .syb-search-stack{border-radius:11px;padding:9px!important}
+ .syb-popular{gap:5px!important}
+ .syb-popular button{min-height:29px;padding:5px 9px!important}
+ .sy-home-stats{margin:5px 0 0!important;padding:3px 0 0!important}
+ .sy-home-stats strong{font-size:13px}
+ .sy-home-stats span{font-size:9px;line-height:1.3}
+ .syb-home-content{padding:0 8px 85px!important}
+ .sy-mobile-frequent{margin:8px 0!important;gap:7px}
+ .sy-mobile-freq-card{padding:7px;border-radius:9px}
+ .sy-freq-head strong{font-size:11px}
+ .sy-freq-head small{font-size:10px}
+ .sy-freq-photo{aspect-ratio:1.2!important}
+ .trade-why{margin:8px 0!important;min-height:90px!important}
+ .trade-why-body{padding:9px!important}
+ .trade-why h2{font-size:19px!important;margin-bottom:8px!important}
+ .trade-catalog-title{margin-top:3px!important;padding:8px 4px!important}
+ .trade-catalog-title strong{font-size:18px!important}
+ #page-home #home-products.home-feed{gap:7px!important}
+ #page-home #home-products .prod.trade-product{border-radius:9px!important}
+ #page-home #home-products .trade-product .prod-visual{aspect-ratio:1.1!important}
+ #page-home #home-products .trade-product .trade-prod-body{padding:8px 8px 9px!important;gap:5px!important;min-height:126px!important}
+ #page-home #home-products .trade-product .trade-prod-name{font-size:11.5px!important;min-height:30px!important;max-height:31px!important}
+ #page-home #home-products .trade-product .trade-prod-price strong{font-size:14px!important}
+ #page-home #home-products .trade-product .trade-prod-moq{font-size:10px!important}
+ #page-home #home-products .trade-product .trade-country>span{max-width:95px}
+ .sy-region-section{margin-top:12px;margin-bottom:12px}
+ .syb-home-content .syb-more-heading{margin:16px 0 8px}
+ .syb-chat{width:43px;height:43px;right:8px}
+ .syb-floating{right:0;top:43%}
+ .syb-floating button{min-height:39px}
+}
+@media(max-width:380px){
+ #page-home #home-products .trade-product .trade-prod-body{padding:7px 6px 8px!important;gap:4px!important}
+ #page-home #home-products .trade-product .trade-prod-name{font-size:11px!important}
+ #page-home #home-products .trade-product .trade-prod-price strong{font-size:12.5px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .trade-product,.sample-image{transition:none!important}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -822,7 +890,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <article class="sy-mobile-freq-card"><button class="sy-freq-head" data-query="chicken"><span><strong>Frequently searched</strong><small>Frozen Chicken</small></span><span data-icon="arrow"></span></button><button class="sy-freq-photo" data-query="chicken"><img loading="lazy" src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=650&q=85" alt="Illustrative frozen whole chicken wholesale"><span class="sy-freq-arrow">›</span><span class="sy-freq-price">Sample listing</span></button></article>
 </div>
 <div class="trade-why"><div class="trade-why-body"><h2>Why Choose <span>SYBANO</span></h2><div class="trade-why-values"><span><i data-icon="user"></i><b>Explore for free</b></span><span><i data-icon="message"></i><b>Buyer & supplier discovery</b></span><span><i data-icon="shield"></i><b>Business verification planned</b></span><span><i data-icon="globe"></i><b>Global sourcing platform</b></span></div></div><div class="trade-why-photo"></div><button data-go="buyer">Explore more <span data-icon="arrow"></span></button></div>
-<div class="trade-catalog-title" id="trade-catalog"><div><strong>Top Products</strong><span>Sample wholesale listings and minimum order quantities</span></div><button data-go="products">View more <span data-icon="arrow"></span></button></div><div class="syb-feed-panel"><div class="syb-feed-tabs"><button class="active" id="syb-suggested"><span data-icon="sparkles"></span> Suggested Products</button><button id="syb-all-products">Products (12 demo)</button><button id="syb-tools-products">Electronics & Components</button></div><div class="syb-filter-bar"><button data-demo-filter="all"><span data-icon="filter"></span> All filters</button><button data-demo-filter="country">Country <span data-icon="chevron"></span></button><button data-demo-filter="market">Main markets <span data-icon="chevron"></span></button><button data-demo-filter="reviews">Reviews <span data-icon="chevron"></span></button><button data-demo-filter="trade">Trade term <span data-icon="chevron"></span></button><button class="syb-filter-sort" id="syb-sort"><span data-icon="sort"></span> Sort: Latest</button></div></div>
+<div class="trade-catalog-title" id="trade-catalog"><div><strong>Top Products</strong><span>Wholesale sourcing · Sample listings</span></div><button data-go="products">View more <span data-icon="arrow"></span></button></div><div class="syb-feed-panel"><div class="syb-feed-tabs"><button class="active" id="syb-suggested"><span data-icon="sparkles"></span> Suggested Products</button><button id="syb-all-products">Products (12 demo)</button><button id="syb-tools-products">Electronics & Components</button></div><div class="syb-filter-bar"><button data-demo-filter="all"><span data-icon="filter"></span> All filters</button><button data-demo-filter="country">Country <span data-icon="chevron"></span></button><button data-demo-filter="market">Main markets <span data-icon="chevron"></span></button><button data-demo-filter="reviews">Reviews <span data-icon="chevron"></span></button><button data-demo-filter="trade">Trade term <span data-icon="chevron"></span></button><button class="syb-filter-sort" id="syb-sort"><span data-icon="sort"></span> Sort: Latest</button></div></div>
 
 <div class="products home-feed" id="home-products"></div><div class="syb-demo-strip"><span class="demo-info-mark" data-icon="info"></span><span><strong>Demo Listings</strong> — All products, suppliers and buying requests are sample content for demonstration only. No real company or verified seller is represented.</span></div>
 <section class="sy-region-section" aria-labelledby="sy-region-heading"><div class="sy-section-heading"><div><h2 id="sy-region-heading">Source by Region</h2><p>Find products and suppliers by country or region.</p></div><button data-go="suppliers">View all regions <span data-icon="arrow"></span></button></div><div class="sy-region-grid"><article class="sy-region-card" style="--region-tint:#154d8e"><div class="sy-region-title"><strong><img class="sy-country-flag" src="https://flagcdn.com/w80/tz.png" width="30" height="20" alt="Tanzania flag" loading="lazy"> Tanzania</strong><p>Explore sample suppliers and sourcing from Tanzania.</p></div><div class="sy-region-tiles"><button class="sy-region-tile" data-source-country="Tanzania" aria-label="Explore Tanzania Dried Spices"><img loading="lazy" alt="Illustrative Dried Spices product for Tanzania" src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=550&q=82"><span class="sy-region-price">$800 <small>DEMO</small></span></button><button class="sy-region-tile" data-source-country="Tanzania" aria-label="Explore Tanzania Copper Supply"><img loading="lazy" alt="Illustrative Copper Supply product for Tanzania" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=550&q=82"><span class="sy-region-price">$5,300 <small>DEMO</small></span></button></div></article><article class="sy-region-card" style="--region-tint:#48378a"><div class="sy-region-title"><strong><img class="sy-country-flag" src="https://flagcdn.com/w80/de.png" width="30" height="20" alt="Germany flag" loading="lazy"> Germany</strong><p>Explore sample industrial sourcing from Germany.</p></div><div class="sy-region-tiles"><button class="sy-region-tile" data-source-country="Germany" aria-label="Explore Germany Industrial Equipment"><img loading="lazy" alt="Illustrative Industrial Equipment product for Germany" src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=550&q=82"><span class="sy-region-price">$1,200 <small>DEMO</small></span></button><button class="sy-region-tile" data-source-country="Germany" aria-label="Explore Germany Factory Materials"><img loading="lazy" alt="Illustrative Factory Materials product for Germany" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=550&q=82"><span class="sy-region-price">$180 <small>DEMO</small></span></button></div></article><article class="sy-region-card" style="--region-tint:#23804a"><div class="sy-region-title"><strong><img class="sy-country-flag" src="https://flagcdn.com/w80/in.png" width="30" height="20" alt="India flag" loading="lazy"> India</strong><p>Explore sample agricultural products from India.</p></div><div class="sy-region-tiles"><button class="sy-region-tile" data-source-country="India" aria-label="Explore India Agricultural Spices"><img loading="lazy" alt="Illustrative Agricultural Spices product for India" src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=550&q=82"><span class="sy-region-price">$22 <small>DEMO</small></span></button><button class="sy-region-tile" data-source-country="India" aria-label="Explore India Basmati Rice"><img loading="lazy" alt="Illustrative Basmati Rice product for India" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=550&q=82"><span class="sy-region-price">$3.50 <small>DEMO</small></span></button></div></article></div></section><div class="syb-more-heading"><h2>Buying Requests <span class="syb-sample-note">TEST RFQs</span></h2><button data-modal="rfq">Post Buying Request <span data-icon="arrow"></span></button></div>
@@ -942,7 +1010,7 @@ function demoSupplierMeta(x){
 function productCard(x){
  const meta=demoSupplierMeta(x);
  return `<article class="prod trade-product">
- <div class="prod-visual ${x.style}"><span class="trade-new">Sample</span><img class="sample-image" src="${escapeHtml(x.image)}" alt="Sample photograph for ${escapeHtml(x.title)}" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="illustration" style="display:none">${x.emoji||'📦'}</span><button class="fav ${favorites.includes(x.id)?'active':''}" data-fav="${x.id}" aria-label="Save ${escapeHtml(x.title)}">${icon('heart',17)}</button></div>
+ <div class="prod-visual ${x.style}"><span class="trade-new">New · Demo</span><img class="sample-image" src="${escapeHtml(x.image)}" alt="Sample photograph for ${escapeHtml(x.title)}" loading="lazy" decoding="async" width="480" height="480" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span class="illustration" style="display:none">${x.emoji||'📦'}</span><button class="fav ${favorites.includes(x.id)?'active':''}" data-fav="${x.id}" aria-label="Save ${escapeHtml(x.title)}">${icon('heart',17)}</button></div>
  <div class="trade-prod-body">
  <div class="trade-prod-name" title="${escapeHtml(x.title)}">${escapeHtml(x.title)}</div>
  <div class="trade-prod-price"><strong>${escapeHtml(x.samplePrice||'Quote Required')}</strong><small>/ ${escapeHtml(x.unit||'Unit')}</small></div>
@@ -958,7 +1026,7 @@ function productCard(x){
 }
 function supplierCard(s){return `<article class="supplier card"><div class="supplier-logo">${s.icon}</div><div style="flex:1;min-width:0"><strong>${escapeHtml(s.name)}</strong><small>${escapeHtml(s.category)}</small><div class="supplier-meta">${countryFlagMarkup(s.country)} ${escapeHtml(s.country)} · <span class="badge amber">Demonstration only</span></div><button class="text-link" data-demo-supplier="${escapeHtml(s.name)}">View Supplier →</button></div></article>`}
 
-function renderProducts(){document.getElementById('home-products').innerHTML=demos.slice(0,24).map(productCard).join('');const q=document.getElementById('product-search').value.toLowerCase(),cat=document.getElementById('product-category').value,order=document.getElementById('product-sort').value;let list=demos.filter(x=>(cat==='all'||x.category===cat)&&(x.title+' '+x.category).toLowerCase().includes(q));if(order==='az')list.sort((a,b)=>a.title.localeCompare(b.title));if(order==='za')list.sort((a,b)=>b.title.localeCompare(a.title));document.getElementById('all-products').innerHTML=list.length?list.map(productCard).join(''):'<div class="card" style="padding:25px;grid-column:1/-1">No samples match your search.</div>';document.getElementById('product-count').textContent=list.length+' sample results';document.getElementById('buyer-fav-count').textContent=favorites.length}
+function renderProducts(){document.getElementById('home-products').innerHTML=demos.slice(0,12).map(productCard).join('');const q=document.getElementById('product-search').value.toLowerCase(),cat=document.getElementById('product-category').value,order=document.getElementById('product-sort').value;let list=demos.filter(x=>(cat==='all'||x.category===cat)&&(x.title+' '+x.category).toLowerCase().includes(q));if(order==='az')list.sort((a,b)=>a.title.localeCompare(b.title));if(order==='za')list.sort((a,b)=>b.title.localeCompare(a.title));document.getElementById('all-products').innerHTML=list.length?list.map(productCard).join(''):'<div class="card" style="padding:25px;grid-column:1/-1">No samples match your search.</div>';document.getElementById('product-count').textContent=list.length+' sample results';document.getElementById('buyer-fav-count').textContent=favorites.length}
 const catSelect=document.getElementById('product-category');categories.forEach(([name])=>catSelect.insertAdjacentHTML('beforeend',`<option>${escapeHtml(name)}</option>`));
 const supplierCountryPicker=document.getElementById('supplier-country');
 if(supplierCountryPicker){
