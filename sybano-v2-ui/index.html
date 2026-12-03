@@ -1036,6 +1036,29 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  .sy-pdp-supplier{padding:12px;gap:10px}
  .sy-pdp-actions .sy-pdp-cta{min-height:44px}
 }
+
+/* Authentic vector brand glyphs via Simple Icons; lightweight and DPI independent */
+.sy-social-share{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 3px 4px;border-top:1px solid #e9edf0;margin-top:12px}
+.sy-social-label{font-size:12px;color:#273443;font-weight:750;margin-right:2px}
+.sy-social-btn{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;background:#f4f6f8;color:#667085;padding:7px;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.sy-social-btn img{width:21px;height:21px;object-fit:contain;display:block;max-width:none}
+.sy-social-btn svg{width:19px;height:19px}
+.sy-social-btn:hover{transform:translateY(-2px);box-shadow:0 3px 11px #10182816;border-color:#dbe3e9}
+.sy-social-btn:focus-visible,.sy-card-share:focus-visible{outline:2px solid #008934;outline-offset:2px}
+.sy-facebook{background:#f0f5ff}.sy-x{background:#f2f3f4}.sy-linkedin{background:#f0f8fc}.sy-whatsapp{background:#eafbf0}.sy-copylink{color:#3b5061;border-color:#e4e9ed;background:#fff}
+.sy-card-share-row{display:flex;justify-content:flex-start;align-items:center;margin-top:3px}
+.sy-card-share{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#687583;font-size:10px;font-weight:670;padding:4px 0;line-height:1.3}
+.sy-card-share svg{width:13px;height:13px}.sy-card-share:hover{color:#008934}
+@media(max-width:768px){
+ .sy-social-share{margin-top:8px;gap:6px;padding-top:9px}
+ .sy-social-label{font-size:11px}
+ .sy-social-btn{width:33px;height:33px;flex-basis:33px;padding:6px}
+ .sy-social-btn img{width:19px;height:19px}
+ #home-products .sy-card-share-row{margin-top:1px}
+ #home-products .sy-card-share{font-size:9px;min-height:24px}
+ #home-products .trade-product .trade-prod-body{min-height:145px!important}
+}
+@media(prefers-reduced-motion:reduce){.sy-social-btn{transition:none}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1100,7 +1123,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  <div class="sy-pdp-layout">
   <div class="sy-pdp-main">
    <div class="sy-pdp-primary">
-    <div class="sy-pdp-gallery"><div class="sy-pdp-hero-photo"><img id="sy-pdp-photo" alt="Sample product photograph" src="" width="760" height="760"><span class="sy-pdp-demo-tag">Sample product</span></div><div class="sy-pdp-thumbs"><button class="active" type="button" data-pdp-photo="0" aria-label="View product sample image"><img id="sy-pdp-thumb" alt="Product image thumbnail" src="" width="72" height="72"></button><div class="sy-pdp-gallery-note">Illustrative photo · More images require a real supplier listing.</div></div></div>
+    <div class="sy-pdp-gallery"><div class="sy-pdp-hero-photo"><img id="sy-pdp-photo" alt="Sample product photograph" src="" width="760" height="760"><span class="sy-pdp-demo-tag">Sample product</span></div><div class="sy-pdp-thumbs"><button class="active" type="button" data-pdp-photo="0" aria-label="View product sample image"><img id="sy-pdp-thumb" alt="Product image thumbnail" src="" width="72" height="72"></button><div class="sy-pdp-gallery-note">Illustrative photo · More images require a real supplier listing.</div></div><div class="sy-social-share" aria-label="Share this wholesale product"><span class="sy-social-label">Share on</span><button class="sy-social-btn sy-facebook" type="button" data-social-share="facebook" title="Share on Facebook" aria-label="Share product on Facebook"><img src="https://cdn.simpleicons.org/facebook/1877F2" width="21" height="21" loading="lazy" alt="Facebook" decoding="async"></button><button class="sy-social-btn sy-x" type="button" data-social-share="x" title="Share on X" aria-label="Share product on X"><img src="https://cdn.simpleicons.org/x/111111" width="21" height="21" loading="lazy" alt="X" decoding="async"></button><button class="sy-social-btn sy-linkedin" type="button" data-social-share="linkedin" title="Share on LinkedIn" aria-label="Share product on LinkedIn"><img src="https://cdn.simpleicons.org/linkedin/0A66C2" width="21" height="21" loading="lazy" alt="LinkedIn" decoding="async"></button><button class="sy-social-btn sy-whatsapp" type="button" data-social-share="whatsapp" title="Share on WhatsApp" aria-label="Share product on WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" width="21" height="21" loading="lazy" alt="WhatsApp" decoding="async"></button><button class="sy-social-btn sy-copylink" type="button" data-social-share="copy" title="Copy product link" aria-label="Copy product link"><span data-icon="copy"></span></button></div></div>
     <div class="sy-pdp-details"><div class="sy-pdp-overline"><span id="sy-pdp-category">Product category</span><span class="sy-pdp-soft-pill">DEMO LISTING</span></div><h1 id="sy-pdp-title">Product details</h1><div class="sy-pdp-rating"><span class="sy-pdp-statusdot"></span> Supplier not verified <span>·</span> Reviews not available</div><div class="sy-pdp-pricebox"><span class="sy-pdp-smallcap">Illustrative wholesale price</span><div class="sy-pdp-price"><strong id="sy-pdp-price">Quote required</strong><small id="sy-pdp-unit"></small></div><div class="sy-pdp-pricehint">Final quotation, quantity discounts and availability must be confirmed by the supplier.</div></div><div class="sy-pdp-keyfacts"><div><span data-icon="package"></span><small>Minimum order</small><strong id="sy-pdp-moq">—</strong></div><div><span data-icon="globe"></span><small>Sample country</small><strong id="sy-pdp-country">—</strong></div><div><span data-icon="credit"></span><small>Payment terms</small><strong>Not provided</strong></div><div><span data-icon="send"></span><small>Trade terms</small><strong>Not provided</strong></div></div><div class="sy-pdp-takeaway"><h3>Buying information</h3><p>Confirm specifications, target quantity, packaging, shipping destination and payment terms before negotiating a B2B purchase.</p></div><div class="sy-pdp-actions"><button class="sy-pdp-cta" type="button" data-pdp-inquiry><span data-icon="mail"></span> Request Quotation</button><button class="sy-pdp-alt" type="button" data-pdp-save><span data-icon="heart"></span> Save Product</button><button class="sy-pdp-alt" type="button" data-pdp-share><span data-icon="share"></span> Share</button></div></div>
    </div>
    <section class="sy-pdp-panel"><h2>Product Specifications</h2><div class="sy-pdp-specs" id="sy-pdp-specs"></div></section>
@@ -1229,6 +1252,7 @@ function productCard(x){
   <div class="trade-tier"><span class="trade-shield" aria-hidden="true">${icon('shield',15)}</span><strong>${meta.tier}</strong><span class="trade-meta-demo">demo</span></div>
  </div>
  <div class="trade-demo-label">Sample seller · Not verified</div>
+ <div class="sy-card-share-row"><button class="sy-card-share" type="button" data-card-share="${x.id}" aria-label="Share ${escapeHtml(x.title)}">${icon('share',13)} <span>Share</span></button></div>
  <button class="trade-contact" data-demo-inquiry="${x.id}">Contact Supplier</button>
  </div></article>`
 }
@@ -1246,6 +1270,39 @@ function renderWorkspaces(){document.getElementById('buyer-rfq-count').textConte
 const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','profile']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-modal="product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}sidebar(navs,'buyer-menu');sidebar(sellerNav,'seller-menu');
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.add('hidden'),3200)}
 
+
+const syProductShareUrl=(product)=>location.origin+location.pathname+'#product-'+encodeURIComponent(product.id);
+function syCopyProductUrl(product){
+ const value=syProductShareUrl(product);
+ if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(value).then(()=>toast('Product link copied')).catch(()=>syCopyFallback(value));
+ return syCopyFallback(value);
+}
+function syCopyFallback(value){
+ const node=document.createElement('textarea');node.value=value;node.style.position='fixed';node.style.opacity='0';document.body.appendChild(node);node.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch{} node.remove();
+ toast(ok?'Product link copied':'Unable to copy link in this browser');
+}
+function syShareProduct(product,network){
+ if(!product)return;
+ const url=syProductShareUrl(product),encoded=encodeURIComponent(url);
+ const title=encodeURIComponent(product.title+' — SYBANO wholesale catalogue (demo)');
+ if(network==='copy')return syCopyProductUrl(product);
+ const destinations={
+ facebook:'https://www.facebook.com/sharer/sharer.php?u='+encoded,
+ x:'https://twitter.com/intent/tweet?url='+encoded+'&text='+title,
+ linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+encoded,
+ whatsapp:'https://wa.me/?text='+title+'%20'+encoded
+ };
+ const target=destinations[network];if(!target)return;
+ const win=window.open(target,'_blank','noopener,noreferrer');
+ if(!win)toast('Popup blocked. Please allow sharing popups in your browser.');
+}
+document.addEventListener('click',e=>{
+ const card=e.target.closest('[data-card-share]');
+ if(card){e.preventDefault();e.stopPropagation();const product=demos.find(x=>Number(x.id)===Number(card.dataset.cardShare));if(product)syShareProduct(product,'copy');return}
+ const button=e.target.closest('[data-social-share]');
+ if(button&&syCurrentProduct){e.preventDefault();syShareProduct(syCurrentProduct,button.dataset.socialShare)}
+});
 let syCurrentProduct=null;
 function syShowProduct(id){
  const product=demos.find(x=>Number(x.id)===Number(id));
@@ -1289,7 +1346,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-pdp-inquiry]')){syOpenProductInquiry();return}
  if(e.target.closest('[data-pdp-chat]')){toast('Messaging is not connected to live suppliers yet');return}
  if(e.target.closest('[data-pdp-save]')){if(!syCurrentProduct)return;const id=syCurrentProduct.id;favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save('favorites',favorites);renderProducts();document.querySelectorAll('[data-pdp-save]').forEach(x=>x.classList.toggle('is-saved',favorites.includes(id)));toast('Saved products updated locally');return}
- if(e.target.closest('[data-pdp-share]')){if(!syCurrentProduct)return;const url=location.origin+location.pathname+'#product-'+encodeURIComponent(syCurrentProduct.id);if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>toast('Sample product link copied')).catch(()=>toast('Copy not supported'));else toast('Copy not supported');return}
+ if(e.target.closest('[data-pdp-share]')){if(!syCurrentProduct)return;syShareProduct(syCurrentProduct,'copy');return}
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='sy-pdp-inquiry-form')return;e.preventDefault();if(!syCurrentProduct)return;const entry={productId:syCurrentProduct.id,product:syCurrentProduct.title,quantity:document.getElementById('sy-inquiry-qty').value.trim(),destination:document.getElementById('sy-inquiry-country').value.trim(),details:document.getElementById('sy-inquiry-note').value.trim(),status:'local demo draft'};if(!entry.quantity||!entry.destination)return;const existing=getSaved('inquiries',[]);existing.push(entry);save('inquiries',existing);closeModal();toast('Inquiry draft saved locally — not sent to supplier')});
 function go(id){if(!document.getElementById('page-'+id))return;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+id));document.body.classList.toggle('sy-rfq-view',id==='rfqs');document.querySelectorAll('.nav-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.querySelectorAll('.bottom-nav button').forEach(el=>el.classList.toggle('active',el.dataset.go===id||(id==='seller'&&el.dataset.go==='buyer')));document.querySelectorAll('.side-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+id)}catch{}}
