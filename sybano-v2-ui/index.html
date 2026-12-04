@@ -3238,7 +3238,8 @@ document.getElementById('sv-submit-docs').addEventListener('click',async()=>{
   const companyId=sybCompany.id,userId=sybUser.id,payload={company_id:companyId,owner_id:userId,status:'pending'};
   for(const [column,file,ext] of prepared){
    if(sybUser?.id!==userId)throw Error('Your session has changed. Sign in again.');
-   const key=userId+'/'+companyId+'/'+column+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
+   const prefix=column==='document_path'?'verification':column==='tax_document_path'?'tax':'import';
+   const key=userId+'/'+companyId+'/'+prefix+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
    const result=await sybClient.storage.from('sybano-verification-docs').upload(key,file,{upsert:false,contentType:file.type});
    if(result.error)throw result.error;keys.push(key);payload[column]=key;
   }
