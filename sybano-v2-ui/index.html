@@ -1976,6 +1976,12 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-profile .sp-edit-company-form label>input:not([type=checkbox]):not([type=radio]):not([type=file]),#page-profile .sp-edit-company-form select{font-size:16px!important}
 }
 @media(max-width:440px){#page-profile .sp-edit-company-form{grid-template-columns:minmax(0,1fr)!important}#page-profile .sp-edit-company-form .sp-business-choices,#page-profile .sp-edit-company-form .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+#page-profile .sp-edit-company-form .sp-edit-address-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-width:0}
+#page-profile .sp-edit-company-form .sp-edit-address-grid>*{min-width:0;max-width:100%}
+#page-profile .sp-edit-company-form datalist{display:none}
+@media(max-width:1000px){#page-profile .sp-edit-company-form .sp-edit-address-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){#page-profile .sp-edit-company-form .sp-edit-address-grid{grid-template-columns:minmax(0,1fr)}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -2253,10 +2259,12 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
   <label>Number of employees<select name="employee_range"><option value="">Select employee range</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>501–1000</option><option>1000+</option></select></label>
   <label>Annual sales revenue<select name="annual_revenue_range"><option value="">Select revenue range</option><option>Under $100,000</option><option>$100,000–$1M</option><option>$1M–$10M</option><option>$10M–$50M</option><option>$50M+</option><option>Prefer not to say</option></select></label>
   <div class="sp-edit-row-label">Company address</div>
-  <div class="sp-edit-country-readonly"><span>Country / Region</span><span class="sp-flag-select sp-mirror-country"><span id="sp-company-country-mirror-flag">🌐</span><strong id="sp-company-country-mirror">Choose country above</strong></span></div>
-  <label>Province / City<input name="city" maxlength="140" placeholder="Enter province or city"></label>
-  <label>Street address<input name="address" maxlength="300" placeholder="Number and street"></label>
-  <label>Postal code<input name="postal_code" maxlength="35" placeholder="Enter postal code"></label>
+  <div class="sp-edit-address-grid">
+   <div class="sp-edit-country-readonly"><span>Country / Region</span><span class="sp-flag-select sp-mirror-country"><span id="sp-company-country-mirror-flag">🌐</span><strong id="sp-company-country-mirror">Choose country above</strong></span></div>
+   <label>Province / City<input name="city" maxlength="140" placeholder="Enter province or city"></label>
+   <label>Street address<input name="address" maxlength="300" placeholder="Number and street"></label>
+   <label>Postal code<input name="postal_code" maxlength="35" placeholder="Enter postal code"></label>
+  </div>
   <label class="sp-form-wide">Categories <small>Add the product categories your company supplies</small><select id="sp-company-category-select"><option value="">Select product categories</option></select><span id="sp-company-category-chips" class="sp-chips" aria-live="polite"></span></label>
   <label class="sp-form-wide">Import history <small>Select each country; tap × to remove it</small><span class="sp-flag-select"><span data-flag-for="sp-import-add">🌐</span><select id="sp-import-add" data-syb-country><option value="">Select country</option></select></span><span id="sp-import-chips" class="sp-chips" aria-live="polite"></span></label>
   <label class="sp-form-wide">Company description<textarea name="description" rows="3" maxlength="1200" placeholder="What you buy or sell, your products and business background"></textarea></label>
