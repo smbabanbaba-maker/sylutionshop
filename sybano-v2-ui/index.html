@@ -2846,7 +2846,7 @@ document.getElementById('ap-sign-out').addEventListener('click',async()=>{if(syb
 
 /* SYBANO Account/Profile: authenticated owner-only Supabase persistence. */
 const sybProfileNode=id=>document.getElementById(id);
-const sybText=(id,value,placeholder='Not provided')=>{const el=sybProfileNode(id);if(el)el.textContent=String(value||'').trim()||placeholder};
+const sybText=(id,value,placeholder='Not added')=>{const el=sybProfileNode(id);if(el)el.textContent=String(value||'').trim()||placeholder};
 function sybProfileNote(msg,error=false){const el=sybProfileNode('syb-profile-feedback');el.textContent=msg;el.classList.remove('hidden');el.classList.toggle('error',error)}
 
 const sybPrefs=()=>{try{return JSON.parse(localStorage.getItem('sybano_prefs')||'{}')}catch{return {}}};
@@ -2909,7 +2909,7 @@ function sybRenderAccount(){
  const pc=person?.country||'',cc=company?.country||'';
  sybText('syb-profile-auth',logged?'Signed in':'Sign in required');
  sybText('profile-display-name',person?.display_name||'',logged?'SYBANO Member':'Guest account');
- sybText('profile-display-country',pc,'Not provided');
+ sybText('profile-display-country',pc,'Not added');
  const countryHeader=document.getElementById('sp-header-country');if(countryHeader)countryHeader.innerHTML=spCountryImage(pc)+' '+escapeHtml(pc||'Country');
  sybText('profile-name',person?.display_name||'');
  sybText('profile-email',logged?sybUser.email||'':'',logged?'Email unavailable':'Not signed in');
@@ -2917,7 +2917,7 @@ function sybRenderAccount(){
  sybText('profile-company',company?.name||'');
  sybText('syb-profile-business-type',company?.business_type||'');
  const countryField=document.getElementById('syb-profile-company-country');
- if(countryField)countryField.innerHTML=cc?'<span class="sp-country-inline">'+spCountryImage(cc)+' <span>'+escapeHtml(cc)+'</span></span>':'Not provided';
+ if(countryField)countryField.innerHTML=cc?'<span class="sp-country-inline">'+spCountryImage(cc)+' <span>'+escapeHtml(cc)+'</span></span>':'Not added';
  sybText('syb-profile-business-address',[company?.address,company?.city,company?.postal_code].filter(Boolean).join(', '));
  sybText('syb-profile-website',company?.website||'');
  sybText('sp-business-registration',company?.registration_number||'');
@@ -2927,14 +2927,20 @@ function sybRenderAccount(){
  sybText('sp-employee-range',company?.employee_range||'');
  sybText('sp-annual-revenue',company?.annual_revenue_range||'');
  sybText('sp-company-categories',company?.categories||'');
- const importView=document.getElementById('sp-import-countries');if(importView)importView.innerHTML=(company?.import_countries||[]).length?(company.import_countries.map(v=>'<span class="sp-country-chip">'+spCountryImage(v)+' <span>'+escapeHtml(v)+'</span></span>').join('')):'Not provided';
+ const importView=document.getElementById('sp-import-countries');if(importView)importView.innerHTML=(company?.import_countries||[]).length?(company.import_countries.map(v=>'<span class="sp-country-chip">'+spCountryImage(v)+' <span>'+escapeHtml(v)+'</span></span>').join('')):'Not added';
  sybText('sp-company-platforms',(company?.selling_platforms||[]).join(', '));
  sybText('sp-source-categories',(source.categories||[]).join(', '));
- const supplierView=document.getElementById('sp-source-countries');if(supplierView)supplierView.innerHTML=(source.countries||[]).length?source.countries.map(v=>'<span class="sp-country-chip">'+spCountryImage(v)+' <span>'+escapeHtml(v)+'</span></span>').join(''):'Not provided';
+ const supplierView=document.getElementById('sp-source-countries');if(supplierView)supplierView.innerHTML=(source.countries||[]).length?source.countries.map(v=>'<span class="sp-country-chip">'+spCountryImage(v)+' <span>'+escapeHtml(v)+'</span></span>').join(''):'Not added';
  sybText('sp-source-volume',source.volume||'');
  sybText('sp-source-frequency',source.frequency||'');
  sybText('sp-source-terms',source.terms||'');
  sybText('sp-contact-sharing',person?.contact_sharing?'Enabled':'Disabled');
+ sybText('sy-account-menu-name',person?.display_name||'',logged?'SYBANO Member':'Guest account');
+ sybText('sy-account-menu-email',logged?(sybUser.email||''):'',logged?'Not added':'Sign in to access your account');
+ sybText('sy-account-menu-status',company?.verification_status==='verified'?'✓ Verified supplier':logged?'Verification not completed':'Guest account');
+ sybText('sy-account-sign-out-label',logged?'Sign out':'Sign in');
+ sybText('sy-account-avatar-letter',(person?.display_name||'S').trim().slice(0,1).toUpperCase());
+ const menuAvatar=document.querySelector('.sy-account-menu-avatar');if(menuAvatar)menuAvatar.textContent=(person?.display_name||'S').trim().slice(0,1).toUpperCase();
  sybText('syb-profile-status',company?.verification_status==='verified'?'✓ Verified supplier':sybVerificationRequest?.status==='pending'?'Pending review':'Not verified');
  document.getElementById('syb-profile-status')?.classList.toggle('is-verified',company?.verification_status==='verified');
  sybText('syb-profile-kyc-status',company?.verification_status==='verified'?'Verified':sybVerificationRequest?.status==='pending'?'Pending Review':sybVerificationRequest?.status==='rejected'?'Rejected':company?.verification_status||'Not submitted');
@@ -3155,6 +3161,22 @@ document.querySelectorAll('[data-rfq-category]').forEach(el=>el.addEventListener
 document.getElementById('sy-site-search').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('sy-site-query').value.trim();if(!q){go('rfqs');return;}const hit=syRfqRecords.some(r=>(r.title+' '+r.desc).toLowerCase().includes(q.toLowerCase()));if(hit){go('rfqs');document.getElementById('sy-all-rfq-grid').innerHTML=syRfqRecords.map((r,i)=>({r,i})).filter(x=>(x.r.title+' '+x.r.desc).toLowerCase().includes(q.toLowerCase())).map(x=>syRfqCard(x.r,x.i)).join('');}else{document.getElementById('product-search').value=q;renderProducts();go('products')}});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-rfq-action],[data-rfq-favorite],[data-rfq-copy]');if(!el)return;if(el.hasAttribute('data-rfq-action'))toast('This is a visual demo: no live buyer messaging or quotations are enabled');if(el.hasAttribute('data-rfq-favorite'))toast('Demo RFQ — saving needs a real buyer account');if(el.hasAttribute('data-rfq-copy')){const index=Number(el.dataset.rfqCopy);if(navigator.clipboard?.writeText){navigator.clipboard.writeText(syRfqRecords[index].title).then(()=>toast('Demo RFQ title copied')).catch(()=>toast('Copy unavailable'))}else toast('Copy feature unavailable here')}});
 
+const syAccountBtn=document.getElementById('sy-account-avatar-button');
+const syAccountMenu=document.getElementById('sy-account-dropdown');
+function syCloseAccountMenu(){syAccountMenu.classList.add('hidden');syAccountBtn.setAttribute('aria-expanded','false')}
+syAccountBtn.addEventListener('click',e=>{e.stopPropagation();const open=syAccountMenu.classList.toggle('hidden')===false;syAccountBtn.setAttribute('aria-expanded',String(open));if(open){document.getElementById('sy-mobile-menu-panel').classList.add('hidden');document.getElementById('sy-mobile-menu-btn').setAttribute('aria-expanded','false')}});
+syAccountMenu.addEventListener('click',e=>{if(e.target.closest('[data-go],[data-modal]'))syCloseAccountMenu()});
+document.addEventListener('click',e=>{if(!e.target.closest('#sy-account-avatar-button,#sy-account-dropdown'))syCloseAccountMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')syCloseAccountMenu()});
+document.getElementById('sy-account-edit').addEventListener('click',()=>{syCloseAccountMenu();go('profile');sybProfileToggle('personal',true)});
+document.getElementById('sy-account-sign-out').addEventListener('click',async()=>{
+ syCloseAccountMenu();
+ if(!sybUser||!sybClient){go('add-product');return}
+ const {error}=await sybClient.auth.signOut();if(error){toast('Sign-out failed: '+error.message);return}
+ sybUser=null;sybCompany=null;sybAccountProfile=null;sybVerificationRequest=null;sybListings=[];sybAuthRefresh();sybRenderAccount();renderWorkspaces();go('home');
+});
+document.getElementById('sp-profile-notice-update').addEventListener('click',()=>sybProfileToggle('company',true));
+document.getElementById('sp-profile-notice-dismiss').addEventListener('click',()=>document.getElementById('sp-profile-notice').classList.add('hidden'));
 const syMobileMenuBtn=document.getElementById('sy-mobile-menu-btn');
 const syMobileMenuPanel=document.getElementById('sy-mobile-menu-panel');
 syMobileMenuBtn.addEventListener('click',()=>{const open=syMobileMenuPanel.classList.toggle('hidden')===false;syMobileMenuBtn.setAttribute('aria-expanded',String(open));});
