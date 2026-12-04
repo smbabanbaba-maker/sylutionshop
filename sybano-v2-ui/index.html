@@ -1982,6 +1982,38 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 #page-profile .sp-edit-company-form datalist{display:none}
 @media(max-width:1000px){#page-profile .sp-edit-company-form .sp-edit-address-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:440px){#page-profile .sp-edit-company-form .sp-edit-address-grid{grid-template-columns:minmax(0,1fr)}}
+
+.sy-account-dropdown{position:fixed;z-index:150;top:68px;right:10px;width:min(375px,calc(100vw - 20px));max-height:calc(100dvh - 85px);overflow-y:auto;overscroll-behavior:contain;border-radius:13px;background:#fff;border:1px solid #e3e9e4;box-shadow:0 14px 40px #121c1633;padding:7px 0}
+.sy-account-menu-person{padding:13px;display:flex;gap:10px;align-items:flex-start;border-bottom:1px solid #ecf0ed}
+.sy-account-menu-avatar{display:grid;place-items:center;flex:0 0 44px;height:44px;background:#e8f6ec;color:#008934;border-radius:50%;font-size:20px;font-weight:800}
+.sy-account-menu-person>div{min-width:0;display:flex;flex-direction:column;gap:3px}
+.sy-account-menu-person strong{font-size:14px;line-height:1.3;color:#161e19;overflow-wrap:anywhere}
+.sy-account-menu-person small{font-size:11px;color:#5c685f;overflow-wrap:anywhere}
+#sy-account-menu-status{font-size:10px;color:#69796b;font-weight:650}
+.sy-account-menu-links{padding:5px 0}
+.sy-account-menu-links button{width:100%;display:flex;align-items:center;gap:11px;min-height:39px;padding:9px 16px;border:0;background:#fff;text-align:left;color:#25322a;font-size:12px;font-weight:580}
+.sy-account-menu-links button:hover,.sy-account-menu-links button:focus-visible{background:#f2f7f3}
+.sy-account-menu-links button svg{width:18px;height:18px;flex:0 0 18px;color:#68786d}
+.sy-account-menu-secondary{border-top:1px solid #edf1ee}
+.sy-mobile-actions .sy-account-avatar-button{width:37px;height:37px;border-radius:50%;background:#ebf6ee;color:#008934;border:1px solid #d7e8db;font-size:17px;font-weight:850}
+#page-profile .sp-profile-notice{display:flex;gap:9px;align-items:center;background:#ffeaea;border-left:3px solid #d43f45;padding:8px 11px;border-radius:3px;margin-bottom:8px;min-width:0}
+#page-profile .sp-profile-notice-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#page-profile .sp-profile-notice-copy strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#b02d34}
+#page-profile .sp-profile-notice-copy small{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#875258}
+#page-profile #sp-profile-notice-update{min-height:32px;border:0;border-radius:6px;padding:7px 10px;background:#d63840;color:#fff;font-size:10px;font-weight:700;white-space:nowrap}
+#page-profile #sp-profile-notice-dismiss{border:0;background:none;color:#5a6460;font-size:19px}
+@media(max-width:800px){
+ .sy-mobile-brandbar{min-height:55px!important;padding:6px 10px!important}
+ .sy-account-dropdown{top:56px;right:9px;width:min(370px,calc(100vw - 18px))}
+ #page-profile .sp-profile-notice{padding:7px!important;gap:7px;margin-bottom:6px}
+ #page-profile .sp-profile-notice-copy strong{font-size:10px}
+ #page-profile .sp-profile-notice-copy small{font-size:9px}
+ #page-profile #sp-profile-notice-update{padding:7px;font-size:10px}
+ #page-profile .sp-user-grid>div{gap:5px!important}
+ #page-profile .sp-user-grid strong{font-weight:570!important}
+ #page-profile .sp-company-summary strong,#page-profile #syb-sourcing-view strong{font-weight:500!important;color:#616a63!important}
+}
+@media(max-width:365px){#page-profile .sp-profile-notice-copy small{display:none}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1998,7 +2030,23 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
   </div>
  </div>
 </header>
-<div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small>Global B2B Marketplace</small></span></a><div class="sy-mobile-actions"><span class="sy-flag" aria-label="English">🇬🇧</span><button type="button" data-go="profile" aria-label="Profile"><span data-icon="user"></span></button></div></div><div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button></div>
+<div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small>Global B2B Marketplace</small></span></a><div class="sy-mobile-actions"><span class="sy-flag" aria-label="English">🇬🇧</span><button type="button" id="sy-account-avatar-button" class="sy-account-avatar-button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span id="sy-account-avatar-letter">S</span></button></div></div><div id="sy-account-dropdown" class="sy-account-dropdown hidden" role="menu" aria-label="Account menu">
+<div class="sy-account-menu-person"><span class="sy-account-menu-avatar" aria-hidden="true">S</span><div><strong id="sy-account-menu-name">SYBANO Member</strong><small id="sy-account-menu-email">Sign in to access your account</small><span id="sy-account-menu-status">Not verified</span></div></div>
+<div class="sy-account-menu-links">
+<button type="button" role="menuitem" data-go="buyer"><span data-icon="dashboard"></span> Dashboard</button>
+<button type="button" role="menuitem" data-go="products"><span data-icon="search"></span> Find Products</button>
+<button type="button" role="menuitem" data-go="messages"><span data-icon="message"></span> Messages</button>
+<button type="button" role="menuitem" data-modal="rfq"><span data-icon="plus"></span> Post buying request</button>
+<button type="button" role="menuitem" data-go="rfqs"><span data-icon="file"></span> Manage request posts</button>
+<button type="button" role="menuitem" data-go="profile"><span data-icon="user"></span> My Contacts &amp; Profile</button>
+<button type="button" role="menuitem" id="sy-account-edit"><span data-icon="edit"></span> Edit buyer profile</button>
+<button type="button" role="menuitem" data-go="products"><span data-icon="heart"></span> Saved products</button>
+</div><div class="sy-account-menu-links sy-account-menu-secondary">
+<button type="button" role="menuitem" data-go="add-product"><span data-icon="shield"></span> Sign-in &amp; security</button>
+<button type="button" role="menuitem" id="sy-account-sign-out"><span data-icon="arrow"></span><span id="sy-account-sign-out-label">Sign in</span></button>
+<button type="button" role="menuitem" data-go="seller"><span data-icon="store"></span> Go to supplier site</button>
+</div></div>
+<div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button></div>
 <main class="wrap">
 <section id="page-home" class="page active">
 <div class="syb-notice" id="syb-profile-prompt"><div class="syb-notice-body"><div class="not-icon"><span data-icon="user"></span></div><div><strong>Update your profile to get better supplier matches.</strong><p>Tell us what you source so suppliers can match you with the right offers and respond faster.</p></div></div><button class="notice-update" data-go="profile"><span data-icon="arrow"></span> Update Profile</button><button class="notice-x" type="button" id="syb-dismiss-notice" aria-label="Dismiss notice"><span data-icon="close"></span></button></div>
@@ -2169,7 +2217,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 <section id="page-seller" class="page"><div class="workspace"><aside class="sidebar card" id="seller-menu"></aside><div class="ws-main"><div class="ws-intro card"><div><span class="eyebrow">SYBANO / Seller Workspace</span><h1>Seller Center</h1><p>Your products, shop, verification and customer enquiries.</p></div><button class="btn btn-primary" data-go="add-product">+ Add Product</button></div><div class="notice" id="seller-live-notice">Sign in to see your own saved products. Only approved listings can appear publicly.</div><div class="kpis"><div class="kpi"><small>My Products</small><strong id="seller-product-count">0</strong><div class="kpi-foot">Draft listings</div></div><div class="kpi"><small>Published</small><strong>0</strong><div class="kpi-foot">Requires real approval</div></div><div class="kpi"><small>Incoming Requests</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div><div class="kpi"><small>Quotations</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div></div><div class="panel-grid"><div class="panel card"><h3>My Product Drafts</h3><p>Drafts stay in this browser; they will not show in the public marketplace.</p><div id="seller-drafts" class="empty">No product drafts yet. Add your first product to preview the workflow.</div></div><div class="panel card"><h3>Get ready to sell</h3><p>Recommended setup sequence for a verified seller.</p><ul class="checklist"><li><span class="num">1</span> Create your business profile</li><li><span class="num">2</span> Submit verification documents</li><li><span class="num">3</span> Add real product photos and details</li><li><span class="num">4</span> Submit listings for approval</li></ul><button class="btn btn-outline btn-sm" data-go="profile">View Profile →</button></div></div></div></div></section>
 
 <section id="page-profile" class="page syb-profile-page" aria-label="Account and business profile">
- <div class="sp-topline"><div><span class="sp-breadcrumb">BUYER WORKSPACE</span><h1>Profile</h1></div><button type="button" class="sp-back" data-go="buyer">← Dashboard</button></div>
+ <div class="sp-profile-notice" id="sp-profile-notice"><div class="sp-profile-notice-copy"><strong>Update your profile to get better supplier matches.</strong><small>Help suppliers understand your sourcing needs.</small></div><button type="button" id="sp-profile-notice-update">Update Profile</button><button type="button" id="sp-profile-notice-dismiss" aria-label="Dismiss reminder">×</button></div><div class="sp-topline"><div><span class="sp-breadcrumb">BUYER WORKSPACE</span><h1>Profile</h1></div><button type="button" class="sp-back" data-go="buyer">← Dashboard</button></div>
  <div class="sp-layout">
  <aside class="sp-score-column">
   <section class="sp-score-card"><div class="sp-score-heading"><h2>Profile Score</h2><span id="sp-score-mobile-label">Incomplete</span><button type="button" id="sp-score-expand" aria-expanded="false" aria-controls="sp-score-breakdown" aria-label="Show profile score breakdown"><span aria-hidden="true">›</span></button></div><p>Calculated from your completed account details.</p>
@@ -2190,10 +2238,10 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
    <div class="sp-user-details">
     <div class="sp-user-heading"><strong id="profile-display-name">SYBANO Member</strong><span id="sp-header-country" class="sp-flagged">🌐 Country</span><span id="syb-profile-status" class="sp-verification-badge">Not verified</span></div>
     <div class="sp-user-grid">
-     <div><span>Full name</span><strong id="profile-name">Not provided</strong></div>
-     <div><span>Country / region</span><strong id="profile-display-country">Not provided</strong></div>
+     <div><span>Full name</span><strong id="profile-name">Not added</strong></div>
+     <div><span>Country / region</span><strong id="profile-display-country">Not added</strong></div>
      <div><span>Email</span><strong id="profile-email">Not signed in</strong></div>
-     <div><span>Phone number</span><strong id="profile-phone">Not provided</strong></div>
+     <div><span>Phone number</span><strong id="profile-phone">Not added</strong></div>
     </div>
    </div>
    <button type="button" class="sp-edit-icon" data-profile-edit="personal" aria-label="Edit account information"><span data-icon="edit"></span></button>
@@ -2220,21 +2268,21 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
    <section id="syb-profile-company-card" class="sp-section-card">
     <div class="sp-section-header"><div><h2>Company information</h2><span id="sp-company-fieldcount">0 fields completed</span></div><button type="button" class="sp-edit-button" data-profile-edit="company"><span data-icon="edit"></span> Edit</button></div>
     <div class="syb-profile-summary sp-company-summary" id="syb-company-view">
-     <div class="sp-company-business-type"><span>Business type</span><strong id="syb-profile-business-type">Not provided</strong></div>
-     <div><span>Company name</span><strong id="profile-company">Not provided</strong></div>
-     <div><span>Business Registration ID</span><strong id="sp-business-registration">Not provided</strong></div>
-     <div><span>Company website</span><strong id="syb-profile-website">Not provided</strong></div>
-     <div><span>Country of registration</span><strong id="syb-profile-company-country">Not provided</strong></div>
-     <div><span>Company phone number</span><strong id="sp-company-phone">Not provided</strong></div>
-     <div><span>Year established</span><strong id="sp-year-established">Not provided</strong></div>
-     <div><span>Number of employees</span><strong id="sp-employee-range">Not provided</strong></div>
-     <div><span>Annual sales revenue</span><strong id="sp-annual-revenue">Not provided</strong></div>
-     <div class="sp-company-address"><span>Company Address</span><strong id="syb-profile-business-address">Not provided</strong></div>
-     <div class="sp-company-full-row"><span>Categories</span><strong id="sp-company-categories">Not provided</strong></div>
-     <div class="sp-company-full-row"><span>Import history</span><strong id="sp-import-countries">Not provided</strong></div>
-     <div class="sp-company-full-row"><span>Company description</span><strong id="sp-company-description">Not provided</strong></div>
+     <div class="sp-company-business-type"><span>Business type</span><strong id="syb-profile-business-type">Not added</strong></div>
+     <div><span>Company name</span><strong id="profile-company">Not added</strong></div>
+     <div><span>Business Registration ID</span><strong id="sp-business-registration">Not added</strong></div>
+     <div><span>Company website</span><strong id="syb-profile-website">Not added</strong></div>
+     <div><span>Country of registration</span><strong id="syb-profile-company-country">Not added</strong></div>
+     <div><span>Company phone number</span><strong id="sp-company-phone">Not added</strong></div>
+     <div><span>Year established</span><strong id="sp-year-established">Not added</strong></div>
+     <div><span>Number of employees</span><strong id="sp-employee-range">Not added</strong></div>
+     <div><span>Annual sales revenue</span><strong id="sp-annual-revenue">Not added</strong></div>
+     <div class="sp-company-address"><span>Company Address</span><strong id="syb-profile-business-address">Not added</strong></div>
+     <div class="sp-company-full-row"><span>Categories</span><strong id="sp-company-categories">Not added</strong></div>
+     <div class="sp-company-full-row"><span>Import history</span><strong id="sp-import-countries">Not added</strong></div>
+     <div class="sp-company-full-row"><span>Company description</span><strong id="sp-company-description">Not added</strong></div>
      <div class="sp-company-full-row sp-company-brand"><span>Company logo</span><span class="sp-company-logo-frame"><img id="sp-company-logo-display" class="hidden" alt="Company logo"><em id="sp-company-logo-empty">Not added</em></span></div>
-     <div class="sp-company-full-row"><span>Platform I sell on</span><strong id="sp-company-platforms">Not provided</strong></div>
+     <div class="sp-company-full-row"><span>Platform I sell on</span><strong id="sp-company-platforms">Not added</strong></div>
     </div>
     <form id="syb-profile-company-form" class="syb-profile-form sp-edit-company-form hidden" aria-label="Edit company information">
   <div class="sp-form-heading"><strong>Company information</strong><button type="button" data-profile-cancel="company" aria-label="Close company editor">×</button></div>
@@ -2286,7 +2334,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
   <div id="sp-panel-sourcing" class="sp-tab-panel hidden" role="tabpanel" aria-labelledby="sp-tab-sourcing">
    <section id="syb-profile-sourcing-card" class="sp-section-card">
     <div class="sp-section-header"><div><h2>Sourcing preferences</h2><span>Help suppliers understand what you are looking for</span></div><button type="button" class="sp-edit-button" data-profile-edit="sourcing">Edit</button></div>
-    <div class="syb-profile-summary" id="syb-sourcing-view"><div><span>Product interests</span><strong id="sp-source-categories">Not provided</strong></div><div><span>Preferred supplier countries</span><strong id="sp-source-countries">Not provided</strong></div><div><span>Purchase volume</span><strong id="sp-source-volume">Not provided</strong></div><div><span>Sourcing frequency</span><strong id="sp-source-frequency">Not provided</strong></div><div><span>Shipping terms</span><strong id="sp-source-terms">Not provided</strong></div></div>
+    <div class="syb-profile-summary" id="syb-sourcing-view"><div><span>Product interests</span><strong id="sp-source-categories">Not added</strong></div><div><span>Preferred supplier countries</span><strong id="sp-source-countries">Not added</strong></div><div><span>Purchase volume</span><strong id="sp-source-volume">Not added</strong></div><div><span>Sourcing frequency</span><strong id="sp-source-frequency">Not added</strong></div><div><span>Shipping terms</span><strong id="sp-source-terms">Not added</strong></div></div>
     <form id="syb-profile-sourcing-form" class="syb-profile-form hidden">
      <label class="sp-form-wide">Product categories of interest<select id="sp-source-category-select"><option value="">Choose product category...</option></select><span id="sp-source-category-chips" class="sp-chips"></span></label>
      <label class="sp-form-wide">Preferred supplier countries<span class="sp-flag-select"><span data-flag-for="sp-source-country-add">🌐</span><select id="sp-source-country-add" data-syb-country><option value="">Choose supplier country...</option></select></span><span id="sp-source-country-chips" class="sp-chips"></span></label>
