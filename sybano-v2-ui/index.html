@@ -2102,6 +2102,85 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-buyer .syb-buyer-banner strong{font-size:10px!important}
  .sy-account-dropdown{width:min(292px,calc(100vw - 14px))!important}
 }
+
+/* Dedicated secure verification workspace — desktop overview, mobile-first stack */
+#page-verification.syb-verify-page{background:#f3f4f6;padding:12px 11px 105px;max-width:1400px;margin:auto;color:#27332b}
+#page-verification *{box-sizing:border-box}
+#page-verification .sv-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 11px}
+#page-verification h1{font-size:21px;color:#19251e;margin:3px 0 0}
+#page-verification .sv-back{background:#fff;border:1px solid #e0e6e1;color:#526357;padding:8px 12px;font-size:11px;border-radius:7px}
+#page-verification .sv-layout{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:10px;align-items:start}
+#page-verification .sv-main,#page-verification .sv-aside{display:flex;flex-direction:column;gap:10px;min-width:0}
+#page-verification .sv-card{background:#fff;border:1px solid #e7eae8;border-radius:10px;padding:15px;min-width:0}
+#page-verification h2{font-size:15px;font-weight:770;color:#1a2920;line-height:1.35;margin:0}
+#page-verification p{font-size:11px;color:#7a887f;line-height:1.45;margin:4px 0 0}
+#page-verification .sv-phone{display:flex;align-items:center;gap:12px}
+#page-verification .sv-step-icon{background:#f1f4f2;color:#687c6d;width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:750}
+#page-verification .sv-step-details{min-width:0;flex:1}
+#page-verification .sv-status{font-size:11px;font-weight:740;white-space:nowrap}
+#page-verification .sv-status-neutral{color:#ae7032}
+#page-verification .sv-status-approved{color:#008934}
+#page-verification .sv-step-heading{display:flex;align-items:flex-start;gap:10px;padding-bottom:12px}
+#page-verification .sv-step-heading>div{min-width:0;flex:1}
+#page-verification .sv-step-heading h2 small{font-size:10px;color:#cc4b51;font-weight:650;margin-left:6px}
+#page-verification .sv-doc-rows{background:#f6f7f8;border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:7px}
+#page-verification .sv-doc-row{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid #e8ece9;padding:10px;border-radius:9px;min-width:0;cursor:pointer}
+#page-verification .sv-doc-symbol{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;background:#f5f7f6;border-radius:8px;color:#596b5e}
+#page-verification .sv-doc-symbol svg{width:19px;height:19px}
+#page-verification .sv-doc-copy{display:flex;flex-direction:column;min-width:0;flex:1;gap:2px}
+#page-verification .sv-doc-copy strong{font-size:12px;color:#1a2a21;font-weight:730}
+#page-verification .sv-doc-copy small{font-size:10px;color:#75847a;line-height:1.45}
+#page-verification .sv-file-name{font-size:10px;color:#39764d;overflow-wrap:anywhere}
+#page-verification .sv-optional{font-size:9px;color:#89958d;font-weight:580}
+#page-verification .sv-doc-row input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#page-verification .sv-upload-button{display:grid;place-items:center;padding:8px 10px;border:1px solid #d6e3d9;border-radius:7px;color:#087e37;font-size:11px;font-weight:720;white-space:nowrap;background:#fafffb}
+#page-verification .sv-file-rules{font-size:10px;margin:9px 0;color:#7a887e}
+#page-verification .sv-submit-row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:13px}
+#page-verification .sv-submit-row span{flex:1;font-size:11px;color:#718276;line-height:1.45}
+#page-verification .sv-submit{background:#008934;color:#fff;border:0;border-radius:7px;padding:10px 13px;font-weight:750;font-size:11px;min-height:39px}
+#page-verification .sv-submit:disabled{opacity:.52;cursor:not-allowed}
+#page-verification .sv-result{background:#e9f6ed;color:#24713d;padding:10px;border-radius:7px;margin-top:10px;font-size:11px}
+#page-verification .sv-result.error{background:#fff0f0;color:#b12b38}
+#page-verification .sv-email-input{display:flex;gap:7px;background:#f8faf9;padding:8px;border-radius:8px}
+#page-verification .sv-email-input input{min-width:0;flex:1;border:1px solid #e0e5e2;border-radius:7px;background:#fff;padding:10px;font-size:12px}
+#page-verification .sv-email-input button{min-width:95px;border:0;background:#008934;color:#fff;padding:10px;border-radius:7px;font-size:11px;font-weight:700}
+#page-verification .sv-email-input button:disabled{opacity:.48}
+#page-verification .sv-aside .sv-card h2{font-size:14px;margin-bottom:10px}
+#page-verification .sv-preview{display:flex;align-items:center;gap:9px;border:1px solid #e6ebe7;border-radius:9px;padding:12px}
+#page-verification .sv-preview-avatar{width:41px;height:41px;flex:0 0 41px;display:grid;place-items:center;border-radius:50%;background:#eaf5ed;color:#008934;font-weight:850}
+#page-verification .sv-preview>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+#page-verification .sv-preview strong{font-size:12px;overflow-wrap:anywhere}
+#page-verification .sv-preview small{color:#64786b;font-size:10px}
+#page-verification .sv-preview #sv-preview-badge{font-size:10px;color:#a16e38}
+#page-verification .sv-aside ul{margin:10px 0 0;padding:0;list-style:none}
+#page-verification .sv-aside li{font-size:11px;color:#4b5d51;line-height:1.5;padding:7px 0;display:flex;gap:7px}
+#page-verification .sv-aside li svg{width:15px;height:15px;color:#008934;flex:0 0 15px}
+#page-verification .sv-help details{border-top:1px solid #eff2f0;padding:9px 0}
+#page-verification .sv-help summary{cursor:pointer;color:#405448;font-size:11px;font-weight:620}
+#page-verification .sv-help details p{padding:7px 3px}
+@media(max-width:900px){#page-verification .sv-layout{grid-template-columns:minmax(0,1fr)}#page-verification .sv-aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+ #page-verification.syb-verify-page{padding:8px 9px calc(94px + env(safe-area-inset-bottom))!important;width:100%;max-width:100%;overflow-x:clip}
+ #page-verification .sv-head{margin-bottom:8px}
+ #page-verification h1{font-size:19px!important}
+ #page-verification .sv-layout,#page-verification .sv-main,#page-verification .sv-aside{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0}
+ #page-verification .sv-card{padding:11px!important;border-radius:9px}
+ #page-verification h2{font-size:13px!important}
+ #page-verification .sv-phone{gap:8px}
+ #page-verification .sv-step-icon{width:27px;height:27px;flex-basis:27px;font-size:11px}
+ #page-verification .sv-status{font-size:10px}
+ #page-verification .sv-doc-rows{padding:6px;gap:5px}
+ #page-verification .sv-doc-row{padding:8px 7px;gap:7px}
+ #page-verification .sv-doc-symbol{width:31px;height:31px;flex-basis:31px}
+ #page-verification .sv-doc-symbol svg{width:16px;height:16px}
+ #page-verification .sv-doc-copy strong{font-size:11px}
+ #page-verification .sv-doc-copy small{font-size:10px}
+ #page-verification .sv-upload-button{font-size:10px;padding:7px}
+ #page-verification .sv-submit-row{flex-wrap:wrap;margin-top:9px}
+ #page-verification .sv-email-input input{font-size:12px;min-width:0}
+ #page-verification .sv-email-input button{min-width:82px;font-size:10px}
+ #page-verification .sv-aside{display:flex}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -2130,6 +2209,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 <button type="button" role="menuitem" id="sy-account-edit"><span data-icon="edit"></span> Edit buyer profile</button>
 <button type="button" role="menuitem" data-go="products"><span data-icon="heart"></span> Saved products</button>
 </div><div class="sy-account-menu-links sy-account-menu-secondary">
+<button type="button" role="menuitem" data-go="verification"><span data-icon="shield"></span> Business verification</button>
 <button type="button" role="menuitem" data-go="add-product"><span data-icon="shield"></span> Sign-in &amp; security</button>
 <button type="button" role="menuitem" id="sy-account-sign-out"><span data-icon="arrow"></span><span id="sy-account-sign-out-label">Sign in</span></button>
 <button type="button" role="menuitem" data-go="seller"><span data-icon="store"></span> Go to supplier site</button>
@@ -2213,7 +2293,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
    <div class="syb-buyer-side-bottom"><button data-go="products"><span data-icon="search"></span> Find Products</button><button data-go="seller"><span data-icon="store"></span> Switch to Seller Center</button></div>
   </aside>
   <div class="syb-buyer-main">
-   <nav class="syb-buyer-mobile-actions" aria-label="Account quick actions"><button type="button" data-go="profile"><span data-icon="user"></span>My Profile</button><button type="button" data-go="seller"><span data-icon="store"></span>Seller Center</button><button type="button" data-go="add-product"><span data-icon="plus"></span>Add Product</button></nav>
+   <nav class="syb-buyer-mobile-actions" aria-label="Account quick actions"><button type="button" data-go="profile"><span data-icon="user"></span>My Profile</button><button type="button" data-go="seller"><span data-icon="store"></span>Seller Center</button><button type="button" data-go="verification"><span data-icon="shield"></span>Verification</button><button type="button" data-go="add-product"><span data-icon="plus"></span>Add Product</button></nav>
    <section class="syb-buyer-panel syb-buyer-performance"><div class="syb-buyer-panel-head"><h2>Your sourcing performance</h2><span class="syb-buyer-period">Overview</span></div>
     <div class="syb-buyer-kpis">
      <div><span>Buying requests <span title="Local browser-only draft requests" aria-label="Local draft requests">ⓘ</span></span><strong id="buyer-rfq-count">0</strong><small>Saved draft requests</small></div>
@@ -2453,9 +2533,35 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
   <section class="sp-verification-card"><div><strong>Business Verification</strong><span id="syb-profile-kyc-status">Not submitted</span></div><p>Documents are stored privately and reviewed by an administrator. Verified badges appear only after approval.</p><div class="sp-verification-details"><span>Account email:</span><strong id="syb-profile-email-verified">Sign in required</strong><span>Phone verification:</span><strong>Not connected</strong></div>
    <form id="syb-profile-verification-form" class="syb-profile-form"><label class="sp-form-wide">Business registration document<input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required><small>PDF, JPG or PNG · max 5 MB. Save your company registration ID first.</small></label><div class="syb-profile-form-actions"><button type="submit">Submit for review</button></div></form>
   </section>
-  <nav class="sp-shortcuts" aria-label="Account links"><button data-go="buyer">Buyer Dashboard</button><button data-go="seller">Seller Center</button><button data-go="add-product">Add Product</button></nav>
+  <nav class="sp-shortcuts" aria-label="Account links"><button data-go="buyer">Buyer Dashboard</button><button data-go="seller">Seller Center</button><button data-go="add-product">Add Product</button><button data-go="verification">Verification</button></nav>
  </div>
 
+ </div>
+</section>
+<section id="page-verification" class="page syb-verify-page" aria-label="Business verification">
+ <div class="sv-head"><div><span class="eyebrow">SYBANO / TRUST &amp; SAFETY</span><h1>Verification</h1></div><button type="button" data-go="buyer" class="sv-back">← Dashboard</button></div>
+ <div class="sv-layout">
+ <div class="sv-main">
+  <section class="sv-card sv-phone">
+   <div class="sv-step-icon sv-neutral">1</div><div class="sv-step-details"><h2>Verify phone number</h2><p id="sv-phone-detail">No phone number added</p></div><span class="sv-status sv-status-neutral" id="sv-phone-status">Not verified</span>
+  </section>
+  <section class="sv-card sv-business">
+   <div class="sv-step-heading"><span class="sv-step-icon">2</span><div><h2>Verify business documents <small>Required</small></h2><p>Upload official documents for manual review by the SYBANO verification team.</p></div></div>
+   <div class="sv-doc-rows">
+    <label class="sv-doc-row" for="sv-business-license"><span class="sv-doc-symbol" data-icon="file"></span><span class="sv-doc-copy"><strong>Business license <em>*</em></strong><small>Business registration document with company name and registration number</small><span class="sv-file-name" id="sv-business-license-name">No file selected</span></span><span class="sv-upload-button" id="sv-business-license-button">Choose File</span><input id="sv-business-license" name="license" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
+    <label class="sv-doc-row" for="sv-tax-certificate"><span class="sv-doc-symbol" data-icon="file"></span><span class="sv-doc-copy"><strong>Tax certificate <span class="sv-optional">Optional</span></strong><small>Tax registration certificate or other official tax document</small><span class="sv-file-name" id="sv-tax-certificate-name">No file selected</span></span><span class="sv-upload-button" id="sv-tax-certificate-button">Choose File</span><input id="sv-tax-certificate" name="tax" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
+    <label class="sv-doc-row" for="sv-import-proof"><span class="sv-doc-symbol" data-icon="package"></span><span class="sv-doc-copy"><strong>Import proof <span class="sv-optional">Optional</span></strong><small>Bill of lading, customs declaration or import document</small><span class="sv-file-name" id="sv-import-proof-name">No file selected</span></span><span class="sv-upload-button" id="sv-import-proof-button">Choose File</span><input id="sv-import-proof" name="import" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
+   </div>
+   <p class="sv-file-rules">PDF, JPG or PNG · Maximum 5 MB per file. Your documents are private and are not publicly accessible.</p>
+   <div class="sv-submit-row"><span id="sv-document-state">Sign in and complete your company profile before submitting.</span><button type="button" class="sv-submit" id="sv-submit-docs">Submit for Review</button></div>
+   <p class="sv-result hidden" id="sv-verification-result" role="status" aria-live="polite"></p>
+  </section>
+  <section class="sv-card sv-email"><div class="sv-step-heading"><span class="sv-step-icon">3</span><div><h2>Work email</h2><p>Using your company-domain email can help suppliers recognize your business.</p></div></div><div class="sv-email-input"><input type="email" id="sv-work-email" placeholder="name@yourcompany.com" aria-label="Work email address" disabled><button type="button" disabled>Send Code</button></div><p class="sv-file-rules">Work-email verification is not connected yet. The form is disabled until secure email verification is available.</p></section>
+ </div>
+ <aside class="sv-aside">
+  <section class="sv-card"><h2>How suppliers will see it</h2><div class="sv-preview"><span class="sv-preview-avatar">S</span><div><strong id="sv-preview-name">SYBANO member</strong><small id="sv-preview-country">Country not added</small><span id="sv-preview-badge">Not verified</span></div></div><p>After administrator approval:</p><ul><li><span data-icon="check"></span> A verified supplier badge can appear on your profile</li><li><span data-icon="check"></span> Buyers can identify verified businesses more easily</li><li><span data-icon="check"></span> Approved documentation helps build trust</li></ul></section>
+  <section class="sv-card sv-help"><h2>Verification guide</h2><details><summary>Which documents are accepted?</summary><p>Official business registration, tax certificates and import documents in PDF, JPG or PNG.</p></details><details><summary>How are documents checked?</summary><p>Submitted files require manual admin review. We do not claim instant or automated verification.</p></details><details><summary>What if a document is rejected?</summary><p>Check your document and company information, then submit an updated application.</p></details><details><summary>When will I be verified?</summary><p>Verification depends on administrator review. There is no guaranteed completion time.</p></details></section>
+ </aside>
  </div>
 </section>
 <section id="page-messages" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Workspace / Messages</span><h1 class="section-title" style="margin-top:5px">Messages</h1><p class="section-sub">Business conversations between buyers and suppliers.</p></div></div><div class="card" style="padding:35px"><div class="empty" style="min-height:340px"><span data-icon="message" style="color:#008934"></span><strong>No conversations yet</strong><span>Messaging becomes available when authentication, approved sellers and real enquiries are connected.</span><button class="btn btn-outline btn-sm" data-go="suppliers">Discover Suppliers</button></div></div></section>
@@ -2629,8 +2735,8 @@ function renderWorkspaces(){document.getElementById('buyer-rfq-count').textConte
  const buyerCountryNode=document.getElementById('syb-buyer-profile-country');if(buyerCountryNode)buyerCountryNode.textContent=buyerCountry;
  const verifyNode=document.getElementById('syb-buyer-verification');if(verifyNode)verifyNode.textContent='Not verified';
 }
-const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','profile']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-go="add-product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}document.getElementById('buyer-menu').innerHTML='<div class="syb-buyer-side-title">BUYER TOOLS</div>'+[
- ['Dashboard','dashboard','buyer'],['Buying Requests','file','rfqs'],['Messages','message','messages'],['Saved Products','heart','products'],['My Contacts','user','profile'],['Profile','user','profile'],['Verification','shield','profile']
+const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','verification']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-go="add-product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}document.getElementById('buyer-menu').innerHTML='<div class="syb-buyer-side-title">BUYER TOOLS</div>'+[
+ ['Dashboard','dashboard','buyer'],['Buying Requests','file','rfqs'],['Messages','message','messages'],['Saved Products','heart','products'],['My Contacts','user','profile'],['Profile','user','profile'],['Verification','shield','verification']
  ].map(([name,ico,dest])=>'<button class="syb-buyer-nav-link'+(dest==='buyer'?' active':'')+'" data-go="'+dest+'">'+icon(ico)+'<span>'+name+'</span></button>').join('');
 sidebar(sellerNav,'seller-menu');
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.add('hidden'),3200)}
@@ -3206,7 +3312,7 @@ document.getElementById('syb-buyer-dismiss').addEventListener('click',()=>docume
 const sybOriginalWorkspaceRenderer=renderWorkspaces;
 renderWorkspaces=function(){sybOriginalWorkspaceRenderer();if(sybUser)sybRenderListings();sybRenderAccount()};
 
-function go(id){if(!document.getElementById('page-'+id))return;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+id));document.body.classList.toggle('sy-rfq-view',id==='rfqs');document.querySelectorAll('.nav-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.querySelectorAll('.bottom-nav button').forEach(el=>{const active=(el.dataset.go===id)||(el.dataset.tab==='browse'&&['products','suppliers','product'].includes(id))||(el.dataset.tab==='account'&&['seller','buyer','add-product'].includes(id));el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.side-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+id)}catch{}}
+function go(id){if(!document.getElementById('page-'+id))return;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+id));document.body.classList.toggle('sy-rfq-view',id==='rfqs');document.querySelectorAll('.nav-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.querySelectorAll('.bottom-nav button').forEach(el=>{const active=(el.dataset.go===id)||(el.dataset.tab==='browse'&&['products','suppliers','product'].includes(id))||(el.dataset.tab==='account'&&['seller','buyer','add-product','profile','verification'].includes(id));el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.side-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+id)}catch{}}
 function field(label,id,value='',required=false,type='text'){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" value="${escapeHtml(value)}" ${required?'required':''} /></div>`}
 function openModal(type){const root=document.getElementById('modal-container'),title=document.getElementById('modal-title'),body=document.getElementById('modal-content');const footer='<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" type="submit">Save Demo Draft</button></div>';let html='';if(type==='rfq'){title.textContent='Post Buying Request';html=`<div class="notice">Saved in this browser only. No seller will receive this request.</div><form id="modal-form" data-type="rfq">${field('What product are you sourcing?','title','',true)}<div class="form-grid">${field('Quantity / MOQ','quantity','',true)}${field('Destination Country','country','',true)}</div><div class="field"><label for="details">Specifications (optional)</label><textarea id="details" name="details"></textarea></div>${footer}</form>`}else if(type==='product'){title.textContent='Add Product Draft';html=`<div class="notice">Local demo only. Product is not published or available for buyers.</div><form id="modal-form" data-type="product">${field('Product title','title','',true)}<div class="form-grid"><div class="field"><label for="category">Category</label><select name="category" id="category">${categories.map(x=>`<option>${escapeHtml(x[0])}</option>`).join('')}</select></div>${field('Minimum order quantity','moq','1',true,'number')}</div><div class="field"><label for="details">Product Description</label><textarea name="details" id="details" required></textarea></div>${footer}</form>`}else if(type==='profile'){title.textContent='Edit Personal Information';html=`<div class="notice">Information is stored locally on this device; it does not create an authenticated account.</div><form id="modal-form" data-type="profile">${field('Full name','name',profile.name,true)}${field('Email','email',profile.email,false,'email')}<div class="form-grid">${field('Phone number','phone',profile.phone)}${field('Country','country',profile.country)}</div>${footer.replace('Save Demo Draft','Save Profile')}</form>`}else if(type==='company'){title.textContent='Edit Company Information';html=`<div class="notice">Company details are local demo fields. Business verification is not active.</div><form id="modal-form" data-type="company">${field('Company name','company',profile.company,true)}${footer.replace('Save Demo Draft','Save Company')}</form>`}body.innerHTML=html;root.classList.remove('hidden');document.body.style.overflow='hidden';body.querySelector('input')?.focus()}
 function closeModal(){document.getElementById('modal-container').classList.add('hidden');document.body.style.overflow=''}
@@ -3270,7 +3376,7 @@ const syMobileMenuPanel=document.getElementById('sy-mobile-menu-panel');
 syMobileMenuBtn.addEventListener('click',()=>{const open=syMobileMenuPanel.classList.toggle('hidden')===false;syMobileMenuBtn.setAttribute('aria-expanded',String(open));});
 syMobileMenuPanel.addEventListener('click',e=>{if(e.target.closest('[data-go]')){syMobileMenuPanel.classList.add('hidden');syMobileMenuBtn.setAttribute('aria-expanded','false')}});
 document.addEventListener('click',e=>{if(!syMobileMenuPanel.classList.contains('hidden')&&!e.target.closest('#sy-mobile-menu-btn,#sy-mobile-menu-panel')){syMobileMenuPanel.classList.add('hidden');syMobileMenuBtn.setAttribute('aria-expanded','false')}});
-renderProducts();renderSuppliers();renderWorkspaces();window.addEventListener('hashchange',()=>{const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash)){const id=hash.slice(8);if(!syCurrentProduct||String(syCurrentProduct.id)!==id)sybOpenProductFromHash(id)}else if(['home','products','suppliers','buyer','seller','profile','messages','rfqs','add-product'].includes(hash))go(hash)});
-const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash))sybOpenProductFromHash(hash.slice(8));else if(['home','products','suppliers','buyer','seller','profile','messages','rfqs','add-product'].includes(hash))go(hash);
+renderProducts();renderSuppliers();renderWorkspaces();window.addEventListener('hashchange',()=>{const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash)){const id=hash.slice(8);if(!syCurrentProduct||String(syCurrentProduct.id)!==id)sybOpenProductFromHash(id)}else if(['home','products','suppliers','buyer','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash)});
+const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash))sybOpenProductFromHash(hash.slice(8));else if(['home','products','suppliers','buyer','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash);
 </script>
 </body></html>
