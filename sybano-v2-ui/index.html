@@ -1742,6 +1742,81 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-profile .sp-tabs button{font-size:9px!important}
  #page-profile .sp-platforms{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 }
+
+/* Exact mobile information hierarchy from reference: score, user, tabs, compact summary. */
+@media(min-width:801px){
+ #page-profile .sp-layout{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:11px;align-items:start}
+ #page-profile .sp-main{grid-column:1;grid-row:1}
+ #page-profile .sp-score-column{grid-column:2;grid-row:1}
+ #page-profile .sp-score-heading{display:contents}
+ #page-profile .sp-score-heading button,#page-profile #sp-score-mobile-label{display:none}
+ #page-profile .sp-score-breakdown{display:contents}
+}
+@media(min-width:801px) and (max-width:1040px){#page-profile .sp-layout{grid-template-columns:minmax(0,1fr) 230px}}
+@media(max-width:800px){
+ #page-profile.syb-profile-page{padding:8px 9px calc(100px + env(safe-area-inset-bottom))!important;background:#f2f3f5!important}
+ #page-profile .sp-layout{display:flex!important;flex-direction:column!important;gap:10px!important}
+ #page-profile .sp-score-column{display:block!important;order:-1!important;width:100%!important;position:static!important;min-width:0}
+ #page-profile .sp-main{order:0!important;width:100%!important;min-width:0;gap:10px!important}
+ #page-profile .sp-topline{min-height:35px;margin-bottom:7px}
+ #page-profile .sp-topline h1{font-size:18px!important}
+ #page-profile .sp-breadcrumb{display:none}
+ #page-profile .sp-score-card{padding:11px 13px!important;display:grid;grid-template-columns:minmax(0,1fr) 51px 24px;align-items:center;min-height:68px;gap:9px;border-radius:11px!important}
+ #page-profile .sp-score-heading{min-width:0;grid-column:1;grid-row:1;display:flex;flex-direction:column;justify-content:center;gap:3px}
+ #page-profile .sp-score-heading h2{margin:0!important;font-size:16px!important;line-height:1.2}
+ #page-profile #sp-score-mobile-label{display:block;color:#ce4a51;font-size:10px;font-weight:700}
+ #page-profile #sp-score-expand{grid-column:3;grid-row:1;display:grid;place-items:center;width:24px;height:35px;border:0;background:none;color:#58625b;font-size:27px;line-height:1;padding:0}
+ #page-profile .sp-score-card>p{display:none}
+ #page-profile .sp-score-wheel{grid-column:2;grid-row:1;width:49px!important;height:49px!important;margin:0!important}
+ #page-profile .sp-score-wheel:before{inset:5px}
+ #page-profile .sp-score-wheel strong{font-size:13px!important}
+ #page-profile .sp-score-breakdown{grid-column:1/-1;display:none;border-top:1px solid #ecf0ed;margin-top:3px;padding-top:10px;min-width:0}
+ #page-profile .sp-score-card.sp-score-open .sp-score-breakdown{display:block}
+ #page-profile .sp-score-card.sp-score-open #sp-score-expand span{display:inline-block;transform:rotate(90deg)}
+ #page-profile .sp-score-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-profile .sp-score-items button{min-width:0;gap:5px;font-size:10px}
+ #page-profile .sp-user-card{display:grid!important;grid-template-columns:49px minmax(0,1fr) 25px;gap:7px 10px;align-items:start;padding:12px!important;border-radius:11px}
+ #page-profile .sp-avatar{grid-column:1;grid-row:1;width:47px!important;height:47px!important;flex:none!important;font-size:19px}
+ #page-profile .sp-user-details{display:contents}
+ #page-profile .sp-user-heading{grid-column:2;grid-row:1;display:flex;align-content:start;align-items:center;gap:5px;margin:1px 0 0}
+ #page-profile .sp-user-heading>strong{flex:1 0 100%;font-size:12px!important;line-height:1.35}
+ #page-profile .sp-user-grid{grid-column:1/-1;grid-row:2;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin-top:8px}
+ #page-profile .sp-user-grid>div{display:flex!important;flex-direction:row!important;align-items:baseline!important;gap:5px;min-height:31px;padding:6px 0;min-width:0}
+ #page-profile .sp-user-grid span{display:inline;color:#5d6b61;font-size:11px!important;flex:0 0 auto;margin:0}
+ #page-profile .sp-user-grid span:after{content:":"}
+ #page-profile .sp-user-grid strong{font-size:11px!important;display:inline;min-width:0;max-width:100%;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+ #page-profile .sp-edit-icon{grid-column:3;grid-row:1;min-width:0;padding:2px}
+ #page-profile .sp-flagged{border:0;background:#f2f5f2;font-size:10px;padding:3px 5px}
+ #page-profile .sp-verification-badge{font-size:10px;padding:3px 5px}
+ #page-profile .sp-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch;min-height:47px;gap:0}
+ #page-profile .sp-tabs #sp-tab-settings{display:none!important}
+ #page-profile .sp-tabs button{min-width:0;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:3px;padding:10px 4px 9px!important;white-space:normal!important;font-size:11px!important;line-height:1.35;text-align:center}
+ #page-profile .sp-tabs button span{margin:0 0 0 2px;font-size:10px}
+ #page-profile .sp-section-card,#page-profile .sp-verification-card{padding:11px!important;border-radius:11px}
+ #page-profile .sp-section-header{display:flex;align-items:center;flex-wrap:nowrap;gap:6px;margin-bottom:6px;padding-bottom:8px}
+ #page-profile .sp-section-header h2{font-size:15px!important}
+ #page-profile .sp-section-header span{font-size:10px}
+ #page-profile .sp-edit-button{padding:6px 7px;font-size:10px}
+ #page-profile .sp-company-summary,#page-profile #syb-sourcing-view{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px 12px}
+ #page-profile .sp-company-summary>div,#page-profile #syb-sourcing-view>div{min-width:0;padding:8px 0;border:0!important}
+ #page-profile .sp-company-summary>div:has(#sp-company-categories),#page-profile .sp-company-summary>div:has(#sp-import-countries),#page-profile .sp-company-summary>div:has(#sp-company-platforms),#page-profile .sp-company-summary>div:has(#sp-company-logo-display){grid-column:1/-1}
+ #page-profile .sp-company-summary span,#page-profile #syb-sourcing-view span{font-size:11px!important;line-height:1.3;color:#344138}
+ #page-profile .sp-company-summary strong,#page-profile #syb-sourcing-view strong{font-size:11px!important;line-height:1.5;font-weight:500;color:#67716a}
+ #page-profile .sp-tab-panel{width:100%;min-width:0}
+ #page-profile #sp-panel-settings{display:block!important}
+ #page-profile #sp-panel-settings .sp-section-card{padding:11px!important}
+ #page-profile #sp-panel-settings .syb-profile-summary{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ #page-profile #sp-panel-settings .syb-profile-summary>div{display:flex;flex-direction:row;justify-content:space-between;gap:8px;align-items:baseline;padding:8px 0}
+ #page-profile #sp-panel-settings .syb-profile-summary strong{font-size:11px}
+ #page-profile .syb-profile-form{grid-template-columns:minmax(0,1fr)!important;gap:10px}
+ #page-profile .sp-business-choices,#page-profile .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-profile .sp-shortcuts{margin-top:0}
+}
+@media(max-width:360px){
+ #page-profile .sp-tabs button{font-size:10px!important}
+ #page-profile .sp-user-grid>div{flex-wrap:wrap}
+ #page-profile .sp-company-summary{column-gap:8px}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1931,6 +2006,19 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 <section id="page-profile" class="page syb-profile-page" aria-label="Account and business profile">
  <div class="sp-topline"><div><span class="sp-breadcrumb">BUYER WORKSPACE</span><h1>Profile</h1></div><button type="button" class="sp-back" data-go="buyer">← Dashboard</button></div>
  <div class="sp-layout">
+ <aside class="sp-score-column">
+  <section class="sp-score-card"><div class="sp-score-heading"><h2>Profile Score</h2><span id="sp-score-mobile-label">Your completion</span><button type="button" id="sp-score-expand" aria-expanded="false" aria-controls="sp-score-breakdown" aria-label="Show profile score breakdown"><span aria-hidden="true">›</span></button></div><p>Calculated from your completed account details.</p>
+   <div class="sp-score-wheel" id="sp-score-wheel" style="--sp-score:0"><strong id="syb-profile-complete-value">0%</strong></div>
+   <div id="sp-score-breakdown" class="sp-score-breakdown"><div class="sp-score-summary" id="syb-profile-complete-note">Fill in the sections below</div>
+   <div class="sp-score-items">
+    <button type="button" data-sp-jump="personal"><span id="sp-personal-dot" class="sp-score-dot"></span><span>Account information</span><small id="sp-personal-count">0 missing</small></button>
+    <button type="button" data-sp-tab="company"><span id="sp-company-dot" class="sp-score-dot"></span><span>Company information</span><small id="sp-company-count">0 missing</small></button>
+    <button type="button" data-sp-tab="sourcing"><span id="sp-sourcing-dot" class="sp-score-dot"></span><span>Sourcing preferences</span><small id="sp-sourcing-count">0 missing</small></button>
+    <button type="button" data-sp-tab="settings"><span id="sp-settings-dot" class="sp-score-dot"></span><span>Buyer Profile Setting</span><small id="sp-settings-count">0 missing</small></button>
+   </div>
+   <span id="syb-profile-auth" class="sp-auth-state">Sign in required</span></div>
+  </section>
+ </aside>
  <div class="sp-main">
   <section class="sp-user-card">
    <div class="sp-avatar" aria-hidden="true">S</div>
@@ -2059,19 +2147,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
   </section>
   <nav class="sp-shortcuts" aria-label="Account links"><button data-go="buyer">Buyer Dashboard</button><button data-go="seller">Seller Center</button><button data-go="add-product">Add Product</button></nav>
  </div>
- <aside class="sp-score-column">
-  <section class="sp-score-card"><h2>Profile Score</h2><p>Calculated from fields relevant to your account.</p>
-   <div class="sp-score-wheel" id="sp-score-wheel" style="--sp-score:0"><strong id="syb-profile-complete-value">0%</strong></div>
-   <div class="sp-score-summary" id="syb-profile-complete-note">Fill in the sections below</div>
-   <div class="sp-score-items">
-    <button type="button" data-sp-jump="personal"><span id="sp-personal-dot" class="sp-score-dot"></span><span>Account information</span><small id="sp-personal-count">0 missing</small></button>
-    <button type="button" data-sp-tab="company"><span id="sp-company-dot" class="sp-score-dot"></span><span>Company information</span><small id="sp-company-count">0 missing</small></button>
-    <button type="button" data-sp-tab="sourcing"><span id="sp-sourcing-dot" class="sp-score-dot"></span><span>Sourcing preferences</span><small id="sp-sourcing-count">0 missing</small></button>
-    <button type="button" data-sp-tab="settings"><span id="sp-settings-dot" class="sp-score-dot"></span><span>Buyer Profile Setting</span><small id="sp-settings-count">0 missing</small></button>
-   </div>
-   <span id="syb-profile-auth" class="sp-auth-state">Sign in required</span>
-  </section>
- </aside>
+
  </div>
 </section>
 <section id="page-messages" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Workspace / Messages</span><h1 class="section-title" style="margin-top:5px">Messages</h1><p class="section-sub">Business conversations between buyers and suppliers.</p></div></div><div class="card" style="padding:35px"><div class="empty" style="min-height:340px"><span data-icon="message" style="color:#008934"></span><strong>No conversations yet</strong><span>Messaging becomes available when authentication, approved sellers and real enquiries are connected.</span><button class="btn btn-outline btn-sm" data-go="suppliers">Discover Suppliers</button></div></div></section>
@@ -2590,6 +2666,11 @@ function spRenderChips(item){
   const t=document.createElement('span');t.textContent=name;const close=document.createElement('span');close.textContent='×';chip.append(t,close);root.append(chip);
  });
 }
+document.getElementById('sp-score-expand').addEventListener('click',()=>{
+ const box=document.getElementById('sp-score-wheel'),btn=document.getElementById('sp-score-expand');
+ const expanded=!box.closest('.sp-score-card').classList.contains('sp-score-open');
+ box.closest('.sp-score-card').classList.toggle('sp-score-open',expanded);btn.setAttribute('aria-expanded',String(expanded));
+});
 function spSwitchTab(tab){
  const selected=['company','sourcing','settings'].includes(tab)?tab:'company';
  for(const el of document.querySelectorAll('#page-profile .sp-tab-panel'))el.classList.toggle('hidden',el.id!=='sp-panel-'+selected);
