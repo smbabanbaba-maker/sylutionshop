@@ -1306,6 +1306,67 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 @media(max-width:990px){#page-buyer .syb-buyer-layout{grid-template-columns:180px minmax(0,1fr)}#page-buyer .syb-buyer-aside{grid-column:2}#page-buyer .syb-buyer-sidebar{grid-row:1 / span 2}#page-buyer .syb-buyer-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:740px){#page-buyer .syb-buyer-layout{display:flex;flex-direction:column;gap:9px;padding:0 9px}#page-buyer .syb-buyer-sidebar{width:100%;min-height:0;padding:9px;position:static}#page-buyer .syb-buyer-nav{display:flex;flex-direction:row;overflow-x:auto;gap:5px;scrollbar-width:none;margin-top:7px}#page-buyer .syb-buyer-nav-link{width:auto;flex:0 0 auto;min-height:37px;padding:8px 11px;white-space:nowrap}#page-buyer .syb-buyer-side-title,#page-buyer .syb-buyer-side-bottom{display:none}#page-buyer .syb-buyer-post{min-height:40px}#page-buyer .syb-buyer-main,#page-buyer .syb-buyer-aside{width:100%;gap:9px}#page-buyer .syb-buyer-aside{display:grid;grid-template-columns:1fr;gap:9px}#page-buyer .syb-buyer-topbar{padding:11px}#page-buyer .syb-buyer-banner{margin:8px 9px;gap:8px;padding:10px}#page-buyer .syb-buyer-banner-icon{display:none}#page-buyer .syb-buyer-banner button:not(.syb-buyer-close){font-size:10px;padding:8px}#page-buyer .syb-buyer-banner strong{font-size:12px}#page-buyer .syb-buyer-banner p{font-size:10px}#page-buyer .syb-buyer-panel{padding:12px}#page-buyer .syb-buyer-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#page-buyer .syb-buyer-kpis strong{font-size:24px}#page-buyer .syb-buyer-setup{grid-template-columns:1fr 1fr}#page-buyer .syb-buyer-rec-list{grid-template-columns:1fr}#page-buyer .syb-buyer-chart{min-height:200px}#page-buyer .syb-buyer-chart-empty{min-height:165px}#page-buyer .syb-buyer-title{font-size:12px}#page-buyer .syb-buyer-top-account span:nth-child(2){display:none}}
 @media(max-width:380px){#page-buyer .syb-buyer-banner{flex-wrap:wrap}#page-buyer .syb-buyer-banner>div{flex:1 1 200px}#page-buyer .syb-buyer-setup{grid-template-columns:1fr}#page-buyer .syb-buyer-title{padding-left:7px;margin-left:0}#page-buyer .syb-buyer-brand strong{font-size:15px}}
+
+/* Buyer Workspace mobile adaptation: content-first dashboard, not squeezed desktop columns. */
+@media(max-width:800px){
+ #page-buyer.syb-buyer-page{width:100%;max-width:100%;min-width:0;overflow-x:clip;margin:0;background:#f6f7f8;padding:0 0 calc(90px + env(safe-area-inset-bottom))}
+ #page-buyer .syb-buyer-layout{display:flex;flex-direction:column;gap:10px;padding:0 10px!important;margin:0;width:100%;max-width:100%;min-width:0}
+ #page-buyer .syb-buyer-topbar{display:flex;align-items:center;gap:8px;min-height:55px;padding:10px 12px;background:#fff}
+ #page-buyer .syb-buyer-brand{flex:1;gap:7px;min-width:0}
+ #page-buyer .syb-buyer-symbol{width:29px;height:29px;border-radius:7px;font-size:15px}
+ #page-buyer .syb-buyer-brand strong{font-size:16px}
+ #page-buyer .syb-buyer-title{font-size:12px;padding-left:8px;margin-left:2px;white-space:nowrap}
+ #page-buyer .syb-buyer-top-account{padding:7px;border:1px solid #eef0f0;border-radius:9px;min-height:35px}
+ #page-buyer .syb-buyer-banner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 9px;padding:11px 12px;margin:9px 10px 10px;border-left:3px solid var(--bw-red);border-radius:8px}
+ #page-buyer .syb-buyer-banner-icon{display:none}
+ #page-buyer .syb-buyer-banner>div{grid-column:1/-1;min-width:0;padding-right:22px}
+ #page-buyer .syb-buyer-banner strong{font-size:12px;line-height:1.35}
+ #page-buyer .syb-buyer-banner p{font-size:11px;line-height:1.4;margin:4px 0 0}
+ #page-buyer .syb-buyer-banner button:not(.syb-buyer-close){grid-column:1;justify-self:start;min-height:33px;padding:7px 11px;font-size:11px}
+ #page-buyer .syb-buyer-close{position:absolute;right:15px;top:7px;font-size:21px}
+ #page-buyer .syb-buyer-banner{position:relative}
+ #page-buyer .syb-buyer-sidebar{display:block!important;min-height:0!important;width:100%;padding:0;background:transparent;border:0}
+ #page-buyer .syb-buyer-post{display:flex;width:100%;min-height:45px;border-radius:9px;font-size:13px;font-weight:750;background:#008934;gap:8px}
+ #page-buyer .syb-buyer-post svg{width:18px;height:18px}
+ #page-buyer .syb-buyer-sidebar .syb-buyer-nav,#page-buyer .syb-buyer-side-bottom{display:none!important}
+ #page-buyer .syb-buyer-main,#page-buyer .syb-buyer-aside{width:100%;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:10px}
+ #page-buyer .syb-buyer-panel{min-width:0;width:100%;padding:13px;border:1px solid #e7eaee;border-radius:11px;box-shadow:none}
+ #page-buyer .syb-buyer-panel h2{font-size:14px;line-height:1.35}
+ #page-buyer .syb-buyer-panel-head{gap:8px;flex-wrap:wrap;margin-bottom:10px}
+ #page-buyer .syb-buyer-performance{order:0}
+ #page-buyer .syb-buyer-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #page-buyer .syb-buyer-kpis>div{min-width:0;min-height:110px;padding:12px;border:1px solid #eaedf0;border-radius:9px;gap:5px;background:#fbfbfc}
+ #page-buyer .syb-buyer-kpis span{font-size:11px;line-height:1.45;overflow-wrap:break-word}
+ #page-buyer .syb-buyer-kpis strong{font-size:26px;line-height:1.08}
+ #page-buyer .syb-buyer-kpis small{font-size:10px;line-height:1.4;margin-top:auto}
+ #page-buyer .syb-buyer-chart{margin-top:10px;min-height:0;padding:11px;border-radius:9px}
+ #page-buyer .syb-buyer-chart-head{align-items:flex-start;gap:4px}
+ #page-buyer .syb-buyer-chart-head span{font-size:10px;text-align:right}
+ #page-buyer .syb-buyer-chart-empty{min-height:120px;padding:10px 5px;gap:6px}
+ #page-buyer .syb-buyer-chart-empty>span svg{width:22px;height:22px}
+ #page-buyer .syb-buyer-chart-empty strong{font-size:11px}
+ #page-buyer .syb-buyer-chart-empty p{font-size:10px}
+ #page-buyer .syb-buyer-chart-empty button{font-size:11px;min-height:33px}
+ #page-buyer .syb-buyer-empty-line{display:flex;justify-content:flex-start;gap:7px;min-height:55px;text-align:left;font-size:11px}
+ #page-buyer .syb-buyer-setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #page-buyer .syb-buyer-setup button{min-height:100px;padding:11px 9px;gap:5px}
+ #page-buyer .syb-buyer-setup button strong{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+ #page-buyer .syb-buyer-setup button small{font-size:10px}
+ #page-buyer .syb-buyer-requests-list{min-height:62px;overflow-wrap:anywhere}
+ #page-buyer .syb-buyer-rec-list{display:grid;grid-template-columns:1fr;gap:8px}
+ #page-buyer .syb-buyer-rec-item{width:100%;min-width:0}
+ #page-buyer .syb-buyer-profile-top{min-width:0}
+ #page-buyer .syb-buyer-profile-top>div{min-width:0;overflow-wrap:anywhere}
+ #page-buyer .syb-buyer-guides button{min-height:39px;font-size:12px}
+}
+@media(max-width:370px){
+ #page-buyer .syb-buyer-title{font-size:11px;padding-left:6px}
+ #page-buyer .syb-buyer-banner p{font-size:10px}
+ #page-buyer .syb-buyer-kpis>div{padding:9px;min-height:104px}
+ #page-buyer .syb-buyer-kpis span{font-size:10px}
+ #page-buyer .syb-buyer-kpis strong{font-size:24px}
+ #page-buyer .syb-buyer-setup{grid-template-columns:1fr}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
