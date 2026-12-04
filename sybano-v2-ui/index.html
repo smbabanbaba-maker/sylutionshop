@@ -3157,6 +3157,7 @@ function sybRenderAccount(){
  sybText('syb-profile-complete-value',score+'%');
  sybText('sp-score-mobile-label',score===100?'Complete':score>=75?'Good':score>=40?'In progress':'Incomplete');
  sybText('syb-profile-complete-note',done+' of '+total+' required profile fields completed');
+ svRender();
  document.getElementById('sp-score-wheel')?.style.setProperty('--sp-score',String(score));
  for(const [section,stats] of Object.entries(groups)){
   sybText('sp-'+section+'-count',stats.missing?stats.missing+' missing':'Done');
@@ -3169,10 +3170,94 @@ function sybRenderAccount(){
  const buyerCountry=sybProfileNode('syb-buyer-profile-country');if(buyerCountry&&logged)buyerCountry.textContent=pc||'Country not added';
 }
 spPopulateCountries();
+/* Verification: real auth-owned document submissions; no fake SMS or email-OTP state. */
+function svRender(){
+ const logged=!!sybUser,profile=logged?sybAccountProfile:null,company=logged?sybCompany:null,request=logged?sybVerificationRequest:null;
+ const phone=[profile?.phone_country,profile?.phone_national].filter(Boolean).join(' ');
+ sybText('sv-phone-detail',phone||'No phone number added');
+ // The phone is saved but no phone OTP verification has been connected yet.
+ sybText('sv-phone-status',phone?'Added · not verified':'Not verified');
+ sybText('sv-preview-name',profile?.display_name||'',logged?'SYBANO Member':'Guest account');
+ const country=company?.country||profile?.country||'';
+ const countryNode=document.getElementById('sv-preview-country');if(countryNode)countryNode.innerHTML=country?spCountryImage(country)+' '+escapeHtml(country):'Country not added';
+ const verified=company?.verification_status==='verified';
+ sybText('sv-preview-badge',verified?'✓ Verified supplier':request?.status==='pending'?'Review pending':request?.status==='rejected'?'Review rejected':'Not verified');
+ const already=verified||request?.status==='pending';
+ const submit=document.getElementById('sv-submit-docs');
+ if(submit){submit.disabled=!logged||!company||!company.registration_number?.trim()||already;submit.textContent=verified?'Verified':request?.status==='pending'?'Pending Review':'Submit for Review'}
+ const note=!logged?'Sign in with your SYBANO account to submit verification documents.':
+ !company?'Complete Company Information first.':
+ !company.registration_number?.trim()?'Add your company registration ID in Profile first.':
+ verified?'Your business is verified. No additional submission required.':
+ request?.status==='pending'?'Documents submitted. Awaiting administrator review.':
+ request?.status==='rejected'?'The last application was rejected. You may submit corrected documents.':
+ 'Business license required. Tax and import documents are optional.';
+ sybText('sv-document-state',note);
+ for(const [inputId,column,labelId] of [
+ ['sv-business-license','document_path','sv-business-license-name'],
+ ['sv-tax-certificate','tax_document_path','sv-tax-certificate-name'],
+ ['sv-import-proof','import_document_path','sv-import-proof-name']]){
+ const input=document.getElementById(inputId);
+ if(input){input.disabled=already||!logged||!company;const label=document.getElementById(labelId);if(!input.files.length&&label)label.textContent=request?.[column]?'Submitted with last application':'No file selected'}
+ }
+}
+function svShowResult(message,error=false){
+ const el=document.getElementById('sv-verification-result');
+ if(!el)return;el.textContent=message;el.classList.remove('hidden');el.classList.toggle('error',error)
+}
+function svValidateFile(file){
+ if(!file)return null;
+ const ext=(file.name.split('.').pop()||'').toLowerCase(),mime=file.type;
+ if(!['pdf','jpg','jpeg','png'].includes(ext)||!['application/pdf','image/jpeg','image/png'].includes(mime))throw Error('Please use PDF, JPG or PNG documents.');
+ if(file.size>5*1024*1024||file.size<=0)throw Error('Each document must be greater than 0 bytes and no more than 5 MB.');
+ return ext==='jpeg'?'jpg':ext;
+}
+for(const id of ['sv-business-license','sv-tax-certificate','sv-import-proof']){
+ document.getElementById(id).addEventListener('change',e=>{
+  const file=e.target.files?.[0],output=document.getElementById(id+'-name');
+  if(output)output.textContent=file?file.name:'No file selected';
+  if(file){try{svValidateFile(file)}catch(err){svShowResult(err.message,true);e.target.value='';if(output)output.textContent='No file selected'}}
+ });
+}
+document.getElementById('sv-submit-docs').addEventListener('click',async()=>{
+ if(sybProfileSaving)return;
+ if(!sybClient||!sybUser){svShowResult('Sign in first using your email account.',true);return}
+ if(!sybCompany||!sybCompany.registration_number?.trim()){svShowResult('Save your company name, country and registration ID in Profile first.',true);return}
+ if(sybCompany.verification_status==='verified'||sybVerificationRequest?.status==='pending'){svShowResult('Your application is already verified or pending review.',true);return}
+ const license=document.getElementById('sv-business-license').files?.[0];
+ const tax=document.getElementById('sv-tax-certificate').files?.[0];
+ const proof=document.getElementById('sv-import-proof').files?.[0];
+ if(!license){svShowResult('A business license is required before submission.',true);return}
+ const files=[['document_path',license],['tax_document_path',tax],['import_document_path',proof]].filter(([,file])=>!!file);
+ const prepared=[];
+ try{for(const [column,file] of files)prepared.push([column,file,svValidateFile(file)])}
+ catch(err){svShowResult(err.message,true);return}
+ const button=document.getElementById('sv-submit-docs'),keys=[];
+ button.disabled=true;button.textContent='Submitting...';sybProfileSaving=true;
+ try{
+  const companyId=sybCompany.id,userId=sybUser.id,payload={company_id:companyId,owner_id:userId,status:'pending'};
+  for(const [column,file,ext] of prepared){
+   if(sybUser?.id!==userId)throw Error('Your session has changed. Sign in again.');
+   const key=userId+'/'+companyId+'/'+column+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+'.'+ext;
+   const result=await sybClient.storage.from('sybano-verification-docs').upload(key,file,{upsert:false,contentType:file.type});
+   if(result.error)throw result.error;keys.push(key);payload[column]=key;
+  }
+  const submitted=await sybClient.from('sybano_business_verification_requests').insert(payload).select('id,status,created_at,document_path,tax_document_path,import_document_path').single();
+  if(submitted.error)throw submitted.error;
+  sybVerificationRequest=submitted.data;
+  for(const id of ['sv-business-license','sv-tax-certificate','sv-import-proof'])document.getElementById(id).value='';
+  svShowResult('Documents submitted successfully. Status: Pending Review. An administrator must approve your business.');
+  sybRenderAccount();
+ }catch(err){
+  if(keys.length&&sybUser)await sybClient.storage.from('sybano-verification-docs').remove(keys);
+  svShowResult('Unable to submit documents: '+err.message,true);
+ }finally{sybProfileSaving=false;svRender()}
+});
+
 async function sybLoadVerification(){
  if(!sybClient||!sybUser){sybVerificationRequest=null;sybRenderAccount();return}
  const user=sybUser.id;
- const result=await sybClient.from('sybano_business_verification_requests').select('id,status,created_at').eq('owner_id',user).order('created_at',{ascending:false}).limit(1).maybeSingle();
+ const result=await sybClient.from('sybano_business_verification_requests').select('id,status,created_at,document_path,tax_document_path,import_document_path').eq('owner_id',user).order('created_at',{ascending:false}).limit(1).maybeSingle();
  if(sybUser?.id!==user)return;
  if(result.error){sybProfileNote('Verification status could not be loaded: '+result.error.message,true);return}
  sybVerificationRequest=result.data;sybRenderAccount();
@@ -3292,7 +3377,7 @@ document.getElementById('syb-profile-verification-form').addEventListener('submi
   key=sybUser.id+'/'+sybCompany.id+'/verification-'+Date.now()+'.'+(ext==='jpeg'?'jpg':ext);
   const up=await sybClient.storage.from('sybano-verification-docs').upload(key,file,{upsert:false,contentType:file.type});
   if(up.error)throw up.error;
-  const submitted=await sybClient.from('sybano_business_verification_requests').insert({company_id:sybCompany.id,owner_id:sybUser.id,document_path:key,status:'pending'}).select('id,status,created_at').single();
+  const submitted=await sybClient.from('sybano_business_verification_requests').insert({company_id:sybCompany.id,owner_id:sybUser.id,document_path:key,status:'pending'}).select('id,status,created_at,document_path,tax_document_path,import_document_path').single();
   if(submitted.error){await sybClient.storage.from('sybano-verification-docs').remove([key]);throw submitted.error}
   sybVerificationRequest=submitted.data;form.reset();sybRenderAccount();sybProfileNote('Business documents submitted. Verification is pending admin review.');
  }catch(err){sybProfileNote('Document submission failed: '+err.message,true)}
