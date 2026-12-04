@@ -1397,7 +1397,7 @@ function syShowProduct(id){
  const fav=favorites.includes(product.id);
  document.querySelectorAll('[data-pdp-save]').forEach(x=>x.classList.toggle('is-saved',fav));
  go('product');
- try{history.replaceState(null,'','#product-'+encodeURIComponent(product.id))}catch{}
+ if(!product.live){try{history.replaceState(null,'','#product-'+encodeURIComponent(product.id))}catch{}}
 }
 function syOpenProductInquiry(){
  if(!syCurrentProduct)return;
@@ -1457,7 +1457,7 @@ function sybRenderListings(){
  el.className=sybListings.length?'':'empty';
  el.innerHTML=sybListings.length?sybListings.map(p=>{
  const status=escapeHtml(p.status),id=escapeHtml(p.id);
- return '<div class="record"><div><strong>'+escapeHtml(p.title)+'</strong><small>'+escapeHtml(p.category)+' · MOQ '+escapeHtml(p.min_order_quantity)+' '+escapeHtml(p.unit)+' · '+escapeHtml(p.currency)+' '+escapeHtml(p.unit_price)+' · '+status+'</small><div class="ap-product-actions">'+(p.status==='draft'||p.status==='rejected'?'<button type="button" data-syb-edit="'+id+'">Edit</button><button type="button" class="ap-action-primary" data-syb-submit="'+id+'">Submit for Review</button>':'')+'</div></div><span class="badge neutral">'+status+'</span></div>'
+ return '<div class="record"><div><strong>'+escapeHtml(p.title)+'</strong><small>'+escapeHtml(p.category)+' · MOQ '+escapeHtml(p.min_order_quantity)+' '+escapeHtml(p.unit)+' · '+escapeHtml(p.currency)+' '+escapeHtml(p.unit_price)+' · '+status+'</small><div class="ap-product-actions"><button type="button" data-syb-preview="'+id+'">View Listing Details</button>'+(p.status==='draft'||p.status==='rejected'?'<button type="button" data-syb-edit="'+id+'">Edit</button><button type="button" class="ap-action-primary" data-syb-submit="'+id+'">Submit for Review</button>':'')+'</div></div><span class="badge neutral">'+status+'</span></div>'
  }).join(''):'No products yet. Use Add Product to create your first listing.';
 }
 document.addEventListener('click',async e=>{
