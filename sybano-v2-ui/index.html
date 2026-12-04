@@ -1817,6 +1817,59 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-profile .sp-user-grid>div{flex-wrap:wrap}
  #page-profile .sp-company-summary{column-gap:8px}
 }
+
+/* Screenshot-matched premium profile mobile: readable, bold black text,
+   deliberately compact density; live flags have image and emoji fallback. */
+#page-profile .sp-national-flag{display:inline-flex;align-items:center;justify-content:center;width:23px;height:17px;flex:0 0 23px;vertical-align:middle}
+#page-profile .sp-national-flag img{display:block;width:23px;height:17px;object-fit:cover;border-radius:2px}
+#page-profile .sp-national-flag .sp-flag-fallback{font-size:18px;line-height:1}
+#page-profile .sp-country-inline,#page-profile .sp-country-chip{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;max-width:100%}
+#page-profile .sp-country-chip{background:#f3f5f4;padding:4px 6px;border-radius:5px;margin:2px 4px 2px 0}
+#page-profile .sp-country-inline>span:last-child,#page-profile .sp-country-chip>span:last-child{overflow-wrap:anywhere}
+@media(max-width:800px){
+ #page-profile.syb-profile-page{color:#161c19!important;font-size:13px!important}
+ #page-profile .sp-topline h1{font-size:19px!important;color:#131713!important;font-weight:800!important}
+ #page-profile .sp-score-card{min-height:70px!important;padding:10px 12px!important}
+ #page-profile .sp-score-heading h2{font-size:17px!important;font-weight:800!important;color:#141816!important}
+ #page-profile #sp-score-mobile-label{font-size:11px!important;font-weight:740!important;color:#087e35!important}
+ #page-profile .sp-score-wheel strong{font-size:14px!important;color:#101411!important;font-weight:800!important}
+ #page-profile .sp-user-card{padding:12px!important}
+ #page-profile .sp-user-heading>strong{font-size:14px!important;font-weight:800!important;line-height:1.3!important;color:#151916!important}
+ #page-profile .sp-flagged{font-size:11px!important;font-weight:670!important;color:#222b25!important}
+ #page-profile .sp-verification-badge{font-size:11px!important;font-weight:730!important}
+ #page-profile .sp-user-grid{gap:0!important;margin-top:7px!important}
+ #page-profile .sp-user-grid>div{min-height:30px!important;padding:5px 0!important}
+ #page-profile .sp-user-grid span{font-size:12px!important;line-height:1.4!important;color:#222a24!important;font-weight:610!important}
+ #page-profile .sp-user-grid strong{font-size:12px!important;line-height:1.4!important;color:#151a16!important;font-weight:750!important}
+ #page-profile .sp-tabs{min-height:49px!important}
+ #page-profile .sp-tabs button{font-size:12px!important;font-weight:740!important;color:#161e19!important;padding:10px 4px 8px!important}
+ #page-profile .sp-tabs button.active{color:#078638!important}
+ #page-profile .sp-tabs button span{font-size:10px!important;font-weight:750!important}
+ #page-profile .sp-section-card{padding:11px 12px!important}
+ #page-profile .sp-section-header{padding:0 0 9px!important;margin:0 0 4px!important}
+ #page-profile .sp-section-header h2{font-size:17px!important;font-weight:800!important;color:#151a16!important;line-height:1.24!important}
+ #page-profile .sp-section-header span{font-size:11px!important;font-weight:620!important;color:#566158!important}
+ #page-profile .sp-edit-button{min-height:32px!important}
+ #page-profile .sp-company-summary,#page-profile #syb-sourcing-view{column-gap:12px!important;row-gap:0!important;align-items:start}
+ #page-profile .sp-company-summary>div,#page-profile #syb-sourcing-view>div{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;gap:2px!important;padding:7px 0!important}
+ #page-profile .sp-company-summary span,#page-profile #syb-sourcing-view span{font-size:12px!important;font-weight:800!important;line-height:1.28!important;color:#131813!important;margin:0!important}
+ #page-profile .sp-company-summary strong,#page-profile #syb-sourcing-view strong{font-size:12px!important;font-weight:580!important;line-height:1.38!important;color:#202820!important;overflow-wrap:anywhere}
+ #page-profile .sp-company-summary .sp-country-inline span:last-child,#page-profile #syb-sourcing-view .sp-country-chip span:last-child{font-size:12px!important;font-weight:620!important;color:#202820!important}
+ #page-profile .sp-verification-card>div:first-child strong{font-size:14px!important;font-weight:800!important;color:#151a16!important}
+ #page-profile #sp-panel-settings .sp-section-header h2{font-size:17px!important}
+ #page-profile #sp-panel-settings .syb-profile-summary>div{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:2px!important;padding:8px 0!important;border-bottom:1px solid #eef1ef!important}
+ #page-profile #sp-panel-settings .syb-profile-summary span{font-size:12px!important;font-weight:800!important;color:#171e19!important}
+ #page-profile #sp-panel-settings .syb-profile-summary strong{font-size:12px!important;font-weight:570!important;text-align:left!important;color:#27332a!important}
+ #page-profile .sp-auth-state{font-size:11px!important}
+ #page-profile .sp-country-chip .sp-national-flag,#page-profile .sp-country-inline .sp-national-flag{width:23px!important;height:17px!important}
+ #page-profile .sp-country-chip .sp-national-flag img,#page-profile .sp-country-inline .sp-national-flag img{width:23px!important;height:17px!important}
+}
+@media(max-width:380px){
+ #page-profile .sp-tabs button{font-size:11px!important}
+ #page-profile .sp-section-header h2{font-size:15px!important}
+ #page-profile .sp-company-summary span,#page-profile #syb-sourcing-view span{font-size:11px!important}
+ #page-profile .sp-company-summary strong,#page-profile #syb-sourcing-view strong{font-size:11.5px!important}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -2007,7 +2060,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  <div class="sp-topline"><div><span class="sp-breadcrumb">BUYER WORKSPACE</span><h1>Profile</h1></div><button type="button" class="sp-back" data-go="buyer">← Dashboard</button></div>
  <div class="sp-layout">
  <aside class="sp-score-column">
-  <section class="sp-score-card"><div class="sp-score-heading"><h2>Profile Score</h2><span id="sp-score-mobile-label">Your completion</span><button type="button" id="sp-score-expand" aria-expanded="false" aria-controls="sp-score-breakdown" aria-label="Show profile score breakdown"><span aria-hidden="true">›</span></button></div><p>Calculated from your completed account details.</p>
+  <section class="sp-score-card"><div class="sp-score-heading"><h2>Profile Score</h2><span id="sp-score-mobile-label">Incomplete</span><button type="button" id="sp-score-expand" aria-expanded="false" aria-controls="sp-score-breakdown" aria-label="Show profile score breakdown"><span aria-hidden="true">›</span></button></div><p>Calculated from your completed account details.</p>
    <div class="sp-score-wheel" id="sp-score-wheel" style="--sp-score:0"><strong id="syb-profile-complete-value">0%</strong></div>
    <div id="sp-score-breakdown" class="sp-score-breakdown"><div class="sp-score-summary" id="syb-profile-complete-note">Fill in the sections below</div>
    <div class="sp-score-items">
@@ -2637,7 +2690,7 @@ const spFieldValues=[
   {id:'sp-source-category-select',state:'sourceCategories',out:'sp-source-category-chips',country:false},
   {id:'sp-source-country-add',state:'sourceCountries',out:'sp-source-country-chips',country:true}
 ];
-function spFlag(code){const c=apCountries.find(x=>x.code===code);return c?'<img alt="" loading="lazy" src="'+apFlagUrl(c.code)+'">':'🌐'}
+function spFlag(code){const c=apCountries.find(x=>x.code===code);return c?'<span class="sp-national-flag"><img alt="" decoding="async" src="'+apFlagUrl(c.code)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'"><span class="sp-flag-fallback" style="display:none">'+flagEmojiForCode(c.code)+'</span></span>':'🌐'}
 function spCountryImage(name){const code=isoCodeForCountry(name);return code?spFlag(code):'🌐'}
 function spPopulateCountries(){
  for(const el of document.querySelectorAll('#page-profile [data-syb-country]')){
@@ -2691,7 +2744,8 @@ function sybRenderAccount(){
  sybText('profile-phone',[person?.phone_country,person?.phone_national].filter(Boolean).join(' '));
  sybText('profile-company',company?.name||'');
  sybText('syb-profile-business-type',company?.business_type||'');
- const flagName=cc?flagEmojiForCode(isoCodeForCountry(cc)||''):'';sybText('syb-profile-company-country',(flagName?flagName+' ':'')+cc);
+ const countryField=document.getElementById('syb-profile-company-country');
+ if(countryField)countryField.innerHTML=cc?'<span class="sp-country-inline">'+spCountryImage(cc)+' <span>'+escapeHtml(cc)+'</span></span>':'Not provided';
  sybText('syb-profile-business-address',[company?.address,company?.city,company?.postal_code].filter(Boolean).join(', '));
  sybText('syb-profile-website',company?.website||'');
  sybText('sp-business-registration',company?.registration_number||'');
@@ -2699,10 +2753,10 @@ function sybRenderAccount(){
  sybText('sp-employee-range',company?.employee_range||'');
  sybText('sp-annual-revenue',company?.annual_revenue_range||'');
  sybText('sp-company-categories',company?.categories||'');
- sybText('sp-import-countries',(company?.import_countries||[]).map(v=>flagEmojiForCode(isoCodeForCountry(v)||'')+' '+v).join(' · '));
+ const importView=document.getElementById('sp-import-countries');if(importView)importView.innerHTML=(company?.import_countries||[]).length?(company.import_countries.map(v=>'<span class="sp-country-chip">'+spCountryImage(v)+' <span>'+escapeHtml(v)+'</span></span>').join('')):'Not provided';
  sybText('sp-company-platforms',(company?.selling_platforms||[]).join(', '));
  sybText('sp-source-categories',(source.categories||[]).join(', '));
- sybText('sp-source-countries',(source.countries||[]).map(v=>flagEmojiForCode(isoCodeForCountry(v)||'')+' '+v).join(' · '));
+ const supplierView=document.getElementById('sp-source-countries');if(supplierView)supplierView.innerHTML=(source.countries||[]).length?source.countries.map(v=>'<span class="sp-country-chip">'+spCountryImage(v)+' <span>'+escapeHtml(v)+'</span></span>').join(''):'Not provided';
  sybText('sp-source-volume',source.volume||'');
  sybText('sp-source-frequency',source.frequency||'');
  sybText('sp-source-terms',source.terms||'');
@@ -2727,6 +2781,7 @@ function sybRenderAccount(){
  };
  const totals=Object.values(groups),done=logged?totals.reduce((n,x)=>n+x.done,0):0,total=totals.reduce((n,x)=>n+x.total,0),score=Math.round(done/total*100);
  sybText('syb-profile-complete-value',score+'%');
+ sybText('sp-score-mobile-label',score===100?'Complete':score>=75?'Good':score>=40?'In progress':'Incomplete');
  sybText('syb-profile-complete-note',done+' of '+total+' required profile fields completed');
  document.getElementById('sp-score-wheel')?.style.setProperty('--sp-score',String(score));
  for(const [section,stats] of Object.entries(groups)){
