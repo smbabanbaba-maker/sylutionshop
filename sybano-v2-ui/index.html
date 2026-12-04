@@ -1379,6 +1379,13 @@ function syShowProduct(id){
  const demoNote=document.querySelector('.sy-pdp-demo-disclosure');if(demoNote)demoNote.textContent=product.live?'Seller listing preview · Status: '+product.status+'. Only approved published listings can be seen publicly.':'Sample product preview — prices, photos and supplier details are illustrative.';
  const fakeTag=document.querySelector('.sy-pdp-demo-tag');if(fakeTag)fakeTag.textContent=product.live?'Seller preview · '+product.status:'Sample product';
  const fakePill=document.querySelector('.sy-pdp-soft-pill');if(fakePill)fakePill.textContent=product.live?product.status.toUpperCase():'DEMO LISTING';
+ if(product.live){
+  const companyTitle=document.querySelector('.sy-pdp-company-identity strong');if(companyTitle)companyTitle.textContent=sybCompany?.name||'Seller profile';
+  const supplierName=document.querySelector('.sy-pdp-supplier-identity strong');if(supplierName)supplierName.textContent=sybCompany?.name||'Seller profile';
+  const supplierStatus=document.querySelector('.sy-pdp-rating');if(supplierStatus)supplierStatus.textContent=sybCompany?.verification_status==='verified'?'Verified supplier · Reviews not available':'Supplier not verified · Reviews not available';
+  const companyStatus=document.querySelector('.sy-pdp-identity-state');if(companyStatus)companyStatus.textContent=sybCompany?.verification_status==='verified'?'Verified supplier':'Not verified';
+  const doc=document.querySelector('.sy-pdp-company-body');if(doc)doc.setAttribute('aria-label','Supplier information is sourced from company profile; activity data is not yet available');
+ }
  const fakePrice=document.querySelector('.sy-pdp-smallcap');if(fakePrice)fakePrice.textContent=product.live?'Seller listed wholesale price':'Illustrative wholesale price';
  const fakeDescriptions=document.querySelectorAll('.sy-pdp-notice');fakeDescriptions.forEach(n=>n.textContent=product.live?'This product is not publicly approved unless its listing status is published.':'This is an illustrative catalogue listing. Technical claims, certifications, origin and quality must be supported by the real supplier before publication.');
 
