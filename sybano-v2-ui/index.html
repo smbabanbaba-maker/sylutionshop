@@ -1084,7 +1084,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 .ap-media-note{font-size:10px!important;line-height:1.5;color:#667085!important;margin-top:8px!important}
 @media(max-width:650px){.ap-upload-card{min-height:155px;padding:15px 10px}.ap-file-previews{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ap-photo-panel{padding:17px;background:#fff;border:1px solid #e1e8e3;border-radius:12px;margin:14px 0}.ap-photo-panel input{display:block;max-width:100%;margin-top:9px}.ap-photo-previews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.ap-photo-tile{position:relative;border:1px solid #d8e5d9;border-radius:9px;overflow:hidden;background:#f8fbf8}.ap-photo-tile img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.ap-photo-tile button{border:0;background:#fff;color:#075f2b;padding:6px;font-size:11px;width:100%}.ap-photo-tile label{display:block;text-align:center;font-size:11px;padding:4px}.ap-auth-box{padding:16px;background:#f2faf4;border:1px solid #c9e5d1;border-radius:11px;margin-bottom:14px}.ap-auth-box input{padding:10px;width:100%;max-width:300px;border:1px solid #bdcfc1;border-radius:8px}.ap-auth-box button{background:#008934;color:white;border:0;border-radius:8px;padding:10px 15px;margin:7px 4px 0 0}.ap-status{font-size:12px;color:#476454}.ap-mini{font-size:12px;color:#667085}.ap-product-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.ap-product-actions button{border:1px solid #b5d8bf;border-radius:8px;background:#fff;padding:6px 9px;color:#126e33}.ap-action-primary{background:#008934!important;color:white!important}.ap-submit:disabled{opacity:.55}.ap-photo-tile button:focus-visible{outline:2px solid green}@media(max-width:600px){.ap-photo-previews{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head>
+.ap-country-field{position:relative}.ap-country-picker{display:flex;align-items:center;gap:9px;border:1px solid #d0d5dd;border-radius:8px;padding:0 10px;background:#fff}.ap-country-picker input{border:0!important;outline:none!important;padding:12px 0!important;width:100%;min-width:0}.ap-country-picker img,.ap-country-choice img{width:24px;height:18px;object-fit:cover}.ap-country-list{position:absolute;top:calc(100% - 13px);left:0;right:0;max-height:240px;overflow:auto;z-index:100;background:white;border:1px solid #cbd5ce;border-radius:8px;box-shadow:0 8px 26px #102a1425}.ap-country-choice{border:0;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px;padding:10px 12px;background:white;width:100%;text-align:left}.ap-country-choice:hover,.ap-country-choice:focus{background:#eaf7ee}.ap-country-field>small{font-size:11px;color:#667085}.ap-country-choice em{font-style:normal;margin-left:auto;color:#667085;font-size:11px}</style></head>
 <body>
 <header class="header sy-new-header">
  <div class="sy-topbar">
@@ -1186,7 +1186,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 </div></section>
 <section class="ap-block"><header><h2>03 · Product Specifications & Shipping</h2><p class="ap-mini">Add the details relevant to this product. Optional fields can be left blank.</p></header><div class="ap-grid">
 <label class="ap-field">Brand / Model (optional)<input name="brand" maxlength="180" placeholder="e.g. Jinko / Tiger Neo"></label>
-<label class="ap-field">Country of Origin *<input name="country" required maxlength="100" placeholder="e.g. Nigeria"></label>
+<label class="ap-field ap-country-field">Country of Origin *<span class="ap-country-picker"><span id="ap-country-flag">🌍</span><input id="ap-country-search" type="text" required autocomplete="off" placeholder="Search country..." aria-label="Country of origin" role="combobox" aria-expanded="false" aria-controls="ap-country-list"></span><input name="country" id="ap-country-value" type="hidden"><div id="ap-country-list" role="listbox" class="ap-country-list hidden"></div><small>Choose a country to show its real flag on the product listing.</small></label>
 <label class="ap-field ap-wide">Key Specifications (optional)<textarea name="specifications" rows="3" maxlength="3500" placeholder="e.g. Power: 550W; Dimensions: 2278 × 1134 mm; Warranty: 12 years"></textarea></label>
 <label class="ap-field">Availability (optional)<select name="availability"><option value="">Not specified</option><option>In Stock</option><option>Made to Order</option><option>Out of Stock</option></select></label>
 <label class="ap-field">Delivery / Lead Time (optional)<input name="leadTime" maxlength="150" placeholder="e.g. Within 7 days"></label>
@@ -1427,6 +1427,33 @@ document.addEventListener('submit',e=>{if(e.target.id!=='sy-pdp-inquiry-form')re
 const sybSupabaseUrl='https://czfbijtpwfypilrofssz.supabase.co';
 const sybSupabaseKey='sb_publishable_bQvzHHy0O5pBwZ0OP0DCbQ_kW-mxMux';
 let sybClient=null,sybUser=null,sybCompany=null,sybListings=[],sybFiles=[],sybCover=0,sybEditing=null,sybSaving=false;
+
+const apCountryCodes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW XK".split(" ");
+const apCountryNames=new Intl.DisplayNames(["en"],{type:"region"});
+const apCountries=apCountryCodes.map(code=>({code,name:code==="XK"?"Kosovo":apCountryNames.of(code)})).sort((a,b)=>a.name.localeCompare(b.name));
+const apCountryInput=document.getElementById("ap-country-search"),apCountryValue=document.getElementById("ap-country-value"),apCountryList=document.getElementById("ap-country-list"),apCountryFlag=document.getElementById("ap-country-flag");
+const apFlagUrl=code=>"https://flagcdn.com/24x18/"+code.toLowerCase()+".png";
+function apChooseCountry(country){
+ apCountryInput.value=country.name;apCountryValue.value=country.name;apCountryInput.setCustomValidity("");
+ apCountryFlag.innerHTML='<img src="'+apFlagUrl(country.code)+'" alt="" onerror="this.replaceWith(document.createTextNode(\''+flagEmojiForCode(country.code)+'\'))">';
+ apCountryList.classList.add("hidden");apCountryInput.setAttribute("aria-expanded","false");
+}
+function apSearchCountries(term){
+ const search=String(term||"").trim().toLowerCase();
+ const matches=apCountries.filter(c=>c.name.toLowerCase().includes(search)||c.code.toLowerCase()===search);
+ apCountryList.innerHTML="";
+ matches.forEach(c=>{const button=document.createElement("button");button.type="button";button.className="ap-country-choice";button.setAttribute("role","option");
+ const flag=document.createElement("img");flag.src=apFlagUrl(c.code);flag.alt="";flag.onerror=()=>flag.replaceWith(document.createTextNode(flagEmojiForCode(c.code)));
+ const name=document.createElement("span");name.textContent=c.name;const code=document.createElement("em");code.textContent=c.code;button.append(flag,name,code);button.addEventListener("click",()=>apChooseCountry(c));apCountryList.append(button)});
+ if(!matches.length){const empty=document.createElement("div");empty.className="ap-country-choice";empty.textContent="No matching country";apCountryList.append(empty)}
+ apCountryList.classList.remove("hidden");apCountryInput.setAttribute("aria-expanded","true");
+}
+function apSetCountry(value){const code=isoCodeForCountry(value);const country=apCountries.find(c=>c.code===code);if(country)apChooseCountry(country);else{apCountryInput.value=value||"";apCountryValue.value="";apCountryFlag.textContent="🌍"}}
+apCountryInput.addEventListener("focus",()=>apSearchCountries(apCountryInput.value===apCountryValue.value?"":apCountryInput.value));
+apCountryInput.addEventListener("input",()=>{apCountryValue.value="";apCountryFlag.textContent="🌍";apCountryInput.setCustomValidity("Please choose a country from the list");apSearchCountries(apCountryInput.value)});
+apCountryInput.addEventListener("keydown",e=>{if(e.key==="Escape"){apCountryList.classList.add("hidden");apCountryInput.setAttribute("aria-expanded","false")}else if(e.key==="Enter"&&!apCountryList.classList.contains("hidden")){e.preventDefault();apCountryList.querySelector("button")?.click()}});
+document.addEventListener("click",e=>{if(!e.target.closest(".ap-country-field")){apCountryList.classList.add("hidden");apCountryInput.setAttribute("aria-expanded","false")}});
+
 const sybDetailsKeys=['brand','specifications','availability','leadTime'];
 const sybFieldLabels={brand:'Brand / Model',specifications:'Key Specifications',availability:'Availability',leadTime:'Delivery / Lead Time'};
 function sybSplitDescription(text){const [body,...rest]=String(text||'').split('\n\nProduct specifications:\n');const extras={};rest.join('\n').split('\n').forEach(line=>{const i=line.indexOf(': ');if(i<0)return;const label=line.slice(0,i),value=line.slice(i+2);const key=Object.keys(sybFieldLabels).find(k=>sybFieldLabels[k]===label);if(key)extras[key]=value});return {body,extras}}
@@ -1474,7 +1501,7 @@ document.addEventListener('click',async e=>{
  const p=sybListings.find(x=>x.id===edit.dataset.sybEdit);if(!p)return;
  const form=document.getElementById('ap-form'),fields={title:p.title,category:p.category,details:sybSplitDescription(p.description).body,brand:sybSplitDescription(p.description).extras.brand||'',specifications:sybSplitDescription(p.description).extras.specifications||'',availability:sybSplitDescription(p.description).extras.availability||'',leadTime:sybSplitDescription(p.description).extras.leadTime||'',price:p.unit_price,currency:p.currency,unit:p.unit,moq:p.min_order_quantity,country:p.country_of_origin};
  for(const [k,v] of Object.entries(fields)){const input=form.elements.namedItem(k);if(input)input.value=v??''}
- sybEditing=p.id;sybPhotoClear();go('add-product');toast('Editing listing. Existing photos will remain unless replaced.');
+ apSetCountry(p.country_of_origin);sybEditing=p.id;sybPhotoClear();go('add-product');toast('Editing listing. Existing photos will remain unless replaced.');
  }
  if(submit){
  const p=sybListings.find(x=>x.id===submit.dataset.sybSubmit);if(!p)return;
@@ -1487,6 +1514,7 @@ document.addEventListener('click',async e=>{
 async function sybSaveProduct(submit){
  if(sybSaving)return;const form=document.getElementById('ap-form');
  if(!form.reportValidity())return;
+ if(!apCountryValue.value){apCountryInput.setCustomValidity("Select a country from the list");apCountryInput.reportValidity();return}
  if(!sybClient||!sybUser){toast('Please sign in with your seller email first');return}
  if(!sybCompany){toast('Complete your company profile/KYC before adding products');return}
  const d=Object.fromEntries(new FormData(form).entries());
@@ -1523,13 +1551,13 @@ async function sybSaveProduct(submit){
     const up=await sybClient.from('sybano_products').update({status:'submitted'}).eq('id',row.id).eq('owner_id',sybUser.id);
     if(up.error)throw up.error;
   }
-  sybEditing=null;form.reset();sybPhotoClear();await sybLoadListings();go('seller');toast(submit?'Product submitted for review':'Product draft saved to your SYBANO account');
+  sybEditing=null;form.reset();apSetCountry('');sybPhotoClear();await sybLoadListings();go('seller');toast(submit?'Product submitted for review':'Product draft saved to your SYBANO account');
  }catch(err){toast(err.message||'Unable to save product');sybStatus('Save error: '+(err.message||String(err)))}
  finally{sybSaving=false;saveButton.disabled=reviewButton.disabled=false}
 }
 document.getElementById('ap-form').addEventListener('submit',e=>{e.preventDefault();sybSaveProduct(false)});
 document.getElementById('ap-submit-review').addEventListener('click',()=>sybSaveProduct(true));
-document.getElementById('ap-form').addEventListener('reset',()=>{sybEditing=null;sybPhotoClear()});
+document.getElementById('ap-form').addEventListener('reset',()=>{sybEditing=null;apSetCountry('');sybPhotoClear()});
 document.getElementById('ap-send-otp').addEventListener('click',async()=>{
  if(!sybClient){sybStatus('Authentication could not initialize');return}
  const email=document.getElementById('ap-email').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){sybStatus('Enter a valid email address');return}
