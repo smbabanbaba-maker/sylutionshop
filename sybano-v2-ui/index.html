@@ -1535,6 +1535,15 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 #page-profile .syb-profile-shortcuts button{display:flex;align-items:center;gap:7px;min-height:39px;padding:9px 13px;border:1px solid #e1e6e2;border-radius:9px;background:white;color:#34473a;font-size:12px;font-weight:700}
 #page-profile .syb-profile-shortcuts svg{width:16px;height:16px}
 @media(max-width:740px){#page-profile.syb-profile-page{padding:12px 10px 105px}#page-profile .syb-profile-header h1{font-size:21px}#page-profile .syb-profile-header p{font-size:11px}#page-profile .syb-profile-security{font-size:10px;padding:6px}#page-profile .syb-profile-avatar{width:43px;height:43px;flex-basis:43px;font-size:20px}#page-profile .syb-profile-hero{padding:12px;gap:9px}#page-profile .syb-profile-hero-content strong{font-size:13px}#page-profile .syb-profile-hero-edit{font-size:10px;padding:7px 8px}#page-profile .syb-profile-grid{grid-template-columns:minmax(0,1fr);gap:10px}#page-profile .syb-profile-card{padding:13px}#page-profile .syb-profile-card-head h2{font-size:13px}#page-profile .syb-profile-form{grid-template-columns:minmax(0,1fr)}#page-profile .syb-profile-form input,#page-profile .syb-profile-form select,#page-profile .syb-profile-form textarea{font-size:16px}#page-profile .syb-profile-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .syb-profile-shortcuts button{justify-content:center;min-width:0;font-size:11px;padding:8px 7px}}
+#page-profile .syb-profile-company-logo{margin-top:12px;display:flex;align-items:center;justify-content:center;width:76px;height:76px;border:1px solid #e3eae3;border-radius:12px;background:#f8faf8;overflow:hidden}
+#page-profile .syb-profile-company-logo span{text-align:center;color:#839184;font-size:11px;padding:8px}
+#page-profile .syb-profile-company-logo img{width:100%;height:100%;object-fit:contain}
+#page-profile .syb-profile-form-wide{grid-column:1/-1}
+#page-profile .syb-profile-form label input[type=file]{font-size:11px;min-height:44px;padding:9px}
+#page-profile .syb-profile-form label small{color:#859087;font-size:10px;font-weight:450;line-height:1.4}
+#page-profile #syb-profile-verification-form{grid-template-columns:minmax(0,1fr)}
+#page-profile #syb-profile-verification-form .syb-profile-form-actions button{background:#008934;color:white;border:0}
+@media(max-width:740px){#page-profile .syb-profile-company-logo{width:62px;height:62px}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1740,6 +1749,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
    <form id="syb-profile-personal-form" class="syb-profile-form hidden"><label>Full name<input name="display_name" maxlength="120" required autocomplete="name" placeholder="Your full name"></label><label>Country<input name="country" maxlength="100" required placeholder="e.g. Nigeria"></label><label>Phone country code<input name="phone_country" maxlength="8" placeholder="e.g. +234" inputmode="tel"></label><label>Phone number<input name="phone_national" maxlength="25" placeholder="Mobile phone number" inputmode="tel" autocomplete="tel-national"></label><small>Your sign-in email cannot be changed here. Phone verification is not yet available.</small><div class="syb-profile-form-actions"><button type="button" data-profile-cancel="personal">Cancel</button><button type="submit">Save changes</button></div></form>
   </section>
   <section class="syb-profile-card" id="syb-profile-company-card"><div class="syb-profile-card-head"><div class="syb-profile-card-icon"><span data-icon="building"></span></div><div><h2>Company Information</h2><p>Enter business details only once</p></div><button type="button" data-profile-edit="company">Edit</button></div>
+   <div class="syb-profile-company-logo"><span id="syb-profile-company-logo-placeholder">Company logo</span><img id="syb-profile-company-logo-img" class="hidden" alt="Company logo"></div>
    <div class="syb-profile-summary" id="syb-company-view">
     <div><span>Company name</span><strong id="profile-company">Not provided</strong></div>
     <div><span>Business type</span><strong id="syb-profile-business-type">Not provided</strong></div>
@@ -1747,11 +1757,12 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
     <div><span>Business address</span><strong id="syb-profile-business-address">Not provided</strong></div>
     <div><span>Website</span><strong id="syb-profile-website">Not provided</strong></div>
    </div>
-   <form id="syb-profile-company-form" class="syb-profile-form hidden"><label>Company name<input name="name" maxlength="160" required placeholder="Registered company name"></label><label>Business type<input name="business_type" maxlength="100" placeholder="e.g. Manufacturer, Supplier"></label><label>Country<input name="country" maxlength="100" required placeholder="Business country"></label><label>Business address<input name="address" maxlength="300" placeholder="Company address"></label><label>Business phone<input name="phone" maxlength="40" placeholder="+234 ..."></label><label>Website<input name="website" maxlength="250" placeholder="https://company.com" inputmode="url"></label><label>Company registration number<input name="registration_number" maxlength="100" placeholder="Registration number (if available)"></label><label>Business description<textarea name="description" rows="3" maxlength="1200" placeholder="What does your company supply?"></textarea></label><small>These company details are linked to your seller listings. Changing them does not verify your business.</small><div class="syb-profile-form-actions"><button type="button" data-profile-cancel="company">Cancel</button><button type="submit">Save company</button></div></form>
+   <form id="syb-profile-company-form" class="syb-profile-form hidden"><label class="syb-profile-form-wide">Company logo (JPG, PNG or WebP, up to 5 MB)<input type="file" name="company_logo" accept="image/jpeg,image/png,image/webp"></label><label>Company name<input name="name" maxlength="160" required placeholder="Registered company name"></label><label>Business type<input name="business_type" maxlength="100" placeholder="e.g. Manufacturer, Supplier"></label><label>Country<input name="country" maxlength="100" required placeholder="Business country"></label><label>Business address<input name="address" maxlength="300" placeholder="Company address"></label><label>Business phone<input name="phone" maxlength="40" placeholder="+234 ..."></label><label>Website<input name="website" maxlength="250" placeholder="https://company.com" inputmode="url"></label><label>Company registration number<input name="registration_number" maxlength="100" placeholder="Registration number (if available)"></label><label>Business description<textarea name="description" rows="3" maxlength="1200" placeholder="What does your company supply?"></textarea></label><small>These company details are linked to your seller listings. Changing them does not verify your business.</small><div class="syb-profile-form-actions"><button type="button" data-profile-cancel="company">Cancel</button><button type="submit">Save company</button></div></form>
   </section>
   <section class="syb-profile-card"><div class="syb-profile-card-head"><div class="syb-profile-card-icon"><span data-icon="shield"></span></div><div><h2>Business Verification</h2><p>Current account and company status</p></div></div>
    <div class="syb-profile-summary"><div><span>Account email</span><strong id="syb-profile-email-verified">Sign in required</strong></div><div><span>Phone verification</span><strong>Not connected</strong></div><div><span>Company verification</span><strong id="syb-profile-kyc-status">Not submitted</strong></div></div>
-   <p class="syb-profile-card-note">Company documents require a secure upload and admin review process. A verification badge is shown only after approval.</p>
+   <p class="syb-profile-card-note">Upload a genuine registration document for review. Documents are private; only an administrator can approve verification.</p>
+   <form id="syb-profile-verification-form" class="syb-profile-form"><label class="syb-profile-form-wide">Business registration document<input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required><small>PDF, JPG or PNG — maximum 5 MB. Your company registration number must be saved first.</small></label><div class="syb-profile-form-actions"><button type="submit">Submit for review</button></div></form>
   </section>
   <section class="syb-profile-card"><div class="syb-profile-card-head"><div class="syb-profile-card-icon"><span data-icon="settings"></span></div><div><h2>Preferences & Security</h2><p>Account choices and access</p></div><button type="button" data-profile-edit="preferences">Edit</button></div>
    <div class="syb-profile-summary" id="syb-preferences-view"><div><span>Language</span><strong id="syb-profile-language">English</strong></div><div><span>Display currency</span><strong id="syb-profile-currency">USD</strong></div><div><span>Login method</span><strong>Email OTP</strong></div></div>
@@ -2050,7 +2061,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='sy-pdp-inquiry-form')re
 const sybSupabaseUrl='https://czfbijtpwfypilrofssz.supabase.co';
 const sybSupabaseKey='sb_publishable_bQvzHHy0O5pBwZ0OP0DCbQ_kW-mxMux';
 let sybClient=null,sybUser=null,sybCompany=null,sybListings=[],sybFiles=[],sybCover=0,sybEditing=null,sybSaving=false;
-let sybAccountProfile=null,sybAccountLoadFor=null,sybProfileSaving=false;
+let sybAccountProfile=null,sybAccountLoadFor=null,sybProfileSaving=false,sybVerificationRequest=null;
 
 const apCountryCodes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW XK".split(" ");
 const apCountryNames=new Intl.DisplayNames(["en"],{type:"region"});
@@ -2232,7 +2243,7 @@ document.getElementById('ap-verify-otp').addEventListener('click',async()=>{
  if(res.error){sybStatus(res.error.message);return}
  sybUser=res.data.user;sybAuthRefresh();await sybLoadAccount();await sybLoadListings();
 });
-document.getElementById('ap-sign-out').addEventListener('click',async()=>{if(sybClient)await sybClient.auth.signOut();sybUser=null;sybCompany=null;sybAccountProfile=null;sybListings=[];sybAuthRefresh();sybRenderAccount();renderWorkspaces()});
+document.getElementById('ap-sign-out').addEventListener('click',async()=>{if(sybClient)await sybClient.auth.signOut();sybUser=null;sybCompany=null;sybAccountProfile=null;sybVerificationRequest=null;sybListings=[];sybAuthRefresh();sybRenderAccount();renderWorkspaces()});
 
 /* SYBANO Account/Profile: authenticated owner-only Supabase persistence. */
 const sybProfileNode=id=>document.getElementById(id);
@@ -2255,7 +2266,11 @@ function sybRenderAccount(){
  sybText('syb-profile-business-address',company?.address||'');
  sybText('syb-profile-website',company?.website||'');
  sybText('syb-profile-status',company?.verification_status==='verified'?'Verified company':company?'Company '+(company.verification_status||'unverified'):'No company profile');
- sybText('syb-profile-kyc-status',company?.verification_status||'Not submitted');
+ sybText('syb-profile-kyc-status',company?.verification_status==='verified'?'Verified':sybVerificationRequest?.status==='pending'?'Pending Review':sybVerificationRequest?.status==='rejected'?'Rejected':company?.verification_status||'Not submitted');
+ const docForm=sybProfileNode('syb-profile-verification-form');if(docForm)docForm.classList.toggle('hidden',!logged||!company||company.verification_status==='verified'||sybVerificationRequest?.status==='pending');
+ const logo=sybProfileNode('syb-profile-company-logo-img'),placeholder=sybProfileNode('syb-profile-company-logo-placeholder');
+ if(company?.logo_path&&sybClient){const publicUrl=sybClient.storage.from('sybano-company-media').getPublicUrl(company.logo_path).data.publicUrl;logo.src=publicUrl;logo.classList.remove('hidden');placeholder.classList.add('hidden')}
+ else{logo.removeAttribute('src');logo.classList.add('hidden');placeholder.classList.remove('hidden')}
  sybText('syb-profile-email-verified',logged?(sybUser.email_confirmed_at?'Verified email':'Email not confirmed'):'Sign in required');
  const pref=sybPrefs();sybText('syb-profile-language',pref.language||'English');sybText('syb-profile-currency',pref.currency||'USD');
  // Completion uses confirmed fields only, no fabricated analytics or KYC percentages.
@@ -2268,8 +2283,16 @@ function sybRenderAccount(){
  const buyerName=sybProfileNode('syb-buyer-profile-name');if(buyerName&&logged)buyerName.textContent=person?.display_name||'SYBANO Member';
  const buyerCountry=sybProfileNode('syb-buyer-profile-country');if(buyerCountry&&logged)buyerCountry.textContent=person?.country||'Country not added';
 }
+async function sybLoadVerification(){
+ if(!sybClient||!sybUser){sybVerificationRequest=null;sybRenderAccount();return}
+ const user=sybUser.id;
+ const result=await sybClient.from('sybano_business_verification_requests').select('id,status,created_at').eq('owner_id',user).order('created_at',{ascending:false}).limit(1).maybeSingle();
+ if(sybUser?.id!==user)return;
+ if(result.error){sybProfileNote('Verification status could not be loaded: '+result.error.message,true);return}
+ sybVerificationRequest=result.data;sybRenderAccount();
+}
 async function sybLoadAccount(){
- if(!sybClient||!sybUser){sybAccountProfile=null;sybAccountLoadFor=null;sybRenderAccount();return}
+ if(!sybClient||!sybUser){sybAccountProfile=null;sybVerificationRequest=null;sybAccountLoadFor=null;sybRenderAccount();return}
  const userId=sybUser.id;sybAccountLoadFor=userId;
  const [person,company]=await Promise.all([
  sybClient.from('sybano_profiles').select('id,display_name,country,account_type,phone_country,phone_national').eq('id',userId).maybeSingle(),
@@ -2280,7 +2303,7 @@ async function sybLoadAccount(){
  else sybAccountProfile=person.data;
  if(company.error)sybProfileNote('Could not load company profile: '+company.error.message,true);
  else sybCompany=company.data;
- sybRenderAccount();
+ await sybLoadVerification();sybRenderAccount();
 }
 function sybProfileToggle(section,editing){
  const form=sybProfileNode('syb-profile-'+section+'-form'),view=sybProfileNode('syb-'+section+'-view');
@@ -2319,6 +2342,17 @@ document.addEventListener('submit',async e=>{
    const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
    const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,verification_status').single();
    if(result.error)throw result.error;sybCompany=result.data;
+   const logo=form.elements.namedItem('company_logo')?.files?.[0];
+   if(logo){
+    const ext=logo.name.split('.').pop().toLowerCase();
+    if(!['jpg','jpeg','png','webp'].includes(ext)||!['image/jpeg','image/png','image/webp'].includes(logo.type)||logo.size>5*1024*1024)throw Error('Company details saved, but the logo must be JPG, PNG or WebP under 5 MB.');
+    const key=sybUser.id+'/'+sybCompany.id+'/logo-'+Date.now()+'.'+ext;
+    const upload=await sybClient.storage.from('sybano-company-media').upload(key,logo,{contentType:logo.type,upsert:false});
+    if(upload.error)throw Error('Company details saved, but logo upload failed: '+upload.error.message);
+    const logoUpdate=await sybClient.from('sybano_companies').update({logo_path:key}).eq('id',sybCompany.id).eq('owner_id',sybUser.id).select('logo_path').single();
+    if(logoUpdate.error)throw new Error('Company details saved, but logo reference failed: '+logoUpdate.error.message);
+    sybCompany.logo_path=key;
+   }
   }else{
    const payload={language:data.language||'English',currency:data.currency||'USD'};
    localStorage.setItem('sybano_prefs',JSON.stringify(payload));
@@ -2328,13 +2362,35 @@ document.addEventListener('submit',async e=>{
  finally{sybProfileSaving=false;button.disabled=false}
 });
 
+document.getElementById('syb-profile-verification-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(sybProfileSaving)return;
+ if(!sybUser||!sybCompany){sybProfileNote('Sign in and save your company details before submitting documents.',true);return}
+ if(!sybCompany.registration_number?.trim()){sybProfileNote('Add your registration number in Company Information before submitting.',true);return}
+ if(sybCompany.verification_status==='verified'||sybVerificationRequest?.status==='pending'){sybProfileNote('This business is already verified or pending review.',true);return}
+ const form=e.target,file=form.elements.namedItem('document')?.files?.[0];
+ if(!file){sybProfileNote('Choose a registration document.',true);return}
+ const ext=file.name.split('.').pop().toLowerCase();
+ if(!['pdf','jpg','jpeg','png'].includes(ext)||!['application/pdf','image/jpeg','image/png'].includes(file.type)||file.size>5*1024*1024){sybProfileNote('Only PDF, JPG or PNG documents up to 5 MB are accepted.',true);return}
+ const button=form.querySelector('button[type=submit]');button.disabled=true;sybProfileSaving=true;
+ let key='';
+ try{
+  // The authenticated user's private folder is protected by storage RLS.
+  key=sybUser.id+'/'+sybCompany.id+'/verification-'+Date.now()+'.'+ext;
+  const up=await sybClient.storage.from('sybano-verification-docs').upload(key,file,{upsert:false,contentType:file.type});
+  if(up.error)throw up.error;
+  const submitted=await sybClient.from('sybano_business_verification_requests').insert({company_id:sybCompany.id,owner_id:sybUser.id,document_path:key,status:'pending'}).select('id,status,created_at').single();
+  if(submitted.error){await sybClient.storage.from('sybano-verification-docs').remove([key]);throw submitted.error}
+  sybVerificationRequest=submitted.data;form.reset();sybRenderAccount();sybProfileNote('Business documents submitted. Verification is pending admin review.');
+ }catch(err){sybProfileNote('Document submission failed: '+err.message,true)}
+ finally{sybProfileSaving=false;button.disabled=false}
+});
 async function sybInit(){
  try{
   if(!window.supabase?.createClient)throw Error('Supabase authentication library unavailable');
   sybClient=window.supabase.createClient(sybSupabaseUrl,sybSupabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const {data,error}=await sybClient.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')console.warn('SYBANO auth',error.message);
   sybUser=data?.user||null;sybAuthRefresh();await sybLoadPublicProducts();if(sybUser){await sybLoadAccount();await sybLoadListings()}else sybRenderAccount();
-  sybClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;if(user?.id!==sybUser?.id){sybUser=user;sybCompany=null;sybAccountProfile=null;sybListings=[];sybAuthRefresh();if(sybUser)setTimeout(async()=>{await sybLoadAccount();await sybLoadListings()},0);else{sybRenderAccount();renderWorkspaces()}setTimeout(sybLoadPublicProducts,0)}});
+  sybClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;if(user?.id!==sybUser?.id){sybUser=user;sybCompany=null;sybAccountProfile=null;sybVerificationRequest=null;sybListings=[];sybAuthRefresh();if(sybUser)setTimeout(async()=>{await sybLoadAccount();await sybLoadListings()},0);else{sybRenderAccount();renderWorkspaces()}setTimeout(sybLoadPublicProducts,0)}});
  }catch(err){sybStatus('Sign-in unavailable: '+err.message)}
 }
 sybInit();
