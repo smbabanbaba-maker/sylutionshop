@@ -2181,7 +2181,10 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-verification .sv-email-input button{min-width:82px;font-size:10px}
  #page-verification .sv-aside{display:flex}
 }
-</style></head>
+#page-profile .sp-verify-open{display:flex;align-items:center;justify-content:center;gap:8px;min-height:41px;border:1px solid #d5e7da;border-radius:8px;background:#eff8f1;color:#007c32;font-size:12px;font-weight:740;padding:9px 12px;margin-top:10px}
+#page-profile .sp-verify-open svg{width:17px;height:17px}
+#page-profile .sp-verify-open span:last-child{font-size:19px;margin-left:4px}
+@media(max-width:800px){#page-profile .sp-verify-open{width:100%;font-size:11px;min-height:39px}}</style></head>
 <body>
 <header class="header sy-new-header">
  <div class="sy-topbar">
@@ -2531,7 +2534,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
    </section>
   </div>
   <section class="sp-verification-card"><div><strong>Business Verification</strong><span id="syb-profile-kyc-status">Not submitted</span></div><p>Documents are stored privately and reviewed by an administrator. Verified badges appear only after approval.</p><div class="sp-verification-details"><span>Account email:</span><strong id="syb-profile-email-verified">Sign in required</strong><span>Phone verification:</span><strong>Not connected</strong></div>
-   <form id="syb-profile-verification-form" class="syb-profile-form"><label class="sp-form-wide">Business registration document<input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required><small>PDF, JPG or PNG · max 5 MB. Save your company registration ID first.</small></label><div class="syb-profile-form-actions"><button type="submit">Submit for review</button></div></form>
+   <button type="button" class="sp-verify-open" data-go="verification"><span data-icon="shield"></span> Open Verification Center <span aria-hidden="true">›</span></button>
   </section>
   <nav class="sp-shortcuts" aria-label="Account links"><button data-go="buyer">Buyer Dashboard</button><button data-go="seller">Seller Center</button><button data-go="add-product">Add Product</button><button data-go="verification">Verification</button></nav>
  </div>
@@ -3362,28 +3365,6 @@ document.addEventListener('submit',async e=>{
  finally{sybProfileSaving=false;button.disabled=false}
 });
 
-document.getElementById('syb-profile-verification-form').addEventListener('submit',async e=>{
- e.preventDefault();if(sybProfileSaving)return;
- if(!sybUser||!sybCompany){sybProfileNote('Sign in and save your company details before submitting documents.',true);return}
- if(!sybCompany.registration_number?.trim()){sybProfileNote('Add your registration number in Company Information before submitting.',true);return}
- if(sybCompany.verification_status==='verified'||sybVerificationRequest?.status==='pending'){sybProfileNote('This business is already verified or pending review.',true);return}
- const form=e.target,file=form.elements.namedItem('document')?.files?.[0];
- if(!file){sybProfileNote('Choose a registration document.',true);return}
- const ext=file.name.split('.').pop().toLowerCase();
- if(!['pdf','jpg','jpeg','png'].includes(ext)||!['application/pdf','image/jpeg','image/png'].includes(file.type)||file.size>5*1024*1024){sybProfileNote('Only PDF, JPG or PNG documents up to 5 MB are accepted.',true);return}
- const button=form.querySelector('button[type=submit]');button.disabled=true;sybProfileSaving=true;
- let key='';
- try{
-  // The authenticated user's private folder is protected by storage RLS.
-  key=sybUser.id+'/'+sybCompany.id+'/verification-'+Date.now()+'.'+(ext==='jpeg'?'jpg':ext);
-  const up=await sybClient.storage.from('sybano-verification-docs').upload(key,file,{upsert:false,contentType:file.type});
-  if(up.error)throw up.error;
-  const submitted=await sybClient.from('sybano_business_verification_requests').insert({company_id:sybCompany.id,owner_id:sybUser.id,document_path:key,status:'pending'}).select('id,status,created_at,document_path,tax_document_path,import_document_path').single();
-  if(submitted.error){await sybClient.storage.from('sybano-verification-docs').remove([key]);throw submitted.error}
-  sybVerificationRequest=submitted.data;form.reset();sybRenderAccount();sybProfileNote('Business documents submitted. Verification is pending admin review.');
- }catch(err){sybProfileNote('Document submission failed: '+err.message,true)}
- finally{sybProfileSaving=false;button.disabled=false}
-});
 async function sybInit(){
  try{
   if(!window.supabase?.createClient)throw Error('Supabase authentication library unavailable');
