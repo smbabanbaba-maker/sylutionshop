@@ -1353,8 +1353,9 @@ document.addEventListener('click',e=>{
 });
 let syCurrentProduct=null;
 function syShowProduct(id){
- const product=demos.find(x=>Number(x.id)===Number(id));
- if(!product){toast('This product is not available in the demo');return}
+ const own=typeof sybListings!=='undefined'?sybListings.find(x=>x.id===id):null;
+ const product=own?{id:own.id,title:own.title,category:own.category,country:own.country_of_origin,unit:own.unit,moq:own.min_order_quantity,samplePrice:own.currency+' '+own.unit_price,image:(own.image_paths?.length?sybClient.storage.from('sybano-product-media').getPublicUrl(own.image_paths[0]).data.publicUrl:''),description:own.description,status:own.status,live:true}:demos.find(x=>Number(x.id)===Number(id));
+ if(!product){toast('Product not found');return}
  syCurrentProduct=product;
  const setText=(node,value)=>{document.getElementById(node).textContent=value};
  const where=flagForCountry(product.country);
@@ -1369,9 +1370,25 @@ function syShowProduct(id){
  document.getElementById('sy-pdp-company-country').innerHTML=countryFlagMarkup(where.country)+' <span>'+escapeHtml(where.country)+'</span>';
  document.getElementById('sy-pdp-export-origin').innerHTML=countryFlagMarkup(where.country)+' <span>Sample origin: '+escapeHtml(where.country)+'</span>';
  const img=document.getElementById('sy-pdp-photo'),thumb=document.getElementById('sy-pdp-thumb');
- img.src=product.image;img.alt='Illustrative photo for '+product.title;thumb.src=product.image;thumb.alt=product.title+' sample thumbnail';
- setText('sy-pdp-description','Illustrative '+(product.category||'wholesale')+' product listing: '+product.title+'. The product image and listed price are demonstration material. Buyers should request a real quotation and product specifications from an approved supplier.');
- const fields=[['Product name',product.title],['Category',product.category||'Not provided'],['Minimum order',product.moq||'Not provided'],['Country (sample)',where.country],['Unit',product.unit||'Not provided'],['Shipping / Incoterms','Not provided'],['Packaging / Technical grade','Not provided'],['Stock availability','Not provided']];
+ img.src=product.image||'';img.alt=product.live?'Photo of '+product.title:'Illustrative photo for '+product.title;thumb.src=product.image||'';thumb.alt=product.title+' thumbnail';
+ const pics=product.live?(own.image_paths||[]).map(path=>sybClient.storage.from('sybano-product-media').getPublicUrl(path).data.publicUrl):[product.image];
+ const thumbHolder=document.querySelector('.sy-pdp-thumbs');
+ if(thumbHolder){thumbHolder.innerHTML=pics.map((url,i)=>'<button type="button" data-syb-gallery="'+i+'" class="'+(i===0?'active':'')+'"><img src="'+escapeHtml(url)+'" alt="Product photo '+(i+1)+'" width="72" height="72"></button>').join('')+(product.live?'':'<div class="sy-pdp-gallery-note">Illustrative sample photograph</div>');
+ thumbHolder.querySelectorAll('[data-syb-gallery]').forEach(btn=>btn.addEventListener('click',()=>{img.src=pics[Number(btn.dataset.sybGallery)];thumbHolder.querySelectorAll('button').forEach(t=>t.classList.toggle('active',t===btn))}));
+ }
+ const demoNote=document.querySelector('.sy-pdp-demo-disclosure');if(demoNote)demoNote.textContent=product.live?'Seller listing preview · Status: '+product.status+'. Only approved published listings can be seen publicly.':'Sample product preview — prices, photos and supplier details are illustrative.';
+ const fakeTag=document.querySelector('.sy-pdp-demo-tag');if(fakeTag)fakeTag.textContent=product.live?'Seller preview · '+product.status:'Sample product';
+ const fakePill=document.querySelector('.sy-pdp-soft-pill');if(fakePill)fakePill.textContent=product.live?product.status.toUpperCase():'DEMO LISTING';
+ const fakePrice=document.querySelector('.sy-pdp-smallcap');if(fakePrice)fakePrice.textContent=product.live?'Seller listed wholesale price':'Illustrative wholesale price';
+ const fakeDescriptions=document.querySelectorAll('.sy-pdp-notice');fakeDescriptions.forEach(n=>n.textContent=product.live?'This product is not publicly approved unless its listing status is published.':'This is an illustrative catalogue listing. Technical claims, certifications, origin and quality must be supported by the real supplier before publication.');
+
+ const parsed=product.live?sybSplitDescription(product.description):null;
+ setText('sy-pdp-description',product.live?parsed.body:'Illustrative '+(product.category||'wholesale')+' product listing: '+product.title+'. The product image and listed price are demonstration material.');
+ const fields=product.live?[
+ ['Product Name',product.title],['Category',product.category],['Price',product.samplePrice+' / '+product.unit],
+ ['Minimum Order',product.moq+' '+product.unit],['Country of Origin',where.country],
+ ...Object.entries(parsed.extras).map(([key,value])=>[sybFieldLabels[key]||key,value])
+ ]:[['Product name',product.title],['Category',product.category||'Not provided'],['Minimum order',product.moq||'Not provided'],['Country (sample)',where.country],['Unit',product.unit||'Not provided'],['Shipping / Incoterms','Not provided'],['Packaging / Technical grade','Not provided'],['Stock availability','Not provided']];
  document.getElementById('sy-pdp-specs').innerHTML=fields.map(([a,b])=>'<div><span>'+escapeHtml(a)+'</span><strong>'+escapeHtml(b)+'</strong></div>').join('');
  const similar=demos.filter(x=>x.id!==product.id&&x.category===product.category).slice(0,4);
  document.getElementById('sy-pdp-similar').innerHTML=similar.map(productCard).join('')||'<p class="sy-pdp-muted">No other sample products in this category.</p>';
@@ -1444,7 +1461,8 @@ function sybRenderListings(){
  }).join(''):'No products yet. Use Add Product to create your first listing.';
 }
 document.addEventListener('click',async e=>{
- const edit=e.target.closest('[data-syb-edit]'),submit=e.target.closest('[data-syb-submit]');
+ const edit=e.target.closest('[data-syb-edit]'),submit=e.target.closest('[data-syb-submit]'),preview=e.target.closest('[data-syb-preview]');
+ if(preview){syShowProduct(preview.dataset.sybPreview);return}
  if(edit){
  const p=sybListings.find(x=>x.id===edit.dataset.sybEdit);if(!p)return;
  const form=document.getElementById('ap-form'),fields={title:p.title,category:p.category,details:sybSplitDescription(p.description).body,brand:sybSplitDescription(p.description).extras.brand||'',specifications:sybSplitDescription(p.description).extras.specifications||'',availability:sybSplitDescription(p.description).extras.availability||'',leadTime:sybSplitDescription(p.description).extras.leadTime||'',price:p.unit_price,currency:p.currency,unit:p.unit,moq:p.min_order_quantity,country:p.country_of_origin};
