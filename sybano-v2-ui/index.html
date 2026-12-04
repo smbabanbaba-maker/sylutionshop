@@ -1544,6 +1544,116 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 #page-profile #syb-profile-verification-form{grid-template-columns:minmax(0,1fr)}
 #page-profile #syb-profile-verification-form .syb-profile-form-actions button{background:#008934;color:white;border:0}
 @media(max-width:740px){#page-profile .syb-profile-company-logo{width:62px;height:62px}}
+
+/* SYBANO premium profile inspired by supplied reference, not an imitation of branding. */
+#page-profile.syb-profile-page{max-width:1450px;padding:12px 14px 95px;margin:auto;color:#1b2730;background:#f3f4f6;font-size:13px}
+#page-profile *{box-sizing:border-box}
+#page-profile .sp-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+#page-profile .sp-topline h1{font-size:21px;margin:2px 0;color:#182b20;line-height:1.2}
+#page-profile .sp-breadcrumb{font-size:10px;color:#718076;letter-spacing:.06em;font-weight:750}
+#page-profile .sp-back{background:white;border:1px solid #dde5df;border-radius:9px;font-size:11px;padding:9px 12px;color:#4a5a50}
+#page-profile .sp-layout{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:11px;align-items:start}
+#page-profile .sp-main{min-width:0;display:flex;flex-direction:column;gap:10px}
+#page-profile .sp-user-card{display:flex;align-items:flex-start;gap:14px;padding:16px;background:#fff;border:1px solid #e8ebec;border-radius:11px}
+#page-profile .sp-avatar{display:grid;place-items:center;flex:0 0 55px;width:55px;height:55px;border-radius:50%;background:#e8f4eb;color:#008934;font-size:25px;font-weight:850}
+#page-profile .sp-user-details{flex:1;min-width:0}
+#page-profile .sp-user-heading{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:1px 0 10px}
+#page-profile .sp-user-heading>strong{font-size:14px;color:#172921}
+#page-profile .sp-flagged{display:inline-flex;align-items:center;gap:5px;color:#58695d;font-size:11px;padding:4px 6px;border:1px solid #eef1ed;border-radius:5px}
+#page-profile .sp-flagged img,#page-profile .sp-flag-select img{width:23px;height:16px;object-fit:cover;border-radius:2px}
+#page-profile .sp-verification-badge{font-size:10px;border-radius:5px;padding:4px 8px;background:#f6f7f6;color:#747f78}
+#page-profile .sp-verification-badge.is-verified{background:#eaf8ec;color:#007b34;font-weight:750}
+#page-profile .sp-user-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#page-profile .sp-user-grid>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+#page-profile .sp-user-grid span{color:#78857c;font-size:11px}
+#page-profile .sp-user-grid strong{color:#25362a;font-size:11px;font-weight:620;overflow-wrap:anywhere}
+#page-profile .sp-edit-icon{border:0;background:none;color:#53665a;padding:5px}
+#page-profile .sp-edit-icon svg{width:18px;height:18px}
+#page-profile .sp-personal-editor:not(:has(form:not(.hidden))){display:none}
+#page-profile .sp-personal-editor{background:#fff;border:1px solid #e7eae8;border-radius:11px;padding:14px}
+#page-profile .sp-tabs{display:flex;align-items:stretch;gap:2px;overflow-x:auto;scrollbar-width:none;background:white;border:1px solid #e7eae8;border-radius:9px;padding:0 8px;min-height:47px}
+#page-profile .sp-tabs button{flex:0 0 auto;border:0;border-bottom:3px solid transparent;background:transparent;padding:13px 13px 10px;font-size:12px;color:#34433a;font-weight:600;white-space:nowrap}
+#page-profile .sp-tabs button.active{border-color:#008934;color:#008934;font-weight:750}
+#page-profile .sp-tabs button span{display:inline-block;margin-left:5px;font-size:10px;color:#d04f55;background:#fff0f0;padding:1px 5px;border-radius:10px}
+#page-profile .sp-tab-panel{min-width:0}
+#page-profile .sp-section-card,#page-profile .sp-verification-card{background:#fff;border:1px solid #e7eae8;border-radius:10px;padding:15px;min-width:0}
+#page-profile .sp-section-header{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #eff1ef;padding:0 0 12px;margin-bottom:9px}
+#page-profile .sp-section-header h2{font-size:16px;color:#142c1f;margin:0}
+#page-profile .sp-section-header span{font-size:11px;color:#818d85}
+#page-profile .sp-edit-button{display:inline-flex;gap:5px;align-items:center;font-size:11px;border:1px solid #dae7de;border-radius:8px;background:#fff;padding:8px 10px;color:#18713a}
+#page-profile .sp-edit-button svg{width:14px;height:14px}
+#page-profile .syb-profile-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+#page-profile .syb-profile-summary>div{display:flex;flex-direction:column;gap:4px;border-bottom:1px solid #f1f3f1;padding:11px 0}
+#page-profile .syb-profile-summary span{color:#7b8880;font-size:11px}
+#page-profile .syb-profile-summary strong{font-size:12px;text-align:left;color:#26362d;overflow-wrap:anywhere}
+#page-profile .syb-profile-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 12px;padding-top:9px}
+#page-profile .sp-personal-editor .syb-profile-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-profile .syb-profile-form label{display:flex;flex-direction:column;gap:6px;font-weight:660;font-size:11px;color:#25382a;min-width:0}
+#page-profile .syb-profile-form em{color:#d93742;font-style:normal}
+#page-profile .syb-profile-form input:not([type=checkbox]):not([type=radio]),#page-profile .syb-profile-form select,#page-profile .syb-profile-form textarea{width:100%;min-width:0;min-height:42px;border:1px solid #d6ded8;border-radius:8px;padding:9px 11px;background:#fff;color:#293c30;font-size:13px;font-weight:450}
+#page-profile .syb-profile-form textarea{resize:vertical}
+#page-profile .syb-profile-form input::placeholder{color:#a7b0a8}
+#page-profile .syb-profile-form label small{font-size:10px;color:#8d9990;font-weight:440}
+#page-profile .syb-profile-form .sp-form-wide,#page-profile .syb-profile-form .syb-profile-form-actions,#page-profile .syb-profile-form .sp-form-heading,#page-profile .syb-profile-form>small{grid-column:1/-1}
+#page-profile .sp-form-heading{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:0 0 9px;border-bottom:1px solid #eaf0eb}
+#page-profile .sp-form-heading strong{font-size:13px}
+#page-profile .sp-form-heading button{border:0;background:none;font-size:20px;color:#808c82}
+#page-profile .sp-business-choices{grid-column:1/-1;border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#page-profile .sp-business-choices legend,#page-profile .sp-platforms legend{font-size:12px;font-weight:750;margin-bottom:11px;color:#28392d}
+#page-profile .sp-business-choices label{display:flex;align-items:center;flex-direction:row;gap:6px;min-height:29px;font-size:11px;font-weight:500}
+#page-profile .sp-business-choices input,#page-profile .sp-platforms input{accent-color:#008934;flex:0 0 auto;width:15px;height:15px}
+#page-profile .sp-form-wide{min-width:0}
+#page-profile .sp-flag-select{display:flex;align-items:center;gap:8px;padding:0 8px;border:1px solid #d6ded8;border-radius:8px;min-height:42px;min-width:0}
+#page-profile .syb-profile-form .sp-flag-select select{border:0;padding:7px 2px;outline:0;flex:1;min-width:0;min-height:39px}
+#page-profile .sp-flag-select>span:first-child{display:grid;place-items:center;min-width:23px}
+#page-profile .sp-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px;min-height:3px}
+#page-profile .sp-chips button{border:0;border-radius:6px;background:#eef1ef;color:#3b4a40;padding:6px 8px;font-size:11px;display:flex;gap:6px;align-items:center}
+#page-profile .sp-chips button span:last-child{color:#9a5656}
+#page-profile .sp-chips img{width:19px;height:14px;object-fit:cover;border-radius:2px}
+#page-profile .sp-logo-row{display:flex;align-items:center;gap:10px}
+#page-profile .sp-logo-row .syb-profile-company-logo{width:60px;height:60px;flex:0 0 60px;background:#f7faf8;display:grid;place-items:center;border:1px dashed #d7e1d9;border-radius:9px;overflow:hidden}
+#page-profile .sp-logo-row .syb-profile-company-logo img{width:100%;height:100%;object-fit:contain}
+#page-profile .sp-logo-row .syb-profile-company-logo span{font-size:10px;text-align:center;color:#7b8b80;padding:5px}
+#page-profile .sp-logo-row input{flex:1}
+#page-profile .sp-platforms{padding:0;border:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 8px}
+#page-profile .sp-platforms label{display:flex;align-items:center;flex-direction:row;gap:7px;font-size:11px;font-weight:530}
+#page-profile .sp-platforms img{height:18px;width:32px;object-fit:contain}
+#page-profile .sp-checkbox-row{flex-direction:row!important;align-items:center;gap:10px}
+#page-profile .sp-checkbox-row input{accent-color:#008934;width:17px;height:17px;flex-shrink:0}
+#page-profile .syb-profile-form-actions{display:flex;justify-content:flex-start;gap:9px;padding-top:12px;border-top:1px solid #edf1ee}
+#page-profile .syb-profile-form-actions button{min-height:40px;padding:10px 15px;border-radius:8px;font-weight:700;font-size:12px}
+#page-profile .syb-profile-form-actions button[type=submit]{border:0;background:#008934;color:#fff;order:-1}
+#page-profile .syb-profile-form-actions button[type=button]{border:1px solid #008934;color:#008934;background:white}
+#page-profile .sp-verification-card>div:first-child{display:flex;justify-content:space-between;gap:10px}
+#page-profile .sp-verification-card>div:first-child strong{font-size:14px}
+#page-profile .sp-verification-card>div:first-child span{font-size:11px;color:#8f6c34}
+#page-profile .sp-verification-card p{font-size:11px;color:#829188}
+#page-profile .sp-verification-details{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:11px;padding:11px 0;color:#7b8980}
+#page-profile .sp-verification-details strong{color:#344639}
+#page-profile .sp-verification-card .syb-profile-form{grid-template-columns:1fr}
+#page-profile .sp-score-column{position:sticky;top:88px;min-width:0}
+#page-profile .sp-score-card{background:#fff;border:1px solid #e7eae8;border-radius:11px;padding:16px}
+#page-profile .sp-score-card h2{font-size:16px;margin:0 0 3px;color:#202c24}
+#page-profile .sp-score-card p{font-size:11px;margin:0 0 12px;color:#808c83;line-height:1.5}
+#page-profile .sp-score-wheel{margin:0 auto 8px;width:102px;height:102px;display:grid;place-items:center;border-radius:50%;background:conic-gradient(#e74850 calc(var(--sp-score)*1%),#edf0ee 0);position:relative}
+#page-profile .sp-score-wheel::before{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+#page-profile .sp-score-wheel strong{position:relative;font-size:25px;color:#172821}
+#page-profile .sp-score-summary{text-align:center;font-size:11px;color:#697a70;margin:0 0 15px;border-bottom:1px solid #f0f2f0;padding:0 0 15px}
+#page-profile .sp-score-items{display:flex;flex-direction:column;gap:0}
+#page-profile .sp-score-items button{display:flex;align-items:center;gap:8px;padding:12px 0;background:transparent;border:0;border-bottom:1px solid #f0f2f0;text-align:left;color:#415046;font-size:11px}
+#page-profile .sp-score-items button>span:nth-child(2){flex:1}
+#page-profile .sp-score-items small{font-size:10px;color:#8c998f;white-space:nowrap}
+#page-profile .sp-score-dot{width:13px;height:13px;border:1px solid #cad3cc;border-radius:50%;display:inline-block}
+#page-profile .sp-score-dot.done{background:#008934;border-color:#008934;position:relative}
+#page-profile .sp-score-dot.done::after{content:"✓";position:absolute;inset:-1px;color:#fff;text-align:center;line-height:13px;font-size:10px}
+#page-profile .sp-auth-state{display:block;margin-top:14px;background:#f6f9f6;border-radius:7px;text-align:center;color:#69766c;font-size:10px;padding:9px}
+#page-profile .sp-shortcuts{display:flex;gap:8px;flex-wrap:wrap}
+#page-profile .sp-shortcuts button{border:1px solid #dde5df;background:#fff;color:#35493b;font-size:11px;font-weight:650;border-radius:8px;padding:9px 12px}
+#page-profile .syb-profile-feedback{background:#f0f8f2;color:#236638;border:1px solid #d9eade;border-radius:9px;padding:10px;font-size:12px}
+#page-profile .syb-profile-feedback.error{background:#fff3f3;color:#b0323e;border-color:#f3d3d4}
+@media(max-width:1040px){#page-profile .sp-layout{grid-template-columns:minmax(0,1fr) 230px}#page-profile .sp-user-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .syb-profile-form{grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .sp-business-choices,#page-profile .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#page-profile.syb-profile-page{padding:10px 9px 100px}#page-profile .sp-layout{display:flex;flex-direction:column;gap:10px}#page-profile .sp-score-column{position:static;width:100%;order:-1}#page-profile .sp-score-card{padding:12px}#page-profile .sp-score-card h2{font-size:13px}#page-profile .sp-score-wheel{width:79px;height:79px}#page-profile .sp-score-wheel strong{font-size:18px}#page-profile .sp-score-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}#page-profile .sp-score-items button{padding:8px 0;font-size:10px}#page-profile .sp-score-items small{font-size:9px}#page-profile .sp-topline h1{font-size:19px}#page-profile .sp-user-card{padding:12px;gap:10px}#page-profile .sp-avatar{flex-basis:41px;width:41px;height:41px;font-size:18px}#page-profile .sp-user-heading{gap:5px;margin:0 0 8px}#page-profile .sp-user-heading>strong{font-size:12px}#page-profile .sp-user-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#page-profile .sp-user-grid span{font-size:10px}#page-profile .sp-user-grid strong{font-size:10px}#page-profile .sp-tabs{min-height:42px}#page-profile .sp-tabs button{font-size:11px;padding:12px 10px 9px}#page-profile .sp-section-card,#page-profile .sp-verification-card{padding:12px}#page-profile .sp-section-header h2{font-size:14px}#page-profile .syb-profile-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}#page-profile .sp-business-choices,#page-profile .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .syb-profile-form input:not([type=checkbox]):not([type=radio]),#page-profile .syb-profile-form select,#page-profile .syb-profile-form textarea{font-size:16px}#page-profile .sp-score-column{order:0}#page-profile .sp-user-card{order:0}#page-profile .sp-score-column{order:0}#page-profile .sp-shortcuts button{font-size:10px}}
+@media(max-width:420px){#page-profile .syb-profile-form{grid-template-columns:1fr}#page-profile .sp-user-grid{grid-template-columns:1fr 1fr}#page-profile .sp-score-items{grid-template-columns:1fr 1fr}#page-profile .sp-score-card{display:block}#page-profile .sp-score-wheel{width:73px;height:73px}#page-profile .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1729,47 +1839,151 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  </form>
 </section>
 <section id="page-seller" class="page"><div class="workspace"><aside class="sidebar card" id="seller-menu"></aside><div class="ws-main"><div class="ws-intro card"><div><span class="eyebrow">SYBANO / Seller Workspace</span><h1>Seller Center</h1><p>Your products, shop, verification and customer enquiries.</p></div><button class="btn btn-primary" data-go="add-product">+ Add Product</button></div><div class="notice" id="seller-live-notice">Sign in to see your own saved products. Only approved listings can appear publicly.</div><div class="kpis"><div class="kpi"><small>My Products</small><strong id="seller-product-count">0</strong><div class="kpi-foot">Draft listings</div></div><div class="kpi"><small>Published</small><strong>0</strong><div class="kpi-foot">Requires real approval</div></div><div class="kpi"><small>Incoming Requests</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div><div class="kpi"><small>Quotations</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div></div><div class="panel-grid"><div class="panel card"><h3>My Product Drafts</h3><p>Drafts stay in this browser; they will not show in the public marketplace.</p><div id="seller-drafts" class="empty">No product drafts yet. Add your first product to preview the workflow.</div></div><div class="panel card"><h3>Get ready to sell</h3><p>Recommended setup sequence for a verified seller.</p><ul class="checklist"><li><span class="num">1</span> Create your business profile</li><li><span class="num">2</span> Submit verification documents</li><li><span class="num">3</span> Add real product photos and details</li><li><span class="num">4</span> Submit listings for approval</li></ul><button class="btn btn-outline btn-sm" data-go="profile">View Profile →</button></div></div></div></div></section>
-<section id="page-profile" class="page syb-profile-page" aria-label="SYBANO personal and business profile">
- <header class="syb-profile-header"><div><span class="eyebrow">MY ACCOUNT</span><h1>My Profile</h1><p>Manage personal and company details in one place.</p></div><span class="syb-profile-security" id="syb-profile-auth">Sign in required</span></header>
- <div class="syb-profile-hero">
-  <div class="syb-profile-avatar" aria-hidden="true">S</div>
-  <div class="syb-profile-hero-content"><strong id="profile-display-name">SYBANO Member</strong><span id="profile-display-country">Your account information</span><span class="syb-profile-status" id="syb-profile-status">Account not connected</span></div>
-  <button type="button" class="syb-profile-hero-edit" data-profile-edit="personal">Edit profile</button>
- </div>
- <div class="syb-profile-progress"><div class="syb-profile-progress-top"><div><strong>Profile completion</strong><span id="syb-profile-complete-note">Complete your account and company details</span></div><strong id="syb-profile-complete-value">0%</strong></div><div class="syb-profile-progress-track"><div id="syb-profile-complete-bar"></div></div></div>
- <div id="syb-profile-feedback" class="syb-profile-feedback hidden" role="status" aria-live="polite"></div>
- <div class="syb-profile-grid">
-  <section class="syb-profile-card" id="syb-profile-personal-card"><div class="syb-profile-card-head"><div class="syb-profile-card-icon"><span data-icon="user"></span></div><div><h2>Account Summary</h2><p>Personal and contact information</p></div><button type="button" data-profile-edit="personal">Edit</button></div>
-   <div class="syb-profile-summary" id="syb-personal-view">
-    <div><span>Full name</span><strong id="profile-name">Not provided</strong></div>
-    <div><span>Email</span><strong id="profile-email">Not signed in</strong></div>
-    <div><span>Phone</span><strong id="profile-phone">Not provided</strong></div>
-    <div><span>Country</span><strong id="profile-country">Not provided</strong></div>
+
+<section id="page-profile" class="page syb-profile-page" aria-label="Account and business profile">
+ <div class="sp-topline"><div><span class="sp-breadcrumb">BUYER WORKSPACE</span><h1>Profile</h1></div><button type="button" class="sp-back" data-go="buyer">← Dashboard</button></div>
+ <div class="sp-layout">
+ <div class="sp-main">
+  <section class="sp-user-card">
+   <div class="sp-avatar" aria-hidden="true">S</div>
+   <div class="sp-user-details">
+    <div class="sp-user-heading"><strong id="profile-display-name">SYBANO Member</strong><span id="sp-header-country" class="sp-flagged">🌐 Country</span><span id="syb-profile-status" class="sp-verification-badge">Not verified</span></div>
+    <div class="sp-user-grid">
+     <div><span>Full name</span><strong id="profile-name">Not provided</strong></div>
+     <div><span>Country / region</span><strong id="profile-display-country">Not provided</strong></div>
+     <div><span>Email</span><strong id="profile-email">Not signed in</strong></div>
+     <div><span>Phone number</span><strong id="profile-phone">Not provided</strong></div>
+    </div>
    </div>
-   <form id="syb-profile-personal-form" class="syb-profile-form hidden"><label>Full name<input name="display_name" maxlength="120" required autocomplete="name" placeholder="Your full name"></label><label>Country<input name="country" maxlength="100" required placeholder="e.g. Nigeria"></label><label>Phone country code<input name="phone_country" maxlength="8" placeholder="e.g. +234" inputmode="tel"></label><label>Phone number<input name="phone_national" maxlength="25" placeholder="Mobile phone number" inputmode="tel" autocomplete="tel-national"></label><small>Your sign-in email cannot be changed here. Phone verification is not yet available.</small><div class="syb-profile-form-actions"><button type="button" data-profile-cancel="personal">Cancel</button><button type="submit">Save changes</button></div></form>
+   <button type="button" class="sp-edit-icon" data-profile-edit="personal" aria-label="Edit account information"><span data-icon="edit"></span></button>
   </section>
-  <section class="syb-profile-card" id="syb-profile-company-card"><div class="syb-profile-card-head"><div class="syb-profile-card-icon"><span data-icon="building"></span></div><div><h2>Company Information</h2><p>Enter business details only once</p></div><button type="button" data-profile-edit="company">Edit</button></div>
-   <div class="syb-profile-company-logo"><span id="syb-profile-company-logo-placeholder">Company logo</span><img id="syb-profile-company-logo-img" class="hidden" alt="Company logo"></div>
-   <div class="syb-profile-summary" id="syb-company-view">
-    <div><span>Company name</span><strong id="profile-company">Not provided</strong></div>
-    <div><span>Business type</span><strong id="syb-profile-business-type">Not provided</strong></div>
-    <div><span>Country</span><strong id="syb-profile-company-country">Not provided</strong></div>
-    <div><span>Business address</span><strong id="syb-profile-business-address">Not provided</strong></div>
-    <div><span>Website</span><strong id="syb-profile-website">Not provided</strong></div>
-   </div>
-   <form id="syb-profile-company-form" class="syb-profile-form hidden"><label class="syb-profile-form-wide">Company logo (JPG, PNG or WebP, up to 5 MB)<input type="file" name="company_logo" accept="image/jpeg,image/png,image/webp"></label><label>Company name<input name="name" maxlength="160" required placeholder="Registered company name"></label><label>Business type<input name="business_type" maxlength="100" placeholder="e.g. Manufacturer, Supplier"></label><label>Country<input name="country" maxlength="100" required placeholder="Business country"></label><label>Business address<input name="address" maxlength="300" placeholder="Company address"></label><label>Business phone<input name="phone" maxlength="40" placeholder="+234 ..."></label><label>Website<input name="website" maxlength="250" placeholder="https://company.com" inputmode="url"></label><label>Company registration number<input name="registration_number" maxlength="100" placeholder="Registration number (if available)"></label><label>Business description<textarea name="description" rows="3" maxlength="1200" placeholder="What does your company supply?"></textarea></label><small>These company details are linked to your seller listings. Changing them does not verify your business.</small><div class="syb-profile-form-actions"><button type="button" data-profile-cancel="company">Cancel</button><button type="submit">Save company</button></div></form>
+  <div id="syb-profile-feedback" class="syb-profile-feedback hidden" role="status" aria-live="polite"></div>
+  <section id="syb-profile-personal-card" class="sp-personal-editor">
+   <form id="syb-profile-personal-form" class="syb-profile-form hidden">
+    <div class="sp-form-heading"><strong>Edit account information</strong><button type="button" data-profile-cancel="personal">×</button></div>
+    <label>Full name<input name="display_name" maxlength="120" required autocomplete="name"></label>
+    <label>Country / region<span class="sp-flag-select"><span data-flag-for="sp-personal-country">🌐</span><select id="sp-personal-country" name="country" required data-syb-country><option value="">Select country</option></select></span></label>
+    <label>Phone country code<input name="phone_country" maxlength="8" inputmode="tel" placeholder="+234"></label>
+    <label>Phone number<input name="phone_national" maxlength="25" inputmode="tel" autocomplete="tel-national"></label>
+    <small>Email is managed through your sign-in account. Phone verification is not enabled yet.</small>
+    <div class="syb-profile-form-actions"><button type="button" data-profile-cancel="personal">Cancel</button><button type="submit">Save changes</button></div>
+   </form>
+   <div id="syb-personal-view" class="hidden"></div>
   </section>
-  <section class="syb-profile-card"><div class="syb-profile-card-head"><div class="syb-profile-card-icon"><span data-icon="shield"></span></div><div><h2>Business Verification</h2><p>Current account and company status</p></div></div>
-   <div class="syb-profile-summary"><div><span>Account email</span><strong id="syb-profile-email-verified">Sign in required</strong></div><div><span>Phone verification</span><strong>Not connected</strong></div><div><span>Company verification</span><strong id="syb-profile-kyc-status">Not submitted</strong></div></div>
-   <p class="syb-profile-card-note">Upload a genuine registration document for review. Documents are private; only an administrator can approve verification.</p>
-   <form id="syb-profile-verification-form" class="syb-profile-form"><label class="syb-profile-form-wide">Business registration document<input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required><small>PDF, JPG or PNG — maximum 5 MB. Your company registration number must be saved first.</small></label><div class="syb-profile-form-actions"><button type="submit">Submit for review</button></div></form>
+  <div class="sp-tabs" role="tablist" aria-label="Profile sections">
+   <button type="button" class="active" role="tab" id="sp-tab-company" data-sp-tab="company" aria-selected="true" aria-controls="sp-panel-company">Company information <span id="sp-company-missing">0</span></button>
+   <button type="button" role="tab" id="sp-tab-sourcing" data-sp-tab="sourcing" aria-selected="false" aria-controls="sp-panel-sourcing">Sourcing preferences <span id="sp-sourcing-missing">0</span></button>
+   <button type="button" role="tab" id="sp-tab-settings" data-sp-tab="settings" aria-selected="false" aria-controls="sp-panel-settings">Buyer settings</button>
+  </div>
+  <div id="sp-panel-company" role="tabpanel" aria-labelledby="sp-tab-company" class="sp-tab-panel">
+   <section id="syb-profile-company-card" class="sp-section-card">
+    <div class="sp-section-header"><div><h2>Company information</h2><span id="sp-company-fieldcount">0 fields completed</span></div><button type="button" class="sp-edit-button" data-profile-edit="company"><span data-icon="edit"></span> Edit</button></div>
+    <div class="syb-profile-summary sp-company-summary" id="syb-company-view">
+     <div><span>Company name</span><strong id="profile-company">Not provided</strong></div>
+     <div><span>Business type</span><strong id="syb-profile-business-type">Not provided</strong></div>
+     <div><span>Country of registration</span><strong id="syb-profile-company-country">Not provided</strong></div>
+     <div><span>Business address</span><strong id="syb-profile-business-address">Not provided</strong></div>
+     <div><span>Website</span><strong id="syb-profile-website">Not provided</strong></div>
+     <div><span>Business registration ID</span><strong id="sp-business-registration">Not provided</strong></div>
+     <div><span>Year established</span><strong id="sp-year-established">Not provided</strong></div>
+     <div><span>Employees</span><strong id="sp-employee-range">Not provided</strong></div>
+     <div><span>Annual sales revenue</span><strong id="sp-annual-revenue">Not provided</strong></div>
+     <div><span>Product categories</span><strong id="sp-company-categories">Not provided</strong></div>
+     <div><span>Import history</span><strong id="sp-import-countries">Not provided</strong></div>
+     <div><span>Platforms I sell on</span><strong id="sp-company-platforms">Not provided</strong></div>
+    </div>
+    <form id="syb-profile-company-form" class="syb-profile-form hidden">
+     <div class="sp-form-heading"><strong>Edit company information</strong><button type="button" data-profile-cancel="company">×</button></div>
+     <fieldset class="sp-business-choices"><legend>Business type <em>*</em></legend>
+      <label><input type="radio" name="business_type" value="Online retailer"> Online retailer</label>
+      <label><input type="radio" name="business_type" value="Physical retailer"> Physical retailer</label>
+      <label><input type="radio" name="business_type" value="Wholesaler / Distributor"> Wholesaler / Distributor</label>
+      <label><input type="radio" name="business_type" value="Manufacturer"> Manufacturer</label>
+      <label><input type="radio" name="business_type" value="Sourcing agent"> Sourcing agent</label>
+      <label><input type="radio" name="business_type" value="Service provider"> Service provider</label>
+      <label><input type="radio" name="business_type" value="Other"> Other</label>
+     </fieldset>
+     <label>Company name <em>*</em><input name="name" maxlength="160" required placeholder="Registered business name"></label>
+     <label>Business registration ID<input name="registration_number" maxlength="100" placeholder="e.g. CAC registration number"></label>
+     <label>Company website<input name="website" maxlength="250" inputmode="url" placeholder="https://"></label>
+     <label>Country of registration <em>*</em><span class="sp-flag-select"><span data-flag-for="sp-company-country">🌐</span><select name="country" id="sp-company-country" data-syb-country required><option value="">Select country</option></select></span></label>
+     <label>Company phone<input name="phone" maxlength="40" inputmode="tel" placeholder="+234 ..."></label>
+     <label>Year established<input name="year_established" type="number" min="1800" max="2026" placeholder="e.g. 2022"></label>
+     <label>Number of employees<select name="employee_range"><option value="">Select employee range</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>501–1000</option><option>1000+</option></select></label>
+     <label>Annual sales revenue<select name="annual_revenue_range"><option value="">Select revenue range</option><option>Under $100,000</option><option>$100,000–$1M</option><option>$1M–$10M</option><option>$10M–$50M</option><option>$50M+</option><option>Prefer not to say</option></select></label>
+     <label>City / State<input name="city" maxlength="140" placeholder="City or state"></label>
+     <label>Street address<input name="address" maxlength="300" placeholder="Company address"></label>
+     <label>Postal code<input name="postal_code" maxlength="35" placeholder="Postal code"></label>
+     <label class="sp-form-wide">Product categories <small>Choose the categories you manufacture or supply</small><select id="sp-company-category-select"><option value="">Add product category...</option></select><span id="sp-company-category-chips" class="sp-chips"></span></label>
+     <label class="sp-form-wide">Import history <small>Select countries one at a time</small><span class="sp-flag-select"><span data-flag-for="sp-import-add">🌐</span><select id="sp-import-add" data-syb-country><option value="">Add country...</option></select></span><span id="sp-import-chips" class="sp-chips"></span></label>
+     <label class="sp-form-wide">Company description<textarea name="description" rows="3" maxlength="1200" placeholder="Describe your business and what you supply"></textarea></label>
+     <label class="sp-form-wide">Company logo <small>JPG, PNG, or WebP · max 5 MB</small>
+      <span class="sp-logo-row"><span class="syb-profile-company-logo"><span id="syb-profile-company-logo-placeholder">Your logo</span><img id="syb-profile-company-logo-img" class="hidden" alt="Company logo"></span><input type="file" name="company_logo" accept="image/jpeg,image/png,image/webp"></span>
+     </label>
+     <fieldset class="sp-form-wide sp-platforms"><legend>Platforms I sell on</legend>
+      <label><input type="checkbox" name="selling_platforms" value="Amazon"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/amazon/111111"><span>Amazon</span></label>
+      <label><input type="checkbox" name="selling_platforms" value="eBay"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/ebay"><span>eBay</span></label>
+      <label><input type="checkbox" name="selling_platforms" value="Etsy"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/etsy"><span>Etsy</span></label>
+      <label><input type="checkbox" name="selling_platforms" value="Shopify"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/shopify"><span>Shopify</span></label>
+      <label><input type="checkbox" name="selling_platforms" value="Walmart"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/walmart"><span>Walmart</span></label>
+      <label><input type="checkbox" name="selling_platforms" value="Wish"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/wish"><span>Wish</span></label>
+      <label><input type="checkbox" name="selling_platforms" value="Lazada"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/lazada"><span>Lazada</span></label>
+      <label><input type="checkbox" name="selling_platforms" value="Other"><span>Other</span></label>
+     </fieldset>
+     <div class="syb-profile-form-actions"><button type="button" data-profile-cancel="company">Cancel</button><button type="submit">Save changes</button></div>
+    </form>
+   </section>
+  </div>
+  <div id="sp-panel-sourcing" class="sp-tab-panel hidden" role="tabpanel" aria-labelledby="sp-tab-sourcing">
+   <section id="syb-profile-sourcing-card" class="sp-section-card">
+    <div class="sp-section-header"><div><h2>Sourcing preferences</h2><span>Help suppliers understand what you are looking for</span></div><button type="button" class="sp-edit-button" data-profile-edit="sourcing">Edit</button></div>
+    <div class="syb-profile-summary" id="syb-sourcing-view"><div><span>Product interests</span><strong id="sp-source-categories">Not provided</strong></div><div><span>Preferred supplier countries</span><strong id="sp-source-countries">Not provided</strong></div><div><span>Purchase volume</span><strong id="sp-source-volume">Not provided</strong></div><div><span>Sourcing frequency</span><strong id="sp-source-frequency">Not provided</strong></div><div><span>Shipping terms</span><strong id="sp-source-terms">Not provided</strong></div></div>
+    <form id="syb-profile-sourcing-form" class="syb-profile-form hidden">
+     <label class="sp-form-wide">Product categories of interest<select id="sp-source-category-select"><option value="">Choose product category...</option></select><span id="sp-source-category-chips" class="sp-chips"></span></label>
+     <label class="sp-form-wide">Preferred supplier countries<span class="sp-flag-select"><span data-flag-for="sp-source-country-add">🌐</span><select id="sp-source-country-add" data-syb-country><option value="">Choose supplier country...</option></select></span><span id="sp-source-country-chips" class="sp-chips"></span></label>
+     <label>Typical purchase volume<input name="volume" maxlength="120" placeholder="e.g. 500 cartons per month"></label>
+     <label>Sourcing frequency<select name="frequency"><option value="">Select frequency</option><option>Weekly</option><option>Monthly</option><option>Quarterly</option><option>Annually</option><option>As needed</option></select></label>
+     <label>Preferred shipping terms<select name="terms"><option value="">Select term</option><option>EXW</option><option>FOB</option><option>CIF</option><option>DDP</option><option>Flexible</option></select></label>
+     <label class="sp-form-wide">Sourcing notes<textarea name="notes" maxlength="1200" rows="3" placeholder="Tell suppliers about your requirements"></textarea></label>
+     <div class="syb-profile-form-actions"><button type="button" data-profile-cancel="sourcing">Cancel</button><button type="submit">Save preferences</button></div>
+    </form>
+   </section>
+  </div>
+  <div id="sp-panel-settings" class="sp-tab-panel hidden" role="tabpanel" aria-labelledby="sp-tab-settings">
+   <section id="syb-profile-preferences-card" class="sp-section-card">
+    <div class="sp-section-header"><div><h2>Buyer Profile Setting</h2><span>Contact sharing and display preferences</span></div><button type="button" class="sp-edit-button" data-profile-edit="preferences">Edit</button></div>
+    <div class="syb-profile-summary" id="syb-preferences-view">
+     <div><span>Contact sharing</span><strong id="sp-contact-sharing">Disabled</strong></div><div><span>Language</span><strong id="syb-profile-language">English</strong></div><div><span>Currency</span><strong id="syb-profile-currency">USD</strong></div><div><span>Sign-in method</span><strong>Email OTP</strong></div>
+    </div>
+    <form id="syb-profile-preferences-form" class="syb-profile-form hidden">
+     <label class="sp-form-wide sp-checkbox-row"><input type="checkbox" name="contact_sharing"> Allow verified suppliers to view my business contact details</label>
+     <label>Language<select name="language"><option>English</option><option>Hausa</option></select></label>
+     <label>Display currency<select name="currency"><option>USD</option><option>NGN</option><option>EUR</option><option>GBP</option><option>CNY</option><option>AED</option></select></label>
+     <small class="sp-form-wide">Contact visibility is stored in your account. Currency is a display preference and does not convert listing prices.</small>
+     <div class="syb-profile-form-actions"><button type="button" data-profile-cancel="preferences">Cancel</button><button type="submit">Save settings</button></div>
+    </form>
+    <div class="sp-account-support"><strong>Account security</strong><span>Authenticated email login</span><span>For account deletion or privacy requests, contact SYBANO support. Account deletion is not automated yet.</span></div>
+   </section>
+  </div>
+  <section class="sp-verification-card"><div><strong>Business Verification</strong><span id="syb-profile-kyc-status">Not submitted</span></div><p>Documents are stored privately and reviewed by an administrator. Verified badges appear only after approval.</p><div class="sp-verification-details"><span>Account email:</span><strong id="syb-profile-email-verified">Sign in required</strong><span>Phone verification:</span><strong>Not connected</strong></div>
+   <form id="syb-profile-verification-form" class="syb-profile-form"><label class="sp-form-wide">Business registration document<input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required><small>PDF, JPG or PNG · max 5 MB. Save your company registration ID first.</small></label><div class="syb-profile-form-actions"><button type="submit">Submit for review</button></div></form>
   </section>
-  <section class="syb-profile-card" id="syb-profile-preferences-card"><div class="syb-profile-card-head"><div class="syb-profile-card-icon"><span data-icon="settings"></span></div><div><h2>Preferences & Security</h2><p>Account choices and access</p></div><button type="button" data-profile-edit="preferences">Edit</button></div>
-   <div class="syb-profile-summary" id="syb-preferences-view"><div><span>Language</span><strong id="syb-profile-language">English</strong></div><div><span>Display currency</span><strong id="syb-profile-currency">USD</strong></div><div><span>Login method</span><strong>Email OTP</strong></div></div>
-   <form id="syb-profile-preferences-form" class="syb-profile-form hidden"><label>Language<select name="language"><option value="English">English</option><option value="Hausa">Hausa</option></select></label><label>Display currency<select name="currency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option><option>CNY</option><option>AED</option></select></label><small>These are local display preferences; prices in marketplace listings retain their original currency.</small><div class="syb-profile-form-actions"><button type="button" data-profile-cancel="preferences">Cancel</button><button type="submit">Save preferences</button></div></form>
-  </section>
+  <nav class="sp-shortcuts" aria-label="Account links"><button data-go="buyer">Buyer Dashboard</button><button data-go="seller">Seller Center</button><button data-go="add-product">Add Product</button></nav>
  </div>
- <div class="syb-profile-shortcuts"><button type="button" data-go="buyer"><span data-icon="dashboard"></span> Buyer Dashboard</button><button type="button" data-go="seller"><span data-icon="store"></span> Seller Center</button><button type="button" data-go="add-product"><span data-icon="plus"></span> Add Product</button></div>
+ <aside class="sp-score-column">
+  <section class="sp-score-card"><h2>Profile Score</h2><p>Calculated from fields relevant to your account.</p>
+   <div class="sp-score-wheel" id="sp-score-wheel" style="--sp-score:0"><strong id="syb-profile-complete-value">0%</strong></div>
+   <div class="sp-score-summary" id="syb-profile-complete-note">Fill in the sections below</div>
+   <div class="sp-score-items">
+    <button type="button" data-sp-jump="personal"><span id="sp-personal-dot" class="sp-score-dot"></span><span>Account information</span><small id="sp-personal-count">0 missing</small></button>
+    <button type="button" data-sp-tab="company"><span id="sp-company-dot" class="sp-score-dot"></span><span>Company information</span><small id="sp-company-count">0 missing</small></button>
+    <button type="button" data-sp-tab="sourcing"><span id="sp-sourcing-dot" class="sp-score-dot"></span><span>Sourcing preferences</span><small id="sp-sourcing-count">0 missing</small></button>
+    <button type="button" data-sp-tab="settings"><span id="sp-settings-dot" class="sp-score-dot"></span><span>Buyer Profile Setting</span><small id="sp-settings-count">0 missing</small></button>
+   </div>
+   <span id="syb-profile-auth" class="sp-auth-state">Sign in required</span>
+  </section>
+ </aside>
+ </div>
 </section>
 <section id="page-messages" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Workspace / Messages</span><h1 class="section-title" style="margin-top:5px">Messages</h1><p class="section-sub">Business conversations between buyers and suppliers.</p></div></div><div class="card" style="padding:35px"><div class="empty" style="min-height:340px"><span data-icon="message" style="color:#008934"></span><strong>No conversations yet</strong><span>Messaging becomes available when authentication, approved sellers and real enquiries are connected.</span><button class="btn btn-outline btn-sm" data-go="suppliers">Discover Suppliers</button></div></div></section>
 </main>
