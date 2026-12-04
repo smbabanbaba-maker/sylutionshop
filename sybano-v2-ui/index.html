@@ -2361,7 +2361,7 @@ function sybAuthRefresh(){
 }
 async function sybLoadListings(){
  if(!sybClient||!sybUser)return;
- const company=await sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status').eq('owner_id',sybUser.id).limit(1).maybeSingle();
+ const company=await sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').eq('owner_id',sybUser.id).limit(1).maybeSingle();
  if(company.error){sybStatus('Could not load seller company: '+company.error.message);return}
  sybCompany=company.data;sybRenderAccount();
  const result=await sybClient.from('sybano_products').select('id,title,description,category,currency,unit,min_order_quantity,unit_price,image_paths,status,country_of_origin,created_at').eq('owner_id',sybUser.id).order('created_at',{ascending:false}).limit(100);
@@ -2580,8 +2580,8 @@ async function sybLoadAccount(){
  if(!sybClient||!sybUser){sybAccountProfile=null;sybVerificationRequest=null;sybAccountLoadFor=null;sybRenderAccount();return}
  const userId=sybUser.id;sybAccountLoadFor=userId;
  const [person,company]=await Promise.all([
- sybClient.from('sybano_profiles').select('id,display_name,country,account_type,phone_country,phone_national').eq('id',userId).maybeSingle(),
- sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status').eq('owner_id',userId).limit(1).maybeSingle()
+ sybClient.from('sybano_profiles').select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').eq('id',userId).maybeSingle(),
+ sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').eq('owner_id',userId).limit(1).maybeSingle()
  ]);
  if(sybUser?.id!==userId)return;
  if(person.error)sybProfileNote('Could not load personal profile: '+person.error.message,true);
@@ -2590,17 +2590,40 @@ async function sybLoadAccount(){
  else sybCompany=company.data;
  await sybLoadVerification();sybRenderAccount();
 }
+
 function sybProfileToggle(section,editing){
  const form=sybProfileNode('syb-profile-'+section+'-form'),view=sybProfileNode('syb-'+section+'-view');
- if(!form||!view)return;
+ if(!form)return;
  if(editing&&!sybUser){sybProfileNote('Sign in using your registered email on Add Product before editing your profile.',true);return}
  if(editing){
-  const data=section==='personal'?{display_name:sybAccountProfile?.display_name||'',country:sybAccountProfile?.country||'',phone_country:sybAccountProfile?.phone_country||'',phone_national:sybAccountProfile?.phone_national||''}:section==='company'?{name:sybCompany?.name||'',country:sybCompany?.country||sybAccountProfile?.country||'',business_type:sybCompany?.business_type||'',address:sybCompany?.address||'',phone:sybCompany?.phone||'',website:sybCompany?.website||'',registration_number:sybCompany?.registration_number||'',description:sybCompany?.description||''}:sybPrefs();
-  for(const field of Array.from(form.elements)){if(field.name&&Object.hasOwn(data,field.name))field.value=data[field.name]||''}
+  const company=sybCompany||{},person=sybAccountProfile||{},source=person.sourcing_preferences||{};
+  const data=section==='personal'?{display_name:person.display_name||'',phone_country:person.phone_country||'',phone_national:person.phone_national||''}:
+   section==='company'?{name:company.name||'',website:company.website||'',registration_number:company.registration_number||'',phone:company.phone||'',address:company.address||'',city:company.city||'',postal_code:company.postal_code||'',year_established:company.year_established||'',employee_range:company.employee_range||'',annual_revenue_range:company.annual_revenue_range||'',description:company.description||''}:
+   section==='sourcing'?{volume:source.volume||'',frequency:source.frequency||'',terms:source.terms||'',notes:source.notes||''}:sybPrefs();
+  for(const field of Array.from(form.elements)){
+   if(!field.name||!Object.hasOwn(data,field.name)||['checkbox','radio','file'].includes(field.type))continue;
+   field.value=String(data[field.name]??'');
+  }
+  if(section==='personal')spSetCountrySelect('sp-personal-country',person.country||'');
+  if(section==='company'){
+   spSetCountrySelect('sp-company-country',company.country||person.country||'');
+   for(const radio of form.querySelectorAll('input[name=business_type]'))radio.checked=radio.value===company.business_type;
+   for(const checkbox of form.querySelectorAll('input[name=selling_platforms]'))checkbox.checked=(company.selling_platforms||[]).includes(checkbox.value);
+   spCollections.companyCategories=company.categories?company.categories.split(',').map(x=>x.trim()).filter(Boolean):[];
+   spCollections.importCountries=(company.import_countries||[]).slice();
+  }
+  if(section==='sourcing'){
+   spCollections.sourceCategories=(source.categories||[]).slice();
+   spCollections.sourceCountries=(source.countries||[]).slice();
+  }
+  if(section==='preferences'){const box=form.querySelector('[name=contact_sharing]');if(box)box.checked=!!person.contact_sharing}
+  for(const item of spFieldValues)spRenderChips(item);
  }
- form.classList.toggle('hidden',!editing);view.classList.toggle('hidden',editing);
- const editButtons=sybProfileNode('syb-profile-'+section+'-card')?.querySelectorAll('[data-profile-edit]')||[];
- editButtons.forEach(b=>b.classList.toggle('hidden',editing));
+ form.classList.toggle('hidden',!editing);
+ if(view)view.classList.toggle('hidden',editing);
+ const card=sybProfileNode('syb-profile-'+section+'-card');
+ for(const button of card?.querySelectorAll('[data-profile-edit]')||[])button.classList.toggle('hidden',editing);
+ if(editing)form.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 document.addEventListener('click',e=>{
  const edit=e.target.closest('[data-profile-edit]'),cancel=e.target.closest('[data-profile-cancel]');
@@ -2608,7 +2631,7 @@ document.addEventListener('click',e=>{
  if(cancel){e.preventDefault();sybProfileToggle(cancel.dataset.profileCancel,false)}
 });
 document.addEventListener('submit',async e=>{
- const form=e.target;if(!['syb-profile-personal-form','syb-profile-company-form','syb-profile-preferences-form'].includes(form.id))return;
+ const form=e.target;if(!['syb-profile-personal-form','syb-profile-company-form','syb-profile-preferences-form','syb-profile-sourcing-form'].includes(form.id))return;
  e.preventDefault();if(sybProfileSaving)return;
  const section=form.id.replace('syb-profile-','').replace('-form',''),data=Object.fromEntries(new FormData(form).entries());
  if(!sybUser){sybProfileNote('Sign in before saving profile changes.',true);return}
@@ -2618,14 +2641,14 @@ document.addEventListener('submit',async e=>{
   if(section==='personal'){
    const payload={id:sybUser.id,display_name:String(data.display_name||'').trim(),country:String(data.country||'').trim(),phone_country:String(data.phone_country||'').trim(),phone_national:String(data.phone_national||'').trim()};
    if(!payload.display_name||!payload.country)throw Error('Full name and country are required');
-   const result=await sybClient.from('sybano_profiles').upsert(payload,{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national').single();
+   const result=await sybClient.from('sybano_profiles').upsert(payload,{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').single();
    if(result.error)throw result.error;sybAccountProfile=result.data;
   }else if(section==='company'){
-   const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:String(data.address||'').trim(),phone:String(data.phone||'').trim(),website:String(data.website||'').trim(),registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim()};
+   const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:String(data.address||'').trim(),phone:String(data.phone||'').trim(),website:String(data.website||'').trim(),registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim(),year_established:data.year_established?Number(data.year_established):null,employee_range:String(data.employee_range||''),annual_revenue_range:String(data.annual_revenue_range||''),city:String(data.city||'').trim(),postal_code:String(data.postal_code||'').trim(),categories:spCollections.companyCategories.join(', '),import_countries:spCollections.importCountries.slice(),selling_platforms:[...form.querySelectorAll('input[name=selling_platforms]:checked')].map(el=>el.value)};
    if(!payload.name||!payload.country)throw Error('Company name and country are required');
    if(payload.website&&!/^https?:\/\//i.test(payload.website))throw Error('Company website must begin with https:// or http://');
    const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
-   const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status').single();
+   const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').single();
    if(result.error)throw result.error;sybCompany=result.data;
    const logo=form.elements.namedItem('company_logo')?.files?.[0];
    if(logo){
@@ -2638,9 +2661,14 @@ document.addEventListener('submit',async e=>{
     if(logoUpdate.error)throw new Error('Company details saved, but logo reference failed: '+logoUpdate.error.message);
     sybCompany.logo_path=key;
    }
-  }else{
-   const payload={language:data.language||'English',currency:data.currency||'USD'};
-   localStorage.setItem('sybano_prefs',JSON.stringify(payload));
+  }else if(section==='sourcing'){
+   const preferences={categories:spCollections.sourceCategories.slice(),countries:spCollections.sourceCountries.slice(),volume:String(data.volume||'').trim(),frequency:String(data.frequency||''),terms:String(data.terms||''),notes:String(data.notes||'').trim()};
+   const update=await sybClient.from('sybano_profiles').upsert({id:sybUser.id,sourcing_preferences:preferences},{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').single();
+   if(update.error)throw update.error;sybAccountProfile=update.data;
+  }else if(section==='preferences'){
+   const update=await sybClient.from('sybano_profiles').upsert({id:sybUser.id,contact_sharing:form.elements.namedItem('contact_sharing').checked},{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').single();
+   if(update.error)throw update.error;sybAccountProfile=update.data;
+   localStorage.setItem('sybano_prefs',JSON.stringify({language:data.language||'English',currency:data.currency||'USD'}));
   }
   sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved securely.':'Profile information saved.');
  }catch(err){sybProfileNote('Unable to save changes: '+err.message,true)}
