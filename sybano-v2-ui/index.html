@@ -2050,6 +2050,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='sy-pdp-inquiry-form')re
 const sybSupabaseUrl='https://czfbijtpwfypilrofssz.supabase.co';
 const sybSupabaseKey='sb_publishable_bQvzHHy0O5pBwZ0OP0DCbQ_kW-mxMux';
 let sybClient=null,sybUser=null,sybCompany=null,sybListings=[],sybFiles=[],sybCover=0,sybEditing=null,sybSaving=false;
+let sybAccountProfile=null,sybAccountLoadFor=null,sybProfileSaving=false;
 
 const apCountryCodes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW XK".split(" ");
 const apCountryNames=new Intl.DisplayNames(["en"],{type:"region"});
@@ -2137,7 +2138,7 @@ async function sybLoadListings(){
  if(!sybClient||!sybUser)return;
  const company=await sybClient.from('sybano_companies').select('id,name,verification_status').eq('owner_id',sybUser.id).limit(1).maybeSingle();
  if(company.error){sybStatus('Could not load seller company: '+company.error.message);return}
- sybCompany=company.data;
+ sybCompany=company.data;sybRenderAccount();
  const result=await sybClient.from('sybano_products').select('id,title,description,category,currency,unit,min_order_quantity,unit_price,image_paths,status,country_of_origin,created_at').eq('owner_id',sybUser.id).order('created_at',{ascending:false}).limit(100);
  if(result.error){sybStatus('Could not load listings: '+result.error.message);return}
  sybListings=result.data||[];
@@ -2229,16 +2230,111 @@ document.getElementById('ap-verify-otp').addEventListener('click',async()=>{
  if(!/^\d{6,8}$/.test(token)){sybStatus('Enter the verification code from your email');return}
  const res=await sybClient.auth.verifyOtp({email,token,type:'email'});
  if(res.error){sybStatus(res.error.message);return}
- sybUser=res.data.user;sybAuthRefresh();await sybLoadListings();
+ sybUser=res.data.user;sybAuthRefresh();await sybLoadAccount();await sybLoadListings();
 });
-document.getElementById('ap-sign-out').addEventListener('click',async()=>{if(sybClient)await sybClient.auth.signOut();sybUser=null;sybCompany=null;sybListings=[];sybAuthRefresh();renderWorkspaces()});
+document.getElementById('ap-sign-out').addEventListener('click',async()=>{if(sybClient)await sybClient.auth.signOut();sybUser=null;sybCompany=null;sybAccountProfile=null;sybListings=[];sybAuthRefresh();sybRenderAccount();renderWorkspaces()});
+
+/* SYBANO Account/Profile: authenticated owner-only Supabase persistence. */
+const sybProfileNode=id=>document.getElementById(id);
+const sybText=(id,value,placeholder='Not provided')=>{const el=sybProfileNode(id);if(el)el.textContent=String(value||'').trim()||placeholder};
+function sybProfileNote(msg,error=false){const el=sybProfileNode('syb-profile-feedback');el.textContent=msg;el.classList.remove('hidden');el.classList.toggle('error',error)}
+const sybPrefs=()=>{try{return JSON.parse(localStorage.getItem('sybano_prefs')||'{}')}catch{return {}}};
+function sybRenderAccount(){
+ const logged=!!sybUser,person=logged?sybAccountProfile:null,company=logged?sybCompany:null;
+ sybText('syb-profile-auth',logged?'Signed in':'Sign in required');
+ sybText('profile-display-name',person?.display_name||'',logged?'SYBANO Member':'Guest account');
+ sybText('profile-display-country',person?.country||'','Country not provided');
+ sybText('profile-name',person?.display_name||'');
+ sybText('profile-email',logged?sybUser.email||'':'',logged?'Email unavailable':'Not signed in');
+ const phone=[person?.phone_country,person?.phone_national].filter(Boolean).join(' ');
+ sybText('profile-phone',phone);
+ sybText('profile-country',person?.country||'');
+ sybText('profile-company',company?.name||'');
+ sybText('syb-profile-business-type',company?.business_type||'');
+ sybText('syb-profile-company-country',company?.country||'');
+ sybText('syb-profile-business-address',company?.address||'');
+ sybText('syb-profile-website',company?.website||'');
+ sybText('syb-profile-status',company?.verification_status==='verified'?'Verified company':company?'Company '+(company.verification_status||'unverified'):'No company profile');
+ sybText('syb-profile-kyc-status',company?.verification_status||'Not submitted');
+ sybText('syb-profile-email-verified',logged?(sybUser.email_confirmed_at?'Verified email':'Email not confirmed'):'Sign in required');
+ const pref=sybPrefs();sybText('syb-profile-language',pref.language||'English');sybText('syb-profile-currency',pref.currency||'USD');
+ // Completion uses confirmed fields only, no fabricated analytics or KYC percentages.
+ const fields=[person?.display_name,sybUser?.email,person?.country,person?.phone_national,company?.name,company?.country,company?.business_type,company?.address];
+ const done=logged?fields.filter(x=>String(x||'').trim()).length:0;
+ const percent=Math.round(done/fields.length*100);
+ sybText('syb-profile-complete-value',percent+'%');
+ sybProfileNode('syb-profile-complete-bar').style.width=percent+'%';
+ sybText('syb-profile-complete-note',done+' of '+fields.length+' account and company fields complete');
+ const buyerName=sybProfileNode('syb-buyer-profile-name');if(buyerName&&logged)buyerName.textContent=person?.display_name||'SYBANO Member';
+ const buyerCountry=sybProfileNode('syb-buyer-profile-country');if(buyerCountry&&logged)buyerCountry.textContent=person?.country||'Country not added';
+}
+async function sybLoadAccount(){
+ if(!sybClient||!sybUser){sybAccountProfile=null;sybAccountLoadFor=null;sybRenderAccount();return}
+ const userId=sybUser.id;sybAccountLoadFor=userId;
+ const [person,company]=await Promise.all([
+ sybClient.from('sybano_profiles').select('id,display_name,country,account_type,phone_country,phone_national').eq('id',userId).maybeSingle(),
+ sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,verification_status').eq('owner_id',userId).limit(1).maybeSingle()
+ ]);
+ if(sybUser?.id!==userId)return;
+ if(person.error)sybProfileNote('Could not load personal profile: '+person.error.message,true);
+ else sybAccountProfile=person.data;
+ if(company.error)sybProfileNote('Could not load company profile: '+company.error.message,true);
+ else sybCompany=company.data;
+ sybRenderAccount();
+}
+function sybProfileToggle(section,editing){
+ const form=sybProfileNode('syb-profile-'+section+'-form'),view=sybProfileNode('syb-'+section+'-view');
+ if(!form||!view)return;
+ if(editing&&!sybUser){sybProfileNote('Sign in using your registered email on Add Product before editing your profile.',true);return}
+ if(editing){
+  const data=section==='personal'?{display_name:sybAccountProfile?.display_name||'',country:sybAccountProfile?.country||'',phone_country:sybAccountProfile?.phone_country||'',phone_national:sybAccountProfile?.phone_national||''}:section==='company'?{name:sybCompany?.name||'',country:sybCompany?.country||sybAccountProfile?.country||'',business_type:sybCompany?.business_type||'',address:sybCompany?.address||'',phone:sybCompany?.phone||'',website:sybCompany?.website||'',registration_number:sybCompany?.registration_number||'',description:sybCompany?.description||''}:sybPrefs();
+  for(const field of Array.from(form.elements)){if(field.name&&Object.hasOwn(data,field.name))field.value=data[field.name]||''}
+ }
+ form.classList.toggle('hidden',!editing);view.classList.toggle('hidden',editing);
+ const editButtons=sybProfileNode('syb-profile-'+section+'-card')?.querySelectorAll('[data-profile-edit]')||[];
+ editButtons.forEach(b=>b.classList.toggle('hidden',editing));
+}
+document.addEventListener('click',e=>{
+ const edit=e.target.closest('[data-profile-edit]'),cancel=e.target.closest('[data-profile-cancel]');
+ if(edit){e.preventDefault();sybProfileToggle(edit.dataset.profileEdit,true)}
+ if(cancel){e.preventDefault();sybProfileToggle(cancel.dataset.profileCancel,false)}
+});
+document.addEventListener('submit',async e=>{
+ const form=e.target;if(!['syb-profile-personal-form','syb-profile-company-form','syb-profile-preferences-form'].includes(form.id))return;
+ e.preventDefault();if(sybProfileSaving)return;
+ const section=form.id.replace('syb-profile-','').replace('-form',''),data=Object.fromEntries(new FormData(form).entries());
+ if(!sybUser){sybProfileNote('Sign in before saving profile changes.',true);return}
+ const button=form.querySelector('button[type=submit]');
+ sybProfileSaving=true;button.disabled=true;sybProfileNode('syb-profile-feedback').classList.add('hidden');
+ try{
+  if(section==='personal'){
+   const payload={id:sybUser.id,display_name:String(data.display_name||'').trim(),country:String(data.country||'').trim(),phone_country:String(data.phone_country||'').trim(),phone_national:String(data.phone_national||'').trim()};
+   if(!payload.display_name||!payload.country)throw Error('Full name and country are required');
+   const result=await sybClient.from('sybano_profiles').upsert(payload,{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national').single();
+   if(result.error)throw result.error;sybAccountProfile=result.data;
+  }else if(section==='company'){
+   const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:String(data.address||'').trim(),phone:String(data.phone||'').trim(),website:String(data.website||'').trim(),registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim()};
+   if(!payload.name||!payload.country)throw Error('Company name and country are required');
+   if(payload.website&&!/^https?:\/\//i.test(payload.website))throw Error('Company website must begin with https:// or http://');
+   const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
+   const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,verification_status').single();
+   if(result.error)throw result.error;sybCompany=result.data;
+  }else{
+   const payload={language:data.language||'English',currency:data.currency||'USD'};
+   localStorage.setItem('sybano_prefs',JSON.stringify(payload));
+  }
+  sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved securely.':'Profile information saved.');
+ }catch(err){sybProfileNote('Unable to save changes: '+err.message,true)}
+ finally{sybProfileSaving=false;button.disabled=false}
+});
+
 async function sybInit(){
  try{
   if(!window.supabase?.createClient)throw Error('Supabase authentication library unavailable');
   sybClient=window.supabase.createClient(sybSupabaseUrl,sybSupabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   const {data,error}=await sybClient.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')console.warn('SYBANO auth',error.message);
-  sybUser=data?.user||null;sybAuthRefresh();await sybLoadPublicProducts();if(sybUser)await sybLoadListings();
-  sybClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;if(user?.id!==sybUser?.id){sybUser=user;sybCompany=null;sybListings=[];sybAuthRefresh();if(sybUser)setTimeout(sybLoadListings,0);else renderWorkspaces();setTimeout(sybLoadPublicProducts,0)}});
+  sybUser=data?.user||null;sybAuthRefresh();await sybLoadPublicProducts();if(sybUser){await sybLoadAccount();await sybLoadListings()}else sybRenderAccount();
+  sybClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;if(user?.id!==sybUser?.id){sybUser=user;sybCompany=null;sybAccountProfile=null;sybListings=[];sybAuthRefresh();if(sybUser)setTimeout(async()=>{await sybLoadAccount();await sybLoadListings()},0);else{sybRenderAccount();renderWorkspaces()}setTimeout(sybLoadPublicProducts,0)}});
  }catch(err){sybStatus('Sign-in unavailable: '+err.message)}
 }
 sybInit();
