@@ -1367,6 +1367,15 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-buyer .syb-buyer-kpis strong{font-size:24px}
  #page-buyer .syb-buyer-setup{grid-template-columns:1fr}
 }
+
+#page-buyer .syb-buyer-mobile-actions{display:none}
+@media(max-width:800px){
+ #page-buyer .syb-buyer-mobile-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin:0}
+ #page-buyer .syb-buyer-mobile-actions button{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:42px;border:1px solid #e3e8e5;border-radius:9px;background:#fff;color:#34443a;font-size:11px;font-weight:700;padding:7px 4px;white-space:nowrap}
+ #page-buyer .syb-buyer-mobile-actions button svg{width:15px;height:15px;flex:0 0 15px}
+ #page-buyer .syb-buyer-mobile-actions button:last-child{background:#008934;color:white;border-color:#008934}
+}
+@media(max-width:370px){#page-buyer .syb-buyer-mobile-actions button{font-size:10px;gap:3px}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1462,6 +1471,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
    <div class="syb-buyer-side-bottom"><button data-go="products"><span data-icon="search"></span> Find Products</button><button data-go="seller"><span data-icon="store"></span> Switch to Seller Center</button></div>
   </aside>
   <div class="syb-buyer-main">
+   <nav class="syb-buyer-mobile-actions" aria-label="Account quick actions"><button type="button" data-go="profile"><span data-icon="user"></span>My Profile</button><button type="button" data-go="seller"><span data-icon="store"></span>Seller Center</button><button type="button" data-go="add-product"><span data-icon="plus"></span>Add Product</button></nav>
    <section class="syb-buyer-panel syb-buyer-performance"><div class="syb-buyer-panel-head"><h2>Your sourcing performance</h2><span class="syb-buyer-period">Overview</span></div>
     <div class="syb-buyer-kpis">
      <div><span>Buying requests <span title="Local browser-only draft requests" aria-label="Local draft requests">ⓘ</span></span><strong id="buyer-rfq-count">0</strong><small>Saved draft requests</small></div>
@@ -1569,7 +1579,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  <button type="button" class="active" data-go="home" data-tab="browse" aria-label="Browse marketplace" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.1"/><path d="m16 16 5 5"/></svg><span>Browse</span></button>
  <button type="button" data-go="rfqs" data-tab="requests" aria-label="Buying requests"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M8 11h1m3 0h4M8 15h1m3 0h4M8 19h1m3 0h4"/></svg><span>Requests</span></button>
  <button type="button" data-go="messages" data-tab="messages" aria-label="Messages"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 2v-15a2 2 0 0 1 2-2Z"/></svg><span>Messages</span></button>
- <button type="button" data-go="profile" data-tab="account" aria-label="Account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-2.3c0-4.1 3.2-6.7 7.5-6.7s7.5 2.6 7.5 6.7V21"/></svg><span>Account</span></button>
+ <button type="button" data-go="buyer" data-tab="account" aria-label="Account dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4.5 21v-2.3c0-4.1 3.2-6.7 7.5-6.7s7.5 2.6 7.5 6.7V21"/></svg><span>Account</span></button>
 </nav>
 <div id="toast" class="toast hidden" role="status"></div>
 <div id="modal-container" class="modal-shade hidden" role="dialog" aria-modal="true"><div class="modal"><div class="modal-top"><h2 id="modal-title">Edit</h2><button class="modal-close" data-close aria-label="Close"><span data-icon="close"></span></button></div><div id="modal-content"></div></div></div>
