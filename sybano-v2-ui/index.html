@@ -1934,6 +1934,48 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-profile .sp-company-summary>.sp-company-address,
  #page-profile .sp-company-summary>.sp-company-full-row{grid-column:1/-1}
 }
+
+/* Full editable company profile from the reference screenshots: three desktop fields
+   per line, four-column address, complete editable controls and mobile reflow. */
+#page-profile #syb-profile-company-card:has(#syb-profile-company-form:not(.hidden)) #syb-company-view{display:none!important}
+#page-profile .sp-edit-company-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px;align-items:start;padding-top:8px}
+#page-profile .sp-edit-company-form .sp-form-heading{grid-column:1/-1;padding:0 0 9px;margin:0}
+#page-profile .sp-edit-company-form .sp-form-heading strong{font-size:14px;font-weight:750;color:#16221a}
+#page-profile .sp-edit-company-form .sp-business-choices{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 12px}
+#page-profile .sp-edit-company-form .sp-business-choices label{display:flex;align-items:center;gap:6px;min-height:26px;font-size:12px;line-height:1.4;white-space:normal}
+#page-profile .sp-edit-company-form .sp-business-choices input[type=radio]{margin:0;accent-color:#008934;width:16px;height:16px}
+#page-profile .sp-edit-company-form .sp-edit-row-label{grid-column:1/-1;font-size:12px;color:#25332b;font-weight:740;padding-top:4px;border-top:1px solid #edf0ed}
+#page-profile .sp-edit-company-form .sp-edit-country-readonly{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:11px;font-weight:700;color:#25382a}
+#page-profile .sp-edit-company-form .sp-mirror-country{height:42px;gap:7px;background:#f8faf8;border:1px solid #dce5de;padding:8px 10px}
+#page-profile .sp-edit-company-form .sp-mirror-country strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:560}
+#page-profile .sp-edit-company-form .sp-form-wide{grid-column:1/-1}
+#page-profile .sp-edit-company-form .sp-form-wide>small{font-size:10px;font-weight:480;color:#819083}
+#page-profile .sp-edit-company-form label{font-size:12px!important;font-weight:670!important;line-height:1.4;gap:6px}
+#page-profile .sp-edit-company-form label>input:not([type=checkbox]):not([type=radio]):not([type=file]),#page-profile .sp-edit-company-form select{min-height:42px;border-radius:8px;font-size:13px}
+#page-profile .sp-edit-company-form .sp-platforms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px 15px;align-items:center}
+#page-profile .sp-edit-company-form .sp-platforms legend{font-size:12px;font-weight:730;color:#23352a;margin-bottom:9px}
+#page-profile .sp-edit-company-form .sp-platforms label{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;font-size:11px!important;font-weight:540!important}
+#page-profile .sp-edit-company-form .sp-platforms img{width:32px;height:19px;object-fit:contain}
+#page-profile .sp-edit-company-form .sp-logo-row{max-width:100%;gap:12px}
+#page-profile .sp-edit-company-form .sp-logo-row .syb-profile-company-logo{border:1px dashed #d5e0d8;border-radius:9px;background:#f9fbf9;width:68px;height:68px;flex:0 0 68px}
+#page-profile .sp-edit-company-form .syb-profile-form-actions{grid-column:1/-1;position:sticky;bottom:0;z-index:3;background:rgba(255,255,255,.98);padding:13px 0 5px;border-top:1px solid #e8eee9;display:flex;gap:9px}
+#page-profile .sp-edit-company-form .syb-profile-form-actions button{min-height:42px;font-size:12px;font-weight:730}
+#page-profile .sp-edit-company-form .syb-profile-form-actions button[type=submit]{order:0;background:#008934;color:white;border:0;border-radius:8px}
+#page-profile .sp-edit-company-form .syb-profile-form-actions button[type=button]{order:1;background:#fff;color:#008934;border:1px solid #008934;border-radius:8px}
+@media(min-width:801px){#page-profile .sp-edit-company-form .sp-edit-row-label + .sp-edit-country-readonly{grid-column:1}#page-profile .sp-edit-company-form .sp-edit-row-label~label[name=postal_code]{grid-column:4}}
+@media(max-width:900px){#page-profile .sp-edit-company-form{grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .sp-edit-company-form .sp-business-choices,#page-profile .sp-edit-company-form .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+ #page-profile .sp-edit-company-form{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px 9px!important;padding-top:8px}
+ #page-profile .sp-edit-company-form .sp-form-heading{grid-column:1/-1}
+ #page-profile .sp-edit-company-form .sp-business-choices{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #page-profile .sp-edit-company-form .sp-business-choices label{font-size:11px!important}
+ #page-profile .sp-edit-company-form .sp-edit-row-label{grid-column:1/-1}
+ #page-profile .sp-edit-company-form .sp-form-wide{grid-column:1/-1!important}
+ #page-profile .sp-edit-company-form .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-profile .sp-edit-company-form .syb-profile-form-actions{grid-column:1/-1;bottom:calc(65px + env(safe-area-inset-bottom));padding:9px 0 7px}
+ #page-profile .sp-edit-company-form label>input:not([type=checkbox]):not([type=radio]):not([type=file]),#page-profile .sp-edit-company-form select{font-size:16px!important}
+}
+@media(max-width:440px){#page-profile .sp-edit-company-form{grid-template-columns:minmax(0,1fr)!important}#page-profile .sp-edit-company-form .sp-business-choices,#page-profile .sp-edit-company-form .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -2188,46 +2230,49 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
      <div class="sp-company-full-row sp-company-brand"><span>Company logo</span><span class="sp-company-logo-frame"><img id="sp-company-logo-display" class="hidden" alt="Company logo"><em id="sp-company-logo-empty">Not added</em></span></div>
      <div class="sp-company-full-row"><span>Platform I sell on</span><strong id="sp-company-platforms">Not provided</strong></div>
     </div>
-    <form id="syb-profile-company-form" class="syb-profile-form hidden">
-     <div class="sp-form-heading"><strong>Edit company information</strong><button type="button" data-profile-cancel="company">×</button></div>
-     <fieldset class="sp-business-choices"><legend>Business type <em>*</em></legend>
-      <label><input type="radio" name="business_type" value="Online retailer"> Online retailer</label>
-      <label><input type="radio" name="business_type" value="Physical retailer"> Physical retailer</label>
-      <label><input type="radio" name="business_type" value="Wholesaler / Distributor"> Wholesaler / Distributor</label>
-      <label><input type="radio" name="business_type" value="Manufacturer"> Manufacturer</label>
-      <label><input type="radio" name="business_type" value="Sourcing agent"> Sourcing agent</label>
-      <label><input type="radio" name="business_type" value="Service provider"> Service provider</label>
-      <label><input type="radio" name="business_type" value="Other"> Other</label>
-     </fieldset>
-     <label>Company name <em>*</em><input name="name" maxlength="160" required placeholder="Registered business name"></label>
-     <label>Business registration ID<input name="registration_number" maxlength="100" placeholder="e.g. CAC registration number"></label>
-     <label>Company website<input name="website" maxlength="250" inputmode="url" placeholder="https://"></label>
-     <label>Country of registration <em>*</em><span class="sp-flag-select"><span data-flag-for="sp-company-country">🌐</span><select name="country" id="sp-company-country" data-syb-country required><option value="">Select country</option></select></span></label>
-     <label>Company phone<input name="phone" maxlength="40" inputmode="tel" placeholder="+234 ..."></label>
-     <label>Year established<input name="year_established" type="number" min="1800" max="2026" placeholder="e.g. 2022"></label>
-     <label>Number of employees<select name="employee_range"><option value="">Select employee range</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>501–1000</option><option>1000+</option></select></label>
-     <label>Annual sales revenue<select name="annual_revenue_range"><option value="">Select revenue range</option><option>Under $100,000</option><option>$100,000–$1M</option><option>$1M–$10M</option><option>$10M–$50M</option><option>$50M+</option><option>Prefer not to say</option></select></label>
-     <label>City / State<input name="city" maxlength="140" placeholder="City or state"></label>
-     <label>Street address<input name="address" maxlength="300" placeholder="Company address"></label>
-     <label>Postal code<input name="postal_code" maxlength="35" placeholder="Postal code"></label>
-     <label class="sp-form-wide">Product categories <small>Choose the categories you manufacture or supply</small><select id="sp-company-category-select"><option value="">Add product category...</option></select><span id="sp-company-category-chips" class="sp-chips"></span></label>
-     <label class="sp-form-wide">Import history <small>Select countries one at a time</small><span class="sp-flag-select"><span data-flag-for="sp-import-add">🌐</span><select id="sp-import-add" data-syb-country><option value="">Add country...</option></select></span><span id="sp-import-chips" class="sp-chips"></span></label>
-     <label class="sp-form-wide">Company description<textarea name="description" rows="3" maxlength="1200" placeholder="Describe your business and what you supply"></textarea></label>
-     <label class="sp-form-wide">Company logo <small>JPG, PNG, or WebP · max 5 MB</small>
-      <span class="sp-logo-row"><span class="syb-profile-company-logo"><span id="syb-profile-company-logo-placeholder">Your logo</span><img id="syb-profile-company-logo-img" class="hidden" alt="Company logo"></span><input type="file" name="company_logo" accept="image/jpeg,image/png,image/webp"></span>
-     </label>
-     <fieldset class="sp-form-wide sp-platforms"><legend>Platforms I sell on</legend>
-      <label><input type="checkbox" name="selling_platforms" value="Amazon"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/amazon/111111"><span>Amazon</span></label>
-      <label><input type="checkbox" name="selling_platforms" value="eBay"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/ebay"><span>eBay</span></label>
-      <label><input type="checkbox" name="selling_platforms" value="Etsy"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/etsy"><span>Etsy</span></label>
-      <label><input type="checkbox" name="selling_platforms" value="Shopify"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/shopify"><span>Shopify</span></label>
-      <label><input type="checkbox" name="selling_platforms" value="Walmart"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/walmart"><span>Walmart</span></label>
-      <label><input type="checkbox" name="selling_platforms" value="Wish"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/wish"><span>Wish</span></label>
-      <label><input type="checkbox" name="selling_platforms" value="Lazada"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/lazada"><span>Lazada</span></label>
-      <label><input type="checkbox" name="selling_platforms" value="Other"><span>Other</span></label>
-     </fieldset>
-     <div class="syb-profile-form-actions"><button type="button" data-profile-cancel="company">Cancel</button><button type="submit">Save changes</button></div>
-    </form>
+    <form id="syb-profile-company-form" class="syb-profile-form sp-edit-company-form hidden" aria-label="Edit company information">
+  <div class="sp-form-heading"><strong>Company information</strong><button type="button" data-profile-cancel="company" aria-label="Close company editor">×</button></div>
+  <fieldset class="sp-business-choices"><legend>Business type <em>*</em></legend>
+   <label><input type="radio" name="business_type" value="Online retailer"> Online retailer</label>
+   <label><input type="radio" name="business_type" value="Physical retailer"> Physical retailer</label>
+   <label><input type="radio" name="business_type" value="Wholesaler / Distributor"> Wholesaler / Distributor</label>
+   <label><input type="radio" name="business_type" value="Influencer/KOL"> Influencer/KOL</label>
+   <label><input type="radio" name="business_type" value="Manufacturer"> Manufacturer</label>
+   <label><input type="radio" name="business_type" value="Sourcing agent"> Sourcing agent</label>
+   <label><input type="radio" name="business_type" value="Service provider"> Service provider</label>
+   <label><input type="radio" name="business_type" value="Buying Office"> Buying Office</label>
+   <label><input type="radio" name="business_type" value="Other"> Other</label>
+  </fieldset>
+  <label>Company name <em>*</em><input name="name" maxlength="160" required placeholder="Enter company name"></label>
+  <label>Business Registration ID<input name="registration_number" maxlength="100" placeholder="Enter registration number"></label>
+  <label>Company website<input name="website" maxlength="250" inputmode="url" placeholder="https://"></label>
+  <label>Country of registration <em>*</em><span class="sp-flag-select"><span data-flag-for="sp-company-country">🌐</span><select name="country" id="sp-company-country" data-syb-country required><option value="">Select country</option></select></span></label>
+  <label>Company phone number<input name="phone" maxlength="40" inputmode="tel" placeholder="+234 800 000 0000"></label>
+  <label>Year established<input name="year_established" type="number" min="1800" max="2026" placeholder="Select year" list="sp-established-years"></label>
+  <datalist id="sp-established-years"><option value="2026"></option><option value="2025"></option><option value="2024"></option><option value="2023"></option><option value="2022"></option><option value="2021"></option><option value="2020"></option><option value="2019"></option><option value="2018"></option><option value="2015"></option><option value="2010"></option><option value="2000"></option></datalist>
+  <label>Number of employees<select name="employee_range"><option value="">Select employee range</option><option>1–10</option><option>11–50</option><option>51–200</option><option>201–500</option><option>501–1000</option><option>1000+</option></select></label>
+  <label>Annual sales revenue<select name="annual_revenue_range"><option value="">Select revenue range</option><option>Under $100,000</option><option>$100,000–$1M</option><option>$1M–$10M</option><option>$10M–$50M</option><option>$50M+</option><option>Prefer not to say</option></select></label>
+  <div class="sp-edit-row-label">Company address</div>
+  <div class="sp-edit-country-readonly"><span>Country / Region</span><span class="sp-flag-select sp-mirror-country"><span id="sp-company-country-mirror-flag">🌐</span><strong id="sp-company-country-mirror">Choose country above</strong></span></div>
+  <label>Province / City<input name="city" maxlength="140" placeholder="Enter province or city"></label>
+  <label>Street address<input name="address" maxlength="300" placeholder="Number and street"></label>
+  <label>Postal code<input name="postal_code" maxlength="35" placeholder="Enter postal code"></label>
+  <label class="sp-form-wide">Categories <small>Add the product categories your company supplies</small><select id="sp-company-category-select"><option value="">Select product categories</option></select><span id="sp-company-category-chips" class="sp-chips" aria-live="polite"></span></label>
+  <label class="sp-form-wide">Import history <small>Select each country; tap × to remove it</small><span class="sp-flag-select"><span data-flag-for="sp-import-add">🌐</span><select id="sp-import-add" data-syb-country><option value="">Select country</option></select></span><span id="sp-import-chips" class="sp-chips" aria-live="polite"></span></label>
+  <label class="sp-form-wide">Company description<textarea name="description" rows="3" maxlength="1200" placeholder="What you buy or sell, your products and business background"></textarea></label>
+  <label class="sp-form-wide">Company logo <small>PNG / JPG / WebP · Max 5 MB</small><span class="sp-logo-row"><span class="syb-profile-company-logo"><span id="syb-profile-company-logo-placeholder">Upload logo</span><img id="syb-profile-company-logo-img" class="hidden" alt="Company logo preview"></span><input type="file" name="company_logo" accept="image/jpeg,image/png,image/webp"></span></label>
+  <fieldset class="sp-form-wide sp-platforms"><legend>Platform I sell on</legend>
+   <label><input type="checkbox" name="selling_platforms" value="Amazon"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/amazon/111111"><span>Amazon</span></label>
+   <label><input type="checkbox" name="selling_platforms" value="eBay"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/ebay"><span>eBay</span></label>
+   <label><input type="checkbox" name="selling_platforms" value="Etsy"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/etsy"><span>Etsy</span></label>
+   <label><input type="checkbox" name="selling_platforms" value="Shopify"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/shopify"><span>Shopify</span></label>
+   <label><input type="checkbox" name="selling_platforms" value="Walmart"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/walmart"><span>Walmart</span></label>
+   <label><input type="checkbox" name="selling_platforms" value="Wish"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/wish"><span>Wish</span></label>
+   <label><input type="checkbox" name="selling_platforms" value="Lazada"><img alt="" loading="lazy" src="https://cdn.simpleicons.org/lazada"><span>Lazada</span></label>
+   <label><input type="checkbox" name="selling_platforms" value="Other"><span>Other</span></label>
+  </fieldset>
+  <div class="syb-profile-form-actions"><button type="submit">Save changes</button><button type="button" data-profile-cancel="company">Cancel</button></div>
+ </form>
    </section>
   </div>
   <div id="sp-panel-sourcing" class="sp-tab-panel hidden" role="tabpanel" aria-labelledby="sp-tab-sourcing">
@@ -2763,7 +2808,7 @@ function spPopulateCountries(){
   const placeholder=el.options[0]?.textContent||'Select country';el.innerHTML='';
   const initial=new Option(placeholder,'');el.add(initial);
   for(const c of apCountries)el.add(new Option(flagEmojiForCode(c.code)+' '+c.name,c.name));
-  el.addEventListener('change',()=>{const icon=document.querySelector('[data-flag-for="'+el.id+'"]');if(icon)icon.innerHTML=spCountryImage(el.value)});
+  el.addEventListener('change',()=>{const icon=document.querySelector('[data-flag-for="'+el.id+'"]');if(icon)icon.innerHTML=spCountryImage(el.value);if(el.id==='sp-company-country')spUpdateCompanyCountryMirror()});
  }
  for(const id of ['sp-company-category-select','sp-source-category-select']){
   const el=document.getElementById(id),placeholder=el.options[0]?.textContent||'Select category';el.innerHTML='';el.add(new Option(placeholder,''));
@@ -2799,7 +2844,8 @@ function spSwitchTab(tab){
  }
  for(const button of document.querySelectorAll('#page-profile .sp-tabs [data-sp-tab]')){const active=button.dataset.spTab===selected;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active))}
 }
-function spSetCountrySelect(id,value){const el=document.getElementById(id);if(!el)return;const found=apCountries.find(c=>c.name===value)||apCountries.find(c=>c.code===isoCodeForCountry(value));el.value=found?.name||'';const icon=document.querySelector('[data-flag-for="'+id+'"]');if(icon)icon.innerHTML=spCountryImage(el.value)}
+function spUpdateCompanyCountryMirror(){const select=document.getElementById('sp-company-country');const name=select?.value||'';const flag=document.getElementById('sp-company-country-mirror-flag');if(flag)flag.innerHTML=spCountryImage(name);const label=document.getElementById('sp-company-country-mirror');if(label)label.textContent=name||'Choose country above'}
+function spSetCountrySelect(id,value){const el=document.getElementById(id);if(!el)return;const found=apCountries.find(c=>c.name===value)||apCountries.find(c=>c.code===isoCodeForCountry(value));el.value=found?.name||'';const icon=document.querySelector('[data-flag-for="'+id+'"]');if(icon)icon.innerHTML=spCountryImage(el.value);if(id==='sp-company-country')spUpdateCompanyCountryMirror()}
 function spFieldsStatus(fields){const done=fields.filter(x=>Array.isArray(x)?x.length>0:typeof x==='boolean'?x:String(x??'').trim().length>0).length;return {done,total:fields.length,missing:fields.length-done}}
 function sybRenderAccount(){
  const logged=!!sybUser,person=logged?sybAccountProfile:null,company=logged?sybCompany:null,source=person?.sourcing_preferences||{};
