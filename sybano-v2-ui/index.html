@@ -1084,7 +1084,90 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 .ap-media-note{font-size:10px!important;line-height:1.5;color:#667085!important;margin-top:8px!important}
 @media(max-width:650px){.ap-upload-card{min-height:155px;padding:15px 10px}.ap-file-previews{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ap-photo-panel{padding:17px;background:#fff;border:1px solid #e1e8e3;border-radius:12px;margin:14px 0}.ap-photo-panel input{display:block;max-width:100%;margin-top:9px}.ap-photo-previews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.ap-photo-tile{position:relative;border:1px solid #d8e5d9;border-radius:9px;overflow:hidden;background:#f8fbf8}.ap-photo-tile img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.ap-photo-tile button{border:0;background:#fff;color:#075f2b;padding:6px;font-size:11px;width:100%}.ap-photo-tile label{display:block;text-align:center;font-size:11px;padding:4px}.ap-auth-box{padding:16px;background:#f2faf4;border:1px solid #c9e5d1;border-radius:11px;margin-bottom:14px}.ap-auth-box input{padding:10px;width:100%;max-width:300px;border:1px solid #bdcfc1;border-radius:8px}.ap-auth-box button{background:#008934;color:white;border:0;border-radius:8px;padding:10px 15px;margin:7px 4px 0 0}.ap-status{font-size:12px;color:#476454}.ap-mini{font-size:12px;color:#667085}.ap-product-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.ap-product-actions button{border:1px solid #b5d8bf;border-radius:8px;background:#fff;padding:6px 9px;color:#126e33}.ap-action-primary{background:#008934!important;color:white!important}.ap-submit:disabled{opacity:.55}.ap-photo-tile button:focus-visible{outline:2px solid green}@media(max-width:600px){.ap-photo-previews{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.ap-country-field{position:relative}.ap-country-picker{display:flex;align-items:center;gap:9px;border:1px solid #d0d5dd;border-radius:8px;padding:0 10px;background:#fff}.ap-country-picker input{border:0!important;outline:none!important;padding:12px 0!important;width:100%;min-width:0}.ap-country-picker img,.ap-country-choice img{width:24px;height:18px;object-fit:cover}.ap-country-list{position:absolute;top:calc(100% - 13px);left:0;right:0;max-height:240px;overflow:auto;z-index:100;background:white;border:1px solid #cbd5ce;border-radius:8px;box-shadow:0 8px 26px #102a1425}.ap-country-choice{border:0;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px;padding:10px 12px;background:white;width:100%;text-align:left}.ap-country-choice:hover,.ap-country-choice:focus{background:#eaf7ee}.ap-country-field>small{font-size:11px;color:#667085}.ap-country-choice em{font-style:normal;margin-left:auto;color:#667085;font-size:11px}.ap-category-field{position:relative}.ap-category-list{position:absolute;left:0;right:0;top:calc(100% - 16px);z-index:95;max-height:280px;overflow:auto;background:white;border:1px solid #d0d5dd;border-radius:9px;box-shadow:0 10px 28px #152b1d26}.ap-category-choice{display:block;width:100%;text-align:left;padding:10px 13px;border:0;border-bottom:1px solid #edf1ee;background:white;font-size:13px;color:#26392b}.ap-category-choice:hover,.ap-category-choice:focus-visible{background:#eaf7ee}.ap-category-empty{padding:13px;color:#667085}.ap-category-field>.ap-mini{display:block;margin-top:5px}.ap-category-field input[type=search]{width:100%}</style></head>
+.ap-country-field{position:relative}.ap-country-picker{display:flex;align-items:center;gap:9px;border:1px solid #d0d5dd;border-radius:8px;padding:0 10px;background:#fff}.ap-country-picker input{border:0!important;outline:none!important;padding:12px 0!important;width:100%;min-width:0}.ap-country-picker img,.ap-country-choice img{width:24px;height:18px;object-fit:cover}.ap-country-list{position:absolute;top:calc(100% - 13px);left:0;right:0;max-height:240px;overflow:auto;z-index:100;background:white;border:1px solid #cbd5ce;border-radius:8px;box-shadow:0 8px 26px #102a1425}.ap-country-choice{border:0;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px;padding:10px 12px;background:white;width:100%;text-align:left}.ap-country-choice:hover,.ap-country-choice:focus{background:#eaf7ee}.ap-country-field>small{font-size:11px;color:#667085}.ap-country-choice em{font-style:normal;margin-left:auto;color:#667085;font-size:11px}.ap-category-field{position:relative}.ap-category-list{position:absolute;left:0;right:0;top:calc(100% - 16px);z-index:95;max-height:280px;overflow:auto;background:white;border:1px solid #d0d5dd;border-radius:9px;box-shadow:0 10px 28px #152b1d26}.ap-category-choice{display:block;width:100%;text-align:left;padding:10px 13px;border:0;border-bottom:1px solid #edf1ee;background:white;font-size:13px;color:#26392b}.ap-category-choice:hover,.ap-category-choice:focus-visible{background:#eaf7ee}.ap-category-empty{padding:13px;color:#667085}.ap-category-field>.ap-mini{display:block;margin-top:5px}.ap-category-field input[type=search]{width:100%}
+/* December 2026 — responsive mobile hardening for real marketplace content.
+   Keep two product cards per row on typical phones; protect 320px screens. */
+html,body{max-width:100%;overflow-x:clip}
+#page-products,#page-home,#page-product,#page-seller,#page-buyer,#page-add-product{min-width:0}
+#page-products .toolbar,#page-products .section-head{min-width:0}
+#page-products .products,#page-home #home-products{min-width:0}
+#page-products .prod.trade-product,#page-home #home-products .prod.trade-product{min-width:0}
+#page-products .prod.trade-product .trade-prod-body{min-width:0}
+#page-products .prod.trade-product .trade-prod-name{overflow-wrap:anywhere}
+#page-products .prod.trade-product img,#page-home #home-products img{max-width:100%}
+#page-product .sy-pdp-main,#page-product .sy-pdp-gallery,#page-product .sy-pdp-details{min-width:0}
+#page-product .sy-pdp-specs>div{min-width:0;overflow-wrap:anywhere}
+.ap-layout,.ap-fields,.ap-grid,.ap-side{min-width:0}
+.ap-field,.ap-field input,.ap-field select,.ap-field textarea{max-width:100%}
+.ap-country-list,.ap-category-list{max-height:min(300px,42dvh);overscroll-behavior:contain}
+@media(max-width:768px){
+ .sy-mobile-brandbar{display:flex}
+ .sy-mobile-actions button,.sy-mobile-menu,.sy-mobile-menu-panel button{touch-action:manipulation}
+ .sy-mobile-menu-panel:not(.hidden){max-height:calc(100dvh - 78px);overflow-y:auto}
+ .wrap{max-width:100%;min-width:0;padding-inline:9px}
+ #page-products{padding:11px 0 calc(90px + env(safe-area-inset-bottom))}
+ #page-products .section-head{padding-inline:3px}
+ #page-products .section-title{font-size:clamp(19px,5.2vw,25px);line-height:1.25}
+ #page-products .toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+ #page-products .toolbar .search-small{grid-column:1/-1;min-width:0;width:100%;max-width:none}
+ #page-products .toolbar .search-small input{min-width:0;width:100%;font-size:16px}
+ #page-products .toolbar select{width:100%;min-width:0;font-size:13px;min-height:43px}
+ #page-products .toolbar .view-note{grid-column:1/-1;font-size:11px}
+ #page-products #all-products.products{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch}
+ #page-products #all-products .prod.trade-product{display:flex;flex-direction:column;align-items:stretch;overflow:hidden;border-radius:10px;background:white}
+ #page-products #all-products .prod-visual{width:100%;height:auto!important;aspect-ratio:1/1!important;min-height:0!important;overflow:hidden;position:relative}
+ #page-products #all-products .prod-visual img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+ #page-products #all-products .trade-prod-body{display:flex;flex:1;flex-direction:column;gap:5px;padding:9px 8px 10px;min-height:0}
+ #page-products #all-products .trade-prod-name{font-size:12px;line-height:1.35;min-height:32px;max-height:34px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+ #page-products #all-products .trade-prod-price{display:flex;flex-wrap:wrap;gap:2px 4px;align-items:baseline}
+ #page-products #all-products .trade-prod-price strong{font-size:14px}
+ #page-products #all-products .trade-prod-price small{font-size:10px}
+ #page-products #all-products .trade-prod-moq{font-size:10px}
+ #page-products #all-products .trade-supplier-meta{flex-wrap:wrap;gap:4px}
+ #page-products #all-products .trade-demo-label{font-size:10px;overflow-wrap:anywhere}
+ #page-products #all-products .trade-contact{margin-top:auto;min-height:37px;font-size:11px;padding:8px}
+ #page-product .sy-pdp-specs{grid-template-columns:1fr}
+ #page-product .sy-pdp-primary{min-width:0}
+ #page-product .sy-pdp-thumbs{display:flex;gap:7px;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:3px}
+ #page-product .sy-pdp-thumbs>button{flex:0 0 52px}
+ #page-product .sy-pdp-gallery{min-width:0}
+ #page-product .sy-pdp-hero-photo{max-width:100%}
+ #page-product .sy-pdp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #page-product .sy-pdp-actions .sy-pdp-cta{grid-column:1/-1}
+ #page-product .sy-pdp-actions button{min-width:0;min-height:44px}
+ #page-seller .workspace,#page-buyer .workspace{grid-template-columns:minmax(0,1fr)!important}
+ #page-seller .ws-main,#page-buyer .ws-main{min-width:0}
+ #page-seller .ws-intro,#page-buyer .ws-intro{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-start}
+ #page-seller .ws-intro h1,#page-buyer .ws-intro h1{font-size:21px}
+ #page-seller .kpis,#page-buyer .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #page-seller .record,#page-buyer .record{min-width:0;overflow-wrap:anywhere;gap:9px;flex-wrap:wrap}
+ #page-seller .ap-product-actions{flex-wrap:wrap;gap:6px}
+ #page-seller .ap-product-actions button{min-height:36px}
+ .ap-page{padding:11px 9px calc(95px + env(safe-area-inset-bottom))!important}
+ .ap-heading{align-items:flex-start;flex-wrap:wrap;gap:9px}
+ .ap-heading>div{flex:1 1 220px;min-width:0}
+ .ap-heading button{min-height:40px}
+ .ap-layout{grid-template-columns:minmax(0,1fr)!important}
+ .ap-grid{grid-template-columns:1fr!important}
+ .ap-block,.ap-photo-panel,.ap-auth-box{padding:12px}
+ .ap-field input,.ap-field select,.ap-field textarea,.ap-country-picker input{font-size:16px!important}
+ .ap-photo-previews{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ap-side{position:static;gap:9px}
+ .ap-side .ap-submit,.ap-side .ap-reset{display:block;width:100%;min-height:47px}
+ .ap-country-list,.ap-category-list{max-height:min(245px,38dvh)}
+}
+@media(max-width:360px){
+ .sy-mobile-brandbar{padding-inline:8px;gap:5px}
+ .sy-mobile-brand strong{font-size:18px}
+ .sy-mobile-brand small{font-size:7px}
+ .sy-mobile-actions{gap:4px}
+ #page-products #all-products.products,#page-home #home-products.home-feed{gap:6px!important}
+ #page-products #all-products .trade-prod-body{padding:8px 6px}
+ #page-products #all-products .trade-prod-price strong{font-size:13px}
+ #page-products #all-products .trade-prod-name{font-size:11px}
+ .ap-heading h1{font-size:20px}
+}
+</style></head>
 <body>
 <header class="header sy-new-header">
  <div class="sy-topbar">
@@ -1100,7 +1183,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
   </div>
  </div>
 </header>
-<div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small>Global B2B Marketplace</small></span></a><div class="sy-mobile-actions"><span class="sy-flag" aria-label="English">🇬🇧</span><button type="button" data-go="profile" aria-label="Profile"><span data-icon="user"></span></button></div></div><div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="buyer">Buyer Center</button></div>
+<div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small>Global B2B Marketplace</small></span></a><div class="sy-mobile-actions"><span class="sy-flag" aria-label="English">🇬🇧</span><button type="button" data-go="profile" aria-label="Profile"><span data-icon="user"></span></button></div></div><div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button></div>
 <main class="wrap">
 <section id="page-home" class="page active">
 <div class="syb-notice" id="syb-profile-prompt"><div class="syb-notice-body"><div class="not-icon"><span data-icon="user"></span></div><div><strong>Update your profile to get better supplier matches.</strong><p>Tell us what you source so suppliers can match you with the right offers and respond faster.</p></div></div><button class="notice-update" data-go="profile"><span data-icon="arrow"></span> Update Profile</button><button class="notice-x" type="button" id="syb-dismiss-notice" aria-label="Dismiss notice"><span data-icon="close"></span></button></div>
