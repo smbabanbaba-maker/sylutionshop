@@ -1764,7 +1764,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
    <p class="syb-profile-card-note">Upload a genuine registration document for review. Documents are private; only an administrator can approve verification.</p>
    <form id="syb-profile-verification-form" class="syb-profile-form"><label class="syb-profile-form-wide">Business registration document<input type="file" name="document" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required><small>PDF, JPG or PNG — maximum 5 MB. Your company registration number must be saved first.</small></label><div class="syb-profile-form-actions"><button type="submit">Submit for review</button></div></form>
   </section>
-  <section class="syb-profile-card"><div class="syb-profile-card-head"><div class="syb-profile-card-icon"><span data-icon="settings"></span></div><div><h2>Preferences & Security</h2><p>Account choices and access</p></div><button type="button" data-profile-edit="preferences">Edit</button></div>
+  <section class="syb-profile-card" id="syb-profile-preferences-card"><div class="syb-profile-card-head"><div class="syb-profile-card-icon"><span data-icon="settings"></span></div><div><h2>Preferences & Security</h2><p>Account choices and access</p></div><button type="button" data-profile-edit="preferences">Edit</button></div>
    <div class="syb-profile-summary" id="syb-preferences-view"><div><span>Language</span><strong id="syb-profile-language">English</strong></div><div><span>Display currency</span><strong id="syb-profile-currency">USD</strong></div><div><span>Login method</span><strong>Email OTP</strong></div></div>
    <form id="syb-profile-preferences-form" class="syb-profile-form hidden"><label>Language<select name="language"><option value="English">English</option><option value="Hausa">Hausa</option></select></label><label>Display currency<select name="currency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option><option>CNY</option><option>AED</option></select></label><small>These are local display preferences; prices in marketplace listings retain their original currency.</small><div class="syb-profile-form-actions"><button type="button" data-profile-cancel="preferences">Cancel</button><button type="submit">Save preferences</button></div></form>
   </section>
@@ -2147,7 +2147,7 @@ function sybAuthRefresh(){
 }
 async function sybLoadListings(){
  if(!sybClient||!sybUser)return;
- const company=await sybClient.from('sybano_companies').select('id,name,verification_status').eq('owner_id',sybUser.id).limit(1).maybeSingle();
+ const company=await sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status').eq('owner_id',sybUser.id).limit(1).maybeSingle();
  if(company.error){sybStatus('Could not load seller company: '+company.error.message);return}
  sybCompany=company.data;sybRenderAccount();
  const result=await sybClient.from('sybano_products').select('id,title,description,category,currency,unit,min_order_quantity,unit_price,image_paths,status,country_of_origin,created_at').eq('owner_id',sybUser.id).order('created_at',{ascending:false}).limit(100);
@@ -2296,7 +2296,7 @@ async function sybLoadAccount(){
  const userId=sybUser.id;sybAccountLoadFor=userId;
  const [person,company]=await Promise.all([
  sybClient.from('sybano_profiles').select('id,display_name,country,account_type,phone_country,phone_national').eq('id',userId).maybeSingle(),
- sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,verification_status').eq('owner_id',userId).limit(1).maybeSingle()
+ sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status').eq('owner_id',userId).limit(1).maybeSingle()
  ]);
  if(sybUser?.id!==userId)return;
  if(person.error)sybProfileNote('Could not load personal profile: '+person.error.message,true);
@@ -2340,7 +2340,7 @@ document.addEventListener('submit',async e=>{
    if(!payload.name||!payload.country)throw Error('Company name and country are required');
    if(payload.website&&!/^https?:\/\//i.test(payload.website))throw Error('Company website must begin with https:// or http://');
    const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
-   const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,verification_status').single();
+   const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status').single();
    if(result.error)throw result.error;sybCompany=result.data;
    const logo=form.elements.namedItem('company_logo')?.files?.[0];
    if(logo){
@@ -2396,7 +2396,7 @@ async function sybInit(){
 sybInit();
 document.getElementById('syb-buyer-dismiss').addEventListener('click',()=>document.getElementById('syb-buyer-banner').classList.add('hidden'));
 const sybOriginalWorkspaceRenderer=renderWorkspaces;
-renderWorkspaces=function(){sybOriginalWorkspaceRenderer();if(sybUser)sybRenderListings()};
+renderWorkspaces=function(){sybOriginalWorkspaceRenderer();if(sybUser)sybRenderListings();sybRenderAccount()};
 
 function go(id){if(!document.getElementById('page-'+id))return;document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+id));document.body.classList.toggle('sy-rfq-view',id==='rfqs');document.querySelectorAll('.nav-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.querySelectorAll('.bottom-nav button').forEach(el=>{const active=(el.dataset.go===id)||(el.dataset.tab==='browse'&&['products','suppliers','product'].includes(id))||(el.dataset.tab==='account'&&['seller','buyer','add-product'].includes(id));el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.side-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+id)}catch{}}
 function field(label,id,value='',required=false,type='text'){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" value="${escapeHtml(value)}" ${required?'required':''} /></div>`}
