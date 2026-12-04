@@ -1185,6 +1185,107 @@ html,body{max-width:100%;overflow-x:clip}
  #page-seller .ws-intro button[data-go="add-product"]{display:flex;align-items:center;justify-content:center;min-height:44px;white-space:nowrap}
 }
 @media(min-width:801px){.sy-mobile-home-add{display:none!important}}
+
+/* SYBANO Add Product 2026 — mobile-first clean seller composition */
+#page-add-product.ap-page{max-width:980px!important;padding:24px 18px 110px!important;margin:0 auto;background:#f7f9f8}
+#page-add-product .ap-heading{margin:0 0 18px;align-items:center;gap:12px}
+#page-add-product .ap-heading h1{font-size:clamp(24px,3vw,30px);font-weight:850;letter-spacing:-.045em;color:#14241b;margin:4px 0 5px;line-height:1.17}
+#page-add-product .ap-heading p{font-size:13px;line-height:1.5;color:#66776b}
+#page-add-product .ap-overline{font-size:10px;letter-spacing:.1em;color:#008934;font-weight:850}
+#page-add-product .ap-back-link{white-space:nowrap;border:1px solid #e0e8e1;border-radius:11px;padding:10px 13px;color:#354b3c;background:white;min-height:40px}
+#page-add-product .ap-notice{background:#eef7f0;color:#355e42;border:1px solid #d3eadb;border-radius:10px;padding:9px 13px;font-size:12px;margin-bottom:12px;line-height:1.45}
+#page-add-product .ap-auth-box{background:white;border:1px solid #dfe9e2;border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:0 3px 15px #152a1910}
+#page-add-product .ap-auth-header{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+#page-add-product .ap-auth-header strong{font-size:14px;color:#183325}
+#page-add-product .ap-auth-header span{font-size:12px;color:#647569}
+#page-add-product .ap-auth-fields{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px}
+#page-add-product .ap-auth-fields input{flex:1 1 190px;max-width:none!important;min-width:0;height:44px;font-size:16px;border:1px solid #d9e3dc;border-radius:10px}
+#page-add-product .ap-auth-fields button{margin:0;border-radius:10px;min-height:44px;white-space:nowrap;background:#008934;padding:9px 15px}
+#page-add-product .ap-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+#page-add-product .ap-fields{gap:14px}
+#page-add-product .ap-photo-panel,#page-add-product .ap-block,#page-add-product .ap-extra{background:#fff;border:1px solid #e2ebe5;border-radius:17px;box-shadow:0 3px 14px rgba(21,46,28,.035);margin:0;padding:20px}
+#page-add-product .ap-section-heading{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+#page-add-product .ap-section-heading h2{font-size:17px;font-weight:800;letter-spacing:-.025em;color:#182d20;margin:0 0 2px}
+#page-add-product .ap-section-heading p{margin:0;font-size:12px;line-height:1.4;color:#77867c}
+#page-add-product .ap-step{font-size:12px;font-weight:850;color:#008934;background:#e9f6ed;border-radius:11px;display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px}
+#page-add-product .ap-required{color:#d82d39;font-weight:850;display:inline}
+#page-add-product .ap-photo-drop{border:1.5px dashed #93caaa;background:#f5fbf7;border-radius:14px;min-height:174px;padding:22px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;cursor:pointer;transition:background .18s,border-color .18s}
+#page-add-product .ap-photo-drop:hover,#page-add-product .ap-photo-drop:focus-within{border-color:#008934;background:#eef9f1}
+#page-add-product .ap-photo-symbol{width:49px;height:49px;border-radius:14px;display:grid;place-items:center;background:#e0f3e6;color:#008934;font-size:30px;line-height:1;font-weight:450;margin-bottom:4px}
+#page-add-product .ap-photo-drop strong{font-size:15px;font-weight:800;color:#133a21}
+#page-add-product .ap-photo-drop>span:not(.ap-photo-symbol){font-size:12px;color:#567361}
+#page-add-product .ap-photo-drop small{color:#8a9a8e;font-size:11px;margin-top:4px}
+#page-add-product #ap-photos{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
+#page-add-product .ap-photo-drop:has(+ #ap-photos:focus-visible){outline:3px solid #7abd93;outline-offset:3px}
+#page-add-product .ap-photo-info{display:flex;gap:9px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:10px 0 0}
+#page-add-product .ap-photo-info>span{font-size:11px;color:#7b8b7e}
+#page-add-product .ap-photo-info #ap-photo-status{color:#008934;font-weight:700}
+#page-add-product .ap-photo-previews{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:13px}
+#page-add-product .ap-photo-previews:empty{display:none}
+#page-add-product .ap-photo-tile{border-radius:10px;overflow:hidden;border:1px solid #dfe9e2}
+#page-add-product .ap-photo-tile button{min-height:30px;padding:5px 3px;font-size:11px;font-weight:650}
+#page-add-product .ap-block>header{border:0;margin:0}
+#page-add-product .ap-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 13px}
+#page-add-product .ap-field{gap:7px;font-size:12px;font-weight:750;color:#344b3a;line-height:1.45}
+#page-add-product .ap-field input,#page-add-product .ap-field select,#page-add-product .ap-field textarea{border:1px solid #dce5df;border-radius:11px;min-height:47px;background:#fff;font-size:14px;padding:11px 12px;color:#1f3126;box-shadow:none}
+#page-add-product .ap-field input:focus,#page-add-product .ap-field textarea:focus,#page-add-product .ap-field select:focus{border-color:#008934;outline:2px solid #b2e2c0;outline-offset:0}
+#page-add-product .ap-field textarea{min-height:110px;line-height:1.55}
+#page-add-product .ap-field input::placeholder,#page-add-product .ap-field textarea::placeholder{color:#97a69c}
+#page-add-product .ap-field .ap-country-picker{border:1px solid #dce5df;border-radius:11px;min-height:47px;padding:0 10px}
+#page-add-product .ap-field .ap-country-picker input{min-height:42px;outline:0!important;border:0!important;padding:8px 2px}
+#page-add-product .ap-country-list,#page-add-product .ap-category-list{top:calc(100% + 2px);border-radius:12px;box-shadow:0 14px 35px #203c2726;max-height:230px;z-index:120}
+#page-add-product .ap-extra{padding:0}
+#page-add-product .ap-extra summary{display:flex;align-items:center;gap:11px;list-style:none;padding:16px 19px;cursor:pointer;color:#264432}
+#page-add-product .ap-extra summary::-webkit-details-marker{display:none}
+#page-add-product .ap-extra-icon{width:34px;height:34px;border-radius:10px;flex:0 0 34px;background:#f0f5f1;display:grid;place-items:center;font-size:21px;color:#008934}
+#page-add-product .ap-extra summary strong{display:block;font-size:13px;font-weight:800}
+#page-add-product .ap-extra summary small{display:block;font-size:11px;color:#77867d;margin-top:2px}
+#page-add-product .ap-extra-arrow{margin-left:auto;color:#6d8876;font-size:22px}
+#page-add-product .ap-extra[open] .ap-extra-arrow{transform:rotate(180deg)}
+#page-add-product .ap-extra>.ap-grid{padding:3px 19px 19px}
+#page-add-product .ap-check{display:flex;align-items:flex-start;gap:10px;border:0;background:none;padding:5px 2px;font-size:12px;color:#607366;line-height:1.5}
+#page-add-product .ap-check input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0}
+#page-add-product .ap-side{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:10px;background:white;border:1px solid #e2ebe5;border-radius:17px;padding:18px}
+#page-add-product .ap-save-heading{grid-column:1/-1;display:flex;flex-direction:column;gap:2px}
+#page-add-product .ap-save-heading strong{font-size:16px;color:#142b1d}
+#page-add-product .ap-save-heading span{font-size:12px;color:#77887d}
+#page-add-product #ap-submit-review{grid-column:1/-1;background:#008934!important;color:#fff;border-radius:12px;min-height:49px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;letter-spacing:.01em;margin:0!important}
+#page-add-product .ap-save-secondary{min-height:45px;border-radius:11px;border:1px solid #008934;color:#008934;background:white;font-weight:800}
+#page-add-product .ap-reset{min-height:45px;border-radius:11px;border:1px solid #dfe8e1;color:#61746a;font-weight:650}
+#page-add-product .ap-save-footnote{grid-column:1/-1;text-align:center;margin:0;font-size:11px;color:#829187}
+@media(max-width:650px){
+ #page-add-product.ap-page{padding:13px 9px calc(105px + env(safe-area-inset-bottom))!important;background:#f7f9f8}
+ #page-add-product .ap-heading{gap:9px;margin-bottom:12px;align-items:flex-start}
+ #page-add-product .ap-heading h1{font-size:24px;margin:3px 0 4px}
+ #page-add-product .ap-heading p{font-size:11px;max-width:28ch}
+ #page-add-product .ap-overline{font-size:9px}
+ #page-add-product .ap-back-link{padding:8px 9px;font-size:10px;min-height:37px}
+ #page-add-product .ap-photo-panel,#page-add-product .ap-block,#page-add-product .ap-extra{padding:14px;border-radius:13px}
+ #page-add-product .ap-photo-panel{padding-bottom:12px}
+ #page-add-product .ap-section-heading{margin-bottom:12px;gap:9px}
+ #page-add-product .ap-section-heading h2{font-size:15px}
+ #page-add-product .ap-section-heading p{font-size:11px}
+ #page-add-product .ap-step{width:32px;height:32px;flex-basis:32px;font-size:11px;border-radius:9px}
+ #page-add-product .ap-photo-drop{min-height:155px;padding:15px 10px;gap:5px;border-radius:11px}
+ #page-add-product .ap-photo-symbol{width:42px;height:42px;font-size:27px}
+ #page-add-product .ap-photo-drop strong{font-size:14px}
+ #page-add-product .ap-photo-drop>span:not(.ap-photo-symbol){font-size:11px}
+ #page-add-product .ap-photo-drop small{font-size:10px}
+ #page-add-product .ap-grid{grid-template-columns:1fr;gap:11px}
+ #page-add-product .ap-field{font-size:12px;gap:5px}
+ #page-add-product .ap-field input,#page-add-product .ap-field select,#page-add-product .ap-field textarea{font-size:16px;min-height:46px}
+ #page-add-product .ap-photo-previews{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #page-add-product .ap-photo-info>span{font-size:10px}
+ #page-add-product .ap-extra{padding:0}
+ #page-add-product .ap-extra summary{padding:13px}
+ #page-add-product .ap-extra>.ap-grid{padding:0 13px 14px}
+ #page-add-product .ap-side{grid-template-columns:1fr 1fr;padding:13px;border-radius:13px;gap:8px}
+ #page-add-product .ap-save-heading strong{font-size:14px}
+ #page-add-product #ap-submit-review{min-height:49px}
+ #page-add-product .ap-auth-box{padding:13px}
+ #page-add-product .ap-auth-fields input{font-size:16px}
+}
+@media(max-width:360px){#page-add-product .ap-photo-previews{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1271,28 +1372,67 @@ html,body{max-width:100%;overflow-x:clip}
 <section id="page-products" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Products</span><h1 class="section-title" style="margin-top:6px">Explore wholesale products</h1><p class="section-sub">Browse wholesale products from approved suppliers.</p></div></div><div class="notice">Only approved supplier listings appear here. Seller quotations and messaging are not yet live.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="product-search" placeholder="Search products..." aria-label="Search products"/></div><select id="product-category" class="select" aria-label="Filter category"><option value="all">All categories</option></select><select id="product-sort" class="select" aria-label="Sort products"><option value="default">Best matches</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select><span id="product-count" class="view-note"></span></div><div id="all-products" class="products"></div></section>
 <section id="page-suppliers" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Suppliers</span><h1 class="section-title" style="margin-top:6px">Find suppliers for your business</h1><p class="section-sub">Review the supplier discovery experience before backend integration.</p></div><button class="btn btn-outline" data-go="buyer">Post a buying request →</button></div><div class="notice">Supplier identities shown here are UI examples, not registered or verified companies.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="supplier-search" placeholder="Search supplier category or country..."/></div><select class="select" id="supplier-country"><option value="all">All countries</option><option>Nigeria</option><option>China</option><option>India</option></select><span id="supplier-count" class="view-note"></span></div><div id="all-suppliers" class="supplier-grid"></div></section>
 <section id="page-buyer" class="page"><div class="workspace"><aside class="sidebar card" id="buyer-menu"></aside><div class="ws-main"><div class="ws-intro card"><div><span class="eyebrow">SYBANO / Buyer Workspace</span><h1>Buyer Center</h1><p>Manage requests, favorites, messages and sourcing activity.</p></div><button class="btn btn-primary" data-modal="rfq">+ Post Buying Request</button></div><div class="kpis"><div class="kpi"><small>Buying Requests</small><strong id="buyer-rfq-count">0</strong><div class="kpi-foot">Local demo drafts</div></div><div class="kpi"><small>Saved Products</small><strong id="buyer-fav-count">0</strong><div class="kpi-foot">Your favorites</div></div><div class="kpi"><small>Quotations</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div><div class="kpi"><small>Messages</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div></div><div class="panel-grid"><div class="panel card"><h3>Your sourcing activity</h3><p>Buying requests created during the UI demo appear here.</p><div id="buyer-requests-list" class="empty">No requests yet. Start with your first buying request.</div></div><div class="panel card"><h3>Quick actions</h3><p>Keep your sourcing workflow in one place.</p><div class="quick-grid"><button class="quick" data-go="products"><span data-icon="search"></span> Browse products</button><button class="quick" data-modal="rfq"><span data-icon="plus"></span> Post request</button><button class="quick" data-go="suppliers"><span data-icon="building"></span> Find supplier</button><button class="quick" data-go="messages"><span data-icon="message"></span> Messages</button></div></div></div></div></div></section>
-<section id="page-add-product" class="page ap-page"><div class="ap-heading"><div><span class="eyebrow">SYBANO Seller Center</span><h1>Add Product</h1><p>List only the details of the product. Your company and KYC details belong to your seller profile.</p></div><button data-go="seller" type="button">← Seller Dashboard</button></div><div class="ap-notice" id="ap-live-status">Sign in to save product listings securely to your seller account. Products submitted for review are not public until approved.</div>
-<div class="ap-auth-box" id="ap-auth-box"><strong>Seller sign-in (Email OTP)</strong><p class="ap-mini">Use your registered SYBANO email address. No company information needs to be entered again.</p><input type="email" id="ap-email" autocomplete="email" placeholder="Your registered email" aria-label="Registered email"><button type="button" id="ap-send-otp">Send code</button><div id="ap-code-area" class="hidden"><input id="ap-otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter email code" aria-label="Email OTP"><button type="button" id="ap-verify-otp">Verify code</button></div><p class="ap-status" id="ap-auth-status">Not signed in.</p><button type="button" class="hidden" id="ap-sign-out">Sign out</button></div>
-<form id="ap-form" class="ap-layout"><div class="ap-fields">
-<section class="ap-block"><header><h2>01 · Basic Product Details</h2><p class="ap-mini">Only information buyers need to identify your product.</p></header><div class="ap-grid">
-<label class="ap-field">Product Name *<input name="title" required maxlength="150" placeholder="e.g. 550W Solar Panel"></label>
-<label class="ap-field ap-category-field">Category *<input type="search" id="ap-category-search" placeholder="Search worldwide product categories" aria-label="Product category" autocomplete="off" required role="combobox" aria-expanded="false" aria-controls="ap-category-list"><input type="hidden" id="ap-category-value" name="category"><div class="ap-category-list hidden" id="ap-category-list" role="listbox" aria-label="Product categories"></div><small class="ap-mini">Choose the closest wholesale category.</small></label><label class="ap-field">Subcategory (optional)<select id="ap-subcategory" name="subcategory" disabled><option value="">Select a category first</option></select></label>
-<label class="ap-field ap-wide">Product Description *<textarea name="details" rows="4" required minlength="20" maxlength="7000" placeholder="What is the product, what is it used for, and what makes it suitable for wholesale buyers?"></textarea></label>
-</div></section>
-<section class="ap-block"><header><h2>02 · Wholesale Price & Quantity</h2><p class="ap-mini">These values appear on your product card and Product Details page.</p></header><div class="ap-grid">
-<label class="ap-field">Price per Unit *<input name="price" required type="number" min="0.01" step="any" placeholder="e.g. 100"></label>
-<label class="ap-field">Currency *<select name="currency" required><option value="">Select currency</option><option>USD</option><option>NGN</option><option>EUR</option><option>GBP</option><option>CNY</option><option>INR</option><option>AED</option></select></label>
-<label class="ap-field">Minimum Order (MOQ) *<input name="moq" required type="number" min="0.01" step="any" placeholder="e.g. 10"></label>
-<label class="ap-field">Unit *<select name="unit" required><option value="">Select unit</option><option>Piece</option><option>Kilogram</option><option>Ton</option><option>Carton</option><option>Box</option><option>Bag</option><option>Liter</option><option>Set</option><option>Container</option></select></label>
-</div></section>
-<section class="ap-block"><header><h2>03 · Product Specifications & Shipping</h2><p class="ap-mini">Add the details relevant to this product. Optional fields can be left blank.</p></header><div class="ap-grid">
-<label class="ap-field">Brand / Model (optional)<input name="brand" maxlength="180" placeholder="e.g. Jinko / Tiger Neo"></label>
-<label class="ap-field ap-country-field">Country of Origin *<span class="ap-country-picker"><span id="ap-country-flag">🌍</span><input id="ap-country-search" type="text" required autocomplete="off" placeholder="Search country..." aria-label="Country of origin" role="combobox" aria-expanded="false" aria-controls="ap-country-list"></span><input name="country" id="ap-country-value" type="hidden"><div id="ap-country-list" role="listbox" class="ap-country-list hidden"></div><small>Choose a country to show its real flag on the product listing.</small></label>
-<label class="ap-field ap-wide">Key Specifications (optional)<textarea name="specifications" rows="3" maxlength="3500" placeholder="e.g. Power: 550W; Dimensions: 2278 × 1134 mm; Warranty: 12 years"></textarea></label>
-<label class="ap-field">Availability (optional)<select name="availability"><option value="">Not specified</option><option>In Stock</option><option>Made to Order</option><option>Out of Stock</option></select></label>
-<label class="ap-field">Delivery / Lead Time (optional)<input name="leadTime" maxlength="150" placeholder="e.g. Within 7 days"></label>
-</div></section>
-<section class="ap-photo-panel"><h2>04 · Product Photos</h2><p class="ap-mini">Upload up to 8 genuine product photos (JPG, PNG or WebP, maximum 5 MB each). Select a cover image. Photos are uploaded only when you save the listing.</p><input id="ap-photos" name="productPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Product photos"><div id="ap-photo-previews" class="ap-photo-previews"></div><p class="ap-status" id="ap-photo-status">No photos selected</p></section><label class="ap-check"><input name="accuracy" required type="checkbox"> I confirm that the product description, price, origin and other product-specific details are accurate.</label></div><aside class="ap-side"><div class="ap-summary"><h3>Before You Save</h3><p>Just add the product name, category, description, price, MOQ, useful specifications and photos.</p><p>Your company details are linked from your seller profile automatically.</p></div><button class="ap-submit" id="ap-save-draft" type="submit">Save Product Draft</button><button class="ap-submit" id="ap-submit-review" type="button" style="margin-top:8px;background:#065d2b">Submit for Review</button><button class="ap-reset" type="reset">Clear Form</button></aside></form></section>
+<section id="page-add-product" class="page ap-page">
+ <div class="ap-heading"><div><span class="ap-overline">SYBANO SELLER CENTER</span><h1>Add a product</h1><p>Upload photos, enter the essentials, and list your product.</p></div><button data-go="seller" type="button" class="ap-back-link">← My Products</button></div>
+ <div class="ap-notice" id="ap-live-status" role="status">Sign in to save and submit your product.</div>
+ <div class="ap-auth-box" id="ap-auth-box">
+  <div class="ap-auth-header"><strong>Sign in to your seller account</strong><span>Use the email you registered with</span></div>
+  <div class="ap-auth-fields"><input type="email" id="ap-email" autocomplete="email" placeholder="Email address" aria-label="Registered email"><button type="button" id="ap-send-otp">Send code</button></div>
+  <div id="ap-code-area" class="hidden ap-auth-fields"><input id="ap-otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Email verification code" aria-label="Email OTP"><button type="button" id="ap-verify-otp">Verify</button></div>
+  <p class="ap-status" id="ap-auth-status">Not signed in.</p><button type="button" class="hidden" id="ap-sign-out">Sign out</button>
+ </div>
+ <form id="ap-form" class="ap-layout"><div class="ap-fields">
+  <section class="ap-photo-panel" aria-labelledby="ap-photo-heading">
+   <div class="ap-section-heading"><span class="ap-step">01</span><div><h2 id="ap-photo-heading">Product photos <span class="ap-required">*</span></h2><p>Show buyers exactly what you are selling.</p></div></div>
+   <label for="ap-photos" class="ap-photo-drop"><span class="ap-photo-symbol" aria-hidden="true">＋</span><strong>Add product photos</strong><span>Tap to choose from your phone or computer</span><small>JPG, PNG, WebP · Max 5 MB each · Up to 8 photos</small></label>
+   <input id="ap-photos" name="productPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Product photos">
+   <div class="ap-photo-info"><span id="ap-photo-status" class="ap-status">No photos selected</span><span>First selected photo becomes cover</span></div>
+   <div id="ap-photo-previews" class="ap-photo-previews" aria-live="polite"></div>
+  </section>
+  <section class="ap-block ap-essential" aria-labelledby="ap-essential-heading">
+   <div class="ap-section-heading"><span class="ap-step">02</span><div><h2 id="ap-essential-heading">Product details</h2><p>Just the details buyers need.</p></div></div>
+   <div class="ap-grid">
+    <label class="ap-field ap-wide">Product name <span class="ap-required">*</span><input name="title" required maxlength="150" placeholder="e.g. 550W Solar Panel"></label>
+    <label class="ap-field ap-category-field">Category <span class="ap-required">*</span>
+     <input type="search" id="ap-category-search" placeholder="Search product category" aria-label="Product category" autocomplete="off" required role="combobox" aria-expanded="false" aria-controls="ap-category-list">
+     <input type="hidden" id="ap-category-value" name="category"><div class="ap-category-list hidden" id="ap-category-list" role="listbox" aria-label="Product categories"></div>
+    </label>
+    <label class="ap-field">Subcategory <select id="ap-subcategory" name="subcategory" disabled><option value="">Choose category first</option></select></label>
+    <label class="ap-field ap-country-field">Country of origin <span class="ap-required">*</span>
+     <span class="ap-country-picker"><span id="ap-country-flag">🌍</span><input id="ap-country-search" type="text" required autocomplete="off" placeholder="Select country" aria-label="Country of origin" role="combobox" aria-expanded="false" aria-controls="ap-country-list"></span>
+     <input name="country" id="ap-country-value" type="hidden"><div id="ap-country-list" role="listbox" class="ap-country-list hidden"></div>
+    </label>
+    <label class="ap-field ap-wide">Product description <span class="ap-required">*</span><textarea name="details" rows="4" required minlength="20" maxlength="7000" placeholder="Describe the product, key features and what buyers should know."></textarea></label>
+   </div>
+  </section>
+  <section class="ap-block ap-pricing" aria-labelledby="ap-price-heading">
+   <div class="ap-section-heading"><span class="ap-step">03</span><div><h2 id="ap-price-heading">Price & quantity</h2><p>Set your wholesale terms.</p></div></div>
+   <div class="ap-grid">
+    <label class="ap-field">Unit price <span class="ap-required">*</span><input name="price" required type="number" min="0.01" step="any" placeholder="100.00"></label>
+    <label class="ap-field">Currency <span class="ap-required">*</span><select name="currency" required><option value="">Choose currency</option><option>USD</option><option>NGN</option><option>EUR</option><option>GBP</option><option>CNY</option><option>INR</option><option>AED</option></select></label>
+    <label class="ap-field">Minimum order (MOQ) <span class="ap-required">*</span><input name="moq" required type="number" min="0.01" step="any" placeholder="10"></label>
+    <label class="ap-field">Unit <span class="ap-required">*</span><select name="unit" required><option value="">Choose unit</option><option>Piece</option><option>Kilogram</option><option>Ton</option><option>Carton</option><option>Box</option><option>Bag</option><option>Liter</option><option>Set</option><option>Container</option></select></label>
+   </div>
+  </section>
+  <details class="ap-extra"><summary><span class="ap-extra-icon">＋</span><span><strong>Additional product information</strong><small>Optional · Brand, specifications, availability, delivery</small></span><span class="ap-extra-arrow" aria-hidden="true">⌄</span></summary>
+   <div class="ap-grid">
+    <label class="ap-field">Brand / model<input name="brand" maxlength="180" placeholder="e.g. Jinko / Tiger Neo"></label>
+    <label class="ap-field">Availability<select name="availability"><option value="">Not specified</option><option>In Stock</option><option>Made to Order</option><option>Out of Stock</option></select></label>
+    <label class="ap-field">Delivery time<input name="leadTime" maxlength="150" placeholder="e.g. Within 7 days"></label>
+    <label class="ap-field ap-wide">Technical specifications<textarea name="specifications" rows="3" maxlength="3500" placeholder="e.g. Power: 550W; Dimensions: 2278 × 1134 mm"></textarea></label>
+   </div>
+  </details>
+  <label class="ap-check"><input name="accuracy" required type="checkbox"><span>I confirm that the product details are accurate.</span></label>
+ </div>
+ <aside class="ap-side">
+  <div class="ap-save-heading"><strong>Ready to list?</strong><span>Save a draft or send it for review.</span></div>
+  <button class="ap-submit" id="ap-submit-review" type="button">Submit for Review <span aria-hidden="true">→</span></button>
+  <button class="ap-save-secondary" id="ap-save-draft" type="submit">Save Draft</button>
+  <button class="ap-reset" type="reset">Clear Form</button>
+  <p class="ap-save-footnote">Listings only appear publicly after approval.</p>
+ </aside>
+ </form>
+</section>
 <section id="page-seller" class="page"><div class="workspace"><aside class="sidebar card" id="seller-menu"></aside><div class="ws-main"><div class="ws-intro card"><div><span class="eyebrow">SYBANO / Seller Workspace</span><h1>Seller Center</h1><p>Your products, shop, verification and customer enquiries.</p></div><button class="btn btn-primary" data-go="add-product">+ Add Product</button></div><div class="notice" id="seller-live-notice">Sign in to see your own saved products. Only approved listings can appear publicly.</div><div class="kpis"><div class="kpi"><small>My Products</small><strong id="seller-product-count">0</strong><div class="kpi-foot">Draft listings</div></div><div class="kpi"><small>Published</small><strong>0</strong><div class="kpi-foot">Requires real approval</div></div><div class="kpi"><small>Incoming Requests</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div><div class="kpi"><small>Quotations</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div></div><div class="panel-grid"><div class="panel card"><h3>My Product Drafts</h3><p>Drafts stay in this browser; they will not show in the public marketplace.</p><div id="seller-drafts" class="empty">No product drafts yet. Add your first product to preview the workflow.</div></div><div class="panel card"><h3>Get ready to sell</h3><p>Recommended setup sequence for a verified seller.</p><ul class="checklist"><li><span class="num">1</span> Create your business profile</li><li><span class="num">2</span> Submit verification documents</li><li><span class="num">3</span> Add real product photos and details</li><li><span class="num">4</span> Submit listings for approval</li></ul><button class="btn btn-outline btn-sm" data-go="profile">View Profile →</button></div></div></div></div></section>
 <section id="page-profile" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Account / Profile</span><h1 class="section-title" style="margin-top:5px">My Profile</h1><p class="section-sub">Your personal, company and account settings in one organized place.</p></div></div><div class="profile-top card"><div class="profile-picture">SY</div><div style="flex:1"><strong id="profile-display-name">SYBANO Member</strong><small id="profile-display-country">Your account information</small><span class="badge neutral">Preview account · Not verified</span></div><button class="btn btn-outline btn-sm" data-modal="profile">Edit Profile</button></div><div class="profile-grid"><section class="profile-card card"><h3><span data-icon="user"></span> Personal Information</h3><div class="info-row"><span>Full Name</span><strong id="profile-name">Not provided</strong></div><div class="info-row"><span>Email Address</span><strong id="profile-email">Not provided</strong></div><div class="info-row"><span>Phone Number</span><strong id="profile-phone">Not provided</strong></div><div class="info-row"><span>Country</span><strong id="profile-country">Not provided</strong></div><button class="btn btn-outline btn-sm" data-modal="profile">Edit Information</button></section><section class="profile-card card"><h3><span data-icon="building"></span> Company Information</h3><div class="info-row"><span>Company Name</span><strong id="profile-company">Not provided</strong></div><div class="info-row"><span>Business Type</span><strong>Not provided</strong></div><div class="info-row"><span>Business Address</span><strong>Not provided</strong></div><div class="info-row"><span>Verification</span><strong>Not verified</strong></div><button class="btn btn-outline btn-sm" data-modal="company">Edit Company</button></section><section class="profile-card card"><h3><span data-icon="shield"></span> Verification Center</h3><div class="info-row"><span>Email Verification</span><span class="badge neutral">Not connected</span></div><div class="info-row"><span>Phone Verification</span><span class="badge neutral">Not connected</span></div><div class="info-row"><span>Business Verification</span><span class="badge neutral">Not submitted</span></div><p style="font-size:11px;color:#98a2b3">Real verification requires a connected authentication and document review system.</p></section><section class="profile-card card"><h3><span data-icon="settings"></span> Preferences & Security</h3><div class="info-row"><span>Language</span><strong>English</strong></div><div class="info-row"><span>Currency</span><strong>USD (display only)</strong></div><div class="info-row"><span>Sign-in Method</span><strong>Email OTP (planned)</strong></div><div class="info-row"><span>Account Security</span><strong>Backend pending</strong></div><p style="font-size:11px;color:#98a2b3;margin:10px 0 0">No real login, email OTP or account deletion is implemented in this UI prototype.</p></section></div></section>
 <section id="page-messages" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Workspace / Messages</span><h1 class="section-title" style="margin-top:5px">Messages</h1><p class="section-sub">Business conversations between buyers and suppliers.</p></div></div><div class="card" style="padding:35px"><div class="empty" style="min-height:340px"><span data-icon="message" style="color:#008934"></span><strong>No conversations yet</strong><span>Messaging becomes available when authentication, approved sellers and real enquiries are connected.</span><button class="btn btn-outline btn-sm" data-go="suppliers">Discover Suppliers</button></div></div></section>
@@ -1632,8 +1772,8 @@ const sybStatus=m=>{document.getElementById('ap-auth-status').textContent=m};
 function sybPhotoClear(){sybFiles=[];sybCover=0;document.getElementById('ap-photos').value='';sybPhotoRender()}
 function sybPhotoRender(){
  const root=document.getElementById('ap-photo-previews');root.innerHTML='';
- sybFiles.forEach((file,i)=>{const tile=document.createElement('div');tile.className='ap-photo-tile';const img=document.createElement('img');img.alt='Product photo '+(i+1);const url=URL.createObjectURL(file);img.src=url;img.onload=()=>URL.revokeObjectURL(url);const cover=document.createElement('button');cover.type='button';cover.textContent=i===sybCover?'✓ Cover photo':'Set as cover';cover.onclick=()=>{sybCover=i;sybPhotoRender()};const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.onclick=()=>{sybFiles.splice(i,1);sybCover=Math.min(sybCover,Math.max(0,sybFiles.length-1));sybPhotoRender()};tile.append(img,cover,remove);root.append(tile)});
- document.getElementById('ap-photo-status').textContent=sybFiles.length+' of 8 photos selected';
+ sybFiles.forEach((file,i)=>{const tile=document.createElement('div');tile.className='ap-photo-tile';const img=document.createElement('img');img.alt='Product photo '+(i+1);const url=URL.createObjectURL(file);img.src=url;img.onload=()=>URL.revokeObjectURL(url);const cover=document.createElement('button');cover.type='button';cover.textContent=i===sybCover?'✓ Cover':'Make cover';cover.onclick=()=>{sybCover=i;sybPhotoRender()};const remove=document.createElement('button');remove.type='button';remove.textContent='Remove';remove.onclick=()=>{sybFiles.splice(i,1);sybCover=Math.min(sybCover,Math.max(0,sybFiles.length-1));sybPhotoRender()};tile.append(img,cover,remove);root.append(tile)});
+ document.getElementById('ap-photo-status').textContent=sybFiles.length?sybFiles.length+' / 8 photos added':'No photos selected';
 }
 document.getElementById('ap-photos').addEventListener('change',e=>{
  const incoming=Array.from(e.target.files||[]),valid=['image/jpeg','image/png','image/webp'];
