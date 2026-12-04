@@ -1286,6 +1286,81 @@ html,body{max-width:100%;overflow-x:clip}
  #page-add-product .ap-auth-fields input{font-size:16px}
 }
 @media(max-width:360px){#page-add-product .ap-photo-previews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Form rhythm / typography corrections: required stars stay on the label baseline */
+#page-add-product.ap-page{--ap-ink:#18251d;--ap-muted:#6a776e;--ap-stroke:#e4eae5;--ap-primary:#008934;background:#fff!important}
+#page-add-product .ap-heading{margin-bottom:17px!important}
+#page-add-product .ap-heading>div{min-width:0;flex:1}
+#page-add-product .ap-heading h1{color:var(--ap-ink);font-weight:800}
+#page-add-product .ap-heading p{margin:0;color:var(--ap-muted);max-width:54ch;font-weight:400}
+#page-add-product .ap-photo-panel,#page-add-product .ap-block,#page-add-product .ap-extra,#page-add-product .ap-side{box-shadow:none!important;border:1px solid var(--ap-stroke)!important;background:#fff!important}
+#page-add-product .ap-photo-panel,#page-add-product .ap-block{padding:19px!important}
+#page-add-product .ap-section-heading{align-items:center}
+#page-add-product .ap-section-heading>div{min-width:0}
+#page-add-product .ap-section-heading h2{font-weight:760;color:#1d2d23;line-height:1.3}
+#page-add-product .ap-step{background:#f1f8f3;color:#008934}
+#page-add-product .ap-field{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px!important;font-size:13px!important;font-weight:600!important;line-height:1.4}
+#page-add-product .ap-label-title{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px;min-height:18px;max-width:100%;color:#2d3c31;font-size:13px;font-weight:670;letter-spacing:0}
+#page-add-product .ap-required{display:inline!important;line-height:1;color:#cf3d3d}
+#page-add-product .ap-optional{color:#929d96;font-weight:480;font-size:11px;margin-left:3px}
+#page-add-product .ap-grid{align-items:start}
+#page-add-product .ap-field input,#page-add-product .ap-field select,#page-add-product .ap-field textarea{box-sizing:border-box;width:100%!important;border:1px solid #dce3de!important;border-radius:10px!important;color:#23332a;background-color:#fff;font-weight:440;box-shadow:none;line-height:1.5;appearance:auto}
+#page-add-product .ap-field textarea{resize:vertical}
+#page-add-product .ap-field input::placeholder,#page-add-product .ap-field textarea::placeholder{font-weight:400;color:#98a39b}
+#page-add-product .ap-photo-drop{background:#fafcfb!important;border:1.5px dashed #a5c9ae!important;min-height:178px;gap:6px}
+#page-add-product .ap-photo-drop strong{font-weight:760}
+#page-add-product .ap-photo-drop small{font-weight:450;line-height:1.4;max-width:26ch}
+#page-add-product .ap-photo-info{margin-top:11px}
+#page-add-product .ap-login-status{margin-top:3px!important;margin-bottom:0!important;border:0!important;background:#f4f8f5!important;color:#557361!important;padding:10px 13px!important}
+#page-add-product #ap-auth-box{margin:0!important;border-radius:12px!important;box-shadow:none!important}
+#page-add-product .ap-extra summary{gap:10px}
+#page-add-product .ap-extra summary>span:nth-child(2){display:block;min-width:0;flex:1}
+#page-add-product .ap-extra summary strong{font-size:13px;line-height:1.35}
+#page-add-product .ap-extra summary small{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+#page-add-product .ap-check{font-size:12px;line-height:1.45;padding:4px 2px}
+#page-add-product .ap-side{border-radius:13px!important;padding:18px!important}
+#page-add-product .ap-save-heading strong{font-weight:770;color:#1d2c22}
+#page-add-product .ap-save-heading span{color:var(--ap-muted)}
+#page-add-product #ap-submit-review{font-weight:750!important}
+#page-add-product .ap-photo-tile{background:#fff}
+#page-add-product .ap-photo-tile button{font-size:10px;font-weight:650}
+#page-add-product .ap-country-field .ap-country-picker{box-sizing:border-box;width:100%;display:flex;align-items:center;min-width:0;gap:8px;border:1px solid #dce3de!important}
+#page-add-product .ap-country-picker>input{min-width:0!important;flex:1;width:100%!important;padding-left:3px!important;background:none!important}
+#page-add-product .ap-category-field>input[type="search"]{display:block;min-width:0}
+@media(max-width:650px){
+ #page-add-product.ap-page{padding:14px 10px calc(100px + env(safe-area-inset-bottom))!important}
+ #page-add-product .ap-heading{display:flex;gap:8px;align-items:flex-start}
+ #page-add-product .ap-heading h1{font-size:23px}
+ #page-add-product .ap-heading p{font-size:12px!important;max-width:35ch}
+ #page-add-product .ap-back-link{align-self:start;padding:8px 10px;font-size:11px;white-space:nowrap}
+ #page-add-product .ap-photo-panel,#page-add-product .ap-block{padding:14px!important;border-radius:12px!important}
+ #page-add-product .ap-fields{gap:12px}
+ #page-add-product .ap-grid{grid-template-columns:1fr!important;gap:15px!important}
+ #page-add-product .ap-field{gap:6px!important}
+ #page-add-product .ap-label-title{font-size:13px!important}
+ #page-add-product .ap-field input,#page-add-product .ap-field select,#page-add-product .ap-field textarea{font-size:16px!important;min-height:48px;padding:11px 12px}
+ #page-add-product .ap-field textarea{min-height:112px}
+ #page-add-product .ap-section-heading{margin-bottom:15px}
+ #page-add-product .ap-section-heading h2{font-size:16px}
+ #page-add-product .ap-section-heading p{font-size:12px!important}
+ #page-add-product .ap-photo-drop{min-height:174px;padding:18px 12px}
+ #page-add-product .ap-photo-info{gap:4px}
+ #page-add-product .ap-photo-info span{font-size:11px!important}
+ #page-add-product .ap-photo-previews{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #page-add-product .ap-extra{border-radius:12px!important}
+ #page-add-product .ap-extra summary{padding:15px!important}
+ #page-add-product .ap-extra>.ap-grid{padding:1px 14px 16px!important}
+ #page-add-product .ap-side{padding:14px!important;gap:9px}
+ #page-add-product #ap-submit-review{min-height:49px}
+ #page-add-product .ap-save-secondary,#page-add-product .ap-reset{font-size:12px}
+ #page-add-product #ap-auth-box{padding:13px!important}
+}
+@media(max-width:380px){
+ #page-add-product .ap-back-link{font-size:10px;padding:8px 7px}
+ #page-add-product .ap-heading h1{font-size:22px}
+ #page-add-product .ap-heading p{font-size:11px!important}
+ #page-add-product .ap-photo-previews{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1373,63 +1448,64 @@ html,body{max-width:100%;overflow-x:clip}
 <section id="page-suppliers" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Suppliers</span><h1 class="section-title" style="margin-top:6px">Find suppliers for your business</h1><p class="section-sub">Review the supplier discovery experience before backend integration.</p></div><button class="btn btn-outline" data-go="buyer">Post a buying request →</button></div><div class="notice">Supplier identities shown here are UI examples, not registered or verified companies.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="supplier-search" placeholder="Search supplier category or country..."/></div><select class="select" id="supplier-country"><option value="all">All countries</option><option>Nigeria</option><option>China</option><option>India</option></select><span id="supplier-count" class="view-note"></span></div><div id="all-suppliers" class="supplier-grid"></div></section>
 <section id="page-buyer" class="page"><div class="workspace"><aside class="sidebar card" id="buyer-menu"></aside><div class="ws-main"><div class="ws-intro card"><div><span class="eyebrow">SYBANO / Buyer Workspace</span><h1>Buyer Center</h1><p>Manage requests, favorites, messages and sourcing activity.</p></div><button class="btn btn-primary" data-modal="rfq">+ Post Buying Request</button></div><div class="kpis"><div class="kpi"><small>Buying Requests</small><strong id="buyer-rfq-count">0</strong><div class="kpi-foot">Local demo drafts</div></div><div class="kpi"><small>Saved Products</small><strong id="buyer-fav-count">0</strong><div class="kpi-foot">Your favorites</div></div><div class="kpi"><small>Quotations</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div><div class="kpi"><small>Messages</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div></div><div class="panel-grid"><div class="panel card"><h3>Your sourcing activity</h3><p>Buying requests created during the UI demo appear here.</p><div id="buyer-requests-list" class="empty">No requests yet. Start with your first buying request.</div></div><div class="panel card"><h3>Quick actions</h3><p>Keep your sourcing workflow in one place.</p><div class="quick-grid"><button class="quick" data-go="products"><span data-icon="search"></span> Browse products</button><button class="quick" data-modal="rfq"><span data-icon="plus"></span> Post request</button><button class="quick" data-go="suppliers"><span data-icon="building"></span> Find supplier</button><button class="quick" data-go="messages"><span data-icon="message"></span> Messages</button></div></div></div></div></div></section>
 <section id="page-add-product" class="page ap-page">
- <div class="ap-heading"><div><span class="ap-overline">SYBANO SELLER CENTER</span><h1>Add a product</h1><p>Upload photos, enter the essentials, and list your product.</p></div><button data-go="seller" type="button" class="ap-back-link">← My Products</button></div>
- <div class="ap-notice" id="ap-live-status" role="status">Sign in to save and submit your product.</div>
+ <div class="ap-heading"><div><span class="ap-overline">SYBANO SELLER CENTER</span><h1>Add a product</h1><p>Add your product photos and details to reach wholesale buyers.</p></div><button data-go="seller" type="button" class="ap-back-link">← My Products</button></div>
+ <form id="ap-form" class="ap-layout"><div class="ap-fields">
+  <section class="ap-photo-panel" aria-labelledby="ap-photo-heading">
+   <div class="ap-section-heading"><span class="ap-step">01</span><div><h2 id="ap-photo-heading">Product photos <span class="ap-required">*</span></h2><p>Clear photos help buyers understand your product.</p></div></div>
+   <label for="ap-photos" class="ap-photo-drop"><span class="ap-photo-symbol" aria-hidden="true">＋</span><strong>Add product photos</strong><span>Choose photos from your device</span><small>Up to 8 photos · JPG, PNG or WebP · 5 MB max</small></label>
+   <input id="ap-photos" name="productPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Product photos">
+   <div class="ap-photo-info"><span id="ap-photo-status" class="ap-status">No photos selected</span><span>Choose your cover photo below</span></div>
+   <div id="ap-photo-previews" class="ap-photo-previews" aria-live="polite"></div>
+  </section>
+ <div class="ap-notice ap-login-status" id="ap-live-status" role="status">Sign in to save and submit your product.</div>
  <div class="ap-auth-box" id="ap-auth-box">
   <div class="ap-auth-header"><strong>Sign in to your seller account</strong><span>Use the email you registered with</span></div>
   <div class="ap-auth-fields"><input type="email" id="ap-email" autocomplete="email" placeholder="Email address" aria-label="Registered email"><button type="button" id="ap-send-otp">Send code</button></div>
   <div id="ap-code-area" class="hidden ap-auth-fields"><input id="ap-otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Email verification code" aria-label="Email OTP"><button type="button" id="ap-verify-otp">Verify</button></div>
   <p class="ap-status" id="ap-auth-status">Not signed in.</p><button type="button" class="hidden" id="ap-sign-out">Sign out</button>
  </div>
- <form id="ap-form" class="ap-layout"><div class="ap-fields">
-  <section class="ap-photo-panel" aria-labelledby="ap-photo-heading">
-   <div class="ap-section-heading"><span class="ap-step">01</span><div><h2 id="ap-photo-heading">Product photos <span class="ap-required">*</span></h2><p>Show buyers exactly what you are selling.</p></div></div>
-   <label for="ap-photos" class="ap-photo-drop"><span class="ap-photo-symbol" aria-hidden="true">＋</span><strong>Add product photos</strong><span>Tap to choose from your phone or computer</span><small>JPG, PNG, WebP · Max 5 MB each · Up to 8 photos</small></label>
-   <input id="ap-photos" name="productPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Product photos">
-   <div class="ap-photo-info"><span id="ap-photo-status" class="ap-status">No photos selected</span><span>First selected photo becomes cover</span></div>
-   <div id="ap-photo-previews" class="ap-photo-previews" aria-live="polite"></div>
-  </section>
+
   <section class="ap-block ap-essential" aria-labelledby="ap-essential-heading">
-   <div class="ap-section-heading"><span class="ap-step">02</span><div><h2 id="ap-essential-heading">Product details</h2><p>Just the details buyers need.</p></div></div>
+   <div class="ap-section-heading"><span class="ap-step">02</span><div><h2 id="ap-essential-heading">Product details</h2><p>The information buyers see on your listing.</p></div></div>
    <div class="ap-grid">
-    <label class="ap-field ap-wide">Product name <span class="ap-required">*</span><input name="title" required maxlength="150" placeholder="e.g. 550W Solar Panel"></label>
-    <label class="ap-field ap-category-field">Category <span class="ap-required">*</span>
+    <label class="ap-field ap-wide"><span class="ap-label-title">Product name <span class="ap-required" aria-label="required">*</span></span><input name="title" required maxlength="150" placeholder="e.g. 550W Solar Panel"></label>
+    <label class="ap-field ap-category-field"><span class="ap-label-title">Category <span class="ap-required" aria-label="required">*</span></span>
      <input type="search" id="ap-category-search" placeholder="Search product category" aria-label="Product category" autocomplete="off" required role="combobox" aria-expanded="false" aria-controls="ap-category-list">
      <input type="hidden" id="ap-category-value" name="category"><div class="ap-category-list hidden" id="ap-category-list" role="listbox" aria-label="Product categories"></div>
     </label>
-    <label class="ap-field">Subcategory <select id="ap-subcategory" name="subcategory" disabled><option value="">Choose category first</option></select></label>
-    <label class="ap-field ap-country-field">Country of origin <span class="ap-required">*</span>
+    <label class="ap-field"><span class="ap-label-title">Subcategory <span class="ap-optional">Optional</span></span><select id="ap-subcategory" name="subcategory" disabled><option value="">Choose category first</option></select></label>
+    <label class="ap-field ap-country-field"><span class="ap-label-title">Country of origin <span class="ap-required" aria-label="required">*</span></span>
      <span class="ap-country-picker"><span id="ap-country-flag">🌍</span><input id="ap-country-search" type="text" required autocomplete="off" placeholder="Select country" aria-label="Country of origin" role="combobox" aria-expanded="false" aria-controls="ap-country-list"></span>
      <input name="country" id="ap-country-value" type="hidden"><div id="ap-country-list" role="listbox" class="ap-country-list hidden"></div>
     </label>
-    <label class="ap-field ap-wide">Product description <span class="ap-required">*</span><textarea name="details" rows="4" required minlength="20" maxlength="7000" placeholder="Describe the product, key features and what buyers should know."></textarea></label>
+    <label class="ap-field ap-wide"><span class="ap-label-title">Product description <span class="ap-required" aria-label="required">*</span></span><textarea name="details" rows="4" required minlength="20" maxlength="7000" placeholder="Describe the product, key features and what buyers should know."></textarea></label>
    </div>
   </section>
   <section class="ap-block ap-pricing" aria-labelledby="ap-price-heading">
-   <div class="ap-section-heading"><span class="ap-step">03</span><div><h2 id="ap-price-heading">Price & quantity</h2><p>Set your wholesale terms.</p></div></div>
+   <div class="ap-section-heading"><span class="ap-step">03</span><div><h2 id="ap-price-heading">Price & quantity</h2><p>Set your price and minimum order.</p></div></div>
    <div class="ap-grid">
-    <label class="ap-field">Unit price <span class="ap-required">*</span><input name="price" required type="number" min="0.01" step="any" placeholder="100.00"></label>
-    <label class="ap-field">Currency <span class="ap-required">*</span><select name="currency" required><option value="">Choose currency</option><option>USD</option><option>NGN</option><option>EUR</option><option>GBP</option><option>CNY</option><option>INR</option><option>AED</option></select></label>
-    <label class="ap-field">Minimum order (MOQ) <span class="ap-required">*</span><input name="moq" required type="number" min="0.01" step="any" placeholder="10"></label>
-    <label class="ap-field">Unit <span class="ap-required">*</span><select name="unit" required><option value="">Choose unit</option><option>Piece</option><option>Kilogram</option><option>Ton</option><option>Carton</option><option>Box</option><option>Bag</option><option>Liter</option><option>Set</option><option>Container</option></select></label>
+    <label class="ap-field"><span class="ap-label-title">Unit price <span class="ap-required" aria-label="required">*</span></span><input name="price" required type="number" min="0.01" step="any" placeholder="100.00"></label>
+    <label class="ap-field"><span class="ap-label-title">Currency <span class="ap-required" aria-label="required">*</span></span><select name="currency" required><option value="">Choose currency</option><option>USD</option><option>NGN</option><option>EUR</option><option>GBP</option><option>CNY</option><option>INR</option><option>AED</option></select></label>
+    <label class="ap-field"><span class="ap-label-title">Minimum order (MOQ) <span class="ap-required" aria-label="required">*</span></span><input name="moq" required type="number" min="0.01" step="any" placeholder="10"></label>
+    <label class="ap-field"><span class="ap-label-title">Unit <span class="ap-required" aria-label="required">*</span></span><select name="unit" required><option value="">Choose unit</option><option>Piece</option><option>Kilogram</option><option>Ton</option><option>Carton</option><option>Box</option><option>Bag</option><option>Liter</option><option>Set</option><option>Container</option></select></label>
    </div>
   </section>
-  <details class="ap-extra"><summary><span class="ap-extra-icon">＋</span><span><strong>Additional product information</strong><small>Optional · Brand, specifications, availability, delivery</small></span><span class="ap-extra-arrow" aria-hidden="true">⌄</span></summary>
+  <details class="ap-extra"><summary><span class="ap-extra-icon" aria-hidden="true">＋</span><span><strong>More details</strong><small>Brand, specifications and delivery · optional</small></span><span class="ap-extra-arrow" aria-hidden="true">⌄</span></summary>
    <div class="ap-grid">
-    <label class="ap-field">Brand / model<input name="brand" maxlength="180" placeholder="e.g. Jinko / Tiger Neo"></label>
-    <label class="ap-field">Availability<select name="availability"><option value="">Not specified</option><option>In Stock</option><option>Made to Order</option><option>Out of Stock</option></select></label>
-    <label class="ap-field">Delivery time<input name="leadTime" maxlength="150" placeholder="e.g. Within 7 days"></label>
-    <label class="ap-field ap-wide">Technical specifications<textarea name="specifications" rows="3" maxlength="3500" placeholder="e.g. Power: 550W; Dimensions: 2278 × 1134 mm"></textarea></label>
+    <label class="ap-field"><span class="ap-label-title">Brand / model</span><input name="brand" maxlength="180" placeholder="e.g. Jinko / Tiger Neo"></label>
+    <label class="ap-field"><span class="ap-label-title">Availability</span><select name="availability"><option value="">Not specified</option><option>In Stock</option><option>Made to Order</option><option>Out of Stock</option></select></label>
+    <label class="ap-field"><span class="ap-label-title">Delivery time</span><input name="leadTime" maxlength="150" placeholder="e.g. Within 7 days"></label>
+    <label class="ap-field ap-wide"><span class="ap-label-title">Technical specifications</span><textarea name="specifications" rows="3" maxlength="3500" placeholder="e.g. Power: 550W; Dimensions: 2278 × 1134 mm"></textarea></label>
    </div>
   </details>
   <label class="ap-check"><input name="accuracy" required type="checkbox"><span>I confirm that the product details are accurate.</span></label>
  </div>
  <aside class="ap-side">
-  <div class="ap-save-heading"><strong>Ready to list?</strong><span>Save a draft or send it for review.</span></div>
+  <div class="ap-save-heading"><strong>Publish your listing</strong><span>Review your details before submitting.</span></div>
   <button class="ap-submit" id="ap-submit-review" type="button">Submit for Review <span aria-hidden="true">→</span></button>
   <button class="ap-save-secondary" id="ap-save-draft" type="submit">Save Draft</button>
   <button class="ap-reset" type="reset">Clear Form</button>
-  <p class="ap-save-footnote">Listings only appear publicly after approval.</p>
+  <p class="ap-save-footnote">Your product appears in the marketplace after approval.</p>
  </aside>
  </form>
 </section>
