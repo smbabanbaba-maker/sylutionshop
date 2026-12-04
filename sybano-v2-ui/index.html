@@ -1361,6 +1361,54 @@ html,body{max-width:100%;overflow-x:clip}
  #page-add-product .ap-heading p{font-size:11px!important}
  #page-add-product .ap-photo-previews{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Compact high-density photo uploader: clean vector artwork and genuine image previews. */
+#page-add-product .ap-photo-panel{padding:15px 17px!important}
+#page-add-product .ap-photo-panel .ap-section-heading{margin-bottom:11px!important}
+#page-add-product .ap-photo-panel .ap-section-heading p{margin-top:2px}
+#page-add-product .ap-photo-drop{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ gap:12px!important;min-height:84px!important;height:auto!important;width:100%!important;
+ padding:13px 15px!important;border-radius:12px!important;
+ border:1px dashed #a4cbb2!important;background:#f8fdf9!important;text-align:left!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)!important;
+}
+#page-add-product .ap-photo-drop:hover{border-color:#008934!important;background:#f0f9f3!important}
+#page-add-product .ap-photo-drop:active{background:#e8f5ed!important}
+#page-add-product .ap-photo-symbol{
+ width:48px!important;height:48px!important;flex:0 0 48px!important;margin:0!important;
+ border:1px solid #d8efde!important;border-radius:11px!important;background:#e9f8ee!important;
+ color:#008934!important;font-size:initial!important;display:grid!important;place-items:center!important;
+}
+#page-add-product .ap-photo-symbol svg{width:24px;height:24px;display:block;shape-rendering:geometricPrecision}
+#page-add-product .ap-photo-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;min-width:0;flex:1;gap:3px}
+#page-add-product .ap-photo-copy strong{display:block;font-size:14px!important;color:#173e25!important;line-height:1.2!important;font-weight:760!important}
+#page-add-product .ap-photo-copy>span{display:block;font-size:11px!important;color:#687a6f!important;font-weight:450!important;line-height:1.35!important}
+#page-add-product .ap-photo-arrow{display:grid;place-items:center;color:#6fa681;flex:0 0 20px}
+#page-add-product .ap-photo-arrow svg{width:20px;height:20px;display:block}
+#page-add-product .ap-photo-info{margin:8px 1px 0!important;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#page-add-product .ap-photo-info #ap-photo-status{font-size:11px!important;color:#008934!important;font-weight:700!important}
+#page-add-product .ap-photo-info>span:last-child{font-size:10px!important;color:#829188!important;line-height:1.35}
+#page-add-product .ap-photo-previews{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+#page-add-product .ap-photo-tile{border-radius:9px;border-color:#e0e8e2;box-shadow:none}
+#page-add-product .ap-photo-tile img{width:100%;aspect-ratio:1;object-fit:cover;image-rendering:auto}
+#page-add-product .ap-photo-tile button{min-height:28px;font-size:10px!important}
+@media(max-width:650px){
+ #page-add-product .ap-photo-panel{padding:13px!important}
+ #page-add-product .ap-photo-panel .ap-section-heading{margin-bottom:10px!important}
+ #page-add-product .ap-photo-drop{min-height:76px!important;padding:11px 12px!important;gap:10px!important;border-radius:10px!important}
+ #page-add-product .ap-photo-symbol{width:42px!important;height:42px!important;flex-basis:42px!important;border-radius:10px!important}
+ #page-add-product .ap-photo-symbol svg{width:23px;height:23px}
+ #page-add-product .ap-photo-copy strong{font-size:13px!important}
+ #page-add-product .ap-photo-copy>span{font-size:11px!important}
+ #page-add-product .ap-photo-info{align-items:flex-start;flex-wrap:wrap;gap:2px 8px}
+ #page-add-product .ap-photo-info>span:last-child{font-size:10px!important}
+ #page-add-product .ap-photo-previews{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+}
+@media(max-width:360px){
+ #page-add-product .ap-photo-previews{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #page-add-product .ap-photo-info>span:last-child{font-size:9px!important}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1452,9 +1500,9 @@ html,body{max-width:100%;overflow-x:clip}
  <form id="ap-form" class="ap-layout"><div class="ap-fields">
   <section class="ap-photo-panel" aria-labelledby="ap-photo-heading">
    <div class="ap-section-heading"><span class="ap-step">01</span><div><h2 id="ap-photo-heading">Product photos <span class="ap-required">*</span></h2><p>Clear photos help buyers understand your product.</p></div></div>
-   <label for="ap-photos" class="ap-photo-drop"><span class="ap-photo-symbol" aria-hidden="true">＋</span><strong>Add product photos</strong><span>Choose photos from your device</span><small>Up to 8 photos · JPG, PNG or WebP · 5 MB max</small></label>
+   <label for="ap-photos" class="ap-photo-drop"><span class="ap-photo-symbol" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/><path d="M17 17v-6m-3 3h6"/></svg></span><span class="ap-photo-copy"><strong>Upload photos</strong><span>Tap to select product images</span></span><span class="ap-photo-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></label>
    <input id="ap-photos" name="productPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Product photos">
-   <div class="ap-photo-info"><span id="ap-photo-status" class="ap-status">No photos selected</span><span>Choose your cover photo below</span></div>
+   <div class="ap-photo-info"><span id="ap-photo-status" class="ap-status">No photos yet</span><span>Up to 8 · JPG/PNG/WebP · Max 5 MB each</span></div>
    <div id="ap-photo-previews" class="ap-photo-previews" aria-live="polite"></div>
   </section>
  <div class="ap-notice ap-login-status" id="ap-live-status" role="status">Sign in to save and submit your product.</div>
