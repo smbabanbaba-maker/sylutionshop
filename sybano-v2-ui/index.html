@@ -2375,7 +2375,7 @@ document.getElementById('syb-profile-verification-form').addEventListener('submi
  let key='';
  try{
   // The authenticated user's private folder is protected by storage RLS.
-  key=sybUser.id+'/'+sybCompany.id+'/verification-'+Date.now()+'.'+ext;
+  key=sybUser.id+'/'+sybCompany.id+'/verification-'+Date.now()+'.'+(ext==='jpeg'?'jpg':ext);
   const up=await sybClient.storage.from('sybano-verification-docs').upload(key,file,{upsert:false,contentType:file.type});
   if(up.error)throw up.error;
   const submitted=await sybClient.from('sybano_business_verification_requests').insert({company_id:sybCompany.id,owner_id:sybUser.id,document_path:key,status:'pending'}).select('id,status,created_at').single();
