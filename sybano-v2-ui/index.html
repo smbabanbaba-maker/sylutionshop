@@ -1221,6 +1221,91 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 }
 @media(max-width:360px){.bottom-nav button{font-size:11px!important}.bottom-nav button svg{width:25px!important;height:25px!important}.sy-account-actions{grid-template-columns:1fr}.sy-account-actions button{min-height:64px}}
 @media(min-width:801px){.bottom-nav{display:none!important}}
+
+/* SYBANO Buyer Workspace — airy three-column B2B dashboard inspired by the user-supplied layout. */
+#page-buyer.syb-buyer-page{--bw-red:#d83943;--bw-green:#008934;--bw-ink:#18242e;--bw-border:#e4e8ec;--bw-muted:#697684;background:#f4f5f7;padding:0 0 45px;max-width:none;margin:0}
+#page-buyer *{box-sizing:border-box}
+#page-buyer .syb-buyer-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;padding:13px 17px;border-bottom:1px solid #e6e8eb}
+#page-buyer .syb-buyer-brand{display:flex;align-items:center;gap:9px;min-width:0}
+#page-buyer .syb-buyer-symbol{background:#008934;color:white;display:grid;place-items:center;font-weight:850;width:33px;height:33px;border-radius:8px}
+#page-buyer .syb-buyer-brand strong{font-size:18px;font-weight:850;color:#008934;letter-spacing:-.4px}
+#page-buyer .syb-buyer-title{border-left:1px solid #d9dfe3;padding-left:12px;margin-left:6px;color:#2b3540;font-size:15px}
+#page-buyer .syb-buyer-top-account{border:0;background:white;color:#344054;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650}
+#page-buyer .syb-buyer-top-account svg{width:18px;height:18px}
+#page-buyer .syb-buyer-banner{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#fff0f0;border-left:4px solid var(--bw-red);margin:9px 12px 11px;border-radius:3px}
+#page-buyer .syb-buyer-banner-icon{width:36px;height:36px;display:grid;place-items:center;flex:0 0 36px;border-radius:9px;color:#bd303b;background:#ffdadc}
+#page-buyer .syb-buyer-banner-icon svg{width:19px;height:19px}
+#page-buyer .syb-buyer-banner>div{flex:1;min-width:0}
+#page-buyer .syb-buyer-banner strong{font-size:13px;color:#b92831;line-height:1.3}
+#page-buyer .syb-buyer-banner p{font-size:11px;color:#874348;margin:4px 0 0;line-height:1.35}
+#page-buyer .syb-buyer-banner button:not(.syb-buyer-close){background:#d8323d;border:0;border-radius:7px;padding:10px 12px;white-space:nowrap;color:white;font-weight:750;font-size:11px}
+#page-buyer .syb-buyer-close{font-size:23px;border:0;background:transparent;color:#74767b;padding:5px}
+#page-buyer .syb-buyer-layout{display:grid;grid-template-columns:215px minmax(0,1fr) 270px;gap:10px;align-items:start;padding:0 11px}
+#page-buyer .syb-buyer-sidebar{align-self:stretch;min-height:760px;display:flex;flex-direction:column;padding:10px 8px;border-radius:10px;background:#f7f8fa}
+#page-buyer .syb-buyer-post{background:#008934;border:0;border-radius:8px;min-height:42px;color:white;font-size:12px;font-weight:750;display:flex;align-items:center;justify-content:center;gap:6px}
+#page-buyer .syb-buyer-post svg{width:17px;height:17px}
+#page-buyer .syb-buyer-nav{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+#page-buyer .syb-buyer-side-title{font-size:10px;color:#9198a1;font-weight:750;letter-spacing:.06em;padding:8px 10px}
+#page-buyer .syb-buyer-nav-link,#page-buyer .syb-buyer-side-bottom button{display:flex;align-items:center;gap:9px;min-height:39px;width:100%;text-align:left;border:0;background:transparent;border-radius:8px;color:#374454;padding:10px 11px;font-size:12px;font-weight:580}
+#page-buyer .syb-buyer-nav-link svg,#page-buyer .syb-buyer-side-bottom button svg{width:17px;height:17px;flex:0 0 17px}
+#page-buyer .syb-buyer-nav-link.active{color:#008934;font-weight:760;background:#e9f4ed;box-shadow:inset 3px 0 #008934}
+#page-buyer .syb-buyer-nav-link:hover,#page-buyer .syb-buyer-side-bottom button:hover{background:#eef2ef}
+#page-buyer .syb-buyer-side-bottom{border-top:1px solid #dfe3e5;margin-top:auto;padding-top:13px}
+#page-buyer .syb-buyer-main,#page-buyer .syb-buyer-aside{display:flex;flex-direction:column;gap:10px;min-width:0}
+#page-buyer .syb-buyer-panel{background:white;border:1px solid #e2e5e9;border-radius:10px;padding:14px;min-width:0;box-shadow:0 1px 4px #19212a06}
+#page-buyer .syb-buyer-panel h2{font-size:14px;line-height:1.4;font-weight:780;color:#1a2733;margin:0}
+#page-buyer .syb-buyer-panel-head{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:12px}
+#page-buyer .syb-buyer-panel-head button{border:0;background:none;color:#1680a3;font-size:11px;font-weight:700;white-space:nowrap}
+#page-buyer .syb-buyer-period{background:#fafbfc;border:1px solid #e2e5e8;border-radius:7px;color:#76818e;font-size:11px;padding:7px 10px}
+#page-buyer .syb-buyer-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#page-buyer .syb-buyer-kpis>div{background:#fafbfc;border:1px solid #e6eaf0;border-radius:9px;padding:12px 9px;min-width:0;display:flex;flex-direction:column;gap:4px}
+#page-buyer .syb-buyer-kpis span{font-size:10px;color:#495765;line-height:1.4}
+#page-buyer .syb-buyer-kpis strong{font-size:27px;line-height:1.2;color:#152330}
+#page-buyer .syb-buyer-kpis small{font-size:10px;color:#718096;line-height:1.3}
+#page-buyer .syb-buyer-chart{margin-top:11px;border:1px solid #e5e9ec;border-radius:9px;padding:13px;min-height:250px}
+#page-buyer .syb-buyer-chart-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#page-buyer .syb-buyer-chart-head strong{font-size:11px;color:#2c6143}
+#page-buyer .syb-buyer-chart-head span{font-size:10px;color:#9aa3ab}
+#page-buyer .syb-buyer-chart-empty{display:flex;min-height:185px;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;color:#9ca8a2;padding:15px}
+#page-buyer .syb-buyer-chart-empty>span svg{width:28px;height:28px;stroke:#9eb6a8}
+#page-buyer .syb-buyer-chart-empty strong{color:#506357;font-size:12px}
+#page-buyer .syb-buyer-chart-empty p{max-width:350px;font-size:11px;color:#87958a;line-height:1.5;margin:0}
+#page-buyer .syb-buyer-chart-empty button{border:1px solid #bee4cd;color:#067c35;border-radius:7px;background:#f7fcf8;font-size:11px;font-weight:650;padding:8px 12px}
+#page-buyer .syb-buyer-empty-line{display:flex;align-items:center;justify-content:center;gap:6px;min-height:66px;font-size:11px;color:#7c8793;flex-wrap:wrap;text-align:center}
+#page-buyer .syb-buyer-empty-line>span svg{height:17px;width:17px}
+#page-buyer .syb-buyer-empty-line button{border:0;background:none;color:#13809c;font-size:11px;font-weight:700}
+#page-buyer .syb-buyer-setup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#page-buyer .syb-buyer-setup button{background:#fcfdfd;min-height:105px;border:1px solid #e7eaee;border-radius:9px;padding:10px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#page-buyer .syb-buyer-setup button>span:first-child svg{width:18px;height:18px}
+#page-buyer .syb-buyer-setup button strong{font-size:11px;color:#2d3944}
+#page-buyer .syb-buyer-setup button small{font-size:10px;color:#80909b;line-height:1.35}
+#page-buyer .syb-buyer-setup-link{margin-top:auto;font-size:10px;color:#1680a3;font-weight:750}
+#page-buyer .syb-buyer-requests-list{font-size:12px;min-height:74px}
+#page-buyer .syb-buyer-rec-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#page-buyer .syb-buyer-rec-empty{grid-column:1/-1;text-align:center;background:#fafbfc;border:1px dashed #e0e5e9;border-radius:10px;padding:22px;font-size:11px;color:#8b949e}
+#page-buyer .syb-buyer-rec-item{border:1px solid #e3e8e6;border-radius:9px;padding:8px;text-align:left;background:white;display:flex;align-items:center;gap:10px;min-width:0}
+#page-buyer .syb-buyer-rec-item img{width:56px;height:56px;border-radius:7px;object-fit:cover;flex:0 0 56px}
+#page-buyer .syb-buyer-rec-item strong{font-size:11px;color:#27372c;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#page-buyer .syb-buyer-rec-item small{font-size:10px;color:#728079}
+#page-buyer .syb-buyer-profile-top{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid #e6eaed}
+#page-buyer .syb-buyer-avatar{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;background:#e9f3eb;color:#008934;font-size:21px;font-weight:850}
+#page-buyer .syb-buyer-profile-top strong{font-size:12px;color:#1d2a36;display:block;line-height:1.5}
+#page-buyer .syb-buyer-profile-top small{font-size:10px;color:#7d8793;display:block}
+#page-buyer .syb-buyer-profile-status{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:#74808b;border-bottom:1px solid #e4e8eb;padding:11px 0}
+#page-buyer .syb-buyer-profile-status strong{color:#ae7130;font-weight:760}
+#page-buyer .syb-buyer-profile h3{font-size:13px;margin:14px 0 9px;color:#1f2e3c}
+#page-buyer .syb-buyer-profile>div:not(.syb-buyer-profile-top):not(.syb-buyer-profile-status){display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:7px;background:#f7f9fa;margin-bottom:6px;color:#6d7b86;font-size:11px}
+#page-buyer .syb-buyer-profile-action{background:#f2f8f4;color:#0a863b;border:1px solid #deeee2;padding:9px;border-radius:7px;width:100%;font-size:11px;font-weight:750;margin-top:7px}
+#page-buyer .syb-buyer-aside-copy{font-size:11px;color:#7b8792;line-height:1.5}
+#page-buyer .syb-buyer-saved{display:flex;gap:8px;align-items:center;border:1px solid #e1e8e5;background:white;padding:13px;border-radius:8px;color:#617668;font-size:11px;width:100%}
+#page-buyer .syb-buyer-saved svg{width:18px;height:18px}
+#page-buyer .syb-buyer-guides{display:flex;flex-direction:column;margin-top:12px;gap:0}
+#page-buyer .syb-buyer-guides button{display:flex;justify-content:space-between;gap:8px;width:100%;border:0;border-top:1px solid #edf0f1;background:white;color:#596874;padding:11px 0;font-size:11px;text-align:left}
+#page-buyer .syb-buyer-guides button span{font-size:16px;color:#15925a}
+@media(max-width:1250px){#page-buyer .syb-buyer-layout{grid-template-columns:190px minmax(0,1fr) 225px}#page-buyer .syb-buyer-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:990px){#page-buyer .syb-buyer-layout{grid-template-columns:180px minmax(0,1fr)}#page-buyer .syb-buyer-aside{grid-column:2}#page-buyer .syb-buyer-sidebar{grid-row:1 / span 2}#page-buyer .syb-buyer-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:740px){#page-buyer .syb-buyer-layout{display:flex;flex-direction:column;gap:9px;padding:0 9px}#page-buyer .syb-buyer-sidebar{width:100%;min-height:0;padding:9px;position:static}#page-buyer .syb-buyer-nav{display:flex;flex-direction:row;overflow-x:auto;gap:5px;scrollbar-width:none;margin-top:7px}#page-buyer .syb-buyer-nav-link{width:auto;flex:0 0 auto;min-height:37px;padding:8px 11px;white-space:nowrap}#page-buyer .syb-buyer-side-title,#page-buyer .syb-buyer-side-bottom{display:none}#page-buyer .syb-buyer-post{min-height:40px}#page-buyer .syb-buyer-main,#page-buyer .syb-buyer-aside{width:100%;gap:9px}#page-buyer .syb-buyer-aside{display:grid;grid-template-columns:1fr;gap:9px}#page-buyer .syb-buyer-topbar{padding:11px}#page-buyer .syb-buyer-banner{margin:8px 9px;gap:8px;padding:10px}#page-buyer .syb-buyer-banner-icon{display:none}#page-buyer .syb-buyer-banner button:not(.syb-buyer-close){font-size:10px;padding:8px}#page-buyer .syb-buyer-banner strong{font-size:12px}#page-buyer .syb-buyer-banner p{font-size:10px}#page-buyer .syb-buyer-panel{padding:12px}#page-buyer .syb-buyer-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#page-buyer .syb-buyer-kpis strong{font-size:24px}#page-buyer .syb-buyer-setup{grid-template-columns:1fr 1fr}#page-buyer .syb-buyer-rec-list{grid-template-columns:1fr}#page-buyer .syb-buyer-chart{min-height:200px}#page-buyer .syb-buyer-chart-empty{min-height:165px}#page-buyer .syb-buyer-title{font-size:12px}#page-buyer .syb-buyer-top-account span:nth-child(2){display:none}}
+@media(max-width:380px){#page-buyer .syb-buyer-banner{flex-wrap:wrap}#page-buyer .syb-buyer-banner>div{flex:1 1 200px}#page-buyer .syb-buyer-setup{grid-template-columns:1fr}#page-buyer .syb-buyer-title{padding-left:7px;margin-left:0}#page-buyer .syb-buyer-brand strong{font-size:15px}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1306,7 +1391,42 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 </section>
 <section id="page-products" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Products</span><h1 class="section-title" style="margin-top:6px">Explore wholesale products</h1><p class="section-sub">Browse wholesale products from approved suppliers.</p></div></div><div class="notice">Only approved supplier listings appear here. Seller quotations and messaging are not yet live.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="product-search" placeholder="Search products..." aria-label="Search products"/></div><select id="product-category" class="select" aria-label="Filter category"><option value="all">All categories</option></select><select id="product-sort" class="select" aria-label="Sort products"><option value="default">Best matches</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select><span id="product-count" class="view-note"></span></div><div id="all-products" class="products"></div></section>
 <section id="page-suppliers" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Suppliers</span><h1 class="section-title" style="margin-top:6px">Find suppliers for your business</h1><p class="section-sub">Review the supplier discovery experience before backend integration.</p></div><button class="btn btn-outline" data-go="buyer">Post a buying request →</button></div><div class="notice">Supplier identities shown here are UI examples, not registered or verified companies.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="supplier-search" placeholder="Search supplier category or country..."/></div><select class="select" id="supplier-country"><option value="all">All countries</option><option>Nigeria</option><option>China</option><option>India</option></select><span id="supplier-count" class="view-note"></span></div><div id="all-suppliers" class="supplier-grid"></div></section>
-<section id="page-buyer" class="page"><div class="workspace"><aside class="sidebar card" id="buyer-menu"></aside><div class="ws-main"><div class="ws-intro card"><div><span class="eyebrow">SYBANO / Buyer Workspace</span><h1>Buyer Center</h1><p>Manage requests, favorites, messages and sourcing activity.</p></div><button class="btn btn-primary" data-modal="rfq">+ Post Buying Request</button></div><div class="kpis"><div class="kpi"><small>Buying Requests</small><strong id="buyer-rfq-count">0</strong><div class="kpi-foot">Local demo drafts</div></div><div class="kpi"><small>Saved Products</small><strong id="buyer-fav-count">0</strong><div class="kpi-foot">Your favorites</div></div><div class="kpi"><small>Quotations</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div><div class="kpi"><small>Messages</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div></div><div class="panel-grid"><div class="panel card"><h3>Your sourcing activity</h3><p>Buying requests created during the UI demo appear here.</p><div id="buyer-requests-list" class="empty">No requests yet. Start with your first buying request.</div></div><div class="panel card"><h3>Quick actions</h3><p>Keep your sourcing workflow in one place.</p><div class="quick-grid"><button class="quick" data-go="products"><span data-icon="search"></span> Browse products</button><button class="quick" data-modal="rfq"><span data-icon="plus"></span> Post request</button><button class="quick" data-go="suppliers"><span data-icon="building"></span> Find supplier</button><button class="quick" data-go="messages"><span data-icon="message"></span> Messages</button></div></div></div></div></div></section>
+<section id="page-buyer" class="page syb-buyer-page" aria-label="Buyer workspace dashboard">
+ <div class="syb-buyer-topbar"><div class="syb-buyer-brand"><span class="syb-buyer-symbol">S</span><strong>SYBANO</strong><span class="syb-buyer-title">Buyer Workspace</span></div><button class="syb-buyer-top-account" data-go="profile"><span data-icon="user"></span><span id="buyer-header-name">My Account</span><span aria-hidden="true">⌄</span></button></div>
+ <div class="syb-buyer-banner" id="syb-buyer-banner"><span class="syb-buyer-banner-icon" data-icon="shield"></span><div><strong>Complete your profile to connect with suppliers</strong><p>Add business details so suppliers can understand your sourcing needs.</p></div><button type="button" data-go="profile">Update Profile <span aria-hidden="true">→</span></button><button class="syb-buyer-close" type="button" aria-label="Dismiss profile reminder" id="syb-buyer-dismiss">×</button></div>
+ <div class="syb-buyer-layout">
+  <aside class="syb-buyer-sidebar" aria-label="Buyer workspace navigation">
+   <button type="button" class="syb-buyer-post" data-modal="rfq"><span data-icon="plus"></span> Post Buying Request</button>
+   <nav id="buyer-menu" class="syb-buyer-nav" aria-label="Buyer tools"></nav>
+   <div class="syb-buyer-side-bottom"><button data-go="products"><span data-icon="search"></span> Find Products</button><button data-go="seller"><span data-icon="store"></span> Switch to Seller Center</button></div>
+  </aside>
+  <div class="syb-buyer-main">
+   <section class="syb-buyer-panel syb-buyer-performance"><div class="syb-buyer-panel-head"><h2>Your sourcing performance</h2><span class="syb-buyer-period">Overview</span></div>
+    <div class="syb-buyer-kpis">
+     <div><span>Buying requests <span title="Local browser-only draft requests" aria-label="Local draft requests">ⓘ</span></span><strong id="buyer-rfq-count">0</strong><small>Saved draft requests</small></div>
+     <div><span>Saved products</span><strong id="buyer-fav-count">0</strong><small>Favorites saved here</small></div>
+     <div><span>Supplier quotations</span><strong>—</strong><small>Not connected yet</small></div>
+     <div><span>Unread messages</span><strong>—</strong><small>Not connected yet</small></div>
+    </div>
+    <div class="syb-buyer-chart"><div class="syb-buyer-chart-head"><strong>Sourcing activity</strong><span>Live analytics not connected</span></div><div class="syb-buyer-chart-empty"><span data-icon="bar-chart"></span><strong>No verified analytics available</strong><p>Once real RFQs, supplier visits and replies are connected, your activity will be shown here.</p><button type="button" data-modal="rfq">Create a buying request</button></div></div>
+   </section>
+   <section class="syb-buyer-panel syb-buyer-response"><h2>Suppliers waiting for your reply</h2><div class="syb-buyer-empty-line"><span data-icon="message"></span><span>No connected quotations yet.</span><button data-go="messages">Open Messages →</button></div></section>
+   <section class="syb-buyer-panel syb-buyer-response"><h2>Suppliers interested</h2><div class="syb-buyer-empty-line"><span data-icon="eye"></span><span>Supplier views are not available yet.</span><button data-go="rfqs">Explore Requests →</button></div></section>
+   <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Finish your buyer profile</h2><button data-go="profile">View Profile ›</button></div><div class="syb-buyer-setup">
+    <button data-go="profile"><span data-icon="mail"></span><strong>Work email</strong><small>Manage account email</small><span class="syb-buyer-setup-link">Review ›</span></button>
+    <button data-go="profile"><span data-icon="shield"></span><strong>Business verification</strong><small>Build buyer and supplier trust</small><span class="syb-buyer-setup-link">Review ›</span></button>
+    <button data-go="profile"><span data-icon="building"></span><strong>Company information</strong><small>Add company details</small><span class="syb-buyer-setup-link">Complete ›</span></button>
+   </div></section>
+   <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Your buying request drafts</h2><button type="button" data-modal="rfq">+ New request</button></div><div id="buyer-requests-list" class="syb-buyer-requests-list empty">No requests yet. Start with your first buying request.</div></section>
+   <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Recommended wholesale products</h2><button data-go="products">View all ›</button></div><div id="syb-buyer-recommendations" class="syb-buyer-rec-list"><div class="syb-buyer-rec-empty">Approved products from verified suppliers will appear here.</div></div></section>
+  </div>
+  <aside class="syb-buyer-aside">
+   <section class="syb-buyer-panel syb-buyer-profile"><div class="syb-buyer-profile-top"><span class="syb-buyer-avatar">S</span><div><strong id="syb-buyer-profile-name">SYBANO Member</strong><small id="syb-buyer-profile-country">Your country</small></div></div><div class="syb-buyer-profile-status">Verification: <strong id="syb-buyer-verification">Not verified</strong></div><h3>Account overview</h3><div><span>Quotations received</span><strong>—</strong></div><div><span>Connected RFQs</span><strong>—</strong></div><button data-go="profile" class="syb-buyer-profile-action">Manage Account →</button></section>
+   <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Saved products</h2><button data-go="products">View all ›</button></div><p class="syb-buyer-aside-copy">Products you save for later appear in your marketplace favorites.</p><button class="syb-buyer-saved" data-go="products"><span data-icon="heart"></span> Browse products</button></section>
+   <section class="syb-buyer-panel"><h2>How SYBANO works</h2><div class="syb-buyer-guides"><button data-go="products">Find products from suppliers <span>›</span></button><button data-modal="rfq">Create a buying request <span>›</span></button><button data-go="profile">Complete your business profile <span>›</span></button></div></section>
+  </aside>
+ </div>
+</section>
 <section id="page-add-product" class="page ap-page">
  <div class="ap-heading"><div><span class="ap-overline">SYBANO SELLER CENTER</span><h1>Add a product</h1><p>Add your product photos and details to reach wholesale buyers.</p></div><button data-go="seller" type="button" class="ap-back-link">← My Products</button></div>
  <form id="ap-form" class="ap-layout"><div class="ap-fields">
@@ -1530,8 +1650,16 @@ if(supplierCountryPicker){
  supplierCountryPicker.innerHTML='<option value="all">All countries</option>'+activeCountries.map(name=>`<option value="${escapeHtml(name)}">${flagForCountry(name).flag} ${escapeHtml(name)}</option>`).join('');
 }
 function renderSuppliers(){const q=document.getElementById('supplier-search').value.toLowerCase(),country=document.getElementById('supplier-country').value;const list=suppliers.filter(s=>(country==='all'||s.country===country)&&(s.name+' '+s.category+' '+s.country).toLowerCase().includes(q));document.getElementById('all-suppliers').innerHTML=list.map(supplierCard).join('')||'<div class="card" style="padding:25px;grid-column:1/-1">No sample suppliers match your search.</div>';document.getElementById('supplier-count').textContent=list.length+' sample results';document.getElementById('home-suppliers').innerHTML=suppliers.slice(0,3).map(supplierCard).join('')}
-function renderWorkspaces(){document.getElementById('buyer-rfq-count').textContent=rfqs.length;document.getElementById('seller-product-count').textContent=drafts.length;document.getElementById('buyer-requests-list').outerHTML=`<div id="buyer-requests-list" class="${rfqs.length?'':'empty'}">${rfqs.length?rfqs.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.quantity)} · ${escapeHtml(x.country)} · Draft only</small></div><span class="badge neutral">Demo draft</span></div>`).join(''):'No requests yet. Start with your first buying request.'}</div>`;document.getElementById('seller-drafts').outerHTML=`<div id="seller-drafts" class="${drafts.length?'':'empty'}">${drafts.length?drafts.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.category)} · MOQ ${escapeHtml(x.moq)} ${escapeHtml(x.unit||"")} · ${escapeHtml(x.currency||"")} ${escapeHtml(x.price||"")} · Browser-only</small></div><span class="badge neutral">Draft</span></div>`).join(''):'No product drafts yet. Add your first product to preview the workflow.'}</div>`;document.getElementById('profile-name').textContent=profile.name||'Not provided';document.getElementById('profile-display-name').textContent=profile.name||'SYBANO Member';document.getElementById('profile-display-country').textContent=profile.country||'Your account information';document.getElementById('profile-email').textContent=profile.email||'Not provided';document.getElementById('profile-phone').textContent=profile.phone||'Not provided';document.getElementById('profile-country').textContent=profile.country||'Not provided';document.getElementById('profile-company').textContent=profile.company||'Not provided';}
-const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','profile']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-go="add-product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}sidebar(navs,'buyer-menu');sidebar(sellerNav,'seller-menu');
+function renderWorkspaces(){document.getElementById('buyer-rfq-count').textContent=rfqs.length;document.getElementById('seller-product-count').textContent=drafts.length;document.getElementById('buyer-requests-list').outerHTML=`<div id="buyer-requests-list" class="${rfqs.length?'':'empty'}">${rfqs.length?rfqs.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.quantity)} · ${escapeHtml(x.country)} · Draft only</small></div><span class="badge neutral">Demo draft</span></div>`).join(''):'No requests yet. Start with your first buying request.'}</div>`;document.getElementById('seller-drafts').outerHTML=`<div id="seller-drafts" class="${drafts.length?'':'empty'}">${drafts.length?drafts.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.category)} · MOQ ${escapeHtml(x.moq)} ${escapeHtml(x.unit||"")} · ${escapeHtml(x.currency||"")} ${escapeHtml(x.price||"")} · Browser-only</small></div><span class="badge neutral">Draft</span></div>`).join(''):'No product drafts yet. Add your first product to preview the workflow.'}</div>`;document.getElementById('profile-name').textContent=profile.name||'Not provided';document.getElementById('profile-display-name').textContent=profile.name||'SYBANO Member';document.getElementById('profile-display-country').textContent=profile.country||'Your account information';document.getElementById('profile-email').textContent=profile.email||'Not provided';document.getElementById('profile-phone').textContent=profile.phone||'Not provided';document.getElementById('profile-country').textContent=profile.country||'Not provided';document.getElementById('profile-company').textContent=profile.company||'Not provided';
+ const buyerName=profile.name||'SYBANO Member',buyerCountry=profile.country||'Country not added';
+ for(const id of ['buyer-header-name','syb-buyer-profile-name']){const node=document.getElementById(id);if(node)node.textContent=buyerName}
+ const buyerCountryNode=document.getElementById('syb-buyer-profile-country');if(buyerCountryNode)buyerCountryNode.textContent=buyerCountry;
+ const verifyNode=document.getElementById('syb-buyer-verification');if(verifyNode)verifyNode.textContent='Not verified';
+}
+const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','profile']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-go="add-product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}document.getElementById('buyer-menu').innerHTML='<div class="syb-buyer-side-title">BUYER TOOLS</div>'+[
+ ['Dashboard','dashboard','buyer'],['Buying Requests','file','rfqs'],['Messages','message','messages'],['Saved Products','heart','products'],['My Contacts','user','profile'],['Profile','user','profile'],['Verification','shield','profile']
+ ].map(([name,ico,dest])=>'<button class="syb-buyer-nav-link'+(dest==='buyer'?' active':'')+'" data-go="'+dest+'">'+icon(ico)+'<span>'+name+'</span></button>').join('');
+sidebar(sellerNav,'seller-menu');
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.add('hidden'),3200)}
 
 
