@@ -1654,6 +1654,11 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 @media(max-width:1040px){#page-profile .sp-layout{grid-template-columns:minmax(0,1fr) 230px}#page-profile .sp-user-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .syb-profile-form{grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .sp-business-choices,#page-profile .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#page-profile.syb-profile-page{padding:10px 9px 100px}#page-profile .sp-layout{display:flex;flex-direction:column;gap:10px}#page-profile .sp-score-column{position:static;width:100%;order:-1}#page-profile .sp-score-card{padding:12px}#page-profile .sp-score-card h2{font-size:13px}#page-profile .sp-score-wheel{width:79px;height:79px}#page-profile .sp-score-wheel strong{font-size:18px}#page-profile .sp-score-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}#page-profile .sp-score-items button{padding:8px 0;font-size:10px}#page-profile .sp-score-items small{font-size:9px}#page-profile .sp-topline h1{font-size:19px}#page-profile .sp-user-card{padding:12px;gap:10px}#page-profile .sp-avatar{flex-basis:41px;width:41px;height:41px;font-size:18px}#page-profile .sp-user-heading{gap:5px;margin:0 0 8px}#page-profile .sp-user-heading>strong{font-size:12px}#page-profile .sp-user-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#page-profile .sp-user-grid span{font-size:10px}#page-profile .sp-user-grid strong{font-size:10px}#page-profile .sp-tabs{min-height:42px}#page-profile .sp-tabs button{font-size:11px;padding:12px 10px 9px}#page-profile .sp-section-card,#page-profile .sp-verification-card{padding:12px}#page-profile .sp-section-header h2{font-size:14px}#page-profile .syb-profile-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 9px}#page-profile .sp-business-choices,#page-profile .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}#page-profile .syb-profile-form input:not([type=checkbox]):not([type=radio]),#page-profile .syb-profile-form select,#page-profile .syb-profile-form textarea{font-size:16px}#page-profile .sp-score-column{order:0}#page-profile .sp-user-card{order:0}#page-profile .sp-score-column{order:0}#page-profile .sp-shortcuts button{font-size:10px}}
 @media(max-width:420px){#page-profile .syb-profile-form{grid-template-columns:1fr}#page-profile .sp-user-grid{grid-template-columns:1fr 1fr}#page-profile .sp-score-items{grid-template-columns:1fr 1fr}#page-profile .sp-score-card{display:block}#page-profile .sp-score-wheel{width:73px;height:73px}#page-profile .sp-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#page-profile .sp-company-brand .sp-company-logo-frame{width:60px;height:60px;display:grid;place-items:center;overflow:hidden;border:1px dashed #d8e3d9;border-radius:9px;background:#fafcfa}
+#page-profile .sp-company-logo-frame img{width:100%;height:100%;object-fit:contain}
+#page-profile .sp-company-logo-frame em{color:#829087;font-weight:450;font-size:9px;text-align:center;font-style:normal;padding:5px}
+#page-profile .sp-company-summary .sp-company-brand{grid-column:1/-1;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px}
+#page-profile .sp-company-summary .sp-company-brand>span:first-child{font-size:11px;color:#7b8880}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -1879,6 +1884,7 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
    <section id="syb-profile-company-card" class="sp-section-card">
     <div class="sp-section-header"><div><h2>Company information</h2><span id="sp-company-fieldcount">0 fields completed</span></div><button type="button" class="sp-edit-button" data-profile-edit="company"><span data-icon="edit"></span> Edit</button></div>
     <div class="syb-profile-summary sp-company-summary" id="syb-company-view">
+    <div class="sp-company-brand"><span>Company logo</span><span class="sp-company-logo-frame"><img id="sp-company-logo-display" class="hidden" alt="Company logo"><em id="sp-company-logo-empty">No logo uploaded</em></span></div>
      <div><span>Company name</span><strong id="profile-company">Not provided</strong></div>
      <div><span>Business type</span><strong id="syb-profile-business-type">Not provided</strong></div>
      <div><span>Country of registration</span><strong id="syb-profile-company-country">Not provided</strong></div>
@@ -1956,10 +1962,10 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
      <div><span>Contact sharing</span><strong id="sp-contact-sharing">Disabled</strong></div><div><span>Language</span><strong id="syb-profile-language">English</strong></div><div><span>Currency</span><strong id="syb-profile-currency">USD</strong></div><div><span>Sign-in method</span><strong>Email OTP</strong></div>
     </div>
     <form id="syb-profile-preferences-form" class="syb-profile-form hidden">
-     <label class="sp-form-wide sp-checkbox-row"><input type="checkbox" name="contact_sharing"> Allow verified suppliers to view my business contact details</label>
+     <label class="sp-form-wide sp-checkbox-row"><input type="checkbox" name="contact_sharing"> Allow contact sharing with verified suppliers when this feature is enabled</label>
      <label>Language<select name="language"><option>English</option><option>Hausa</option></select></label>
      <label>Display currency<select name="currency"><option>USD</option><option>NGN</option><option>EUR</option><option>GBP</option><option>CNY</option><option>AED</option></select></label>
-     <small class="sp-form-wide">Contact visibility is stored in your account. Currency is a display preference and does not convert listing prices.</small>
+     <small class="sp-form-wide">Contact-sharing preference is saved, but automatic supplier access is not yet enabled. Currency does not convert listing prices.</small>
      <div class="syb-profile-form-actions"><button type="button" data-profile-cancel="preferences">Cancel</button><button type="submit">Save settings</button></div>
     </form>
     <div class="sp-account-support"><strong>Account security</strong><span>Authenticated email login</span><span>For account deletion or privacy requests, contact SYBANO support. Account deletion is not automated yet.</span></div>
@@ -2545,6 +2551,8 @@ function sybRenderAccount(){
  const logo=sybProfileNode('syb-profile-company-logo-img'),placeholder=sybProfileNode('syb-profile-company-logo-placeholder');
  if(company?.logo_path&&sybClient){logo.src=sybClient.storage.from('sybano-company-media').getPublicUrl(company.logo_path).data.publicUrl;logo.classList.remove('hidden');placeholder.classList.add('hidden')}
  else{logo.removeAttribute('src');logo.classList.add('hidden');placeholder.classList.remove('hidden')}
+ const publicLogo=document.getElementById('sp-company-logo-display'),publicEmpty=document.getElementById('sp-company-logo-empty');
+ if(publicLogo){if(company?.logo_path&&sybClient){publicLogo.src=sybClient.storage.from('sybano-company-media').getPublicUrl(company.logo_path).data.publicUrl;publicLogo.classList.remove('hidden');publicEmpty.classList.add('hidden')}else{publicLogo.removeAttribute('src');publicLogo.classList.add('hidden');publicEmpty.classList.remove('hidden')}}
  sybText('syb-profile-email-verified',logged?(sybUser.email_confirmed_at?'Verified email':'Email not confirmed'):'Sign in required');
  sybText('syb-profile-language',pref.language||'English');sybText('syb-profile-currency',pref.currency||'USD');
  const groups={
