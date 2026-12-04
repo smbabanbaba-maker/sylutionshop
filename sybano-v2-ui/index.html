@@ -1907,6 +1907,33 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-profile .sp-chips{gap:4px!important;margin-top:4px!important}
  #page-profile .sp-country-chip{margin:1px 3px 1px 0!important;padding:3px 5px!important}
 }
+
+/* Exact reference screen arrangement and typography for the compact mobile profile. */
+@media(max-width:800px){
+ #page-profile .sp-company-summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:0 10px!important}
+ #page-profile .sp-company-summary>div{min-height:0!important;margin:0!important;padding:5px 0!important;gap:2px!important}
+ #page-profile .sp-company-summary>.sp-company-business-type,
+ #page-profile .sp-company-summary>.sp-company-address,
+ #page-profile .sp-company-summary>.sp-company-full-row{grid-column:1/-1!important}
+ #page-profile .sp-company-summary span{font-size:12px!important;line-height:1.3!important;letter-spacing:0!important;color:#131713!important;font-weight:670!important}
+ #page-profile .sp-company-summary strong{font-size:12px!important;line-height:1.34!important;color:#333a35!important;font-weight:470!important}
+ #page-profile .sp-company-summary>.sp-company-business-type strong{align-self:flex-start;background:#f4f5f6;border-radius:4px;padding:5px 8px}
+ #page-profile .sp-company-summary .sp-company-brand{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
+ #page-profile .sp-section-header h2{font-size:16px!important;font-weight:750!important}
+ #page-profile .sp-user-grid span{font-weight:530!important}
+ #page-profile .sp-user-grid strong{font-weight:570!important}
+ #page-profile #sp-panel-settings{display:block!important}
+ #page-profile[data-active-tab="sourcing"] #sp-panel-settings{display:none!important}
+ #page-profile .sp-tabs button{font-weight:540!important}
+ #page-profile .sp-tabs button.active{font-weight:690!important}
+ #page-profile .sp-score-card{min-height:65px!important}
+ #page-profile .sp-score-heading h2{font-weight:740!important}
+}
+@media(min-width:801px){
+ #page-profile .sp-company-summary>.sp-company-business-type,
+ #page-profile .sp-company-summary>.sp-company-address,
+ #page-profile .sp-company-summary>.sp-company-full-row{grid-column:1/-1}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -2145,19 +2172,21 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
    <section id="syb-profile-company-card" class="sp-section-card">
     <div class="sp-section-header"><div><h2>Company information</h2><span id="sp-company-fieldcount">0 fields completed</span></div><button type="button" class="sp-edit-button" data-profile-edit="company"><span data-icon="edit"></span> Edit</button></div>
     <div class="syb-profile-summary sp-company-summary" id="syb-company-view">
-    <div class="sp-company-brand"><span>Company logo</span><span class="sp-company-logo-frame"><img id="sp-company-logo-display" class="hidden" alt="Company logo"><em id="sp-company-logo-empty">No logo uploaded</em></span></div>
+     <div class="sp-company-business-type"><span>Business type</span><strong id="syb-profile-business-type">Not provided</strong></div>
      <div><span>Company name</span><strong id="profile-company">Not provided</strong></div>
-     <div><span>Business type</span><strong id="syb-profile-business-type">Not provided</strong></div>
+     <div><span>Business Registration ID</span><strong id="sp-business-registration">Not provided</strong></div>
+     <div><span>Company website</span><strong id="syb-profile-website">Not provided</strong></div>
      <div><span>Country of registration</span><strong id="syb-profile-company-country">Not provided</strong></div>
-     <div><span>Business address</span><strong id="syb-profile-business-address">Not provided</strong></div>
-     <div><span>Website</span><strong id="syb-profile-website">Not provided</strong></div>
-     <div><span>Business registration ID</span><strong id="sp-business-registration">Not provided</strong></div>
+     <div><span>Company phone number</span><strong id="sp-company-phone">Not provided</strong></div>
      <div><span>Year established</span><strong id="sp-year-established">Not provided</strong></div>
-     <div><span>Employees</span><strong id="sp-employee-range">Not provided</strong></div>
+     <div><span>Number of employees</span><strong id="sp-employee-range">Not provided</strong></div>
      <div><span>Annual sales revenue</span><strong id="sp-annual-revenue">Not provided</strong></div>
-     <div><span>Product categories</span><strong id="sp-company-categories">Not provided</strong></div>
-     <div><span>Import history</span><strong id="sp-import-countries">Not provided</strong></div>
-     <div><span>Platforms I sell on</span><strong id="sp-company-platforms">Not provided</strong></div>
+     <div class="sp-company-address"><span>Company Address</span><strong id="syb-profile-business-address">Not provided</strong></div>
+     <div class="sp-company-full-row"><span>Categories</span><strong id="sp-company-categories">Not provided</strong></div>
+     <div class="sp-company-full-row"><span>Import history</span><strong id="sp-import-countries">Not provided</strong></div>
+     <div class="sp-company-full-row"><span>Company description</span><strong id="sp-company-description">Not provided</strong></div>
+     <div class="sp-company-full-row sp-company-brand"><span>Company logo</span><span class="sp-company-logo-frame"><img id="sp-company-logo-display" class="hidden" alt="Company logo"><em id="sp-company-logo-empty">Not added</em></span></div>
+     <div class="sp-company-full-row"><span>Platform I sell on</span><strong id="sp-company-platforms">Not provided</strong></div>
     </div>
     <form id="syb-profile-company-form" class="syb-profile-form hidden">
      <div class="sp-form-heading"><strong>Edit company information</strong><button type="button" data-profile-cancel="company">×</button></div>
@@ -2763,7 +2792,11 @@ document.getElementById('sp-score-expand').addEventListener('click',()=>{
 });
 function spSwitchTab(tab){
  const selected=['company','sourcing','settings'].includes(tab)?tab:'company';
- for(const el of document.querySelectorAll('#page-profile .sp-tab-panel'))el.classList.toggle('hidden',el.id!=='sp-panel-'+selected);
+ const profilePage=document.getElementById('page-profile');profilePage.dataset.activeTab=selected;
+ for(const el of document.querySelectorAll('#page-profile .sp-tab-panel')){
+  const active=el.id==='sp-panel-'+selected||(selected==='company'&&el.id==='sp-panel-settings'&&window.matchMedia('(max-width:800px)').matches);
+  el.classList.toggle('hidden',!active)
+ }
  for(const button of document.querySelectorAll('#page-profile .sp-tabs [data-sp-tab]')){const active=button.dataset.spTab===selected;button.classList.toggle('active',active);button.setAttribute('aria-selected',String(active))}
 }
 function spSetCountrySelect(id,value){const el=document.getElementById(id);if(!el)return;const found=apCountries.find(c=>c.name===value)||apCountries.find(c=>c.code===isoCodeForCountry(value));el.value=found?.name||'';const icon=document.querySelector('[data-flag-for="'+id+'"]');if(icon)icon.innerHTML=spCountryImage(el.value)}
@@ -2786,6 +2819,8 @@ function sybRenderAccount(){
  sybText('syb-profile-business-address',[company?.address,company?.city,company?.postal_code].filter(Boolean).join(', '));
  sybText('syb-profile-website',company?.website||'');
  sybText('sp-business-registration',company?.registration_number||'');
+ sybText('sp-company-phone',company?.phone||'');
+ sybText('sp-company-description',company?.description||'');
  sybText('sp-year-established',company?.year_established||'');
  sybText('sp-employee-range',company?.employee_range||'');
  sybText('sp-annual-revenue',company?.annual_revenue_range||'');
