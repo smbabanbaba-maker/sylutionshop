@@ -2938,6 +2938,55 @@ body:not(.sy-show-public-footer) .sy-public-home-only{display:none!important}
  #page-buyer .syb-buyer-main{gap:10px!important}
 }
 
+
+/* SYBANO Semantic Color System: use color for meaning, not decorative saturation. */
+:root{
+ --syb-color-brand:#008934;--syb-color-brand-hover:#006f2c;--syb-color-brand-soft:#eaf7ee;
+ --syb-color-ink:#18241d;--syb-color-copy:#34443b;--syb-color-muted:#66756c;
+ --syb-color-surface:#fff;--syb-color-canvas:#f6f7f6;--syb-color-border:#e6ebe7;
+ --syb-color-success:#087b36;--syb-color-success-soft:#e9f7ed;
+ --syb-color-danger:#bf2935;--syb-color-danger-soft:#fff0f1;
+ --syb-color-warning:#946300;--syb-color-warning-soft:#fff6dd;
+ --syb-color-info:#23649b;--syb-color-info-soft:#eef5ff;
+}
+body{color:var(--syb-color-copy)}
+.page :is(h1,h2,h3){color:var(--syb-color-ink)}
+.page :is(.section-sub,.syb-profile-optional-caption){color:var(--syb-color-muted)}
+.page :is(.card,.panel,.sp-user-card,.sp-section-card,.sp-verification-card){border-color:var(--syb-color-border)}
+/* Brand green only for principal calls to action, active navigation and focus. */
+.btn-primary,.syb-auth-form button[type=submit],#page-profile .sp-unified-toolbar-actions button:not(.sp-unified-cancel){background:var(--syb-color-brand)!important;color:#fff!important;border-color:var(--syb-color-brand)!important}
+.btn-primary:hover,.syb-auth-form button[type=submit]:hover{background:var(--syb-color-brand-hover)!important}
+.btn-outline{background:white!important;color:var(--syb-color-brand)!important;border-color:#bbdfc6!important}
+.see-more,.text-green{color:var(--syb-color-brand)!important}
+.bottom-nav button.active{color:var(--syb-color-brand)!important;background:var(--syb-color-brand-soft)!important}
+.bottom-nav button:focus-visible{outline:2px solid var(--syb-color-brand)!important}
+#page-profile .sp-verify-open{color:var(--syb-color-brand)!important;background:#f0f9f3!important;border-color:#cde7d4!important}
+#page-profile .sp-unified-toolbar-actions .sp-unified-cancel{color:var(--syb-color-brand)!important;background:white!important;border-color:#baddc4!important}
+#page-rfqs .sy-rfq-tabs button.active{background:var(--syb-color-brand)!important;color:#fff!important}
+#page-home .syb-search-tabs button.active{color:var(--syb-color-brand)!important}
+.syb-session-active #syb-top-account{color:var(--syb-color-brand)!important}
+.syb-session-active #syb-top-register{background:var(--syb-color-brand)!important;color:white!important}
+/* Verification colors come ONLY from actual stored status — never imply approval. */
+#page-profile #syb-profile-kyc-status,#page-profile #syb-profile-status{border-radius:6px!important;font-weight:680!important}
+#page-profile #syb-profile-kyc-status[data-tone="success"],#page-profile #syb-profile-status[data-tone="success"]{background:var(--syb-color-success-soft)!important;color:var(--syb-color-success)!important;border:1px solid #bde6ca!important;padding:3px 7px!important}
+#page-profile #syb-profile-kyc-status[data-tone="warning"],#page-profile #syb-profile-status[data-tone="warning"]{background:var(--syb-color-warning-soft)!important;color:var(--syb-color-warning)!important;border:1px solid #efdc9b!important;padding:3px 7px!important}
+#page-profile #syb-profile-kyc-status[data-tone="danger"]{background:var(--syb-color-danger-soft)!important;color:var(--syb-color-danger)!important;border:1px solid #f0c3c6!important;padding:3px 7px!important}
+#page-profile #syb-profile-kyc-status[data-tone="neutral"],#page-profile #syb-profile-status[data-tone="neutral"]{background:#f3f5f4!important;color:#637167!important;border:1px solid #e5eae6!important;padding:3px 7px!important}
+#page-verification .sv-status-approved{color:var(--syb-color-success)!important}
+#page-verification .sv-status-neutral{color:var(--syb-color-warning)!important}
+#page-profile .syb-profile-feedback:not(.error),.syb-auth-message:not(.is-error):not(:empty){background:var(--syb-color-success-soft)!important;color:var(--syb-color-success)!important;border-color:#cce8d4!important}
+#page-profile .syb-profile-feedback.error,.syb-auth-message.is-error:not(:empty){background:var(--syb-color-danger-soft)!important;color:var(--syb-color-danger)!important;border-color:#f1c4c9!important}
+/* Account welcome is informational; not an error or verification badge. */
+#page-buyer .syb-buyer-banner{background:#f2f8f4!important;border-left-color:var(--syb-color-brand)!important}
+#page-buyer .syb-buyer-banner strong{color:#245334!important}
+#page-buyer .syb-buyer-banner p{color:#5f7465!important}
+/* Required input marks are red; focus and helper accents stay green. */
+#page-add-product .ap-required,#page-profile .syb-profile-form em{color:var(--syb-color-danger)!important}
+#page-profile .syb-profile-form :is(input,textarea,select):focus,#page-add-product :is(input,textarea,select):focus{border-color:#57ab73!important;outline-color:#a4d8b5!important}
+@media(max-width:800px){
+ .bottom-nav button.active{color:var(--syb-color-brand)!important;background:var(--syb-color-brand-soft)!important}
+ #page-profile #syb-profile-kyc-status{white-space:normal!important;text-align:right!important}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -3899,6 +3948,16 @@ function sybRenderAccount(){
  sybText('syb-profile-status',company?.verification_status==='verified'?'✓ Verified supplier':sybVerificationRequest?.status==='pending'?'Pending review':'Not verified');
  document.getElementById('syb-profile-status')?.classList.toggle('is-verified',company?.verification_status==='verified');
  sybText('syb-profile-kyc-status',company?.verification_status==='verified'?'Verified':sybVerificationRequest?.status==='pending'?'Pending Review':sybVerificationRequest?.status==='rejected'?'Rejected':company?.verification_status||'Not submitted');
+ const kycStatus=document.getElementById('syb-profile-kyc-status');
+ if(kycStatus){
+  const state=kycStatus.textContent.trim().toLowerCase();
+  kycStatus.dataset.tone=state==='verified'?'success':state.includes('pending')?'warning':state.includes('reject')?'danger':'neutral';
+ }
+ const accountStatus=document.getElementById('syb-profile-status');
+ if(accountStatus){
+  const state=accountStatus.textContent.trim().toLowerCase();
+  accountStatus.dataset.tone=state.includes('verified supplier')?'success':state.includes('pending')?'warning':'neutral';
+ }
  const docForm=sybProfileNode('syb-profile-verification-form');
  if(docForm)docForm.classList.toggle('hidden',!logged||!company||company.verification_status==='verified'||sybVerificationRequest?.status==='pending');
  const logo=sybProfileNode('syb-profile-company-logo-img'),placeholder=sybProfileNode('syb-profile-company-logo-placeholder');
