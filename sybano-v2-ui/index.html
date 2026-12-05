@@ -3788,7 +3788,7 @@ document.addEventListener('submit',async e=>{
    const result=await sybClient.from('sybano_profiles').upsert(payload,{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').single();
    if(result.error)throw result.error;sybAccountProfile=result.data;
   }else if(section==='company'){
-   const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:sybCompany?.address||'',phone:sybCompany?.phone||'',website:String(data.website||'').trim(),registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim(),year_established:sybCompany?.year_established||null,employee_range:sybCompany?.employee_range||'',annual_revenue_range:sybCompany?.annual_revenue_range||'',city:String(data.city||'').trim(),postal_code:sybCompany?.postal_code||'',categories:spCollections.companyCategories.join(', '),import_countries:sybCompany?.import_countries||[],selling_platforms:sybCompany?.selling_platforms||[]};
+   const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:sybCompany?.address||'',phone:sybCompany?.phone||'',website:sybCompany?.website||'',registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim(),year_established:sybCompany?.year_established||null,employee_range:sybCompany?.employee_range||'',annual_revenue_range:sybCompany?.annual_revenue_range||'',city:String(data.city||'').trim(),postal_code:sybCompany?.postal_code||'',categories:spCollections.companyCategories.join(', '),import_countries:sybCompany?.import_countries||[],selling_platforms:sybCompany?.selling_platforms||[]};
    if(!payload.name||!payload.country)throw Error('Company name and country are required when adding business details.');
    if(payload.website&&!/^https?:\/\//i.test(payload.website))throw Error('Company website must begin with https:// or http://');
    const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
@@ -4161,6 +4161,7 @@ sybAuthForm.addEventListener('submit',async e=>{
    const hint=document.createElement('small');hint.textContent='Only needed when applying for business verification.';more.append(hint);
    form.querySelector('.syb-profile-form-actions')?.before(more);
   }
+  form.querySelector('.sp-profile-optional-panel')?.remove();
   const city=form.querySelector('[name="city"]')?.closest('label');
   if(city)city.firstChild.textContent='City / location';
  }
