@@ -2351,7 +2351,7 @@ body:not(.sy-show-public-footer) .sy-public-home-only{display:none!important}
 
 /* SYBANO login: real OTP using existing Supabase session, preserving the approved UI. */
 .syb-auth-shade{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:rgba(10,27,18,.58);padding:14px;overflow:auto}
-.syb-auth-shade[hidden]{display:none!important}
+.syb-auth-shade[hidden],.syb-auth-dialog [hidden]{display:none!important}
 .syb-auth-dialog{position:relative;background:#fff;border-radius:15px;max-width:395px;width:100%;padding:23px 22px 20px;box-shadow:0 20px 80px #071d173d;color:#1d2931}
 .syb-auth-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
 .syb-auth-mark{display:grid;place-items:center;width:35px;height:35px;color:white;background:#008934;border-radius:9px;font-size:24px;font-weight:800}
@@ -3757,7 +3757,17 @@ document.getElementById('syb-auth-close').addEventListener('click',sybCloseAuth)
 sybAuthShade.addEventListener('click',e=>{if(e.target===sybAuthShade)sybCloseAuth()});
 document.getElementById('syb-auth-switch').addEventListener('click',()=>sybAuthReset(sybAuthMode==='login'?'register':'login'));
 document.getElementById('syb-auth-change-email').addEventListener('click',()=>sybAuthReset(sybAuthMode));
-document.getElementById('syb-auth-resend').addEventListener('click',()=>sybAuthForm.requestSubmit());
+document.getElementById('syb-auth-resend').addEventListener('click',async()=>{
+ if(sybAuthBusy||!sybClient)return;sybAuthSetBusy(true);sybAuthMessage('');
+ try{
+  const options={shouldCreateUser:sybAuthMode==='register'};
+  if(sybAuthMode==='register')options.data={full_name:sybAuthName.value.trim()};
+  const {error}=await sybClient.auth.signInWithOtp({email:sybAuthEmail.value.trim().toLowerCase(),options});
+  if(error)throw error;
+  sybAuthToken.value='';sybAuthMessage('A new verification code has been sent.');
+ }catch(err){sybAuthMessage(err?.message||'Could not resend code.',true)}
+ finally{sybAuthSetBusy(false)}
+});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sybAuthShade.hidden)sybCloseAuth()});
 sybAuthForm.addEventListener('submit',async e=>{
  e.preventDefault();if(sybAuthBusy)return;
