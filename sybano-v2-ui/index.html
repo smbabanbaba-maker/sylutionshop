@@ -2244,7 +2244,20 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-verification .sv-doc-copy small{font-size:9.5px!important}
  #page-verification .sv-submit-row{flex-wrap:wrap}
  #page-verification .sv-submit{width:100%;max-width:none}
-}</style></head>
+}
+/* Profile: each visible detail has an accessible direct edit action. */
+#page-profile .sp-profile-inline-edit{margin-left:auto;flex:0 0 auto;align-self:center;border:1px solid #d7e7da;background:#fff;color:#087939;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:750;line-height:1.2;min-height:30px;cursor:pointer}
+#page-profile .sp-profile-inline-edit:hover,#page-profile .sp-profile-inline-edit:focus-visible{background:#ebf7ee;border-color:#008934}
+#page-profile #syb-company-view>div,#page-profile #syb-sourcing-view>div,#page-profile #syb-preferences-view>div{position:relative;min-width:0}
+#page-profile .sp-profile-inline-edit{position:absolute;right:4px;top:3px;z-index:1}
+#page-profile #syb-company-view>div>span:first-child,#page-profile #syb-sourcing-view>div>span:first-child,#page-profile #syb-preferences-view>div>span:first-child{padding-right:65px}
+#page-profile .sp-profile-inline-edit-note{display:block;padding:8px 10px;margin:8px 0;color:#52635a;background:#f7faf8;border:1px solid #e4ece6;border-radius:8px;font-size:12px}
+#page-profile .sp-profile-quick-start{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;margin-bottom:10px;align-items:center;background:#f5faf7;border:1px solid #dce9df;border-radius:9px}
+#page-profile .sp-profile-quick-start p{margin:0;flex:1;font-size:12px;color:#344c3c}
+#page-profile .sp-profile-quick-start button{background:#008934;color:#fff;border:0;padding:9px 12px;border-radius:8px;font-weight:750;min-height:36px}
+@media(max-width:800px){#page-profile .sp-profile-inline-edit{padding:5px 7px;min-height:28px;font-size:10px}#page-profile .sp-profile-quick-start{padding:8px;gap:6px}#page-profile .sp-profile-quick-start p{flex-basis:100%}#page-profile #syb-company-view>div>span:first-child{padding-right:55px}}
+
+</style></head>
 <body>
 <header class="header sy-new-header">
  <div class="sy-topbar">
@@ -3505,5 +3518,62 @@ syMobileMenuPanel.addEventListener('click',e=>{if(e.target.closest('[data-go]'))
 document.addEventListener('click',e=>{if(!syMobileMenuPanel.classList.contains('hidden')&&!e.target.closest('#sy-mobile-menu-btn,#sy-mobile-menu-panel')){syMobileMenuPanel.classList.add('hidden');syMobileMenuBtn.setAttribute('aria-expanded','false')}});
 renderProducts();renderSuppliers();renderWorkspaces();window.addEventListener('hashchange',()=>{const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash)){const id=hash.slice(8);if(!syCurrentProduct||String(syCurrentProduct.id)!==id)sybOpenProductFromHash(id)}else if(['home','products','suppliers','buyer','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash)});
 const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash))sybOpenProductFromHash(hash.slice(8));else if(['home','products','suppliers','buyer','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash);
+</script>
+<script>
+
+/* Direct field editing works with the authenticated Supabase-backed profile forms. */
+(function(){
+ const companyMap={
+  "Business type":'[name="business_type"]',"Company name":'[name="name"]',"Business Registration ID":'[name="registration_number"]',
+  "Company website":'[name="website"]',"Country of registration":'[name="country"]',"Company phone number":'[name="phone"]',
+  "Year established":'[name="year_established"]',"Number of employees":'[name="employee_range"]',
+  "Annual sales revenue":'[name="annual_revenue_range"]',"Company Address":'[name="address"]',
+  "Categories":'#sp-company-category-select',"Import history":'#sp-import-country-add',
+  "Company description":'[name="description"]',"Company logo":'input[type="file"]',
+  "Platform I sell on":'[name="selling_platforms"]'
+ };
+ const sourcingMap={"Product interests":'#sp-source-category-select',"Preferred supplier countries":'#sp-source-country-add',
+  "Purchase volume":'[name="volume"]',"Sourcing frequency":'[name="frequency"]',"Shipping terms":'[name="terms"]'};
+ const preferencesMap={"Contact sharing":'[name="contact_sharing"]',"Language":'[name="language"]',"Currency":'[name="currency"]'};
+ function open(section,selector){
+  if(section==='sourcing')spSwitchTab('sourcing');
+  if(section==='preferences')spSwitchTab('settings');
+  if(section==='company')spSwitchTab('company');
+  sybProfileToggle(section,true);
+  const form=document.getElementById('syb-profile-'+section+'-form');
+  if(!form||form.classList.contains('hidden'))return;
+  const target=form.querySelector(selector)||form.querySelector('input:not([type="hidden"]),select,textarea');
+  if(target){requestAnimationFrame(()=>{target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true})})}
+ }
+ for(const [viewId,section,fieldMap] of [
+   ['syb-company-view','company',companyMap],['syb-sourcing-view','sourcing',sourcingMap],
+   ['syb-preferences-view','preferences',preferencesMap]
+ ]){
+  const view=document.getElementById(viewId);if(!view)continue;
+  for(const row of Array.from(view.children)){
+   const label=row.querySelector(':scope > span:first-child')?.textContent?.trim();
+   if(!label||!fieldMap[label])continue;
+   const button=document.createElement('button');button.type='button';button.className='sp-profile-inline-edit';
+   button.textContent='Add / Edit';button.setAttribute('aria-label','Add or edit '+label);
+   button.addEventListener('click',()=>open(section,fieldMap[label]));
+   row.appendChild(button);
+  }
+ }
+ const companyPanel=document.getElementById('sp-panel-company');
+ if(companyPanel){
+  const banner=document.createElement('div');banner.className='sp-profile-quick-start';
+  banner.innerHTML='<p><strong>Complete your business information</strong> — tap Add / Edit beside any field, or open the full form.</p><button type="button">Fill company details</button>';
+  banner.querySelector('button').addEventListener('click',()=>open('company','[name="name"]'));
+  companyPanel.insertBefore(banner,companyPanel.firstChild);
+ }
+ const profileCard=document.querySelector('#page-profile .sp-user-card');
+ if(profileCard){
+  const personal=document.createElement('button');personal.type='button';personal.className='sp-profile-inline-edit';
+  personal.style.position='static';personal.textContent='Add / Edit details';
+  personal.addEventListener('click',()=>open('personal','[name="display_name"]'));
+  const grid=profileCard.querySelector('.sp-user-grid');if(grid)grid.after(personal);
+ }
+})();
+
 </script>
 </body></html>
