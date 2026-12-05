@@ -2618,6 +2618,22 @@ body:not(.sy-show-public-footer) .sy-public-home-only{display:none!important}
   .page .workspace,.page .ws-main,.page .panel-grid{min-width:0}
 }
 
+
+/* Streamlined profile: only identity, basic company details and verification. */
+#page-profile .sp-layout{display:block!important}
+#page-profile .sp-main{max-width:760px!important;width:100%!important;margin:0 auto!important;gap:9px!important}
+#page-profile .sp-section-card,#page-profile .sp-user-card,#page-profile .sp-verification-card{padding:12px!important}
+#page-profile .sp-verification-card{background:#fff!important;border:1px solid #e7ece9!important;border-radius:10px!important;box-shadow:none!important}
+#page-profile .sp-verification-card p{font-size:11px!important;color:#68796e!important;line-height:1.45!important;margin:4px 0!important}
+#page-profile #syb-company-view{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 12px!important}
+#page-profile #syb-company-view>div{min-width:0!important;align-self:start!important;gap:3px!important}
+#page-profile .syb-simple-kyc-details{grid-column:1/-1!important;border:1px solid #e4ece7!important;border-radius:8px!important;padding:9px!important}
+#page-profile .syb-simple-kyc-details summary{font-size:11px!important;font-weight:650!important;color:#236b40!important;cursor:pointer}
+#page-profile .syb-simple-kyc-details label{display:block!important;margin-top:9px!important}
+#page-profile .syb-simple-kyc-details small{display:block!important;font-size:10px!important;color:#68776d!important}
+#page-profile .sp-unified-toolbar{padding:9px 11px!important}
+#page-profile .sp-unified-toolbar p{font-size:11px!important}
+@media(max-width:800px){#page-profile .sp-main{gap:8px!important}#page-profile #syb-company-view{column-gap:10px!important;row-gap:10px!important}#page-profile .sp-user-card,#page-profile .sp-section-card{padding:11px!important}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -3513,7 +3529,7 @@ function spPopulateCountries(){
  document.querySelectorAll('#page-profile [data-sp-jump=personal]').forEach(btn=>btn.addEventListener('click',()=>sybProfileToggle('personal',true)));
 }
 function spRenderChips(item){
- const root=document.getElementById(item.out);root.innerHTML='';
+ const root=document.getElementById(item.out);if(!root)return;root.innerHTML='';
  spCollections[item.state].forEach((name,i)=>{
   const chip=document.createElement('button');chip.type='button';chip.dataset.spRemove=String(i);
   if(item.country){const c=apCountries.find(x=>x.name===name);if(c){const img=document.createElement('img');img.src=apFlagUrl(c.code);img.alt='';chip.append(img)}}
@@ -3552,7 +3568,7 @@ function sybRenderAccount(){
  sybText('syb-profile-business-type',company?.business_type||'');
  const countryField=document.getElementById('syb-profile-company-country');
  if(countryField)countryField.innerHTML=cc?'<span class="sp-country-inline">'+spCountryImage(cc)+' <span>'+escapeHtml(cc)+'</span></span>':'Not added';
- sybText('syb-profile-business-address',[company?.address,company?.city,company?.postal_code].filter(Boolean).join(', '));
+ sybText('syb-profile-business-address',company?.city||'');
  sybText('syb-profile-website',company?.website||'');
  sybText('sp-business-registration',company?.registration_number||'');
  sybText('sp-company-phone',company?.phone||'');
@@ -3768,12 +3784,12 @@ document.addEventListener('submit',async e=>{
  try{
   if(section==='personal'){
    const payload={id:sybUser.id,display_name:String(data.display_name||'').trim(),country:String(data.country||'').trim(),phone_country:String(data.phone_country||'').trim(),phone_national:String(data.phone_national||'').trim()};
-   if(!payload.display_name||!payload.country)throw Error('Full name and country are required');
+   if(!payload.display_name)throw Error('Full name is required');
    const result=await sybClient.from('sybano_profiles').upsert(payload,{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').single();
    if(result.error)throw result.error;sybAccountProfile=result.data;
   }else if(section==='company'){
-   const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:String(data.address||'').trim(),phone:String(data.phone||'').trim(),website:String(data.website||'').trim(),registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim(),year_established:data.year_established?Number(data.year_established):null,employee_range:String(data.employee_range||''),annual_revenue_range:String(data.annual_revenue_range||''),city:String(data.city||'').trim(),postal_code:String(data.postal_code||'').trim(),categories:spCollections.companyCategories.join(', '),import_countries:spCollections.importCountries.slice(),selling_platforms:[...form.querySelectorAll('input[name=selling_platforms]:checked')].map(el=>el.value)};
-   if(!payload.name||!payload.country)throw Error('If adding company details, enter both a company name and country. Otherwise leave company details blank.');
+   const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:sybCompany?.address||'',phone:sybCompany?.phone||'',website:String(data.website||'').trim(),registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim(),year_established:sybCompany?.year_established||null,employee_range:sybCompany?.employee_range||'',annual_revenue_range:sybCompany?.annual_revenue_range||'',city:String(data.city||'').trim(),postal_code:sybCompany?.postal_code||'',categories:spCollections.companyCategories.join(', '),import_countries:sybCompany?.import_countries||[],selling_platforms:sybCompany?.selling_platforms||[]};
+   if(!payload.name||!payload.country)throw Error('Company name and country are required when adding business details.');
    if(payload.website&&!/^https?:\/\//i.test(payload.website))throw Error('Company website must begin with https:// or http://');
    const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
    const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').single();
@@ -3890,7 +3906,7 @@ const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.te
 /* Unified profile form reuses existing authenticated Supabase save handlers. */
 (function(){
  const page=document.getElementById('page-profile');if(!page)return;
- const sections=['personal','company','sourcing','preferences'];let editing=false,busy=false;
+ const sections=['personal','company'];let editing=false,busy=false;
  const toolbar=document.createElement('div');toolbar.className='sp-unified-toolbar';
  toolbar.innerHTML='<p id="sp-unified-instruction">Click Edit to update all profile information.</p><div class="sp-unified-toolbar-actions"><button type="button" id="sp-unified-edit">Edit</button><button type="button" id="sp-unified-cancel" class="sp-unified-cancel" hidden>Cancel</button><button type="button" id="sp-unified-save" hidden>Save changes</button></div>';
  page.querySelector('.sp-layout')?.before(toolbar);
@@ -3899,7 +3915,7 @@ const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.te
   if(on&&!sybUser){sybProfileNote('Sign in to edit your profile.',true);return}
   editing=on;page.classList.toggle('sp-unified-mode',on);
   edit.hidden=on;cancel.hidden=!on;save.hidden=!on;
-  note.textContent=on?'Fill in all sections below, then click Save changes once.':'Click Edit to update all profile information.';
+  note.textContent=on?'Edit your account and optional business details. Save changes once.':'Update your details only when needed.';
   if(on){
    const original=Element.prototype.scrollIntoView;
    try{Element.prototype.scrollIntoView=function(){};for(const section of sections)sybProfileToggle(section,true)}
@@ -4105,6 +4121,57 @@ sybAuthForm.addEventListener('submit',async e=>{
   let updating=false;
   const ob=new MutationObserver(()=>{if(updating)return;updating=true;enhance();updating=false});
   ob.observe(area,{childList:true,subtree:true,characterData:true});
+ }
+})();
+
+</script>
+<script>
+
+/* Remove unused profile UI elements from the rendered page without touching existing Supabase records. */
+(function(){
+ const root=document.getElementById('page-profile');if(!root)return;
+ for(const selector of ['#sp-profile-notice','.sp-score-column','.sp-tabs','#sp-panel-sourcing','#sp-panel-settings','.sp-shortcuts']){
+  root.querySelector(selector)?.remove();
+ }
+ // The name is already the account heading; keep the technical node for legacy updates without duplicating it visually.
+ root.querySelector('#profile-name')?.closest('div')?.setAttribute('hidden','');
+ const company=root.querySelector('#syb-company-view');
+ if(company){
+  const allowed=new Set(['syb-profile-business-type','profile-company','syb-profile-company-country','syb-profile-business-address','sp-company-categories','sp-company-description','sp-company-logo-display']);
+  for(const child of [...company.children]){
+   if(![...child.querySelectorAll('[id]')].some(el=>allowed.has(el.id)))child.remove();
+  }
+  const city=company.querySelector('#syb-profile-business-address');
+  if(city)city.closest('div')?.querySelector('span:first-child')?.replaceChildren(document.createTextNode('City / location'));
+ }
+ // One simple company form: KYC ID is available separately, and old optional company fields remain safely in the database.
+ const form=root.querySelector('#syb-profile-company-form');
+ if(form){
+  const removeNames=['phone','year_established','employee_range','annual_revenue_range','address','postal_code'];
+  for(const name of removeNames)form.querySelector('[name="'+name+'"]')?.closest('label')?.remove();
+  form.querySelector('#sp-import-add')?.closest('label')?.remove();
+  form.querySelector('.sp-platforms')?.remove();
+  form.querySelector('.sp-edit-row-label')?.remove();
+  form.querySelector('.sp-edit-country-readonly')?.remove();
+  const reg=form.querySelector('[name="registration_number"]')?.closest('label');
+  if(reg){
+   const more=document.createElement('details');more.className='syb-simple-kyc-details';
+   const summary=document.createElement('summary');summary.textContent='Business registration (for verification only)';
+   more.append(summary,reg);
+   const hint=document.createElement('small');hint.textContent='Only needed when applying for business verification.';more.append(hint);
+   form.querySelector('.syb-profile-form-actions')?.before(more);
+  }
+  const city=form.querySelector('[name="city"]')?.closest('label');
+  if(city)city.firstChild.textContent='City / location';
+ }
+ // Keep country field optional for casual buyers.
+ root.querySelector('#sp-personal-country')?.removeAttribute('required');
+ // Remove duplicate verification copy; the dedicated center manages documents and badges.
+ const verify=root.querySelector('.sp-verification-card');
+ if(verify){
+  verify.querySelector('.sp-verification-details')?.remove();
+  const p=verify.querySelector('p');if(p)p.textContent='Verify your business when you are ready to sell.';
+  const btn=verify.querySelector('.sp-verify-open');if(btn)btn.innerHTML='<span data-icon="shield"></span> Verification Center <span aria-hidden="true">›</span>';
  }
 })();
 
