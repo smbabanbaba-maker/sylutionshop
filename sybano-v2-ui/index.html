@@ -3229,6 +3229,54 @@ body{background:var(--syb-color-canvas)!important}
 #page-profile #sp-tab-sourcing{display:flex!important}
 #page-profile #sp-panel-sourcing:not(.hidden){display:block!important}
 #page-profile #sp-panel-sourcing .sp-edit-button{display:inline-flex!important;align-items:center!important;color:#267b43!important;background:transparent!important}
+
+/* SYBANO semantic micro-accents — reference-matched red/green/yellow positions, no decorative overload. */
+#page-profile .syb-progress-profile[data-progress-tone="low"] .syb-progress-grade,
+#page-profile .syb-progress-profile[data-progress-tone="low"] .syb-progress-number,
+#page-profile .syb-progress-grade[data-progress-tone="low"],
+#page-profile .syb-progress-number[data-progress-tone="low"]{color:#bc4a45!important}
+#page-profile .syb-progress-grade[data-progress-tone="fair"],
+#page-profile .syb-progress-number[data-progress-tone="fair"]{color:#ac5a51!important}
+#page-profile .syb-progress-grade[data-progress-tone="good"],
+#page-profile .syb-progress-number[data-progress-tone="good"]{color:#957012!important}
+#page-profile .syb-progress-grade[data-progress-tone="success"],
+#page-profile .syb-progress-number[data-progress-tone="success"]{color:#067d37!important}
+#page-profile .syb-progress-profile .syb-progress-track{background:#eef2ef!important}
+#page-profile .syb-progress-profile .syb-progress-track>span{background:#008934!important}
+#page-profile .sp-tabs button span[data-completion-tone="missing"]{color:#bd4b43!important;background:#fff3f1!important;border-radius:5px!important;padding:2px 5px!important}
+#page-profile .sp-tabs button span[data-completion-tone="complete"]{color:#067b35!important;background:#e9f7ed!important;border-radius:5px!important;padding:2px 5px!important}
+#page-profile #sp-company-fieldcount[data-completion-tone="partial"]{color:#6b7770!important;background:#f2f5f3!important}
+#page-profile #sp-company-fieldcount[data-completion-tone="complete"]{color:#067b35!important;background:#e9f7ed!important}
+#page-profile .sp-user-heading #syb-profile-status[data-tone="success"]{background:#e9f7ed!important;color:#067b35!important;border:1px solid #ccead5!important}
+#page-profile .sp-user-heading #syb-profile-status[data-tone="neutral"]{background:#f3f4f3!important;color:#68766c!important;border:1px solid #e9edeb!important}
+#page-profile .sp-user-heading #syb-profile-status[data-tone="warning"]{background:#fff5df!important;color:#936313!important;border:1px solid #eddbb2!important}
+#page-profile #syb-profile-kyc-status[data-tone="danger"]{background:#fff0f0!important;color:#b8323f!important;border:1px solid #efc2c7!important}
+#page-profile .sp-section-header .sp-edit-button,#page-profile .sp-edit-icon{color:#394b3f!important;background:transparent!important}
+#page-profile .sp-section-header .sp-edit-button:hover,#page-profile .sp-edit-icon:hover{color:#008934!important;background:#eff8f1!important}
+#page-profile .syb-profile-form label em,#page-profile .sp-business-choices legend em,#page-add-product .ap-required{color:#c23c46!important}
+#page-profile #syb-company-view .syb-empty-value{color:#a0aba3!important}
+#page-profile #syb-company-view #syb-profile-business-type:not(.syb-empty-value){color:#2b6b42!important}
+#page-profile #syb-company-view .sp-company-logo-frame{border-color:#e6ebe7!important}
+#page-profile .syb-level-inline,#page-profile #syb-profile-level-pill{background:#e8f6eb!important;color:#168042!important}
+#page-buyer .syb-buyer-progress[data-progress-tone="fair"] .syb-buyer-progress-copy small,
+#page-buyer .syb-buyer-progress[data-progress-tone="low"] .syb-buyer-progress-copy small{color:#986a52!important}
+#page-buyer .syb-buyer-progress[data-progress-tone="success"] .syb-buyer-progress-copy small{color:#168042!important}
+#page-buyer .syb-progress-ring{color:#34463a!important}
+#page-buyer .syb-buyer-quick-pair button:hover{color:#008934!important;border-color:#acd8b7!important;background:#fbfdfb!important}
+#page-buyer .syb-buyer-panel-head button:hover,#page-buyer .syb-buyer-empty-line button:hover{color:#006c2b!important}
+#page-buyer .syb-buyer-kpis>div>strong{color:#1c2a21!important}
+#page-verification .sv-status-approved{color:#087b36!important}
+#page-verification .sv-status-neutral{color:#936313!important}
+#page-home .syb-demo-strip{background:#fff6df!important;color:#896016!important;border-color:#efdcaf!important}
+#page-home .syb-notice{background:#eef6ff!important;color:#28618f!important;border-left-color:#387fb8!important}
+.page .btn-primary,.page .syb-search-submit{background:#008934;color:#fff}
+.page .btn-primary:hover,.page .syb-search-submit:hover{background:#006b2a;color:#fff}
+.page .btn-outline{border-color:#b9dcc3!important;color:#008934!important}
+@media(max-width:800px){
+ #page-profile .syb-progress-grade{font-size:11px!important}
+ #page-profile .syb-progress-number{font-size:11px!important}
+ #page-profile .sp-tabs button span[data-completion-tone="missing"]{font-size:10px!important}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -4239,6 +4287,11 @@ function sybRenderAccount(){
  sybText('syb-profile-level-pill','L'+profileLevel);
  sybText('syb-profile-score-label',score+'%');
  sybText('syb-profile-score-grade',score>=80?'Excellent':score>=60?'Good':score>=30?'Fair':'Incomplete');
+ // Progress color reflects completion only, not business verification.
+ const scoreTone=score>=80?'success':score>=60?'good':score>=30?'fair':'low';
+ for(const id of ['syb-progress-profile','syb-profile-score-grade','syb-profile-score-label','syb-buyer-progress']){
+  const el=document.getElementById(id);if(el)el.dataset.progressTone=scoreTone;
+ }
  sybText('syb-buyer-level','Profile Level '+profileLevel+' · '+score+'% complete');
  sybText('syb-buyer-progress-ring',score+'%');
  for(const id of ['syb-profile-score-fill','syb-buyer-progress-ring'])document.getElementById(id)?.style.setProperty('--syb-score',String(score));
@@ -4254,6 +4307,10 @@ function sybRenderAccount(){
  }
  sybText('sp-company-missing',String(groups.company.missing));
  sybText('sp-sourcing-missing',String(groups.sourcing.missing));
+ // Numeric counters use alert color only for missing information; completed = green.
+ for(const [id,group] of [['sp-company-missing',groups.company],['sp-sourcing-missing',groups.sourcing]]){
+  const el=document.getElementById(id);if(el)el.dataset.completionTone=group.missing>0?'missing':'complete';
+ }
  const companyFields=[
   company?.business_type,company?.name,company?.registration_number,company?.website,
   company?.country,company?.phone,company?.year_established,company?.employee_range,
@@ -4261,7 +4318,10 @@ function sybRenderAccount(){
   company?.categories,company?.import_countries?.length?company.import_countries.join(', '):'',
   company?.description,company?.logo_path,company?.selling_platforms?.length?company.selling_platforms.join(', '):''
  ];
- sybText('sp-company-fieldcount',companyFields.filter(v=>String(v??'').trim()).length+' / 15 fields');
+ const companyFieldCount=companyFields.filter(v=>String(v??'').trim()).length;
+ sybText('sp-company-fieldcount',companyFieldCount+' / 15 fields');
+ const companyCounter=document.getElementById('sp-company-fieldcount');
+ if(companyCounter)companyCounter.dataset.completionTone=companyFieldCount===15?'complete':'partial';
  const buyerName=sybProfileNode('syb-buyer-profile-name');if(buyerName&&logged)buyerName.textContent=person?.display_name||'SYBANO Member';
  const buyerCountry=sybProfileNode('syb-buyer-profile-country');if(buyerCountry&&logged)buyerCountry.innerHTML=pc?spCountryImage(pc)+' '+escapeHtml(pc):'Country not added';
 }
