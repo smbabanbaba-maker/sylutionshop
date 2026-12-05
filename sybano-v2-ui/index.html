@@ -3219,6 +3219,16 @@ body{background:var(--syb-color-canvas)!important}
  #page-buyer .syb-buyer-progress{order:1}
  #page-buyer .syb-buyer-performance{order:2}
 }
+
+/* Company detail rows match reference: display information even when optional/unfilled. */
+#page-profile #syb-company-view>div.syb-profile-optional-row{display:flex!important}
+#page-profile #syb-company-view .sp-company-address{grid-column:1/-1!important}
+#page-profile #syb-company-view .sp-company-full-row:has(#sp-import-countries){grid-column:1/-1!important}
+#page-profile #syb-company-view :is(#sp-company-categories,#sp-import-countries,#sp-company-platforms){color:#52645a!important}
+#page-profile #syb-company-view .syb-empty-value{color:#a4ada6!important}
+#page-profile #sp-tab-sourcing{display:flex!important}
+#page-profile #sp-panel-sourcing:not(.hidden){display:block!important}
+#page-profile #sp-panel-sourcing .sp-edit-button{display:inline-flex!important;align-items:center!important;color:#267b43!important;background:transparent!important}
 </style></head>
 <body>
 <header class="header sy-new-header">
