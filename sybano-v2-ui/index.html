@@ -2382,13 +2382,18 @@ body:not(.sy-show-public-footer) .sy-public-home-only{display:none!important}
 #syb-profile-prompt.syb-notice{background:#f4faf6!important;border-left-color:#008934!important}
 #syb-profile-prompt.syb-notice strong{color:#25633e!important}
 #syb-profile-prompt.syb-notice p{color:#5e7566!important}
+
+/* Keep header account actions synchronized with authenticated Supabase sessions. */
+.syb-session-active #syb-top-account{font-weight:700!important;color:#008934!important}
+.syb-session-active #syb-top-register{background:#008934!important;color:white!important}
+@media(max-width:700px){#syb-top-account-label,#syb-top-register-label{font-size:11px}}
 </style></head>
 <body>
 <header class="header sy-new-header">
  <div class="sy-topbar">
   <a href="#home" class="sy-top-logo" data-go="home" aria-label="SYBANO Home"><span class="sy-symbol">S</span><strong>SYBANO</strong><small>Global B2B Marketplace</small></a>
   <form class="sy-site-search" id="sy-site-search"><span data-icon="search"></span><input id="sy-site-query" type="search" aria-label="Search SYBANO wholesale products and buying leads" placeholder="Search products, buying leads (RFQs), suppliers..."><button type="submit">Search</button></form>
-  <div class="sy-top-links"><button data-modal="rfq"><span data-icon="file"></span> Post Buy Request</button><button type="button" data-syb-auth="login"><span data-icon="user"></span> Sign In</button><button type="button" class="sy-join" data-syb-auth="register">Join Free</button></div>
+  <div class="sy-top-links"><button data-modal="rfq"><span data-icon="file"></span> Post Buy Request</button><button type="button" id="syb-top-account" data-syb-auth="login"><span data-icon="user"></span> <span id="syb-top-account-label">Sign In</span></button><button type="button" id="syb-top-register" class="sy-join" data-syb-auth="register"><span id="syb-top-register-label">Join Free</span></button></div>
  </div>
  <div class="sy-subnav">
   <div class="sy-subnav-inner">
@@ -3128,7 +3133,17 @@ document.getElementById('ap-photos').addEventListener('change',e=>{
  sybFiles.push(...incoming);e.target.value='';sybPhotoRender();
 });
 function sybAuthRefresh(){
- document.getElementById('ap-auth-box').classList.toggle('hidden',!!sybUser);
+ const signedIn=!!sybUser;
+ const topAccount=document.getElementById('syb-top-account');
+ const topJoin=document.getElementById('syb-top-register');
+ const topAccountLabel=document.getElementById('syb-top-account-label');
+ const topJoinLabel=document.getElementById('syb-top-register-label');
+ if(topAccount){topAccount.dataset.sybAuth=signedIn?'account':'login';topAccount.setAttribute('aria-label',signedIn?'Open your SYBANO account':'Sign in to SYBANO')}
+ if(topJoin){topJoin.dataset.sybAuth=signedIn?'dashboard':'register';topJoin.setAttribute('aria-label',signedIn?'Open buyer dashboard':'Create a SYBANO account')}
+ if(topAccountLabel)topAccountLabel.textContent=signedIn?'My Account':'Sign In';
+ if(topJoinLabel)topJoinLabel.textContent=signedIn?'Dashboard':'Join Free';
+ document.body.classList.toggle('syb-session-active',signedIn);
+ document.getElementById('ap-auth-box').classList.toggle('hidden',signedIn);
  document.getElementById('ap-live-status').textContent=sybUser?'Signed in. Save a draft or submit a complete product listing for approval.':'Sign in with email OTP to save your products securely to your seller account.';
  document.getElementById('seller-live-notice').textContent=sybUser?'Your listings are stored securely in your SYBANO seller account. Submission is subject to moderation.':'Sign in on Add Product to manage real products.';
 }
@@ -3763,7 +3778,15 @@ function sybOpenAuth(mode='login',returnTo='buyer'){
 function sybCloseAuth(){sybAuthShade.hidden=true;document.body.style.overflow='';sybAuthFeedback.textContent=''}
 function sybAuthMessage(message,isError=false){sybAuthFeedback.textContent=message;sybAuthFeedback.classList.toggle('is-error',isError)}
 function sybAuthSetBusy(value){sybAuthBusy=value;document.querySelectorAll('#syb-auth-form button,#syb-auth-shade .syb-auth-switch').forEach(b=>b.disabled=value)}
-document.querySelectorAll('[data-syb-auth]').forEach(b=>b.addEventListener('click',()=>sybOpenAuth(b.dataset.sybAuth)));
+document.querySelectorAll('[data-syb-auth]').forEach(b=>b.addEventListener('click',()=>{
+ const action=b.dataset.sybAuth;
+ if(sybUser){
+  if(action==='dashboard')go('buyer');
+  else go('profile');
+  return;
+ }
+ sybOpenAuth(action==='register'?'register':'login');
+}));
 document.getElementById('syb-auth-close').addEventListener('click',sybCloseAuth);
 sybAuthShade.addEventListener('click',e=>{if(e.target===sybAuthShade)sybCloseAuth()});
 document.getElementById('syb-auth-switch').addEventListener('click',()=>sybAuthReset(sybAuthMode==='login'?'register':'login'));
