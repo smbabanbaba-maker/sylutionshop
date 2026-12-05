@@ -11,7 +11,7 @@ import {SupplierProductDrafts} from "@/components/SupplierProductDrafts";
 import {SupplierInboxPreview} from "@/components/SupplierInboxPreview";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { UserRound, ChevronDown, LayoutDashboard, Search, MessageSquare, Send, ClipboardList, UsersRound, PenSquare, Heart, LockKeyhole, LogOut, Store, Settings, ShieldCheck, X, Mail, Building2, Package, Globe2, Menu, Bell, CheckCircle, ArrowRight, Trash2 } from "lucide-react";
+import { UserRound, ChevronDown, LayoutDashboard, BarChart3, Search, MessageSquare, Send, ClipboardList, UsersRound, PenSquare, Heart, LockKeyhole, LogOut, Store, Settings, ShieldCheck, X, Mail, Building2, Package, Globe2, Menu, Bell, CheckCircle, ArrowRight, Trash2 } from "lucide-react";
 import {products} from "@/lib/catalog";
 import {responsiveImage,imageSrcSet} from "@/lib/image-quality";
 import { CountryFlag, CountryField, getCountry } from "@/components/CountryFlag";
@@ -50,7 +50,7 @@ const sections=[
  {id:"profile",name:"Profile",Icon:PenSquare},
  {id:"favorites",name:"Favorites",Icon:Heart},
  {id:"verification",name:"Verification",Icon:ShieldCheck},
- {id:"report",name:"Performance Report",Icon:LayoutDashboard},
+ {id:"report",name:"Report",Icon:BarChart3},
  {id:"security",name:"Account security",Icon:LockKeyhole},
  {id:"my-products",name:"My Products",Icon:Package},
  {id:"shop",name:"My Shop",Icon:Store},
