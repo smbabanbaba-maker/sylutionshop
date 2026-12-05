@@ -3080,6 +3080,59 @@ body{background:var(--syb-color-canvas)!important}
  #page-home .syb-notice{padding:8px!important}
  #page-buyer .syb-buyer-banner-icon{display:grid!important}
 }
+
+/* Freshdi-reference SYBANO buyer dashboard and profile: original brand, real data. */
+#page-profile .syb-progress-profile{display:grid;grid-template-columns:minmax(0,1fr) 58px 21px;grid-template-rows:auto 4px;column-gap:12px;row-gap:9px;align-items:center;width:100%;max-width:920px;margin:0 auto 9px!important;padding:12px 14px!important;border:1px solid #e5ece6!important;border-radius:12px!important;background:#fff!important;text-align:left!important;box-shadow:0 2px 5px #15251a09!important;color:#17251b!important}
+#page-profile .syb-progress-label{grid-column:1;grid-row:1;display:flex;align-items:center;flex-wrap:wrap;gap:7px;min-width:0}
+#page-profile .syb-progress-label strong{font-size:14px;font-weight:770;color:#1d2c22}
+#page-profile .syb-progress-label small{font-size:11px;font-weight:560;color:#67736b}
+#page-profile .syb-progress-track{grid-column:1/-1;grid-row:2;height:4px;overflow:hidden;border-radius:10px;background:#ebf0ed}
+#page-profile .syb-progress-track>span{display:block;width:calc(var(--syb-score,0)*1%);height:100%;border-radius:10px;background:#008934;transition:width .25s}
+#page-profile .syb-level-chip{grid-column:2;grid-row:1;display:inline-flex;justify-content:center;align-items:center;min-height:25px;background:#eaf6ee;color:#08783a;border-radius:6px;font-size:11px;font-weight:750;padding:4px 7px;white-space:nowrap}
+#page-profile .syb-progress-chevron{grid-column:3;grid-row:1;font-size:22px;color:#52685a;text-align:right}
+#page-profile .syb-level-inline,#page-buyer .syb-level-inline{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-height:19px!important;border-radius:5px!important;padding:2px 6px!important;background:#eaf7ee!important;color:#087a39!important;font-size:10px!important;font-weight:770!important;letter-spacing:0!important;line-height:1.3!important;white-space:nowrap}
+#page-profile .sp-user-heading .syb-level-inline{flex-basis:auto!important}
+#page-profile .sp-section-header .sp-edit-button,#page-profile .sp-edit-icon{display:inline-flex!important;font-size:11px!important}
+#page-profile .sp-section-header .sp-edit-button{gap:5px!important;color:#28633b!important}
+#page-profile .sp-section-header .sp-edit-button span[data-icon]{display:inline-flex!important}
+#page-profile .sp-edit-icon{color:#2e5138!important}
+#page-profile.sp-unified-mode .sp-section-header .sp-edit-button,#page-profile.sp-unified-mode .sp-edit-icon{display:none!important}
+#page-profile .sp-user-card,#page-profile .sp-section-card{background:#fff!important;box-shadow:0 2px 8px #172a1e08!important}
+#page-buyer .syb-buyer-quick-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#page-buyer .syb-buyer-quick-pair button{min-width:0;min-height:51px;padding:12px;border:1px solid #e5ebe6;border-radius:11px;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;color:#243429;font-size:12px;font-weight:660}
+#page-buyer .syb-buyer-quick-pair button>span[data-icon]{color:#778a7d}
+#page-buyer .syb-buyer-progress{display:flex;align-items:center;gap:12px;text-align:left;min-height:70px;padding:12px 13px;border:1px solid #e3ebe5;border-radius:12px;background:#fff;color:#1b2920}
+#page-buyer .syb-progress-ring{flex:0 0 43px;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;background:radial-gradient(closest-side,white 78%,transparent 81%),conic-gradient(#008934 calc(var(--syb-score,0)*1%),#e7efe9 0);font-size:11px;font-weight:760;color:#193e26}
+#page-buyer .syb-buyer-progress-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+#page-buyer .syb-buyer-progress-copy strong{font-size:14px;font-weight:780;color:#1d2922}
+#page-buyer .syb-buyer-progress-copy small{font-size:10px;color:#748176}
+#page-buyer .syb-progress-chevron{font-size:19px;color:#758679}
+#page-buyer .syb-buyer-panel{background:#fff!important;border-color:#e6ebe7!important;border-radius:12px!important;box-shadow:0 2px 6px #172a1e09!important}
+#page-buyer .syb-buyer-kpis{gap:8px!important}
+#page-buyer .syb-buyer-kpis>div{background:#fff!important;border:1px solid #edf0ed!important;border-radius:8px!important;min-height:94px!important}
+#page-buyer .syb-buyer-kpis strong{color:#1b2921!important}
+#page-buyer .syb-buyer-performance{order:0}
+#page-buyer .syb-buyer-response{border-radius:11px!important}
+#page-buyer .syb-buyer-chart{border-color:#e9eeea!important}
+#page-buyer .syb-buyer-chart-empty{background:linear-gradient(180deg,#fff 0%,#f9fbfa 100%)!important;border-radius:9px;min-height:160px!important}
+#page-buyer .syb-buyer-chart-empty>span[data-icon]{color:#008934!important}
+#page-buyer .syb-buyer-panel-head button,#page-buyer .syb-buyer-empty-line button{color:#168045!important}
+#page-buyer .syb-buyer-setup{gap:8px!important}
+#page-buyer .syb-buyer-setup button{border-color:#e7ece8!important;border-radius:9px!important;background:#fff!important}
+@media(max-width:800px){
+ #page-buyer .syb-buyer-main{gap:8px!important}
+ #page-buyer .syb-buyer-quick-pair{gap:7px!important}
+ #page-buyer .syb-buyer-quick-pair button{min-height:49px;padding:10px!important;font-size:12px}
+ #page-buyer .syb-buyer-progress{min-height:64px;padding:9px 11px}
+ #page-buyer .syb-buyer-mobile-actions{order:1}
+ #page-buyer .syb-buyer-quick-pair{order:0}
+ #page-buyer .syb-buyer-progress{order:0}
+ #page-buyer .syb-buyer-performance{order:2}
+ #page-profile .syb-progress-profile{min-height:62px!important;padding:10px 12px!important;margin-bottom:7px!important}
+ #page-profile .syb-progress-label strong{font-size:13px}
+ #page-profile .sp-user-heading .syb-level-inline{font-size:9px!important}
+ #page-profile .sp-section-header .sp-edit-button{font-size:10px!important}
+}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -3185,8 +3238,17 @@ body{background:var(--syb-color-canvas)!important}
    <div class="syb-buyer-side-bottom"><button data-go="products"><span data-icon="search"></span> Find Products</button><button data-go="seller"><span data-icon="store"></span> Switch to Seller Center</button></div>
   </aside>
   <div class="syb-buyer-main">
+   <div class="syb-buyer-quick-pair">
+    <button type="button" data-go="products"><span>Favorites</span><span data-icon="heart"></span></button>
+    <button type="button" data-go="rfqs"><span>Buying requests</span><span data-icon="history"></span></button>
+   </div>
+   <button type="button" class="syb-buyer-progress" id="syb-buyer-progress" data-go="profile">
+    <span class="syb-progress-ring" id="syb-buyer-progress-ring">0%</span>
+    <span class="syb-buyer-progress-copy"><strong>Set up your sourcing</strong><small id="syb-buyer-level">Profile Level 1 · 0% complete</small></span>
+    <span class="syb-progress-chevron" aria-hidden="true">⌄</span>
+   </button>
    <nav class="syb-buyer-mobile-actions" aria-label="Account quick actions"><button type="button" data-go="profile"><span data-icon="user"></span>My Profile</button><button type="button" data-go="seller"><span data-icon="store"></span>Seller Center</button><button type="button" data-go="verification"><span data-icon="shield"></span>Verification</button><button type="button" data-go="add-product"><span data-icon="plus"></span>Add Product</button></nav>
-   <section class="syb-buyer-panel syb-buyer-performance"><div class="syb-buyer-panel-head"><h2>Your sourcing performance</h2><span class="syb-buyer-period">Overview</span></div>
+   <section class="syb-buyer-panel syb-buyer-performance"><div class="syb-buyer-panel-head"><h2>Sourcing performance</h2><span class="syb-buyer-period">Account overview</span></div>
     <div class="syb-buyer-kpis">
      <div><span>Buying requests <span title="Local browser-only draft requests" aria-label="Local draft requests">ⓘ</span></span><strong id="buyer-rfq-count">0</strong><small>Saved draft requests</small></div>
      <div><span>Saved products</span><strong id="buyer-fav-count">0</strong><small>Favorites saved here</small></div>
@@ -3195,10 +3257,9 @@ body{background:var(--syb-color-canvas)!important}
     </div>
     <div class="syb-buyer-chart"><div class="syb-buyer-chart-head"><strong>Sourcing activity</strong><span>Live analytics not connected</span></div><div class="syb-buyer-chart-empty"><span data-icon="bar-chart"></span><strong>No verified analytics available</strong><p>Once real RFQs, supplier visits and replies are connected, your activity will be shown here.</p><button type="button" data-modal="rfq">Create a buying request</button></div></div>
    </section>
-   <section class="syb-buyer-panel syb-buyer-response"><h2>Suppliers waiting for your reply</h2><div class="syb-buyer-empty-line"><span data-icon="message"></span><span>No connected quotations yet.</span><button data-go="messages">Open Messages →</button></div></section>
+   <section class="syb-buyer-panel syb-buyer-response"><h2>Waiting for your reply</h2><div class="syb-buyer-empty-line"><span data-icon="message"></span><span>No connected quotations yet.</span><button data-go="messages">Open Messages →</button></div></section>
    <section class="syb-buyer-panel syb-buyer-response"><h2>Suppliers interested</h2><div class="syb-buyer-empty-line"><span data-icon="eye"></span><span>Supplier views are not available yet.</span><button data-go="rfqs">Explore Requests →</button></div></section>
-   <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Finish your buyer profile</h2><button data-go="profile">View Profile ›</button></div><div class="syb-buyer-setup">
-    <button data-go="profile"><span data-icon="mail"></span><strong>Work email</strong><small>Manage account email</small><span class="syb-buyer-setup-link">Review ›</span></button>
+   <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Complete your buyer profile</h2><button data-go="profile">View Profile ›</button></div><div class="syb-buyer-setup">
     <button data-go="profile"><span data-icon="shield"></span><strong>Business verification</strong><small>Build buyer and supplier trust</small><span class="syb-buyer-setup-link">Review ›</span></button>
     <button data-go="profile"><span data-icon="building"></span><strong>Company information</strong><small>Add company details</small><span class="syb-buyer-setup-link">Complete ›</span></button>
    </div></section>
@@ -3206,7 +3267,7 @@ body{background:var(--syb-color-canvas)!important}
    <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Recommended wholesale products</h2><button data-go="products">View all ›</button></div><div id="syb-buyer-recommendations" class="syb-buyer-rec-list"><div class="syb-buyer-rec-empty">Approved products from verified suppliers will appear here.</div></div></section>
   </div>
   <aside class="syb-buyer-aside">
-   <section class="syb-buyer-panel syb-buyer-profile"><div class="syb-buyer-profile-top"><span class="syb-buyer-avatar">S</span><div><strong id="syb-buyer-profile-name">SYBANO Member</strong><small id="syb-buyer-profile-country">Your country</small></div></div><div class="syb-buyer-profile-status">Verification: <strong id="syb-buyer-verification">Not verified</strong></div><h3>Account overview</h3><div><span>Quotations received</span><strong>—</strong></div><div><span>Connected RFQs</span><strong>—</strong></div><button data-go="profile" class="syb-buyer-profile-action">Manage Account →</button></section>
+   <section class="syb-buyer-panel syb-buyer-profile"><div class="syb-buyer-profile-top"><span class="syb-buyer-avatar">S</span><div><strong id="syb-buyer-profile-name">SYBANO Member</strong><small id="syb-buyer-profile-country">Your country</small><span class="syb-level-inline" id="syb-buyer-aside-level" title="Profile completeness level">Level 1</span></div></div><div class="syb-buyer-profile-status">Verification: <strong id="syb-buyer-verification">Not verified</strong></div><h3>Account overview</h3><div><span>Quotations received</span><strong>—</strong></div><div><span>Connected RFQs</span><strong>—</strong></div><button data-go="profile" class="syb-buyer-profile-action">Manage Account →</button></section>
    <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Saved products</h2><button data-go="products">View all ›</button></div><p class="syb-buyer-aside-copy">Products you save for later appear in your marketplace favorites.</p><button class="syb-buyer-saved" data-go="products"><span data-icon="heart"></span> Browse products</button></section>
    <section class="syb-buyer-panel"><h2>How SYBANO works</h2><div class="syb-buyer-guides"><button data-go="products">Find products from suppliers <span>›</span></button><button data-modal="rfq">Create a buying request <span>›</span></button><button data-go="profile">Complete your business profile <span>›</span></button></div></section>
   </aside>
@@ -3278,6 +3339,12 @@ body{background:var(--syb-color-canvas)!important}
 
 <section id="page-profile" class="page syb-profile-page" aria-label="Account and business profile">
  <div class="sp-profile-notice" id="sp-profile-notice"><div class="sp-profile-notice-copy"><strong>Update your profile to get better supplier matches.</strong><small>You can explore the marketplace now and complete your profile whenever you want.</small></div><button type="button" id="sp-profile-notice-update">Update Profile</button><button type="button" id="sp-profile-notice-dismiss" aria-label="Dismiss reminder">×</button></div><div class="sp-topline"><div><span class="sp-breadcrumb">BUYER WORKSPACE</span><h1>Profile</h1></div><button type="button" class="sp-back" data-go="buyer">← Dashboard</button></div>
+ <button class="syb-progress-profile" id="syb-progress-profile" type="button" data-syb-edit-personal aria-label="Review profile completion">
+ <span class="syb-progress-label"><strong>Profile Score</strong><small id="syb-profile-score-label">0% completed</small></span>
+ <span class="syb-progress-track"><span id="syb-profile-score-fill"></span></span>
+ <span class="syb-level-chip" id="syb-profile-level" title="Profile completeness level, not seller verification">Level 1</span>
+ <span aria-hidden="true" class="syb-progress-chevron">›</span>
+</button>
  <div class="sp-layout">
  <aside class="sp-score-column">
   <section class="sp-score-card"><div class="sp-score-heading"><h2>Profile Score</h2><span id="sp-score-mobile-label">Incomplete</span><button type="button" id="sp-score-expand" aria-expanded="false" aria-controls="sp-score-breakdown" aria-label="Show profile score breakdown"><span aria-hidden="true">›</span></button></div><p>Calculated from your completed account details.</p>
@@ -3296,7 +3363,7 @@ body{background:var(--syb-color-canvas)!important}
   <section class="sp-user-card">
    <div class="sp-avatar" aria-hidden="true">S</div>
    <div class="sp-user-details">
-    <div class="sp-user-heading"><strong id="profile-display-name">SYBANO Member</strong><span id="sp-header-country" class="sp-flagged">🌐 Country</span><span id="syb-profile-status" class="sp-verification-badge">Not verified</span></div>
+    <div class="sp-user-heading"><strong id="profile-display-name">SYBANO Member</strong><span id="syb-profile-level-pill" class="syb-level-inline" title="Profile completeness level">Level 1</span><span id="sp-header-country" class="sp-flagged">🌐 Country</span><span id="syb-profile-status" class="sp-verification-badge">Not verified</span></div>
     <div class="sp-user-grid">
      <div><span>Full name</span><strong id="profile-name">Not added</strong></div>
      <div><span>Country / region</span><strong id="profile-display-country">Not added</strong></div>
@@ -4068,6 +4135,14 @@ function sybRenderAccount(){
  };
  const totals=Object.values(groups),done=logged?totals.reduce((n,x)=>n+x.done,0):0,total=totals.reduce((n,x)=>n+x.total,0),score=Math.round(done/total*100);
  sybText('syb-profile-complete-value',score+'%');
+ const profileLevel=score>=80?3:score>=40?2:1;
+ for(const id of ['syb-profile-level','syb-profile-level-pill','syb-buyer-aside-level'])sybText(id,'Level '+profileLevel);
+ sybText('syb-profile-score-label',score+'% completed');
+ sybText('syb-buyer-level','Profile Level '+profileLevel+' · '+score+'% complete');
+ sybText('syb-buyer-progress-ring',score+'%');
+ for(const id of ['syb-profile-score-fill','syb-buyer-progress-ring'])document.getElementById(id)?.style.setProperty('--syb-score',String(score));
+ const buyerProgress=document.getElementById('syb-buyer-progress');
+ if(buyerProgress)buyerProgress.title='Profile level is based on completed account and company details; it does not mean business verification.';
  sybText('sp-score-mobile-label',score===100?'Complete':score>=75?'Good':score>=40?'In progress':'Incomplete');
  sybText('syb-profile-complete-note',done+' of '+total+' core profile details completed · optional fields excluded');
  svRender();
@@ -4362,25 +4437,31 @@ const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.te
 /* Unified profile form reuses existing authenticated Supabase save handlers. */
 (function(){
  const page=document.getElementById('page-profile');if(!page)return;
- const sections=['personal','company'];let editing=false,busy=false;
+ const sections=['personal','company'];let activeSections=sections.slice();let editing=false,busy=false;
  const toolbar=document.createElement('div');toolbar.className='sp-unified-toolbar';
  toolbar.innerHTML='<p id="sp-unified-instruction">Click Edit to update all profile information.</p><div class="sp-unified-toolbar-actions"><button type="button" id="sp-unified-edit">Edit</button><button type="button" id="sp-unified-cancel" class="sp-unified-cancel" hidden>Cancel</button><button type="button" id="sp-unified-save" hidden>Save changes</button></div>';
  page.querySelector('.sp-layout')?.before(toolbar);
  const edit=toolbar.querySelector('#sp-unified-edit'),cancel=toolbar.querySelector('#sp-unified-cancel'),save=toolbar.querySelector('#sp-unified-save'),note=toolbar.querySelector('#sp-unified-instruction');
- function toggle(on){
+ function toggle(on,selectedSection){
   if(on&&!sybUser){sybProfileNote('Sign in to edit your profile.',true);return}
-  editing=on;page.classList.toggle('sp-unified-mode',on);
+  editing=on;activeSections=on&&sections.includes(selectedSection)?[selectedSection]:sections.slice();page.classList.toggle('sp-unified-mode',on);
   edit.hidden=on;cancel.hidden=!on;save.hidden=!on;
-  note.textContent=on?'Edit your account and optional business details. Save changes once.':'Update your details only when needed.';
+  note.textContent=on?(activeSections.length===1?(activeSections[0]==='personal'?'Edit your personal information.':'Edit your company information.'):'Edit your profile details.'):'Update your details only when needed.';
   if(on){
    const original=Element.prototype.scrollIntoView;
-   try{Element.prototype.scrollIntoView=function(){};for(const section of sections)sybProfileToggle(section,true)}
+   try{Element.prototype.scrollIntoView=function(){};for(const section of activeSections)sybProfileToggle(section,true)}
    finally{Element.prototype.scrollIntoView=original}
    page.querySelectorAll('.sp-tab-panel').forEach(p=>p.classList.remove('hidden'));
+   if(selectedSection==='personal')page.querySelector('#syb-profile-personal-card')?.scrollIntoView({block:'nearest'});
+   else if(selectedSection==='company')page.querySelector('#syb-profile-company-card')?.scrollIntoView({block:'nearest'});
   }else{for(const section of sections)sybProfileToggle(section,false);spSwitchTab('company')}
  }
  edit.addEventListener('click',()=>toggle(true));
- page.querySelectorAll('[data-syb-edit-all]').forEach(button=>button.addEventListener('click',()=>edit.click()));
+ page.querySelectorAll('[data-syb-edit-all]').forEach(button=>button.addEventListener('click',()=>{
+   const company=!!button.closest('#syb-profile-company-card');
+   toggle(true,company?'company':'personal');
+ }));
+ page.querySelectorAll('[data-syb-edit-personal]').forEach(button=>button.addEventListener('click',()=>toggle(true,'personal')));
  cancel.addEventListener('click',()=>{if(!busy)toggle(false)});
  function saveOne(section){return new Promise(resolve=>{
   const form=document.getElementById('syb-profile-'+section+'-form');
@@ -4391,7 +4472,7 @@ const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.te
  })}
  save.addEventListener('click',async()=>{
   if(!editing||busy)return;
-  for(const section of sections){
+  for(const section of activeSections){
    const form=document.getElementById('syb-profile-'+section+'-form');
    if(form&&!form.checkValidity()){
     form.reportValidity();form.querySelector(':invalid')?.scrollIntoView({behavior:'smooth',block:'center'});
@@ -4401,7 +4482,7 @@ const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.te
   busy=true;save.disabled=true;cancel.disabled=true;save.textContent='Saving…';
   try{
    let completed=true;
-   for(const section of sections){if(!await saveOne(section)){completed=false;break}}
+   for(const section of activeSections){if(!await saveOne(section)){completed=false;break}}
    if(completed){toggle(false);sybProfileNote('All profile sections saved.')}
    else{page.classList.add('sp-unified-mode');note.textContent='Some information could not be saved. Check the error and try again; earlier sections may have saved.'}
   }catch(err){sybProfileNote('Unable to save: '+(err?.message||'Unknown error'),true)}
