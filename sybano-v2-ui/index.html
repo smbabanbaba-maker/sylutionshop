@@ -2259,6 +2259,52 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 #page-profile.sp-unified-mode .sp-personal-editor{display:block!important}
 @media(max-width:800px){#page-profile .sp-unified-toolbar{align-items:stretch;flex-direction:column;padding:9px;gap:8px}#page-profile .sp-unified-toolbar-actions{width:100%}#page-profile .sp-unified-toolbar button{flex:1}#page-profile.sp-unified-mode .sp-edit-company-form{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
+
+/* SYBANO compact supplier-style profile: dense readable information, single Edit/Save. */
+@media(min-width:801px){
+ #page-profile .sp-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 244px!important;gap:10px!important;align-items:start}
+ #page-profile .sp-layout>.sp-main{grid-column:1!important;grid-row:1!important;gap:8px!important}
+ #page-profile .sp-layout>.sp-score-column{grid-column:2!important;grid-row:1!important;position:sticky;top:88px;order:initial!important}
+ #page-profile .sp-company-summary{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px 12px!important}
+ #page-profile .sp-company-summary>.sp-company-business-type,#page-profile .sp-company-summary>.sp-company-address,#page-profile .sp-company-summary>.sp-company-full-row{grid-column:auto!important}
+ #page-profile #syb-sourcing-view{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px 12px!important}
+ #page-profile .sp-user-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px 12px!important}
+}
+#page-profile .sp-main{gap:8px!important}
+#page-profile .sp-user-card,#page-profile .sp-section-card,#page-profile .sp-verification-card,#page-profile .sp-score-card{border:1px solid #e8ebe9!important;border-radius:8px!important;box-shadow:none!important}
+#page-profile .sp-user-card{padding:10px 12px!important;gap:9px!important}
+#page-profile .sp-section-card{padding:11px 12px!important}
+#page-profile .sp-section-header{padding:0 0 6px!important;margin:0 0 7px!important;min-height:0!important}
+#page-profile .sp-section-header h2{font-size:15px!important;font-weight:750!important;line-height:1.25!important;color:#1d2922!important}
+#page-profile .sp-section-header span{font-size:10px!important}
+#page-profile .sp-company-summary>div,#page-profile #syb-sourcing-view>div,#page-profile #syb-preferences-view>div{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;min-height:0!important;padding:2px 0!important;margin:0!important;border:none!important;background:transparent!important}
+#page-profile .sp-company-summary>div>span:first-child,#page-profile #syb-sourcing-view>div>span:first-child,#page-profile #syb-preferences-view>div>span:first-child{display:block!important;font-size:11px!important;font-weight:650!important;line-height:1.4!important;color:#222a25!important;margin:0!important}
+#page-profile .sp-company-summary>div>strong,#page-profile #syb-sourcing-view>div>strong,#page-profile #syb-preferences-view>div>strong{font-size:11px!important;font-weight:450!important;line-height:1.4!important;color:#78837c!important;margin:0!important;padding:0!important;overflow-wrap:anywhere}
+#page-profile .sp-tabs{min-height:39px!important;border-radius:7px!important;padding:0 3px!important}
+#page-profile .sp-tabs button{font-size:11px!important;padding:9px 10px 7px!important;line-height:1.2!important;font-weight:600!important}
+#page-profile .sp-tabs button.active{font-weight:730!important;color:#008934!important}
+#page-profile .sp-score-card{padding:12px!important}
+#page-profile .sp-score-card h2{font-size:14px!important}
+#page-profile .sp-score-card p{font-size:10px!important;margin-bottom:8px!important}
+#page-profile .sp-score-items button{font-size:11px!important;padding:7px 0!important}
+#page-profile .sp-score-items small{font-size:10px!important}
+#page-profile .sp-unified-toolbar{margin-bottom:8px!important;padding:8px 11px!important;border-radius:8px!important}
+#page-profile .sp-unified-toolbar p{font-size:11px!important}
+#page-profile .sp-unified-toolbar button{min-height:34px!important;padding:7px 14px!important;font-size:12px!important;border-radius:6px!important}
+#page-profile .sp-edit-company-form{gap:9px 10px!important}
+#page-profile .sp-edit-company-form label{font-size:11px!important}
+#page-profile .sp-edit-company-form input:not([type=checkbox]):not([type=radio]):not([type=file]),#page-profile .sp-edit-company-form select,#page-profile .sp-edit-company-form textarea{font-size:12px!important;min-height:36px!important;padding:7px 8px!important}
+@media(max-width:800px){
+ #page-profile .sp-main{gap:6px!important}
+ #page-profile .sp-user-card,#page-profile .sp-section-card{padding:8px 9px!important}
+ #page-profile .sp-company-summary{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 11px!important}
+ #page-profile .sp-company-summary>.sp-company-business-type,#page-profile .sp-company-summary>.sp-company-address,#page-profile .sp-company-summary>.sp-company-full-row{grid-column:auto!important}
+ #page-profile .sp-company-summary>div>span:first-child,#page-profile .sp-company-summary>div>strong{font-size:10px!important;line-height:1.4!important}
+ #page-profile #syb-sourcing-view{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 10px!important}
+ #page-profile .sp-section-header h2{font-size:13px!important}
+ #page-profile .sp-score-items button{font-size:10px!important}
+}
+@media(max-width:360px){#page-profile .sp-company-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}}
 </style></head>
 <body>
 <header class="header sy-new-header">
