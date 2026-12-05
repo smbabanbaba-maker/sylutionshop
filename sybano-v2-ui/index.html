@@ -2305,6 +2305,24 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-profile .sp-score-items button{font-size:10px!important}
 }
 @media(max-width:360px){#page-profile .sp-company-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}}
+
+/* Critical density fix: earlier summary labels inherited flex-basis:95px,
+   creating ~100px of blank space between each label and value. */
+#page-profile #syb-company-view,
+#page-profile #syb-sourcing-view,
+#page-profile #syb-preferences-view{align-content:start!important;grid-auto-rows:min-content!important;align-items:start!important}
+#page-profile #syb-company-view>div,
+#page-profile #syb-sourcing-view>div,
+#page-profile #syb-preferences-view>div{height:auto!important;min-height:0!important;max-height:none!important;align-self:start!important;justify-content:flex-start!important;align-items:stretch!important;gap:3px!important;padding:4px 0!important}
+#page-profile #syb-company-view>div>span:first-child,
+#page-profile #syb-sourcing-view>div>span:first-child,
+#page-profile #syb-preferences-view>div>span:first-child{flex:0 0 auto!important;flex-basis:auto!important;min-height:0!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;align-self:auto!important}
+#page-profile #syb-company-view>div>strong,
+#page-profile #syb-sourcing-view>div>strong,
+#page-profile #syb-preferences-view>div>strong{flex:0 0 auto!important;flex-basis:auto!important;min-height:0!important;height:auto!important;max-height:none!important;display:block!important;padding:0!important;margin:0!important;text-align:left!important}
+#page-profile .sp-company-summary .sp-company-logo-frame{max-height:42px!important;min-height:0!important}
+@media(min-width:801px){#page-profile #syb-company-view{row-gap:7px!important;column-gap:12px!important}}
+@media(max-width:800px){#page-profile #syb-company-view{row-gap:5px!important;column-gap:9px!important}}
 </style></head>
 <body>
 <header class="header sy-new-header">
