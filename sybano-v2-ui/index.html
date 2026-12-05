@@ -2339,6 +2339,15 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
 /* FAQs and the public marketing footer belong on the marketplace home only.
    Keep account, messaging, supplier tools and product forms focused on their workflows. */
 body:not(.sy-show-public-footer) .sy-public-home-only{display:none!important}
+
+/* Focused mobile account menu: only account actions not duplicated in bottom nav. */
+#sy-account-dropdown .sy-account-menu-primary{padding:5px 8px!important}
+#sy-account-dropdown .sy-account-menu-primary button{display:flex;align-items:center;gap:10px;min-height:40px;padding:9px 10px!important;font-size:12px!important;font-weight:560;border-radius:7px}
+#sy-account-dropdown .sy-account-menu-primary button[hidden]{display:none!important}
+#sy-account-dropdown .sy-account-menu-person{padding:9px 12px!important}
+#sy-account-dropdown .sy-account-menu-avatar{width:35px!important;height:35px!important;flex-basis:35px!important;font-size:15px!important}
+#sy-account-dropdown .sy-account-menu-primary button span[data-icon]{width:17px;height:17px;flex:0 0 17px}
+@media(max-width:800px){#sy-account-dropdown{width:min(300px,calc(100vw - 20px))!important;max-height:calc(100dvh - 110px)!important}#sy-account-dropdown .sy-account-menu-primary button{min-height:38px!important;padding:8px 9px!important}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -2357,20 +2366,13 @@ body:not(.sy-show-public-footer) .sy-public-home-only{display:none!important}
 </header>
 <div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small>Global B2B Marketplace</small></span></a><div class="sy-mobile-actions"><span class="sy-flag" aria-label="English">🇬🇧</span><button type="button" id="sy-account-avatar-button" class="sy-account-avatar-button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span id="sy-account-avatar-letter">S</span></button></div></div><div id="sy-account-dropdown" class="sy-account-dropdown hidden" role="menu" aria-label="Account menu">
 <div class="sy-account-menu-person"><span class="sy-account-menu-avatar" aria-hidden="true">S</span><div><strong id="sy-account-menu-name">SYBANO Member</strong><small id="sy-account-menu-email">Sign in to access your account</small><span id="sy-account-menu-status">Not verified</span></div></div>
-<div class="sy-account-menu-links">
-<button type="button" role="menuitem" data-go="buyer"><span data-icon="dashboard"></span> Dashboard</button>
-<button type="button" role="menuitem" data-go="products"><span data-icon="search"></span> Find Products</button>
-<button type="button" role="menuitem" data-go="messages"><span data-icon="message"></span> Messages</button>
-<button type="button" role="menuitem" data-modal="rfq"><span data-icon="plus"></span> Post buying request</button>
-<button type="button" role="menuitem" data-go="rfqs"><span data-icon="file"></span> Manage request posts</button>
-<button type="button" role="menuitem" data-go="profile"><span data-icon="user"></span> My Contacts &amp; Profile</button>
-<button type="button" role="menuitem" id="sy-account-edit"><span data-icon="edit"></span> Edit buyer profile</button>
-<button type="button" role="menuitem" data-go="products"><span data-icon="heart"></span> Saved products</button>
-</div><div class="sy-account-menu-links sy-account-menu-secondary">
-<button type="button" role="menuitem" data-go="verification"><span data-icon="shield"></span> Business verification</button>
-<button type="button" role="menuitem" data-go="add-product"><span data-icon="shield"></span> Sign-in &amp; security</button>
+<div class="sy-account-menu-links sy-account-menu-primary">
+<button type="button" role="menuitem" data-go="buyer" data-account-only><span data-icon="dashboard"></span> Dashboard</button>
+<button type="button" role="menuitem" data-go="profile" data-account-only><span data-icon="user"></span> My Profile</button>
+<button type="button" role="menuitem" data-modal="rfq" data-account-only><span data-icon="plus"></span> Post Buying Request</button>
+<button type="button" role="menuitem" data-go="verification" data-account-only><span data-icon="shield"></span> Business Verification</button>
+<button type="button" role="menuitem" data-go="seller" data-account-only><span data-icon="store"></span> Seller Center</button>
 <button type="button" role="menuitem" id="sy-account-sign-out"><span data-icon="arrow"></span><span id="sy-account-sign-out-label">Sign in</span></button>
-<button type="button" role="menuitem" data-go="seller"><span data-icon="store"></span> Go to supplier site</button>
 </div></div>
 <div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button></div>
 <main class="wrap">
@@ -3291,6 +3293,7 @@ function sybRenderAccount(){
  sybText('sy-account-menu-email',logged?(sybUser.email||''):'',logged?'Not added':'Sign in to access your account');
  sybText('sy-account-menu-status',company?.verification_status==='verified'?'✓ Verified supplier':logged?'Verification not completed':'Guest account');
  sybText('sy-account-sign-out-label',logged?'Sign out':'Sign in');
+ document.querySelectorAll('#sy-account-dropdown [data-account-only]').forEach(item=>{item.hidden=!logged;item.style.display=logged?'':'none'});
  sybText('sy-account-avatar-letter',(person?.display_name||'S').trim().slice(0,1).toUpperCase());
  const menuAvatar=document.querySelector('.sy-account-menu-avatar');if(menuAvatar)menuAvatar.textContent=(person?.display_name||'S').trim().slice(0,1).toUpperCase();
  sybText('syb-profile-status',company?.verification_status==='verified'?'✓ Verified supplier':sybVerificationRequest?.status==='pending'?'Pending review':'Not verified');
@@ -3584,7 +3587,7 @@ syAccountBtn.addEventListener('click',e=>{e.stopPropagation();const open=syAccou
 syAccountMenu.addEventListener('click',e=>{if(e.target.closest('[data-go],[data-modal]'))syCloseAccountMenu()});
 document.addEventListener('click',e=>{if(!e.target.closest('#sy-account-avatar-button,#sy-account-dropdown'))syCloseAccountMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')syCloseAccountMenu()});
-document.getElementById('sy-account-edit').addEventListener('click',()=>{syCloseAccountMenu();go('profile');sybProfileToggle('personal',true)});
+
 document.getElementById('sy-account-sign-out').addEventListener('click',async()=>{
  syCloseAccountMenu();
  if(!sybUser||!sybClient){go('add-product');return}
