@@ -79,6 +79,7 @@ export function DemoAccountMenu(){
  const [accountPhoneSaved,setAccountPhoneSaved]=useState(false);
  const [accountType,setAccountType]=useState<"buyer"|"supplier">("buyer");
  const [accountBusinessStatus,setAccountBusinessStatus]=useState("unverified");
+ const [isStaff,setIsStaff]=useState(false);
  const [verificationExpanded,setVerificationExpanded]=useState(false);
  const accountInitials=accountName.trim().split(/\s+/).slice(0,2).map(x=>x[0]?.toUpperCase()||"").join("")||"SY";
  const [authLoading,setAuthLoading]=useState(true);
@@ -107,13 +108,14 @@ export function DemoAccountMenu(){
   return()=>{active=false;unsubscribe()};
  },[]);
  useEffect(()=>{
-  if(!accountEmail){setAccountName("");setAccountAvatar("");setAccountLogoFailed(false);setAccountCountry("");setAccountVerifiedEmail(false);setAccountPhoneSaved(false);setAccountType("buyer");setAccountBusinessStatus("unverified");setVerificationExpanded(false);return;}
+  if(!accountEmail){setAccountName("");setAccountAvatar("");setAccountLogoFailed(false);setAccountCountry("");setAccountVerifiedEmail(false);setAccountPhoneSaved(false);setAccountType("buyer");setAccountBusinessStatus("unverified");setIsStaff(false);setVerificationExpanded(false);return;}
   let active=true;
   const refresh=async()=>{
    try{
     const supabase=getSupabaseBrowserClient();
     const {data:{user}}=await supabase.auth.getUser();
     if(!user||!active)return;
+    setIsStaff(user.app_metadata?.sybano_staff===true);
     const {data}=await supabase.from("sybano_profiles").select("display_name,account_type,country,phone_national").eq("id",user.id).maybeSingle();
     if(active){
       setAccountName(String(data?.display_name||user.user_metadata?.full_name||"").trim());
@@ -172,68 +174,25 @@ export function DemoAccountMenu(){
       <Link className="syb-premium-verification-link" href="/account?tab=verification" onClick={()=>setMenu(false)}>View verification center <ArrowRight size={14}/></Link>
      </div>}
     </div>
-    <nav className="syb-premium-menu-nav" aria-label="Account navigation">
-     <div className="syb-premium-menu-group">
-      <div className="syb-premium-menu-heading"><LayoutDashboard size={14}/> Workspace</div>
+    <nav className="syb-premium-menu-nav" aria-label="Your account actions">
       <div className="sy-menu-links syb-premium-menu-links">
        <Link href="/account?tab=overview" onClick={()=>setMenu(false)}><LayoutDashboard size={16}/> Dashboard</Link>
        <Link href="/account?tab=profile" onClick={()=>setMenu(false)}><UserRound size={16}/> My Profile</Link>
-       <Link href="/account?tab=messages" onClick={()=>setMenu(false)}><MessageSquare size={16}/> Messages</Link>
-       <Link href="/account?tab=notifications" onClick={()=>setMenu(false)}><Bell size={16}/> Activity Center</Link>
-      </div>
-     </div>
-     <div className="syb-premium-menu-group">
-      <div className="syb-premium-menu-heading"><Search size={14}/> Buyer Center</div>
-      <div className="sy-menu-links syb-premium-menu-links">
-       <Link href="/account?tab=products" onClick={()=>setMenu(false)}><Search size={16}/> Find Products</Link>
-       <Link href="/account?tab=post-rfq" onClick={()=>setMenu(false)}><Send size={16}/> Post Buying Request</Link>
-       <Link href="/account?tab=requests" onClick={()=>setMenu(false)}><ClipboardList size={16}/> My Requests</Link>
-       <Link href="/account?tab=contacts" onClick={()=>setMenu(false)}><UsersRound size={16}/> My Contacts</Link>
-       <Link href="/account?tab=reviews" onClick={()=>setMenu(false)}><ShieldCheck size={16}/> Manage Reviews</Link>
-       <Link href="/account?tab=history" onClick={()=>setMenu(false)}><Search size={16}/> Browsing History</Link>
-       <Link href="/account?tab=favorites" onClick={()=>setMenu(false)}><Heart size={16}/> Saved Products</Link>
+       {accountType==="supplier"?<>
+        <Link href="/account?tab=add-product" onClick={()=>setMenu(false)}><Package size={16}/> Add Product</Link>
+        <Link href="/account?tab=my-products" onClick={()=>setMenu(false)}><Package size={16}/> My Products</Link>
+        <Link href="/shop" onClick={()=>setMenu(false)}><Store size={16}/> My Shop</Link>
+       </>:<>
+        <Link href="/account?tab=post-rfq" onClick={()=>setMenu(false)}><Send size={16}/> Post Buying Request</Link>
+        <Link href="/account?tab=requests" onClick={()=>setMenu(false)}><ClipboardList size={16}/> My Requests</Link>
+       </>}
        <Link href="/account?tab=quotations" onClick={()=>setMenu(false)}><ClipboardList size={16}/> Quotations</Link>
+       <Link href="/account?tab=verification" onClick={()=>setMenu(false)}><ShieldCheck size={16}/> Business Verification</Link>
+       {isStaff&&<Link href="/admin" onClick={()=>setMenu(false)}><LockKeyhole size={16}/> Staff Operations</Link>}
       </div>
-     </div>
-     {accountType==="supplier"&&<div className="syb-premium-menu-group">
-      <div className="syb-premium-menu-heading"><Store size={14}/> Seller Center</div>
-      <div className="sy-menu-links syb-premium-menu-links">
-       <Link href="/account?tab=add-product" onClick={()=>setMenu(false)}><Package size={16}/> Add Product</Link>
-       <Link href="/account?tab=my-products" onClick={()=>setMenu(false)}><Package size={16}/> My Products</Link>
-       <Link href="/shop" onClick={()=>setMenu(false)}><Store size={16}/> My Shop</Link>
-       <Link href="/account?tab=incoming" onClick={()=>setMenu(false)}><ClipboardList size={16}/> Incoming Requests</Link>
-      </div>
-     </div>}
-     <div className="syb-premium-menu-group">
-      <div className="syb-premium-menu-heading"><Settings size={14}/> Trust &amp; Settings</div>
-      <div className="sy-menu-links syb-premium-menu-links">
-       <Link href="/account?tab=verification" onClick={()=>setMenu(false)}><ShieldCheck size={16}/> Verification</Link>
-       <Link href="/account?tab=safety" onClick={()=>setMenu(false)}><ShieldCheck size={16}/> Report &amp; Safety</Link>
-       {accountType!=="supplier"&&<Link href="/account?tab=report" onClick={()=>setMenu(false)}><LayoutDashboard size={16}/> Reports</Link>}
-      </div>
-     </div>
     </nav>
     <button className="sy-logout-action" type="button" onClick={secureLogout}><LogOut size={16}/> Sign out</button>
-    </div></>}</>:authLoading?null:!profile?<div className="sy-auth-actions"><Link href="/auth" className="sybano-secure-login">Log in</Link><Link href="/auth?mode=register" className="sy-signup-action sybano-secure-signup">Sign up</Link></div>:
-   <><button className="sy-account-trigger" onClick={()=>setMenu(v=>!v)} aria-expanded={menu} aria-label="Open account menu"><span className="sy-avatar"><UserRound size={18}/></span><span className="sy-user-name">{profile.name}</span><span className="sy-account-flag" title={"Account country: "+profile.country}><CountryFlag country={profile.country} compact/></span><ChevronDown size={15}/></button>
-   {menu&&<><button className="sy-account-backdrop" aria-label="Close account menu" onClick={()=>setMenu(false)}/><div className="sy-account-dropdown">
-    <div className="sy-account-card"><span className="sy-avatar sy-avatar-large"><UserRound size={23}/></span><div><strong>{profile.name}</strong><span>{profile.email} · <CountryFlag country={profile.country} compact/> {profile.country}</span><small><ShieldCheck size={12}/> Demo account · Not verified</small></div></div>
-    <div className="sy-menu-links">{sections.filter(s=>!["supplier","security"].includes(s.id)&&!(profile.role==="supplier"&&s.id==="report")&&(profile.role==="supplier"||!["add-product","my-products","incoming","shop"].includes(s.id))).map(({id,name,Icon})=><Link key={id} onClick={()=>setMenu(false)} href={id==="shop"?"/shop":"/account?tab="+id}><Icon size={16}/>{name}</Link>)}</div>
-    <button className="sy-logout-action" onClick={logout}><LogOut size={16}/> Sign out of demo</button>
-   </div></>}</>}
-  {modal&&createPortal(<div className="sy-auth-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(null)}}><form className="sy-auth-modal" onSubmit={saveProfile}>
-    <button type="button" className="sy-close" onClick={()=>setModal(null)} aria-label="Close"><X size={18}/></button>
-    <span className="sy-mini-overline">SYBANO ACCOUNT PREVIEW</span>
-    <h2>{modal==="register"?"Create a demo account":"Explore a demo account"}</h2>
-    <p>This is a browser-only preview. It does not create a real login or verify your identity.</p>
-    <label>Full name<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></label>
-    <label>Email address<input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@company.com"/></label>
-    <label>Company name<input value={company} onChange={e=>setCompany(e.target.value)} placeholder="Your business"/></label>
-    <div className="sy-auth-pair"><label>Country<CountryField value={country} onChange={setCountry} required label="Your country"/></label><label>Account type<select value={role} onChange={e=>setRole(e.target.value as "buyer"|"supplier")}><option value="buyer">Buyer</option><option value="supplier">Supplier</option></select></label></div>
-    {error&&<p className="sy-error" role="alert">{error}</p>}
-    <button className="sy-green-action" type="submit">{modal==="register"?"Create demo account":"Continue in demo mode"} <ArrowRight size={16}/></button>
-    <small>No passwords or real authentication are used in this prototype.</small>
-   </form></div>,document.body)}
+    </div></>}</>:authLoading?null:<div className="sy-auth-actions"><Link href="/auth" className="sybano-secure-login">Log in</Link><Link href="/auth?mode=register" className="sy-signup-action sybano-secure-signup">Sign up</Link></div>}
  </div>;
 }
 export function DemoAccountPage(){
