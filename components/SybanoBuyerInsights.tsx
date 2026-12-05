@@ -87,6 +87,14 @@ export function SybanoBuyerInsights(){
  useEffect(()=>{let ok=true;getSupabaseBrowserClient().auth.getUser().then(x=>{if(ok)setUserId(x.data.user?.id||"")});return()=>{ok=false}},[]);
  const awaiting=replies.filter(x=>x.sender_id!==userId);
  const received=data.quotes.filter(x=>["sent","accepted","declined","expired"].includes(x.status));
+ const activeMessages=data.messages.filter(x=>isRecent(x.created_at));
+ const quoteBreakdown=[
+  {label:"Received",value:received.length,color:"#168A52"},
+  {label:"Accepted",value:data.quotes.filter(x=>x.status==="accepted").length,color:"#2563EB"},
+  {label:"Declined",value:data.quotes.filter(x=>x.status==="declined").length,color:"#E57B15"},
+  {label:"Expired",value:data.quotes.filter(x=>x.status==="expired").length,color:"#C52F39"}
+ ];
+ const topRequests=[...data.requests].sort((a,b)=>new Date(b.created_at).getTime()-new Date(a.created_at).getTime()).slice(0,5);
  const profileDone=[Boolean(data.profile?.display_name?.trim()),Boolean(data.profile?.country?.trim()),Boolean(data.profile?.phone_national?.trim()),data.sourcing].filter(Boolean).length;
  const percentage=profileDone*25;
  const segments=range===7?7:range===30?6:9;
@@ -105,7 +113,7 @@ export function SybanoBuyerInsights(){
  ];
  return <section className="syb-live-panel syb-buyer-insights" aria-label="Buyer sourcing performance">
   <header className="syb-live-panel-head">
-   <div><span className="syb-profile-overline">BUYER WORKSPACE / REAL ACCOUNT ACTIVITY</span><h3>Your sourcing performance</h3><p>Based on your SYBANO account records, not estimated traffic.</p></div>
+   <div><span className="syb-profile-overline">BUYER WORKSPACE / REPORT</span><h3>Report</h3><p>Based on your SYBANO account records, not estimated traffic.</p></div>
    <div className="syb-live-panel-actions">
     <label style={{display:"flex",alignItems:"center",gap:7,fontSize:13}}>Period <select aria-label="Dashboard activity period" value={range} onChange={e=>setRange(Number(e.target.value) as 7|30|90)}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></select></label>
     <button type="button" disabled={loading} onClick={()=>setReload(n=>n+1)}><RefreshCw size={15}/> Refresh</button>
@@ -118,6 +126,43 @@ export function SybanoBuyerInsights(){
     <Link href="/account?tab=profile" className="syb-live-primary" style={{display:"inline-flex",alignItems:"center",gap:6,padding:"9px 12px",borderRadius:9}}>Update Profile <ArrowRight size={15}/></Link>
    </div>}
    <div className="syb-live-kpi-grid">{metrics.map(x=>{const Icon=x.icon;return <Link key={x.label} href={x.href} className="syb-live-kpi"><Icon size={19}/><small>{x.label}</small><strong>{x.value}</strong><span>{x.caption} <ArrowRight size={13}/></span></Link>})}</div>
+   <div className="syb-buyer-report-grid" aria-label="Buyer analytics report">
+    <article className="syb-buyer-report-card">
+     <h4>Quotation Performance <span title="Only genuine quotations received by your buyer account are counted.">ⓘ</span></h4>
+     {received.length===0?<p className="syb-buyer-report-empty">No data yet</p>:<div className="syb-buyer-report-bars">
+      {quoteBreakdown.map(x=><div key={x.label} className="syb-buyer-report-bar-row">
+       <span>{x.label}</span><div className="syb-buyer-report-track"><div style={{width:`${Math.round(x.value/Math.max(received.length,1)*100)}%`,background:x.color}}/></div><strong>{x.value}</strong>
+      </div>)}
+     </div>}
+     <p className="syb-buyer-report-foot">Quotations received during the selected period. No untracked conversion rate is shown.</p>
+    </article>
+    <article className="syb-buyer-report-card">
+     <h4>Inquiry Performance <span title="Measured from buyer conversations and stored messages only.">ⓘ</span></h4>
+     {data.conversations.filter(x=>isRecent(x.created_at)).length===0?<p className="syb-buyer-report-empty">No data yet</p>:
+     <div className="syb-buyer-report-statline"><div><strong>{data.conversations.filter(x=>isRecent(x.created_at)).length}</strong><span>Conversations</span></div><div><strong>{activeMessages.length}</strong><span>Messages</span></div></div>}
+     <p className="syb-buyer-report-foot">Activity in your account, not marketplace-wide impressions.</p>
+    </article>
+    <article className="syb-buyer-report-card">
+     <h4>Lead Conversion by Stage <span title="Lead-stage attribution is not currently recorded by SYBANO.">ⓘ</span></h4>
+     <p className="syb-buyer-report-empty">No data yet</p>
+     <p className="syb-buyer-report-foot">Lead stages will appear when tracked stages become available.</p>
+    </article>
+    <article className="syb-buyer-report-card">
+     <h4>Lead Journey <span title="Lead journey event tracking has not been enabled.">ⓘ</span></h4>
+     <p className="syb-buyer-report-empty">No data yet</p>
+     <p className="syb-buyer-report-foot">No estimated journeys are displayed.</p>
+    </article>
+    <article className="syb-buyer-report-card">
+     <h4>Lead Distribution by Country <span title="Country attribution is not collected for leads in this report.">ⓘ</span></h4>
+     <p className="syb-buyer-report-empty">No data yet</p>
+     <p className="syb-buyer-report-foot">Country distribution requires attributed inquiry records.</p>
+    </article>
+    <article className="syb-buyer-report-card">
+     <h4>Top Buying Requests <span title="Most recently created requests in your account; lead volume is not available.">ⓘ</span></h4>
+     {!topRequests.length?<p className="syb-buyer-report-empty">No data yet</p>:<div className="syb-buyer-report-requests">{topRequests.map(x=><div key={x.id}><span>{x.title||"Buying request"}</span><small>{new Date(x.created_at).toLocaleDateString()}</small></div>)}</div>}
+     <p className="syb-buyer-report-foot">Your latest buying requests, not a ranking by lead volume.</p>
+    </article>
+   </div>
    <div style={{border:"1px solid var(--border,#e3e8ee)",borderRadius:12,padding:14,marginTop:14}}>
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:8}}><strong>Buying requests posted</strong><Link href="/account?tab=requests" style={{fontSize:13}}>View all requests <ArrowRight size={13} style={{display:"inline"}}/></Link></div>
     <div role="img" aria-label={`Buying requests created across the last ${range} days`} style={{display:"grid",gridTemplateColumns:`repeat(${segments},minmax(0,1fr))`,gap:8,alignItems:"end",height:180,paddingTop:15,borderBottom:"1px solid #dbe4e9"}}>
