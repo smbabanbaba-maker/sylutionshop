@@ -111,7 +111,7 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
   if(!file||!editingId||uploading)return;
   if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024||file.size===0){setError("Select a JPG, PNG or WebP image up to 5 MB.");return}
   const item=items.find(i=>i.id===editingId);
-  if(!item||item.image_paths.length>=5){setError("Each product supports up to 5 images.");return}
+  if(!item||item.image_paths.length>=8){setError("Each product supports up to 8 images.");return}
   setUploading(true);setError("");setNotice("");
   try{
    const supabase=getSupabaseBrowserClient();
@@ -192,7 +192,7 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
     <label>Minimum order quantity<input type="number" min="0.01" step="any" value={form.min_order_quantity} onChange={e=>setForm(v=>({...v,min_order_quantity:e.target.value}))}/></label>
     <label className="syb-business-full">Product description<textarea rows={5} maxLength={4500} value={form.description} onChange={e=>setForm(v=>({...v,description:e.target.value}))} placeholder="Technical specifications, manufacturing details, packaging…"/></label>
    </div><button className="syb-business-primary" type="submit" disabled={saving}><Save size={16}/>{saving?"Saving…":"Save draft"}</button>
-   {editingId&&<div className="syb-seller-photo"><label><ImagePlus size={18}/> Add product photos (up to 5)<input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading} onChange={imageUpload}/></label><div>{items.find(p=>p.id===editingId)?.image_paths.map(p=><img key={p} src={image(p)} alt="Product photo" loading="lazy"/>)}</div></div>}
+   {editingId&&<div className="syb-seller-photo"><label><ImagePlus size={18}/> Add product photos (up to 8)<input type="file" accept="image/jpeg,image/png,image/webp" disabled={uploading} onChange={imageUpload}/></label><div>{items.find(p=>p.id===editingId)?.image_paths.map(p=><img key={p} src={image(p)} alt="Product photo" loading="lazy"/>)}</div></div>}
   </form>}
   {notice&&<p className="syb-profile-feedback success" role="status"><Check size={16}/>{notice}</p>}
   {error&&<p className="syb-profile-feedback error" role="alert">{error}</p>}
@@ -212,14 +212,14 @@ export function SybanoSellerProducts({mode}:{mode:"add"|"list"}){
        <div className="syb-product-preview-no-photo"><ImagePlus size={30}/><strong>No product photo uploaded</strong><span>Add a genuine product photo in Edit Product to replace this placeholder.</span></div>}
      </div>
      <div className="syb-product-preview-details">
-      <span className="syb-product-preview-badge">DRAFT · NOT VISIBLE TO BUYERS</span>
+      <span className="syb-product-preview-badge">{previewItem.status==="published"?"PUBLISHED":previewItem.status==="submitted"?"SUBMITTED · UNDER REVIEW":previewItem.status==="rejected"?"REJECTED · NEEDS EDITING":"DRAFT · NOT VISIBLE TO BUYERS"}</span>
       <h3>{previewItem.title}</h3>
       <p className="syb-product-preview-category">{previewItem.category}</p>
       <strong className="syb-product-preview-price">{previewItem.unit_price===null?"Request quotation":previewItem.currency+" "+Number(previewItem.unit_price).toLocaleString("en")}</strong>
       <p className="syb-product-preview-moq">MOQ: {previewItem.min_order_quantity} {previewItem.unit}{previewItem.min_order_quantity===1?"":"s"}</p>
       <h4>Product description</h4>
       <p className="syb-product-preview-description">{previewItem.description||"No description added yet."}</p>
-      <p className="syb-product-preview-warning">This is a private preview. SYBANO does not show draft products to marketplace buyers.</p>
+      <p className="syb-product-preview-warning">This preview is private to your account. Only approved and published products can appear to marketplace buyers.</p>
      </div>
     </div>
     <div className="syb-product-preview-footer"><button type="button" className="syb-business-primary" onClick={()=>{edit(previewItem);setPreviewId(null)}}><Save size={15}/> Edit this draft</button><button type="button" onClick={()=>setPreviewId(null)}>Close</button></div>
