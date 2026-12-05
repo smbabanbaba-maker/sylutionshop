@@ -202,3 +202,42 @@ body{background:#ebedf1;color:var(--market-ink)}
 @media(max-width:720px){.reference-hero .fresh-hero-inner{padding:28px 14px 24px!important}.reference-hero h1{font-size:clamp(29px,5vw,38px)!important}.reference-hero .hero-search-category{min-width:125px;font-size:11px!important}.reference-hero .hero-search-button{min-width:92px!important;padding:0 12px!important}.hero-benefits{gap:13px}.hero-benefits span{font-size:10px}.discovery-row.container{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 14px}.discovery-column:nth-child(4){display:none}.marketplace-layout.container{padding:0 14px!important}.market-main .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.why-section.container{grid-template-columns:repeat(3,1fr);padding:18px;gap:10px}.why-item{padding-left:10px}.quick-actions.container{padding:10px 14px!important}}
 @media(max-width:520px){.reference-hero h1{font-size:29px!important}.reference-hero .hero-description{font-size:12px!important}.reference-hero .hero-search-panel{padding:7px!important}.reference-hero .hero-search{height:46px!important;min-height:46px!important}.reference-hero .hero-search-category{min-width:0;font-size:0!important;padding:0 9px!important;gap:3px}.reference-hero .hero-search-category svg{width:16px}.reference-hero .hero-search-input{padding:0 7px}.reference-hero .hero-search-input svg{display:none}.reference-hero .hero-search-input input{font-size:12px!important}.reference-hero .hero-search-button{font-size:0!important;min-width:43px!important;padding:0 9px!important}.reference-hero .hero-search-button svg{width:19px;height:19px}.popular-searches{gap:5px}.popular-searches button{padding:6px;font-size:10px}.hero-benefits{display:none}.discovery-row.container{grid-template-columns:repeat(2,minmax(0,1fr))}.discovery-column{padding:9px;min-height:180px}.discovery-feature{height:120px}.market-main .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-main .product-image{height:147px}.why-section.container{grid-template-columns:1fr 1fr}.why-copy{grid-column:1/-1}.why-item{border:0;padding:0}.why-item:last-child{display:none}}
 
+
+
+/* SYBANO semantic color system — 2026-12-05 */
+:root{
+  --sy-brand:#DC2626;--sy-brand-hover:#B91C1C;--sy-brand-soft:#FEF2F2;
+  --sy-success:#16A34A;--sy-success-soft:#F0FDF4;
+  --sy-warning:#D97706;--sy-warning-soft:#FFFBEB;
+  --sy-danger:#DC2626;--sy-danger-soft:#FEF2F2;
+  --sy-info:#2563EB;--sy-info-soft:#EFF6FF;
+  --sy-premium:#7C3AED;--sy-premium-soft:#F5F3FF;
+  --sy-text:#17212B;--sy-muted:#64748B;--sy-surface:#FFFFFF;
+}
+body{background:#F8FAFC;color:var(--sy-text)}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:var(--sy-brand)}
+.brand-mark{background:linear-gradient(145deg,#EF4444,#B91C1C)}
+.brand em,.section-kicker,.hero h1 span,.product-name:hover,.header-actions a:hover,.category-directory button:hover{color:var(--sy-brand)}
+.primary-btn,.category-tabs button.selected,.reference-hero .hero-search-button,.discovery-promo button{background:var(--sy-brand)!important;color:#fff!important;border-color:var(--sy-brand)!important}
+.primary-btn:hover,.reference-hero .hero-search-button:hover,.discovery-promo button:hover{background:var(--sy-brand-hover)!important}
+.product-price,.market-main .section-head h2{color:var(--sy-brand)}
+.market-main{background:#F8FAFC;border-color:#E2E8F0}
+.product-card,.discovery-column,.discovery-promo{border-color:#E2E8F0}
+.product-card:hover{box-shadow:0 10px 26px #991B1B12}
+.favorite.active{color:var(--sy-brand)}
+.new-chip{background:var(--sy-info)}
+.announcement{background:var(--sy-brand-soft);color:#991B1B}
+.announcement span{color:#FCA5A5}
+.promo-kicker,.why-label{color:var(--sy-brand)}
+.discovery-promo{background:linear-gradient(145deg,#FFF1F2,#F8FAFC 70%,#EFF6FF)}
+.why-section.container{background:linear-gradient(100deg,#FFF1F2,#F8FAFC)}
+.why-item svg{color:var(--sy-success)}
+.hero-stat,.success-icon{color:var(--sy-success)}
+/* Semantic statuses: neutral forms remain neutral; meaningful states get color. */
+.sy-status{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;font-size:11px;font-weight:750}
+.sy-status--verified,.sy-status--active,.sy-status--approved,.sy-status--completed,.sy-status--success{background:var(--sy-success-soft);color:#166534}
+.sy-status--pending,.sy-status--processing,.sy-status--warning{background:var(--sy-warning-soft);color:#92400E}
+.sy-status--rejected,.sy-status--error,.sy-status--unverified{background:var(--sy-danger-soft);color:#991B1B}
+.sy-status--info,.sy-status--review{background:var(--sy-info-soft);color:#1D4ED8}
+.sy-status--premium{background:var(--sy-premium-soft);color:#6D28D9}
+@media(max-width:520px){.market-main .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
