@@ -2348,13 +2348,37 @@ body:not(.sy-show-public-footer) .sy-public-home-only{display:none!important}
 #sy-account-dropdown .sy-account-menu-avatar{width:35px!important;height:35px!important;flex-basis:35px!important;font-size:15px!important}
 #sy-account-dropdown .sy-account-menu-primary button span[data-icon]{width:17px;height:17px;flex:0 0 17px}
 @media(max-width:800px){#sy-account-dropdown{width:min(300px,calc(100vw - 20px))!important;max-height:calc(100dvh - 110px)!important}#sy-account-dropdown .sy-account-menu-primary button{min-height:38px!important;padding:8px 9px!important}}
+
+/* SYBANO login: real OTP using existing Supabase session, preserving the approved UI. */
+.syb-auth-shade{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:rgba(10,27,18,.58);padding:14px;overflow:auto}
+.syb-auth-shade[hidden]{display:none!important}
+.syb-auth-dialog{position:relative;background:#fff;border-radius:15px;max-width:395px;width:100%;padding:23px 22px 20px;box-shadow:0 20px 80px #071d173d;color:#1d2931}
+.syb-auth-brand{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}
+.syb-auth-mark{display:grid;place-items:center;width:35px;height:35px;color:white;background:#008934;border-radius:9px;font-size:24px;font-weight:800}
+.syb-auth-brand strong{font-weight:850;font-size:22px;letter-spacing:-.6px;color:#16241c}
+.syb-auth-dialog h2{font-size:20px;font-weight:780;line-height:1.3;text-align:center;margin:6px 0}
+.syb-auth-dialog>p{font-size:12px;color:#667085;line-height:1.5;margin:4px 0 15px;text-align:center}
+.syb-auth-form{display:flex;flex-direction:column;gap:11px}
+.syb-auth-form label{font-size:11px;font-weight:660;color:#344054;display:flex;flex-direction:column;gap:5px}
+.syb-auth-form input{font-size:13px;min-height:44px;width:100%;padding:9px 12px;border:1px solid #d5ddd8;border-radius:8px;background:#fff;color:#202c24;outline:0}
+.syb-auth-form input:focus{border-color:#008934;box-shadow:0 0 0 3px #0089341c}
+.syb-auth-form button[type=submit]{min-height:44px;border:0;border-radius:8px;background:#008934;color:white;font-size:13px;font-weight:730;margin-top:4px}
+.syb-auth-form button:disabled{opacity:.55;cursor:wait}
+.syb-auth-switch{border:0;background:transparent;color:#008934;font-weight:730;font-size:12px;padding:9px 7px;cursor:pointer}
+.syb-auth-bottom{text-align:center;margin-top:9px}
+.syb-auth-message{display:none;font-size:12px;line-height:1.5;padding:9px;border-radius:7px;margin:0}
+.syb-auth-message:not(:empty){display:block;background:#edf8f0;color:#176b39}
+.syb-auth-message.is-error:not(:empty){background:#fff0ee;color:#bb261c}
+.syb-auth-close{position:absolute;top:12px;right:13px;font-size:22px;color:#475467;border:0;background:transparent;cursor:pointer}
+.syb-auth-disclaimer{text-align:center;color:#798780;font-size:10px;margin-top:9px}
+@media(max-width:440px){.syb-auth-dialog{padding:21px 17px 15px;border-radius:13px}.syb-auth-shade{align-items:center;padding:10px}.syb-auth-dialog h2{font-size:18px}}
 </style></head>
 <body>
 <header class="header sy-new-header">
  <div class="sy-topbar">
   <a href="#home" class="sy-top-logo" data-go="home" aria-label="SYBANO Home"><span class="sy-symbol">S</span><strong>SYBANO</strong><small>Global B2B Marketplace</small></a>
   <form class="sy-site-search" id="sy-site-search"><span data-icon="search"></span><input id="sy-site-query" type="search" aria-label="Search SYBANO wholesale products and buying leads" placeholder="Search products, buying leads (RFQs), suppliers..."><button type="submit">Search</button></form>
-  <div class="sy-top-links"><button data-modal="rfq"><span data-icon="file"></span> Post Buy Request</button><button data-go="profile"><span data-icon="user"></span> Sign In</button><button class="sy-join" data-go="profile">Join Free</button></div>
+  <div class="sy-top-links"><button data-modal="rfq"><span data-icon="file"></span> Post Buy Request</button><button type="button" data-syb-auth="login"><span data-icon="user"></span> Sign In</button><button type="button" class="sy-join" data-syb-auth="register">Join Free</button></div>
  </div>
  <div class="sy-subnav">
   <div class="sy-subnav-inner">
@@ -3590,7 +3614,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')syCloseAccountMenu()
 
 document.getElementById('sy-account-sign-out').addEventListener('click',async()=>{
  syCloseAccountMenu();
- if(!sybUser||!sybClient){go('add-product');return}
+ if(!sybUser||!sybClient){sybOpenAuth('login');return}
  const {error}=await sybClient.auth.signOut();if(error){toast('Sign-out failed: '+error.message);return}
  sybUser=null;sybCompany=null;sybAccountProfile=null;sybVerificationRequest=null;sybListings=[];sybAuthRefresh();sybRenderAccount();renderWorkspaces();go('home');
 });
@@ -3676,6 +3700,102 @@ const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.te
  for(const n of optionalNames){const el=form.querySelector('[name="'+n+'"]')?.closest('label');if(el)group.append(el)}
  }
 })();
+
+</script>
+<div id="syb-auth-shade" class="syb-auth-shade" hidden>
+ <section class="syb-auth-dialog" role="dialog" aria-modal="true" aria-labelledby="syb-auth-title" aria-describedby="syb-auth-subtitle">
+  <button type="button" class="syb-auth-close" id="syb-auth-close" aria-label="Close login">×</button>
+  <div class="syb-auth-brand"><span class="syb-auth-mark">S</span><strong>SYBANO</strong></div>
+  <h2 id="syb-auth-title">Sign in to SYBANO</h2>
+  <p id="syb-auth-subtitle">Sign in securely with a one-time email code. No password required.</p>
+  <form id="syb-auth-form" class="syb-auth-form">
+   <label id="syb-auth-name-wrap" hidden>Full name<input id="syb-auth-full-name" name="fullName" type="text" autocomplete="name" minlength="2" maxlength="120" placeholder="Your full name"></label>
+   <label>Email address<input id="syb-auth-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required></label>
+   <label id="syb-auth-token-wrap" hidden>Six-digit verification code<input id="syb-auth-token" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="123456"></label>
+   <p class="syb-auth-message" id="syb-auth-message" role="status" aria-live="polite"></p>
+   <button type="submit" id="syb-auth-submit">Send email OTP</button>
+  </form>
+  <div class="syb-auth-bottom"><button type="button" class="syb-auth-switch" id="syb-auth-switch">Create an account</button><button type="button" class="syb-auth-switch" id="syb-auth-change-email" hidden>Change email</button><button type="button" class="syb-auth-switch" id="syb-auth-resend" hidden>Resend code</button></div>
+  <div class="syb-auth-disclaimer">Never share your verification code.</div>
+ </section>
+</div>
+<script>
+
+/* Shared Supabase authentication for the approved SYBANO static interface. */
+let sybAuthMode='login',sybAuthStage='email',sybAuthBusy=false,sybAuthReturn='profile';
+const sybAuthShade=document.getElementById('syb-auth-shade');
+const sybAuthForm=document.getElementById('syb-auth-form');
+const sybAuthEmail=document.getElementById('syb-auth-email');
+const sybAuthName=document.getElementById('syb-auth-full-name');
+const sybAuthToken=document.getElementById('syb-auth-token');
+const sybAuthFeedback=document.getElementById('syb-auth-message');
+function sybAuthReset(mode){
+ sybAuthMode=mode;sybAuthStage='email';sybAuthToken.value='';
+ document.getElementById('syb-auth-name-wrap').hidden=mode!=='register';
+ sybAuthName.required=mode==='register';
+ document.getElementById('syb-auth-token-wrap').hidden=true;
+ sybAuthToken.required=false;sybAuthEmail.readOnly=false;
+ document.getElementById('syb-auth-title').textContent=mode==='register'?'Create your SYBANO account':'Sign in to SYBANO';
+ document.getElementById('syb-auth-subtitle').textContent=mode==='register'?'Create a free account using a secure email code.':'Use your email to sign in. No password required.';
+ document.getElementById('syb-auth-switch').hidden=false;
+ document.getElementById('syb-auth-switch').textContent=mode==='register'?'Already registered? Sign in':'Create an account';
+ document.getElementById('syb-auth-change-email').hidden=true;
+ document.getElementById('syb-auth-resend').hidden=true;
+ document.getElementById('syb-auth-submit').textContent='Send email OTP';
+ sybAuthFeedback.textContent='';sybAuthFeedback.classList.remove('is-error');
+}
+function sybOpenAuth(mode='login',returnTo='profile'){
+ if(sybUser){go(returnTo);return}
+ sybAuthReturn=document.getElementById('page-'+returnTo)?returnTo:'profile';
+ sybAuthReset(mode);sybAuthShade.hidden=false;document.body.style.overflow='hidden';sybAuthEmail.focus();
+}
+function sybCloseAuth(){sybAuthShade.hidden=true;document.body.style.overflow='';sybAuthFeedback.textContent=''}
+function sybAuthMessage(message,isError=false){sybAuthFeedback.textContent=message;sybAuthFeedback.classList.toggle('is-error',isError)}
+function sybAuthSetBusy(value){sybAuthBusy=value;document.querySelectorAll('#syb-auth-form button,#syb-auth-shade .syb-auth-switch').forEach(b=>b.disabled=value)}
+document.querySelectorAll('[data-syb-auth]').forEach(b=>b.addEventListener('click',()=>sybOpenAuth(b.dataset.sybAuth)));
+document.getElementById('syb-auth-close').addEventListener('click',sybCloseAuth);
+sybAuthShade.addEventListener('click',e=>{if(e.target===sybAuthShade)sybCloseAuth()});
+document.getElementById('syb-auth-switch').addEventListener('click',()=>sybAuthReset(sybAuthMode==='login'?'register':'login'));
+document.getElementById('syb-auth-change-email').addEventListener('click',()=>sybAuthReset(sybAuthMode));
+document.getElementById('syb-auth-resend').addEventListener('click',()=>sybAuthForm.requestSubmit());
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sybAuthShade.hidden)sybCloseAuth()});
+sybAuthForm.addEventListener('submit',async e=>{
+ e.preventDefault();if(sybAuthBusy)return;
+ if(!sybClient){sybAuthMessage('Authentication is unavailable. Please check your connection and try again.',true);return}
+ const email=sybAuthEmail.value.trim().toLowerCase();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){sybAuthMessage('Enter a valid email address.',true);return}
+ sybAuthSetBusy(true);sybAuthMessage('');
+ try{
+  if(sybAuthStage==='email'){
+   if(sybAuthMode==='register'&&sybAuthName.value.trim().length<2)throw new Error('Enter your full name.');
+   const options={shouldCreateUser:sybAuthMode==='register'};
+   if(sybAuthMode==='register')options.data={full_name:sybAuthName.value.trim()};
+   const {error}=await sybClient.auth.signInWithOtp({email,options});
+   if(error)throw error;
+   sybAuthStage='code';sybAuthEmail.readOnly=true;document.getElementById('syb-auth-token-wrap').hidden=false;sybAuthToken.required=true;
+   document.getElementById('syb-auth-name-wrap').hidden=true;
+   document.getElementById('syb-auth-switch').hidden=true;
+   document.getElementById('syb-auth-change-email').hidden=false;
+   document.getElementById('syb-auth-resend').hidden=false;
+   document.getElementById('syb-auth-title').textContent='Verify your email';
+   document.getElementById('syb-auth-subtitle').textContent='Enter the six-digit code sent to your email.';
+   document.getElementById('syb-auth-submit').textContent='Verify email OTP';
+   sybAuthMessage('Code sent. Check your inbox or spam folder.');
+   sybAuthToken.focus();
+  }else{
+   const token=sybAuthToken.value.trim();
+   if(!/^\d{6}$/.test(token))throw new Error('Enter the six-digit code.');
+   const {data,error}=await sybClient.auth.verifyOtp({email,token,type:'email'});
+   if(error)throw error;
+   if(!data.user)throw new Error('Verification did not return an account.');
+   sybUser=data.user;sybCloseAuth();sybAuthRefresh();
+   try{await sybLoadAccount();await sybLoadListings()}catch(err){console.warn('Profile refresh after sign-in:',err)}
+   renderWorkspaces();sybRenderAccount();go(sybAuthReturn);
+  }
+ }catch(err){sybAuthMessage(err?.message||'Could not complete sign-in. Please try again.',true)}
+ finally{sybAuthSetBusy(false)}
+});
+// Public profile guest prompt; signing in must not take users to Add Product.
 
 </script>
 </body></html>
