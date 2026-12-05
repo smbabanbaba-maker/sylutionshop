@@ -2245,17 +2245,19 @@ body{font-feature-settings:"cv11","ss01";text-rendering:optimizeLegibility}
  #page-verification .sv-submit-row{flex-wrap:wrap}
  #page-verification .sv-submit{width:100%;max-width:none}
 }
-/* Profile: each visible detail has an accessible direct edit action. */
-#page-profile .sp-profile-inline-edit{margin-left:auto;flex:0 0 auto;align-self:center;border:1px solid #d7e7da;background:#fff;color:#087939;border-radius:7px;padding:5px 9px;font-size:11px;font-weight:750;line-height:1.2;min-height:30px;cursor:pointer}
-#page-profile .sp-profile-inline-edit:hover,#page-profile .sp-profile-inline-edit:focus-visible{background:#ebf7ee;border-color:#008934}
-#page-profile #syb-company-view>div,#page-profile #syb-sourcing-view>div,#page-profile #syb-preferences-view>div{position:relative;min-width:0}
-#page-profile .sp-profile-inline-edit{position:absolute;right:4px;top:3px;z-index:1}
-#page-profile #syb-company-view>div>span:first-child,#page-profile #syb-sourcing-view>div>span:first-child,#page-profile #syb-preferences-view>div>span:first-child{padding-right:65px}
-#page-profile .sp-profile-inline-edit-note{display:block;padding:8px 10px;margin:8px 0;color:#52635a;background:#f7faf8;border:1px solid #e4ece6;border-radius:8px;font-size:12px}
-#page-profile .sp-profile-quick-start{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;margin-bottom:10px;align-items:center;background:#f5faf7;border:1px solid #dce9df;border-radius:9px}
-#page-profile .sp-profile-quick-start p{margin:0;flex:1;font-size:12px;color:#344c3c}
-#page-profile .sp-profile-quick-start button{background:#008934;color:#fff;border:0;padding:9px 12px;border-radius:8px;font-weight:750;min-height:36px}
-@media(max-width:800px){#page-profile .sp-profile-inline-edit{padding:5px 7px;min-height:28px;font-size:10px}#page-profile .sp-profile-quick-start{padding:8px;gap:6px}#page-profile .sp-profile-quick-start p{flex-basis:100%}#page-profile #syb-company-view>div>span:first-child{padding-right:55px}}
+
+/* Single full-profile editor: one Edit, one Save, responsive fields. */
+#page-profile .sp-unified-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;margin:0 0 12px;border:1px solid #dce9df;border-radius:10px;background:#f6faf7}
+#page-profile .sp-unified-toolbar p{margin:0;color:#526358;font-size:12px;line-height:1.5}
+#page-profile .sp-unified-toolbar-actions{display:flex;gap:8px;flex-shrink:0}
+#page-profile .sp-unified-toolbar button{border:1px solid #008934;border-radius:8px;background:#008934;color:#fff;padding:9px 17px;font-size:13px;font-weight:750;min-height:38px}
+#page-profile .sp-unified-toolbar button.sp-unified-cancel{background:#fff;color:#008934}
+#page-profile .sp-unified-toolbar button:disabled{opacity:.5;cursor:wait}
+#page-profile .sp-unified-toolbar button[hidden]{display:none!important}
+#page-profile.sp-unified-mode .sp-tabs,#page-profile.sp-unified-mode .sp-section-header .sp-edit-button,#page-profile.sp-unified-mode .sp-edit-icon,#page-profile.sp-unified-mode .syb-profile-form-actions,#page-profile.sp-unified-mode #sp-profile-notice{display:none!important}
+#page-profile.sp-unified-mode .sp-tab-panel,#page-profile.sp-unified-mode .sp-tab-panel.hidden{display:block!important;margin-bottom:12px}
+#page-profile.sp-unified-mode .sp-personal-editor{display:block!important}
+@media(max-width:800px){#page-profile .sp-unified-toolbar{align-items:stretch;flex-direction:column;padding:9px;gap:8px}#page-profile .sp-unified-toolbar-actions{width:100%}#page-profile .sp-unified-toolbar button{flex:1}#page-profile.sp-unified-mode .sp-edit-company-form{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 </style></head>
 <body>
@@ -3399,7 +3401,7 @@ document.addEventListener('submit',async e=>{
  const section=form.id.replace('syb-profile-','').replace('-form',''),data=Object.fromEntries(new FormData(form).entries());
  if(!sybUser){sybProfileNote('Sign in before saving profile changes.',true);return}
  const button=form.querySelector('button[type=submit]');
- sybProfileSaving=true;button.disabled=true;sybProfileNode('syb-profile-feedback').classList.add('hidden');
+ sybProfileSaving=true;button.disabled=true;let sectionSuccess=false;sybProfileNode('syb-profile-feedback').classList.add('hidden');
  try{
   if(section==='personal'){
    const payload={id:sybUser.id,display_name:String(data.display_name||'').trim(),country:String(data.country||'').trim(),phone_country:String(data.phone_country||'').trim(),phone_national:String(data.phone_national||'').trim()};
@@ -3433,9 +3435,9 @@ document.addEventListener('submit',async e=>{
    if(update.error)throw update.error;sybAccountProfile=update.data;
    localStorage.setItem('sybano_prefs',JSON.stringify({language:data.language||'English',currency:data.currency||'USD'}));
   }
-  sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved securely.':'Profile information saved.');
+  sectionSuccess=true;sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved securely.':'Profile information saved.');
  }catch(err){sybProfileNote('Unable to save changes: '+err.message,true)}
- finally{sybProfileSaving=false;button.disabled=false}
+ finally{sybProfileSaving=false;button.disabled=false;document.dispatchEvent(new CustomEvent('syb-profile-section-saved',{detail:{section,success:sectionSuccess}}))}
 });
 
 async function sybInit(){
@@ -3519,60 +3521,55 @@ document.addEventListener('click',e=>{if(!syMobileMenuPanel.classList.contains('
 renderProducts();renderSuppliers();renderWorkspaces();window.addEventListener('hashchange',()=>{const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash)){const id=hash.slice(8);if(!syCurrentProduct||String(syCurrentProduct.id)!==id)sybOpenProductFromHash(id)}else if(['home','products','suppliers','buyer','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash)});
 const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash))sybOpenProductFromHash(hash.slice(8));else if(['home','products','suppliers','buyer','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash);
 </script>
+
 <script>
 
-/* Direct field editing works with the authenticated Supabase-backed profile forms. */
+/* Unified profile form reuses existing authenticated Supabase save handlers. */
 (function(){
- const companyMap={
-  "Business type":'[name="business_type"]',"Company name":'[name="name"]',"Business Registration ID":'[name="registration_number"]',
-  "Company website":'[name="website"]',"Country of registration":'[name="country"]',"Company phone number":'[name="phone"]',
-  "Year established":'[name="year_established"]',"Number of employees":'[name="employee_range"]',
-  "Annual sales revenue":'[name="annual_revenue_range"]',"Company Address":'[name="address"]',
-  "Categories":'#sp-company-category-select',"Import history":'#sp-import-country-add',
-  "Company description":'[name="description"]',"Company logo":'input[type="file"]',
-  "Platform I sell on":'[name="selling_platforms"]'
- };
- const sourcingMap={"Product interests":'#sp-source-category-select',"Preferred supplier countries":'#sp-source-country-add',
-  "Purchase volume":'[name="volume"]',"Sourcing frequency":'[name="frequency"]',"Shipping terms":'[name="terms"]'};
- const preferencesMap={"Contact sharing":'[name="contact_sharing"]',"Language":'[name="language"]',"Currency":'[name="currency"]'};
- function open(section,selector){
-  if(section==='sourcing')spSwitchTab('sourcing');
-  if(section==='preferences')spSwitchTab('settings');
-  if(section==='company')spSwitchTab('company');
-  sybProfileToggle(section,true);
+ const page=document.getElementById('page-profile');if(!page)return;
+ const sections=['personal','company','sourcing','preferences'];let editing=false,busy=false;
+ const toolbar=document.createElement('div');toolbar.className='sp-unified-toolbar';
+ toolbar.innerHTML='<p id="sp-unified-instruction">Click Edit to update all profile information.</p><div class="sp-unified-toolbar-actions"><button type="button" id="sp-unified-edit">Edit</button><button type="button" id="sp-unified-cancel" class="sp-unified-cancel" hidden>Cancel</button><button type="button" id="sp-unified-save" hidden>Save changes</button></div>';
+ page.querySelector('.sp-layout')?.before(toolbar);
+ const edit=toolbar.querySelector('#sp-unified-edit'),cancel=toolbar.querySelector('#sp-unified-cancel'),save=toolbar.querySelector('#sp-unified-save'),note=toolbar.querySelector('#sp-unified-instruction');
+ function toggle(on){
+  if(on&&!sybUser){sybProfileNote('Sign in to edit your profile.',true);return}
+  editing=on;page.classList.toggle('sp-unified-mode',on);
+  edit.hidden=on;cancel.hidden=!on;save.hidden=!on;
+  note.textContent=on?'Fill in all sections below, then click Save changes once.':'Click Edit to update all profile information.';
+  if(on){
+   const original=Element.prototype.scrollIntoView;
+   try{Element.prototype.scrollIntoView=function(){};for(const section of sections)sybProfileToggle(section,true)}
+   finally{Element.prototype.scrollIntoView=original}
+   page.querySelectorAll('.sp-tab-panel').forEach(p=>p.classList.remove('hidden'));
+  }else{for(const section of sections)sybProfileToggle(section,false);spSwitchTab('company')}
+ }
+ edit.addEventListener('click',()=>toggle(true));cancel.addEventListener('click',()=>{if(!busy)toggle(false)});
+ function saveOne(section){return new Promise(resolve=>{
   const form=document.getElementById('syb-profile-'+section+'-form');
-  if(!form||form.classList.contains('hidden'))return;
-  const target=form.querySelector(selector)||form.querySelector('input:not([type="hidden"]),select,textarea');
-  if(target){requestAnimationFrame(()=>{target.scrollIntoView({behavior:'smooth',block:'center'});target.focus({preventScroll:true})})}
- }
- for(const [viewId,section,fieldMap] of [
-   ['syb-company-view','company',companyMap],['syb-sourcing-view','sourcing',sourcingMap],
-   ['syb-preferences-view','preferences',preferencesMap]
- ]){
-  const view=document.getElementById(viewId);if(!view)continue;
-  for(const row of Array.from(view.children)){
-   const label=row.querySelector(':scope > span:first-child')?.textContent?.trim();
-   if(!label||!fieldMap[label])continue;
-   const button=document.createElement('button');button.type='button';button.className='sp-profile-inline-edit';
-   button.textContent='Add / Edit';button.setAttribute('aria-label','Add or edit '+label);
-   button.addEventListener('click',()=>open(section,fieldMap[label]));
-   row.appendChild(button);
+  if(!form){resolve(false);return}
+  const finish=e=>{if(e.detail?.section!==section)return;document.removeEventListener('syb-profile-section-saved',finish);resolve(e.detail.success===true)};
+  document.addEventListener('syb-profile-section-saved',finish);form.requestSubmit();
+ })}
+ save.addEventListener('click',async()=>{
+  if(!editing||busy)return;
+  for(const section of sections){
+   const form=document.getElementById('syb-profile-'+section+'-form');
+   if(form&&!form.checkValidity()){
+    form.reportValidity();form.querySelector(':invalid')?.scrollIntoView({behavior:'smooth',block:'center'});
+    sybProfileNote('Complete required fields before saving.',true);return
+   }
   }
- }
- const companyPanel=document.getElementById('sp-panel-company');
- if(companyPanel){
-  const banner=document.createElement('div');banner.className='sp-profile-quick-start';
-  banner.innerHTML='<p><strong>Complete your business information</strong> — tap Add / Edit beside any field, or open the full form.</p><button type="button">Fill company details</button>';
-  banner.querySelector('button').addEventListener('click',()=>open('company','[name="name"]'));
-  companyPanel.insertBefore(banner,companyPanel.firstChild);
- }
- const profileCard=document.querySelector('#page-profile .sp-user-card');
- if(profileCard){
-  const personal=document.createElement('button');personal.type='button';personal.className='sp-profile-inline-edit';
-  personal.style.position='static';personal.textContent='Add / Edit details';
-  personal.addEventListener('click',()=>open('personal','[name="display_name"]'));
-  const grid=profileCard.querySelector('.sp-user-grid');if(grid)grid.after(personal);
- }
+  busy=true;save.disabled=true;cancel.disabled=true;save.textContent='Saving…';
+  try{
+   let completed=true;
+   for(const section of sections){if(!await saveOne(section)){completed=false;break}}
+   if(completed){toggle(false);sybProfileNote('All profile sections saved.')}
+   else{page.classList.add('sp-unified-mode');note.textContent='Some information could not be saved. Check the error and try again; earlier sections may have saved.'}
+  }catch(err){sybProfileNote('Unable to save: '+(err?.message||'Unknown error'),true)}
+  finally{busy=false;save.disabled=false;cancel.disabled=false;save.textContent='Save changes'}
+ });
+ page.querySelectorAll('[data-profile-edit],[data-profile-cancel],#sp-profile-notice-update').forEach(b=>{b.hidden=true;b.style.display='none'});
 })();
 
 </script>
