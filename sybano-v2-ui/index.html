@@ -2814,6 +2814,24 @@ body:not(.sy-show-public-footer) .sy-public-home-only{display:none!important}
  #page-profile #syb-company-view{column-gap:10px!important}
 }
 
+
+/* Optional complete company records: accessible, organized, never an extra mandatory onboarding step. */
+#page-profile .syb-company-extra{grid-column:1/-1!important;display:block!important;min-width:0!important;width:100%!important;margin-top:4px!important;border:1px solid #e3eae5!important;border-radius:9px!important;background:#fafcfb!important;overflow:hidden!important}
+#page-profile .syb-company-extra>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-height:44px!important;padding:11px 13px!important;font-size:12px!important;font-weight:700!important;color:#244633!important;cursor:pointer!important;list-style:none!important}
+#page-profile .syb-company-extra>summary::-webkit-details-marker{display:none}
+#page-profile .syb-company-extra>summary:before{content:'+';display:inline-grid;place-items:center;flex:0 0 18px;width:18px;height:18px;border-radius:5px;background:#e5f3e9;color:#087638;font-size:15px;font-weight:600}
+#page-profile .syb-company-extra[open]>summary:before{content:'−'}
+#page-profile .syb-company-extra>summary span{margin-left:auto;color:#738177;font-size:10px;font-weight:520}
+#page-profile .syb-company-extra-help{margin:0!important;padding:0 13px 9px!important;font-size:11px!important;color:#69776e!important}
+#page-profile .syb-company-extra-fields{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px 12px!important;padding:6px 13px 14px!important;min-width:0!important}
+#page-profile .syb-company-extra-fields>label,#page-profile .syb-company-extra-fields>fieldset{min-width:0!important;margin:0!important;max-width:100%!important}
+#page-profile .syb-company-extra-fields>fieldset,#page-profile .syb-company-extra-fields>label:has(#sp-import-add){grid-column:1/-1!important}
+#page-profile .syb-company-extra-fields .sp-flag-select{min-width:0!important}
+#page-profile .syb-company-extra-fields .sp-platforms{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#page-profile .syb-company-extra-fields .sp-platforms label{font-size:11px!important}
+#page-profile .syb-company-extra-fields .sp-platforms img{height:17px!important;max-width:20px!important;object-fit:contain!important}
+#page-profile .syb-company-extra:focus-within{border-color:#9bcba8!important}
+@media(max-width:390px){#page-profile .syb-company-extra-fields{grid-template-columns:minmax(0,1fr)!important}#page-profile .syb-company-extra-fields>*{grid-column:1/-1!important}}
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -3968,7 +3986,7 @@ document.addEventListener('submit',async e=>{
    const result=await sybClient.from('sybano_profiles').upsert(payload,{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').single();
    if(result.error)throw result.error;sybAccountProfile=result.data;
   }else if(section==='company'){
-   const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:sybCompany?.address||'',phone:sybCompany?.phone||'',website:sybCompany?.website||'',registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim(),year_established:sybCompany?.year_established||null,employee_range:sybCompany?.employee_range||'',annual_revenue_range:sybCompany?.annual_revenue_range||'',city:String(data.city||'').trim(),postal_code:sybCompany?.postal_code||'',categories:spCollections.companyCategories.join(', '),import_countries:sybCompany?.import_countries||[],selling_platforms:sybCompany?.selling_platforms||[]};
+   const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:String(data.address||'').trim(),phone:String(data.phone||'').trim(),website:String(data.website||'').trim(),registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim(),year_established:data.year_established?Number(data.year_established):null,employee_range:String(data.employee_range||''),annual_revenue_range:String(data.annual_revenue_range||''),city:String(data.city||'').trim(),postal_code:String(data.postal_code||'').trim(),categories:spCollections.companyCategories.join(', '),import_countries:spCollections.importCountries.slice(),selling_platforms:[...form.querySelectorAll('input[name=selling_platforms]:checked')].map(el=>el.value)};
    if(!payload.name||!payload.country)throw Error('Company name and country are required when adding business details.');
    if(payload.website&&!/^https?:\/\//i.test(payload.website))throw Error('Company website must begin with https:// or http://');
    const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
@@ -4329,12 +4347,26 @@ sybAuthForm.addEventListener('submit',async e=>{
  // One simple company form: KYC ID is available separately, and old optional company fields remain safely in the database.
  const form=root.querySelector('#syb-profile-company-form');
  if(form){
-  const removeNames=['phone','year_established','employee_range','annual_revenue_range','address','postal_code'];
-  for(const name of removeNames)form.querySelector('[name="'+name+'"]')?.closest('label')?.remove();
-  form.querySelector('#sp-import-add')?.closest('label')?.remove();
-  form.querySelector('.sp-platforms')?.remove();
+  // Collect complete company details without burdening the default mobile editor.
+  // The optional controls remain mounted so existing values can be loaded and saved.
+  const extra=document.createElement('details');
+  extra.className='syb-company-extra';
+  extra.innerHTML='<summary>Additional company details <span>Optional</span></summary><p class="syb-company-extra-help">Website, company contact, size, revenue and trade history.</p><div class="syb-company-extra-fields"></div>';
+  const extraFields=extra.querySelector('.syb-company-extra-fields');
+  const primaryCity=form.querySelector('[name="city"]')?.closest('label');
+  const moveOptional=(name)=>{
+   const node=form.querySelector('[name="'+name+'"]')?.closest('label');
+   if(node)extraFields.append(node);
+  };
+  for(const name of ['website','phone','year_established','employee_range','annual_revenue_range','address','postal_code'])moveOptional(name);
+  const imports=form.querySelector('#sp-import-add')?.closest('label');
+  if(imports)extraFields.append(imports);
+  const platforms=form.querySelector('.sp-platforms');
+  if(platforms)extraFields.append(platforms);
   form.querySelector('.sp-edit-row-label')?.remove();
   form.querySelector('.sp-edit-country-readonly')?.remove();
+  if(primaryCity){primaryCity.querySelector('input')?.setAttribute('placeholder','City or location');form.querySelector('.sp-business-choices')?.after(primaryCity)}
+  if(extraFields.children.length)form.querySelector('.syb-profile-form-actions')?.before(extra);
   const reg=form.querySelector('[name="registration_number"]')?.closest('label');
   if(reg){
    const more=document.createElement('details');more.className='syb-simple-kyc-details';
