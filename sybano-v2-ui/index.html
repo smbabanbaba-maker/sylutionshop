@@ -2832,6 +2832,112 @@ body:not(.sy-show-public-footer) .sy-public-home-only{display:none!important}
 #page-profile .syb-company-extra-fields .sp-platforms img{height:17px!important;max-width:20px!important;object-fit:contain!important}
 #page-profile .syb-company-extra:focus-within{border-color:#9bcba8!important}
 @media(max-width:390px){#page-profile .syb-company-extra-fields{grid-template-columns:minmax(0,1fr)!important}#page-profile .syb-company-extra-fields>*{grid-column:1/-1!important}}
+
+/* SYBANO V4 — compact rhythm: remove exaggerated blank gaps, retain touch-accessibility */
+:root{--syb-tight-1:4px;--syb-tight-2:7px;--syb-tight-3:10px}
+#page-profile .sp-layout{margin-top:0!important}
+#page-profile .sp-main{gap:7px!important}
+#page-profile .sp-topline{margin-bottom:6px!important}
+#page-profile .sp-topline h1{margin:0!important}
+#page-profile .sp-user-card{row-gap:8px!important}
+#page-profile .sp-user-grid{padding-top:8px!important;gap:5px 12px!important}
+#page-profile .sp-user-grid>div{gap:3px!important;padding:3px 0!important}
+#page-profile .sp-section-header{padding-bottom:7px!important;margin-bottom:9px!important}
+#page-profile #syb-company-view{row-gap:10px!important;column-gap:12px!important}
+#page-profile #syb-company-view>div{gap:3px!important}
+#page-profile .sp-company-summary{row-gap:10px!important}
+#page-profile .sp-verification-card{gap:5px!important}
+#page-profile .sp-verification-card p{margin:0!important}
+#page-profile.sp-unified-mode .sp-unified-toolbar{margin-bottom:7px!important;padding:8px 10px!important}
+#page-profile .syb-profile-form{row-gap:9px!important}
+#page-profile .sp-edit-company-form{gap:9px 10px!important}
+#page-profile .syb-company-extra{margin-top:1px!important}
+#page-profile .syb-company-extra-fields{gap:8px 10px!important;padding:4px 11px 11px!important}
+#page-profile .syb-company-extra-help{padding-bottom:5px!important}
+#page-profile .sp-personal-editor{padding:10px!important}
+@media(max-width:800px){
+ /* Consistent page inset, never squash text or tap targets. */
+ .wrap{padding:5px 8px calc(80px + env(safe-area-inset-bottom))!important}
+ .page .section-head{gap:4px!important;margin:0 0 7px!important}
+ .page .section-head h1,.page .section-head h2{margin-top:0!important;margin-bottom:2px!important}
+ .page .section-sub{margin:1px 0 4px!important}
+ .page .eyebrow{margin-bottom:2px!important}
+ .page :is(.card,.panel,.syb-buyer-panel,.ap-block,.sv-card){box-shadow:none!important}
+ .page :is(.card,.panel,.syb-buyer-panel,.ap-block,.sv-card) :is(h2,h3){margin-top:0}
+ /* Profile: cards close together, paired fields aligned by row. */
+ #page-profile.syb-profile-page{padding:5px 0 calc(81px + env(safe-area-inset-bottom))!important}
+ #page-profile .sp-main{gap:6px!important}
+ #page-profile .sp-topline{margin-bottom:5px!important;min-height:31px!important}
+ #page-profile .sp-user-card,#page-profile .sp-section-card,#page-profile .sp-verification-card{padding:10px 11px!important}
+ #page-profile .sp-user-card{row-gap:7px!important;column-gap:9px!important}
+ #page-profile .sp-user-grid{padding-top:7px!important;row-gap:0!important}
+ #page-profile .sp-user-grid>div{padding:4px 0!important}
+ #page-profile .sp-user-grid>div>span,#page-profile .sp-user-grid>div>strong{line-height:1.35!important}
+ #page-profile .sp-section-header{margin-bottom:8px!important;padding-bottom:7px!important}
+ #page-profile #syb-company-view{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:9px!important;column-gap:10px!important}
+ #page-profile #syb-company-view>div{gap:2px!important}
+ #page-profile #syb-company-view>div>span:first-child,#page-profile #syb-company-view>div>strong{line-height:1.36!important}
+ #page-profile .sp-verification-card{padding:10px 11px!important;gap:4px!important}
+ #page-profile .sp-verification-card p{margin:0!important}
+ #page-profile.sp-unified-mode .sp-unified-toolbar{margin-bottom:6px!important}
+ #page-profile .syb-profile-form{row-gap:8px!important}
+ #page-profile .sp-edit-company-form{gap:8px!important}
+ #page-profile .sp-company-summary{row-gap:9px!important}
+ /* Marketplace home: stop 20px+ whitespace between each section. */
+ #page-home .syb-search-hero{padding:11px 10px!important;margin:0 0 5px!important}
+ #page-home .sy-mobile-hero-title{margin:0 0 5px!important}
+ #page-home .syb-search-stack{padding:7px!important}
+ #page-home .syb-home-content{padding:0!important}
+ #page-home .syb-welcome{margin:0!important;padding:5px 0!important;gap:5px!important}
+ #page-home .syb-shortcuts{gap:4px!important}
+ #page-home .syb-feed-panel{margin-top:5px!important;margin-bottom:5px!important}
+ #page-home .syb-feed-tabs,#page-home .syb-filter-bar{gap:4px!important;margin:0 0 5px!important}
+ #page-home .sy-section-heading{margin:8px 0 5px!important;padding:0!important;gap:5px!important}
+ #page-home :is(.sy-region-section,.sy-mobile-freq-card){margin-top:7px!important;margin-bottom:7px!important}
+ #page-home #home-products{gap:7px!important}
+ #page-home #home-products .trade-prod-body{padding:6px!important}
+ /* Buyer and seller: no separate giant margins around each panel. */
+ #page-buyer.syb-buyer-page{padding-bottom:77px!important}
+ #page-buyer .syb-buyer-layout,#page-buyer .syb-buyer-main{gap:6px!important}
+ #page-buyer .syb-buyer-topbar{min-height:45px!important;padding:7px 9px!important}
+ #page-buyer .syb-buyer-banner{margin:4px 3px!important;padding:7px 9px!important}
+ #page-buyer .syb-buyer-panel{padding:9px 10px!important}
+ #page-buyer .syb-buyer-panel-head{margin-bottom:5px!important}
+ #page-buyer .syb-buyer-kpis{gap:6px!important}
+ #page-buyer .syb-buyer-kpis>div{min-height:70px!important;padding:8px!important}
+ #page-buyer .syb-buyer-mobile-actions{gap:5px!important}
+ #page-buyer .syb-buyer-mobile-actions button{min-height:56px!important;padding:6px 3px!important}
+ #page-seller .workspace,#page-seller .ws-main{gap:7px!important}
+ #page-seller .panel-grid,#page-seller .kpis{gap:7px!important}
+ /* Add Product and KYC: fields tight, controls still tappable. */
+ #page-add-product.ap-page{padding:6px 0 calc(80px + env(safe-area-inset-bottom))!important}
+ #page-add-product .ap-heading{margin-bottom:7px!important;gap:4px!important}
+ #page-add-product .ap-layout{gap:7px!important}
+ #page-add-product .ap-block{padding:9px 10px!important;margin-bottom:7px!important}
+ #page-add-product .ap-grid,#page-add-product .ap-fields{gap:8px!important}
+ #page-add-product .ap-photo-previews{gap:6px!important}
+ #page-verification.syb-verify-page{padding:6px 0 calc(80px + env(safe-area-inset-bottom))!important}
+ #page-verification .sv-head{margin-bottom:7px!important}
+ #page-verification .sv-layout,#page-verification .sv-main{gap:7px!important}
+ #page-verification .sv-card{padding:9px 10px!important;margin-bottom:0!important}
+ /* Sourcing, messages, product lists. */
+ #page-rfqs.sy-rfq-page{padding:6px 0 calc(80px + env(safe-area-inset-bottom))!important}
+ #page-rfqs .sy-rfq-heading{margin-bottom:7px!important;gap:5px!important}
+ #page-rfqs .sy-rfq-tabs{margin:0 0 6px!important;gap:4px!important}
+ #page-products .toolbar,#page-suppliers .toolbar{gap:5px!important;margin-bottom:7px!important}
+ #page-products #all-products,#page-suppliers .products{gap:7px!important}
+ #page-messages .card{padding:10px!important}
+ #page-messages .empty{padding:11px!important;min-height:115px!important}
+ /* Keep 44px interactive controls; shrink surrounding whitespace, not usability. */
+ .page button:not(.bottom-nav button){max-width:100%}
+ .page input:not([type="radio"]):not([type="checkbox"]),.page select{box-sizing:border-box}
+}
+@media(min-width:801px){
+ #page-profile .sp-main{gap:9px!important}
+ #page-profile #syb-company-view{row-gap:12px!important}
+ #page-buyer .syb-buyer-main{gap:10px!important}
+}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
