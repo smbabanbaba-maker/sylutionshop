@@ -4130,7 +4130,7 @@ sybAuthForm.addEventListener('submit',async e=>{
 /* Remove unused profile UI elements from the rendered page without touching existing Supabase records. */
 (function(){
  const root=document.getElementById('page-profile');if(!root)return;
- for(const selector of ['#sp-profile-notice','.sp-score-column','.sp-tabs','#sp-panel-sourcing','#sp-panel-settings','.sp-shortcuts']){
+ for(const selector of ['#sp-profile-notice','.sp-score-column','.sp-tabs','#sp-panel-sourcing','#sp-panel-settings','.sp-shortcuts','.syb-profile-optional-toggle','.syb-profile-optional-caption']){
   root.querySelector(selector)?.remove();
  }
  // The name is already the account heading; keep the technical node for legacy updates without duplicating it visually.
