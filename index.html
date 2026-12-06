@@ -3916,8 +3916,8 @@ function renderWorkspaces(){document.getElementById('buyer-rfq-count').textConte
  const buyerCountryNode=document.getElementById('syb-buyer-profile-country');if(buyerCountryNode)buyerCountryNode.textContent=buyerCountry;
  const verifyNode=document.getElementById('syb-buyer-verification');if(verifyNode)verifyNode.textContent='Not verified';
 }
-const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','verification'],['Report','bar-chart','buyer-report']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-go="add-product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}document.getElementById('buyer-menu').innerHTML='<div class="syb-buyer-side-title">BUYER TOOLS</div>'+[
- ['Dashboard','dashboard','buyer'],['Buying Requests','file','rfqs'],['Messages','message','messages'],['Saved Products','heart','products'],['My Contacts','user','profile'],['Profile','user','profile'],['Verification','shield','verification']
+const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','verification']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-go="add-product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}document.getElementById('buyer-menu').innerHTML='<div class="syb-buyer-side-title">BUYER TOOLS</div>'+[
+ ['Dashboard','dashboard','buyer'],['Buying Requests','file','rfqs'],['Messages','message','messages'],['Saved Products','heart','products'],['My Contacts','user','profile'],['Profile','user','profile'],['Verification','shield','verification'],['Report','bar-chart','buyer-report']
  ].map(([name,ico,dest])=>'<button class="syb-buyer-nav-link'+(dest==='buyer'?' active':'')+'" data-go="'+dest+'">'+icon(ico)+'<span>'+name+'</span></button>').join('');
 sidebar(sellerNav,'seller-menu');
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.add('hidden'),3200)}
@@ -4671,8 +4671,8 @@ const syMobileMenuPanel=document.getElementById('sy-mobile-menu-panel');
 syMobileMenuBtn.addEventListener('click',()=>{const open=syMobileMenuPanel.classList.toggle('hidden')===false;syMobileMenuBtn.setAttribute('aria-expanded',String(open));});
 syMobileMenuPanel.addEventListener('click',e=>{if(e.target.closest('[data-go]')){syMobileMenuPanel.classList.add('hidden');syMobileMenuBtn.setAttribute('aria-expanded','false')}});
 document.addEventListener('click',e=>{if(!syMobileMenuPanel.classList.contains('hidden')&&!e.target.closest('#sy-mobile-menu-btn,#sy-mobile-menu-panel')){syMobileMenuPanel.classList.add('hidden');syMobileMenuBtn.setAttribute('aria-expanded','false')}});
-renderProducts();renderSuppliers();renderWorkspaces();window.addEventListener('hashchange',()=>{const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash)){const id=hash.slice(8);if(!syCurrentProduct||String(syCurrentProduct.id)!==id)sybOpenProductFromHash(id)}else if(['home','products','suppliers','buyer','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash)});
-const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash))sybOpenProductFromHash(hash.slice(8));else if(['home','products','suppliers','buyer','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash);
+renderProducts();renderSuppliers();renderWorkspaces();window.addEventListener('hashchange',()=>{const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash)){const id=hash.slice(8);if(!syCurrentProduct||String(syCurrentProduct.id)!==id)sybOpenProductFromHash(id)}else if(['home','products','suppliers','buyer','buyer-report','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash)});
+const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash))sybOpenProductFromHash(hash.slice(8));else if(['home','products','suppliers','buyer','buyer-report','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash);
 </script>
 
 <script>
@@ -4996,6 +4996,20 @@ sybAuthForm.addEventListener('submit',async e=>{
 
 </script>
 <script>
+
+/* Highlight report route in the green buyer navigation without altering account data. */
+(function(){
+ const originalGo=go;
+ go=function(id){
+  originalGo(id);
+  document.querySelectorAll('#buyer-menu .syb-buyer-nav-link').forEach(button=>{
+   const selected=button.dataset.go===id;
+   button.classList.toggle('active',selected);
+   if(selected)button.setAttribute('aria-current','page');
+   else button.removeAttribute('aria-current');
+  });
+ };
+})();
 /* SYBANO local-draft-only report. Preserve existing navigation and data. */
 document.getElementById('syb-report-refresh')?.addEventListener('click',()=>{
  const value=typeof rfqs!=='undefined'&&Array.isArray(rfqs)?rfqs.length:0;
