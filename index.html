@@ -3341,6 +3341,46 @@ body{background:var(--syb-color-canvas)!important}
 .syb-report-legend{font-size:11px;color:#6E7D8B;margin-top:10px}
 @media(max-width:700px){#page-buyer-report{padding:10px 8px 80px}.syb-report-grid{grid-template-columns:minmax(0,1fr)}.syb-report-card{min-height:225px;padding:13px}.syb-report-top h1{font-size:19px}.syb-report-controls{width:100%}.syb-report-controls select{flex:1;min-width:110px}}
 
+
+/* SYBANO Seller Products Workspace 2026-12-06 */
+#page-seller-products{background:#F1F3F5;padding:13px 13px 60px;min-height:70vh}
+.syb-sp-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.syb-sp-head h1{margin:2px 0;font-size:21px;color:#1B2B3D}
+.syb-sp-head small{font-size:11px;color:#697888}
+.syb-sp-add{background:#078B41;border:1px solid #078B41;color:#FFF;padding:11px 14px;border-radius:9px;font-weight:750;font-size:12px;display:flex;align-items:center;gap:7px}
+.syb-sp-add:hover{background:#067536}
+.syb-sp-panel{background:white;border:1px solid #E0E6EC;border-radius:10px;overflow:hidden}
+.syb-sp-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:13px}
+.syb-sp-toolbar input,.syb-sp-toolbar select{min-height:39px;border:1px solid #D7DFE6;border-radius:8px;padding:9px 11px;background:#FFF;color:#293747;font-size:12px}
+.syb-sp-toolbar input{flex:1 1 240px;min-width:150px}
+.syb-sp-toolbar select{flex:0 1 175px}
+.syb-sp-count{font-size:11px;color:#6D7785;font-weight:700}
+.syb-sp-table-wrap{overflow-x:auto;width:100%}
+.syb-sp-table{border-collapse:collapse;min-width:775px;width:100%;text-align:left}
+.syb-sp-table th{background:#1D2B3F;color:#FFF;font-size:11px;font-weight:650;padding:13px 12px;white-space:nowrap}
+.syb-sp-table td{font-size:12px;color:#344054;padding:12px;border-bottom:1px solid #EDF1F5;vertical-align:middle}
+.syb-sp-table tr:last-child td{border-bottom:0}
+.syb-sp-product{display:flex;align-items:center;gap:10px;min-width:200px}
+.syb-sp-product img{width:46px;height:46px;object-fit:contain;border-radius:7px;border:1px solid #E7EAED;background:#F6F7F8}
+.syb-sp-placeholder{width:46px;height:46px;flex:none;border-radius:7px;background:#EFF4F0;display:grid;place-items:center;color:#078B41}
+.syb-sp-product strong{display:block;color:#1A2938;font-size:12px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.syb-sp-product small{display:block;color:#697888;margin-top:3px;font-size:10px}
+.syb-sp-state{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;font-size:10px;font-weight:750}
+.syb-sp-state[data-state="published"]{color:#13723D;background:#E5F8EB}
+.syb-sp-state[data-state="draft"]{color:#536177;background:#EEF2F7}
+.syb-sp-state[data-state="submitted"],.syb-sp-state[data-state="pending"],.syb-sp-state[data-state="under_review"]{color:#986109;background:#FFF1CF}
+.syb-sp-state[data-state="rejected"]{color:#B42336;background:#FFE9EB}
+.syb-sp-actions{display:flex;gap:6px;flex-wrap:wrap}
+.syb-sp-actions button{border:1px solid #DCE4EB;background:#FFF;color:#26527A;padding:7px 9px;border-radius:7px;font-size:11px;font-weight:700}
+.syb-sp-actions button:hover{background:#E9F4FF}
+.syb-sp-actions button[data-syb-submit]{background:#E8F7EE;color:#087A3A;border-color:#C9EAD5}
+.syb-sp-empty{padding:52px 15px;text-align:center;color:#64748B}
+.syb-sp-empty strong{display:block;font-size:16px;color:#263445;margin-bottom:8px}
+.syb-sp-empty p{font-size:12px;margin:0 0 18px}
+.syb-sp-empty button{background:#078B41;color:#FFF;border:0;border-radius:8px;padding:10px 15px;font-weight:750}
+.syb-sp-foot{color:#738092;padding:10px 13px;font-size:11px;border-top:1px solid #E9EDF2;background:#FBFCFD}
+@media(max-width:700px){#page-seller-products{padding:9px 8px 75px}.syb-sp-head h1{font-size:19px}.syb-sp-toolbar{padding:10px;gap:7px}.syb-sp-toolbar input{flex-basis:100%}.syb-sp-toolbar select{flex:1 1 130px}.syb-sp-table{min-width:660px}.syb-sp-table td,.syb-sp-table th{padding:10px 8px}}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -3546,6 +3586,12 @@ body{background:var(--syb-color-canvas)!important}
 </section>
 <section id="page-seller" class="page"><div class="workspace"><aside class="sidebar card" id="seller-menu"></aside><div class="ws-main"><div class="ws-intro card"><div><span class="eyebrow">SYBANO / Seller Workspace</span><h1>Seller Center</h1><p>Your products, shop, verification and customer enquiries.</p></div><button class="btn btn-primary" data-go="add-product">+ Add Product</button></div><div class="notice" id="seller-live-notice">Sign in to see your own saved products. Only approved listings can appear publicly.</div><div class="kpis"><div class="kpi"><small>My Products</small><strong id="seller-product-count">0</strong><div class="kpi-foot">Draft listings</div></div><div class="kpi"><small>Published</small><strong>0</strong><div class="kpi-foot">Requires real approval</div></div><div class="kpi"><small>Incoming Requests</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div><div class="kpi"><small>Quotations</small><strong>0</strong><div class="kpi-foot">Not connected yet</div></div></div><div class="panel-grid"><div class="panel card"><h3>My Product Drafts</h3><p>Drafts stay in this browser; they will not show in the public marketplace.</p><div id="seller-drafts" class="empty">No product drafts yet. Add your first product to preview the workflow.</div></div><div class="panel card"><h3>Get ready to sell</h3><p>Recommended setup sequence for a verified seller.</p><ul class="checklist"><li><span class="num">1</span> Create your business profile</li><li><span class="num">2</span> Submit verification documents</li><li><span class="num">3</span> Add real product photos and details</li><li><span class="num">4</span> Submit listings for approval</li></ul><button class="btn btn-outline btn-sm" data-go="profile">View Profile →</button></div></div></div></div></section>
 
+<section id="page-seller-products" class="page" aria-label="Manage seller products">
+<div class="syb-sp-head"><div><small>SYBANO / SELLER WORKSPACE</small><h1>Products</h1><small>Manage your own product listings and review status.</small></div><button type="button" class="syb-sp-add" data-go="add-product">＋ Post New Product</button></div>
+<div class="syb-sp-panel"><div class="syb-sp-toolbar"><label for="syb-sp-search" style="font-size:12px;font-weight:650">Filters</label><input id="syb-sp-search" type="search" placeholder="Search your products" aria-label="Search seller products"><select id="syb-sp-filter" aria-label="Filter listing status"><option value="all">All status</option><option value="draft">Draft</option><option value="submitted">Submitted</option><option value="pending">Pending</option><option value="published">Published</option><option value="rejected">Rejected</option></select><span class="syb-sp-count" id="syb-sp-count">0 products</span></div>
+<div class="syb-sp-table-wrap"><table class="syb-sp-table"><thead><tr><th>Product name</th><th>Category</th><th>Price / MOQ</th><th>Status</th><th>Posted date</th><th>Actions</th></tr></thead><tbody id="syb-sp-rows"></tbody></table></div>
+<div id="syb-sp-empty" class="syb-sp-empty"><strong>No products yet</strong><p>Your listings will appear here after you sign in and add products.</p><button type="button" data-go="add-product">＋ Post New Product</button></div>
+<div class="syb-sp-foot">Only genuine account listings are shown. Views, RFQ matching and inquiries are not shown without connected analytics.</div></div></section>
 <section id="page-buyer-report" class="page" aria-label="Buyer performance report">
  <div class="syb-report-top"><div><small>SYBANO / BUYER WORKSPACE</small><h1>Report</h1></div><div class="syb-report-controls"><select id="syb-report-period" aria-label="Report period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button type="button" class="syb-report-refresh" id="syb-report-refresh">Refresh</button><button class="syb-report-back" data-go="buyer" type="button">← Dashboard</button></div></div>
  <div class="syb-report-grid">
@@ -3916,7 +3962,7 @@ function renderWorkspaces(){document.getElementById('buyer-rfq-count').textConte
  const buyerCountryNode=document.getElementById('syb-buyer-profile-country');if(buyerCountryNode)buyerCountryNode.textContent=buyerCountry;
  const verifyNode=document.getElementById('syb-buyer-verification');if(verifyNode)verifyNode.textContent='Not verified';
 }
-const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','verification']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-go="add-product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}document.getElementById('buyer-menu').innerHTML='<div class="syb-buyer-side-title">BUYER TOOLS</div>'+[
+const navs=[['Overview','dashboard','buyer'],['Find Products','search','products'],['My Favorites','heart','products'],['Messages','message','messages'],['Profile','user','profile']];const sellerNav=[['Overview','dashboard','seller'],['Add Product','plus','product'],['My Products','package','seller-products'],['My Shop','store','seller'],['Messages','message','messages'],['Verification','shield','verification']];function sidebar(items,target){document.getElementById(target).innerHTML='<div class="side-heading">Workspace navigation</div>'+items.map(([name,ico,target])=>`<button class="side-link ${name==='Overview'?'active':''}" ${target==='product'?'data-go="add-product"':`data-go="${target}"`}>${icon(ico)} ${name}</button>`).join('')+'<div class="side-sep"></div><div style="padding:8px 10px;font-size:10px;color:#98a2b3">UI prototype · No live data</div>'}document.getElementById('buyer-menu').innerHTML='<div class="syb-buyer-side-title">BUYER TOOLS</div>'+[
  ['Dashboard','dashboard','buyer'],['Buying Requests','file','rfqs'],['Messages','message','messages'],['Saved Products','heart','products'],['My Contacts','user','profile'],['Profile','user','profile'],['Verification','shield','verification'],['Report','bar-chart','buyer-report']
  ].map(([name,ico,dest])=>'<button class="syb-buyer-nav-link'+(dest==='buyer'?' active':'')+'" data-go="'+dest+'">'+icon(ico)+'<span>'+name+'</span></button>').join('');
 sidebar(sellerNav,'seller-menu');
@@ -4141,7 +4187,7 @@ async function sybLoadListings(){
 }
 function sybRenderListings(){
  document.getElementById('seller-product-count').textContent=sybListings.length;
- const el=document.getElementById('seller-drafts');if(!el)return;
+ const el=document.getElementById('seller-drafts');sybRenderProductManager();if(!el)return;
  el.className=sybListings.length?'':'empty';
  el.innerHTML=sybListings.length?sybListings.map(p=>{
  const status=escapeHtml(p.status),id=escapeHtml(p.id);
@@ -4671,8 +4717,8 @@ const syMobileMenuPanel=document.getElementById('sy-mobile-menu-panel');
 syMobileMenuBtn.addEventListener('click',()=>{const open=syMobileMenuPanel.classList.toggle('hidden')===false;syMobileMenuBtn.setAttribute('aria-expanded',String(open));});
 syMobileMenuPanel.addEventListener('click',e=>{if(e.target.closest('[data-go]')){syMobileMenuPanel.classList.add('hidden');syMobileMenuBtn.setAttribute('aria-expanded','false')}});
 document.addEventListener('click',e=>{if(!syMobileMenuPanel.classList.contains('hidden')&&!e.target.closest('#sy-mobile-menu-btn,#sy-mobile-menu-panel')){syMobileMenuPanel.classList.add('hidden');syMobileMenuBtn.setAttribute('aria-expanded','false')}});
-renderProducts();renderSuppliers();renderWorkspaces();window.addEventListener('hashchange',()=>{const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash)){const id=hash.slice(8);if(!syCurrentProduct||String(syCurrentProduct.id)!==id)sybOpenProductFromHash(id)}else if(['home','products','suppliers','buyer','buyer-report','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash)});
-const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash))sybOpenProductFromHash(hash.slice(8));else if(['home','products','suppliers','buyer','buyer-report','seller','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash);
+renderProducts();renderSuppliers();renderWorkspaces();window.addEventListener('hashchange',()=>{const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash)){const id=hash.slice(8);if(!syCurrentProduct||String(syCurrentProduct.id)!==id)sybOpenProductFromHash(id)}else if(['home','products','suppliers','buyer','buyer-report','seller','seller-products','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash)});
+const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash))sybOpenProductFromHash(hash.slice(8));else if(['home','products','suppliers','buyer','buyer-report','seller','seller-products','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash);
 </script>
 
 <script>
@@ -5024,5 +5070,35 @@ document.addEventListener('click',event=>{
  const counter=document.getElementById('syb-report-drafts');
  if(counter)counter.textContent=String(value);
 });
+</script>
+<script>
+/* Seller product management uses the same authenticated Supabase listings and existing actions. */
+function sybRenderProductManager(){
+ const body=document.getElementById('syb-sp-rows'),empty=document.getElementById('syb-sp-empty');
+ if(!body||!empty)return;
+ const q=(document.getElementById('syb-sp-search')?.value||'').trim().toLowerCase();
+ const status=document.getElementById('syb-sp-filter')?.value||'all';
+ const all=sybUser?sybListings:[];
+ const rows=all.filter(p=>(status==='all'||p.status===status)&&(String(p.title||'')+' '+String(p.category||'')).toLowerCase().includes(q));
+ document.getElementById('syb-sp-count').textContent=rows.length+' of '+all.length+' products';
+ body.innerHTML=rows.map(p=>{
+  const id=escapeHtml(String(p.id||'')),state=String(p.status||'draft'),safeStatus=escapeHtml(state),title=escapeHtml(String(p.title||'Untitled'));
+  const img=p.image_paths?.[0]&&sybClient?sybClient.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:'';
+  const thumb=img?'<img src="'+escapeHtml(img)+'" alt="" loading="lazy">':'<span class="syb-sp-placeholder">▣</span>';
+  const editing=state==='draft'||state==='rejected';
+  const date=p.created_at&&Number.isFinite(Date.parse(p.created_at))?new Date(p.created_at).toLocaleDateString():'—';
+  return '<tr><td><div class="syb-sp-product">'+thumb+'<div><strong title="'+title+'">'+title+'</strong><small>'+escapeHtml(String(p.country_of_origin||''))+'</small></div></div></td>'+
+   '<td>'+escapeHtml(String(p.category||'—'))+'</td><td>'+escapeHtml(String(p.currency||''))+' '+escapeHtml(String(p.unit_price??'—'))+'<br><small>MOQ '+escapeHtml(String(p.min_order_quantity??'—'))+' '+escapeHtml(String(p.unit||''))+'</small></td>'+
+   '<td><span class="syb-sp-state" data-state="'+safeStatus+'">'+safeStatus.replaceAll('_',' ')+'</span></td><td>'+escapeHtml(date)+'</td>'+
+   '<td><div class="syb-sp-actions"><button type="button" data-syb-preview="'+id+'">View</button>'+(editing?'<button type="button" data-syb-edit="'+id+'">Edit</button><button type="button" data-syb-submit="'+id+'">Submit</button>':'')+'</div></td></tr>';
+ }).join('');
+ const hasRows=rows.length>0;
+ body.closest('.syb-sp-table-wrap').hidden=!hasRows;
+ empty.hidden=hasRows;
+ empty.querySelector('strong').textContent=all.length?'No matching products':(sybUser?'No products yet':'Sign in to manage products');
+ empty.querySelector('p').textContent=all.length?'Try another search or status filter.':(sybUser?'Post your first listing to manage it here.':'Sign in using Add Product to load your seller account listings.');
+}
+document.getElementById('syb-sp-search')?.addEventListener('input',sybRenderProductManager);
+document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderProductManager);
 </script>
 </body></html>
