@@ -4871,7 +4871,7 @@ function sybRenderAccount(){
  }
  sybText('syb-buyer-level','Profile Level '+profileLevel+' · '+score+'% complete');
  sybText('syb-buyer-progress-ring',score+'%');
- for(const id of ['syb-profile-score-fill','syb-buyer-progress-ring'])document.getElementById(id)?.style.setProperty('--syb-score',String(score));
+ for(const id of ['syb-profile-score-fill','syb-buyer-progress-ring','syb-progress-profile'])document.getElementById(id)?.style.setProperty('--syb-score',String(score));
  const buyerProgress=document.getElementById('syb-buyer-progress');
  if(buyerProgress)buyerProgress.title='Profile level is based on completed account and company details; it does not mean business verification.';
  sybText('sp-score-mobile-label',score===100?'Complete':score>=75?'Good':score>=40?'In progress':'Incomplete');
