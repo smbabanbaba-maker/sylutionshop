@@ -3676,6 +3676,29 @@ body.syb-profile-reminder-visible #syb-buyer-banner,body.syb-profile-reminder-vi
  #page-home .syb-popular button{font-size:9px!important;padding:5px 7px!important}
 }
 
+
+/* SYBANO profile dropdown menu refinement 2026-12-06 */
+#sy-account-dropdown{border-radius:13px!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:4px 0!important;background:#FFF!important}
+#sy-account-dropdown .sy-account-menu-person{padding:13px 14px!important;gap:12px!important;min-height:75px!important}
+#sy-account-dropdown .sy-account-menu-avatar{height:43px!important;width:43px!important;flex:0 0 43px!important;font-size:17px!important;background:#E7F6EB!important;color:#067F3E!important}
+#sy-account-dropdown .sy-account-menu-person strong{font-size:13px!important;font-weight:740!important;color:#22312A!important}
+#sy-account-dropdown .sy-account-menu-person small{font-size:11px!important;color:#66756E!important}
+#sy-account-dropdown #sy-account-menu-status{font-size:10px!important;color:#118045!important}
+#sy-account-dropdown .sy-account-menu-primary{padding:5px 7px!important}
+#sy-account-dropdown .sy-account-menu-primary button{min-height:39px!important;display:flex!important;align-items:center!important;gap:11px!important;padding:8px 11px!important;border:0!important;border-radius:8px!important;background:#FFF!important;font-size:12px!important;font-weight:580!important;color:#27352C!important;text-align:left!important;line-height:1.35!important}
+#sy-account-dropdown .sy-account-menu-primary button[hidden]{display:none!important}
+#sy-account-dropdown .sy-account-menu-primary button:hover,#sy-account-dropdown .sy-account-menu-primary button:focus-visible{background:#EFF9F2!important;color:#087C3C!important}
+#sy-account-dropdown .sy-account-menu-primary button span[data-icon] svg{width:17px!important;height:17px!important;color:#6A7B71!important}
+#sy-account-dropdown .sy-account-menu-primary button:hover span[data-icon] svg{color:#087C3C!important}
+#sy-account-dropdown .sy-account-menu-divider{height:1px!important;background:#E9EEEA!important;margin:6px 8px!important}
+#sy-account-dropdown #sy-account-sign-out{color:#B42335!important}
+#sy-account-dropdown #sy-account-sign-out span[data-icon] svg{color:#B42335!important}
+@media(max-width:800px){
+ #sy-account-dropdown{width:min(348px,calc(100vw - 20px))!important;max-height:calc(100dvh - 118px)!important;top:54px!important;right:10px!important}
+ #sy-account-dropdown .sy-account-menu-person{padding:11px 12px!important;min-height:69px!important}
+ #sy-account-dropdown .sy-account-menu-primary button{min-height:40px!important;font-size:12px!important}
+}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -3697,15 +3720,15 @@ body.syb-profile-reminder-visible #syb-buyer-banner,body.syb-profile-reminder-vi
 <div class="sy-account-menu-person"><span class="sy-account-menu-avatar" aria-hidden="true">S</span><div><strong id="sy-account-menu-name">SYBANO Member</strong><small id="sy-account-menu-email">Sign in to access your account</small><span id="sy-account-menu-status">Not verified</span></div></div>
 <div class="sy-account-menu-links sy-account-menu-primary">
 <button type="button" role="menuitem" data-go="buyer" data-account-only><span data-icon="dashboard"></span> Dashboard</button>
-<button type="button" role="menuitem" data-go="profile" data-account-only><span data-icon="user"></span> My Profile</button>
-<button type="button" role="menuitem" data-modal="rfq" data-account-only><span data-icon="plus"></span> Post Buying Request</button>
-<button type="button" role="menuitem" data-go="verification" data-account-only><span data-icon="shield"></span> Business Verification</button>
-<button type="button" role="menuitem" data-go="seller" data-account-only><span data-icon="store"></span> Seller Center</button>
 <button type="button" role="menuitem" data-go="products" data-account-only><span data-icon="search"></span> Find Products</button>
 <button type="button" role="menuitem" data-go="messages" data-account-only><span data-icon="message"></span> Messages</button>
+<button type="button" role="menuitem" data-modal="rfq" data-account-only><span data-icon="plus"></span> Post Buying Request</button>
 <button type="button" role="menuitem" data-go="rfqs" data-account-only><span data-icon="file"></span> Buying Requests</button>
+<button type="button" role="menuitem" data-go="profile" data-account-only><span data-icon="user"></span> My Profile</button>
 <button type="button" role="menuitem" data-go="buyer-report" data-account-only><span data-icon="bar-chart"></span> Report</button>
+<button type="button" role="menuitem" data-go="verification" data-account-only><span data-icon="shield"></span> Verification</button>
 <div class="sy-account-menu-divider" role="separator"></div>
+<button type="button" role="menuitem" data-go="seller" data-account-only><span data-icon="store"></span> Seller Center / My Shop</button>
 <button type="button" role="menuitem" id="sy-account-sign-out"><span data-icon="arrow"></span><span id="sy-account-sign-out-label">Sign in</span></button>
 </div></div>
 <div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button></div>
