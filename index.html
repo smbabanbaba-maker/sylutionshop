@@ -3720,6 +3720,66 @@ body.syb-profile-reminder-visible #syb-buyer-banner,body.syb-profile-reminder-vi
 }
 @media(max-width:360px){#sy-account-dropdown{width:min(276px,calc(100vw - 18px))!important;right:9px!important}}
 
+
+/* SYBANO Freshdi-style profile mobile layout 2026-12-06 */
+@media(max-width:768px){
+ #page-profile.syb-profile-page{background:#F0F1F4!important;padding:8px 10px 92px!important;max-width:100%!important;color:#18212B!important}
+ #page-profile *{box-sizing:border-box}
+ #page-profile .sp-topline{margin:0 0 12px!important;padding:0 2px!important;max-width:none!important}
+ #page-profile .sp-topline h1{font-size:19px!important;font-weight:780!important;color:#161D26!important}
+ #page-profile .sp-topline .sp-back{display:none!important}
+ #page-profile .syb-progress-profile{min-height:82px!important;padding:13px 15px!important;margin:0 0 10px!important;display:flex!important;align-items:center!important;gap:8px!important;border:0!important;border-radius:12px!important;background:#FFF!important;box-shadow:0 2px 8px #182C3B0B!important;max-width:none!important}
+ #page-profile .syb-progress-profile .syb-progress-label{margin-right:auto!important;flex:1!important;min-width:0!important}
+ #page-profile .syb-progress-profile .syb-progress-label strong{font-size:16px!important;font-weight:780!important;color:#131B24!important}
+ #page-profile .syb-progress-profile .syb-progress-grade{font-size:12px!important;color:#D14348!important;font-weight:750!important;white-space:nowrap!important}
+ #page-profile .syb-progress-profile .syb-progress-number{display:grid!important;place-items:center!important;flex:0 0 50px!important;width:50px!important;height:50px!important;margin:0!important;border-radius:50%!important;font-size:13px!important;font-weight:780!important;color:#1F2937!important;background:radial-gradient(circle at center,#FFF 58%,transparent 60%),conic-gradient(#E1494F calc(var(--syb-score,0) * 1%),#EDEFF1 0)!important}
+ #page-profile .syb-progress-profile .syb-progress-track,#page-profile .syb-progress-profile .syb-level-chip{display:none!important}
+ #page-profile .syb-progress-profile .syb-progress-chevron{font-size:25px!important;color:#283441!important;padding-left:2px!important}
+ #page-profile .sp-layout,#page-profile .sp-main{display:block!important;width:100%!important;max-width:100%!important;padding:0!important;margin:0!important}
+ #page-profile .sp-score-column{display:none!important}
+ #page-profile .sp-user-card{display:grid!important;grid-template-columns:60px minmax(0,1fr) 25px!important;gap:10px!important;padding:16px 13px!important;margin:0 0 10px!important;background:#FFF!important;border:0!important;border-radius:12px!important;box-shadow:0 2px 8px #172B3B0A!important;align-items:start!important}
+ #page-profile .sp-user-card .sp-avatar{width:58px!important;height:58px!important;flex-basis:58px!important;font-size:20px!important;grid-column:1!important;background:#DBF5E5!important;color:#08743B!important}
+ #page-profile .sp-user-details{display:contents!important}
+ #page-profile .sp-user-heading{grid-column:2!important;grid-row:1!important;display:flex!important;align-items:flex-start!important;flex-wrap:wrap!important;gap:4px 7px!important;min-width:0!important;padding:2px 0!important}
+ #page-profile .sp-user-heading #profile-display-name{width:100%!important;display:block!important;font-size:15px!important;font-weight:790!important;line-height:1.3!important;color:#17212B!important;overflow-wrap:anywhere!important}
+ #page-profile #sp-header-country{font-size:11px!important;color:#374151!important;background:#F5F7F6!important;padding:3px 5px!important;border-radius:4px!important}
+ #page-profile #syb-profile-status{font-size:10px!important;font-weight:740!important;line-height:1.25!important;padding:3px 6px!important}
+ #page-profile #syb-profile-level-pill{font-size:10px!important;padding:3px 5px!important}
+ #page-profile .sp-edit-icon{grid-column:3!important;grid-row:1!important;align-self:start!important;margin:0!important;min-width:27px!important;color:#314455!important}
+ #page-profile .sp-edit-icon svg{width:20px!important;height:20px!important}
+ #page-profile .sp-user-grid{grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:7px 0 0!important;padding:0!important;border:0!important}
+ #page-profile .sp-user-grid>div{display:grid!important;grid-template-columns:118px minmax(0,1fr)!important;gap:7px!important;min-width:0!important;align-items:baseline!important;padding:7px 0!important;border:0!important}
+ #page-profile .sp-user-grid>div>span{color:#4B5563!important;font-size:12px!important;font-weight:520!important;line-height:1.45!important}
+ #page-profile .sp-user-grid>div>span::after{content:":"}
+ #page-profile .sp-user-grid>div>strong{color:#111827!important;font-size:12px!important;font-weight:610!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+ #page-profile .sp-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;max-width:none!important;min-height:50px!important;gap:0!important;background:#FFF!important;border-radius:9px!important;margin:0 0 9px!important;padding:0!important;box-shadow:0 2px 5px #172B3B08!important;overflow:hidden!important}
+ #page-profile .sp-tabs button{font-size:12px!important;font-weight:690!important;min-width:0!important;min-height:49px!important;padding:9px 6px!important;line-height:1.3!important;color:#313B45!important;white-space:normal!important;border:0!important;border-bottom:3px solid transparent!important}
+ #page-profile .sp-tabs button.active{color:#078442!important;background:#FFF!important;border-bottom-color:#078B43!important}
+ #page-profile .sp-tabs button span{font-size:10px!important;border-radius:12px!important;background:#FEF0F0!important;color:#B72D36!important;padding:2px 6px!important;margin-left:5px!important}
+ #page-profile .sp-tab-panel{margin:0!important;padding:0!important}
+ #page-profile .sp-section-card{background:#FFF!important;border:0!important;border-radius:11px!important;padding:13px 12px 18px!important;margin:0!important;box-shadow:0 2px 7px #172B3B0A!important}
+ #page-profile .sp-section-header{display:flex!important;align-items:center!important;gap:7px!important;margin:0 0 12px!important;padding:0 0 9px!important;border-bottom:1px solid #E9ECEE!important}
+ #page-profile .sp-section-header>div{display:flex!important;align-items:center!important;gap:7px!important;flex:1!important;min-width:0!important;flex-wrap:wrap!important}
+ #page-profile .sp-section-header h2{font-size:17px!important;font-weight:790!important;color:#18212A!important;margin:0!important}
+ #page-profile #sp-company-fieldcount{font-size:11px!important;font-weight:650!important;color:#586575!important;background:#F2F4F6!important;border-radius:16px!important;padding:4px 8px!important}
+ #page-profile .sp-section-header .sp-edit-button{margin-left:auto!important;background:transparent!important;border:0!important;color:#34495A!important;padding:4px!important}
+ #page-profile #syb-company-view{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 11px!important;align-items:start!important}
+ #page-profile #syb-company-view>div{min-width:0!important;display:flex!important;flex-direction:column!important;gap:5px!important;margin:0!important;padding:0!important;border:0!important;grid-column:auto!important}
+ #page-profile #syb-company-view>div>span:first-child{font-size:12px!important;font-weight:650!important;color:#222C35!important;line-height:1.35!important}
+ #page-profile #syb-company-view>div>strong{font-size:12px!important;font-weight:550!important;color:#344054!important;line-height:1.45!important;overflow-wrap:anywhere!important;white-space:normal!important}
+ #page-profile #syb-company-view>div>strong.syb-empty-value{color:#9AA3AD!important;font-weight:480!important}
+ #page-profile #syb-company-view .sp-company-business-type,#page-profile #syb-company-view .sp-company-address,#page-profile #syb-company-view .sp-company-full-row{grid-column:1/-1!important}
+ #page-profile #syb-company-view .sp-company-business-type>strong{align-self:flex-start!important;background:#F2F4F7!important;padding:7px 9px!important;border-radius:5px!important}
+ #page-profile .syb-profile-form{width:100%!important}
+}
+@media(max-width:370px){
+ #page-profile.syb-profile-page{padding-inline:7px!important}
+ #page-profile .sp-user-card{grid-template-columns:47px minmax(0,1fr) 23px!important;padding:12px 10px!important;gap:8px!important}
+ #page-profile .sp-user-card .sp-avatar{height:46px!important;width:46px!important;flex-basis:46px!important}
+ #page-profile .sp-user-grid>div{grid-template-columns:104px minmax(0,1fr)!important;gap:5px!important}
+ #page-profile .sp-tabs button{font-size:11px!important}
+}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
