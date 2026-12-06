@@ -3447,6 +3447,23 @@ body{background:var(--syb-color-canvas)!important}
 @media(max-width:800px){.sy-header-language-wrap--desktop{display:none!important}}
 @media(min-width:801px){.sy-header-language-wrap--mobile{display:none!important}}
 
+
+/* SYBANO persistent profile reminder 2026-12-06 */
+#syb-global-profile-reminder{position:sticky;top:0;z-index:79;margin:0;background:#FFF0EF;border-bottom:1px solid #F3C9C7;box-shadow:0 3px 9px rgba(115,20,20,.06);padding:0 clamp(9px,2.2vw,32px)}
+#syb-global-profile-reminder[hidden]{display:none!important}
+.syb-global-reminder-body{display:flex;align-items:center;gap:12px;max-width:1550px;margin:0 auto;min-height:65px;border-left:4px solid #D83238;padding:9px 12px 9px 14px}
+.syb-global-reminder-content{flex:1;min-width:0}
+.syb-global-reminder-content strong{display:block;color:#A9232A;font-size:13px;font-weight:770;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.syb-global-reminder-content small{display:block;color:#8E4A4C;font-size:11px;margin-top:2px;line-height:1.35}
+.syb-global-reminder-action{border:0;border-radius:8px;background:#D92E35;color:white;min-height:39px;padding:9px 16px;font-size:12px;font-weight:760;white-space:nowrap;box-shadow:0 2px 5px #D92E3524}
+.syb-global-reminder-action:hover{background:#B91F29}
+.syb-global-reminder-progress{flex:none;display:flex;gap:6px;align-items:center;color:#9E2731;font-weight:740;font-size:11px}
+.syb-global-reminder-progress .syb-global-reminder-mini-track{width:42px;height:5px;border-radius:10px;background:#F4D0D0;overflow:hidden}
+.syb-global-reminder-progress .syb-global-reminder-mini-track i{display:block;height:100%;width:0;background:#D92E35;border-radius:10px}
+@media(max-width:800px){#syb-global-profile-reminder{top:54px;padding:0 6px}.syb-global-reminder-body{min-height:65px;padding:8px 8px 8px 10px;gap:8px}.syb-global-reminder-content strong{font-size:11px}.syb-global-reminder-content small{font-size:10px}.syb-global-reminder-action{min-height:36px;padding:8px 11px;font-size:11px}.syb-global-reminder-progress{display:none}}
+@media(max-width:370px){.syb-global-reminder-content strong{font-size:10px}.syb-global-reminder-action{font-size:10px;padding:8px 9px}}
+body.syb-profile-reminder-visible #syb-buyer-banner,body.syb-profile-reminder-visible #syb-profile-prompt{display:none!important}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -3480,6 +3497,13 @@ body{background:var(--syb-color-canvas)!important}
 <button type="button" role="menuitem" id="sy-account-sign-out"><span data-icon="arrow"></span><span id="sy-account-sign-out-label">Sign in</span></button>
 </div></div>
 <div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button></div>
+<aside id="syb-global-profile-reminder" aria-label="Complete profile reminder" hidden>
+ <div class="syb-global-reminder-body">
+  <div class="syb-global-reminder-content"><strong id="syb-global-reminder-title">Complete your profile for better supplier matches</strong><small id="syb-global-reminder-detail">Add your remaining business details to build trust.</small></div>
+  <div class="syb-global-reminder-progress"><span id="syb-global-reminder-percent">0%</span><span class="syb-global-reminder-mini-track"><i id="syb-global-reminder-fill"></i></span></div>
+  <button type="button" class="syb-global-reminder-action" id="syb-global-reminder-action">Update →</button>
+ </div>
+</aside>
 <main class="wrap">
 <section id="page-home" class="page active">
 <div class="syb-notice" id="syb-profile-prompt"><div class="syb-notice-body"><div class="not-icon"><span data-icon="user"></span></div><div><strong>Optional: add your profile details for better supplier matches.</strong><p>Tell us what you source so suppliers can match you with the right offers and respond faster.</p></div></div><button class="notice-update" data-go="profile"><span data-icon="arrow"></span> Update Profile</button><button class="notice-x" type="button" id="syb-dismiss-notice" aria-label="Dismiss notice"><span data-icon="close"></span></button></div>
@@ -4243,6 +4267,7 @@ function sybAuthRefresh(){
  if(topAccountLabel)topAccountLabel.textContent=signedIn?'My Account':'Sign In';
  if(topJoinLabel)topJoinLabel.textContent=signedIn?'Dashboard':'Join Free';
  document.body.classList.toggle('syb-session-active',signedIn);
+ if(!signedIn){document.getElementById('syb-global-profile-reminder')?.setAttribute('hidden','');document.body.classList.remove('syb-profile-reminder-visible')}
  document.getElementById('ap-auth-box').classList.toggle('hidden',signedIn);
  document.getElementById('ap-live-status').textContent=sybUser?'Signed in. Save a draft or submit a complete product listing for approval.':'Sign in with email OTP to save your products securely to your seller account.';
  document.getElementById('seller-live-notice').textContent=sybUser?'Your listings are stored securely in your SYBANO seller account. Submission is subject to moderation.':'Sign in on Add Product to manage real products.';
@@ -4406,6 +4431,44 @@ function spSwitchTab(tab){
 function spUpdateCompanyCountryMirror(){const select=document.getElementById('sp-company-country');const name=select?.value||'';const flag=document.getElementById('sp-company-country-mirror-flag');if(flag)flag.innerHTML=spCountryImage(name);const label=document.getElementById('sp-company-country-mirror');if(label)label.textContent=name||'Choose country above'}
 function spSetCountrySelect(id,value){const el=document.getElementById(id);if(!el)return;const found=apCountries.find(c=>c.name===value)||apCountries.find(c=>c.code===isoCodeForCountry(value));el.value=found?.name||'';const icon=document.querySelector('[data-flag-for="'+id+'"]');if(icon)icon.innerHTML=spCountryImage(el.value);if(id==='sp-company-country')spUpdateCompanyCountryMirror()}
 function spFieldsStatus(fields){const done=fields.filter(x=>Array.isArray(x)?x.length>0:typeof x==='boolean'?x:String(x??'').trim().length>0).length;return {done,total:fields.length,missing:fields.length-done}}
+
+function sybUpdateGlobalProfileReminder(score,verified){
+ const bar=document.getElementById('syb-global-profile-reminder');
+ if(!bar)return;
+ const logged=!!sybUser;
+ const complete=Number(score)===100;
+ const visible=logged&&!(complete&&verified);
+ bar.hidden=!visible;
+ document.body.classList.toggle('syb-profile-reminder-visible',visible);
+ if(!visible)return;
+ const title=document.getElementById('syb-global-reminder-title');
+ const detail=document.getElementById('syb-global-reminder-detail');
+ const action=document.getElementById('syb-global-reminder-action');
+ const pct=Math.min(100,Math.max(0,Number(score)||0));
+ document.getElementById('syb-global-reminder-percent').textContent=pct+'%';
+ document.getElementById('syb-global-reminder-fill').style.width=pct+'%';
+ if(!complete){
+  title.textContent='Complete your profile for better supplier matches';
+  detail.textContent='Profile '+pct+'% complete · Update your remaining details';
+  action.textContent='Update →';
+  action.dataset.destination='profile';
+ }else if(sybVerificationRequest?.status==='pending'){
+  title.textContent='Your business verification is under review';
+  detail.textContent='Your profile is complete. Approval is still pending.';
+  action.textContent='Review →';
+  action.dataset.destination='verification';
+ }else{
+  title.textContent='Profile complete — verify your business';
+  detail.textContent='Submit your business verification to finish setup.';
+  action.textContent='Verify →';
+  action.dataset.destination='verification';
+ }
+}
+document.getElementById('syb-global-reminder-action')?.addEventListener('click',event=>{
+ const dest=event.currentTarget.dataset.destination||'profile';
+ go(dest);
+});
+
 function sybRenderAccount(){
  const logged=!!sybUser,person=logged?sybAccountProfile:null,company=logged?sybCompany:null,source=person?.sourcing_preferences||{};
  const pref=sybPrefs();
@@ -4480,6 +4543,7 @@ function sybRenderAccount(){
  const totals=Object.values(groups),done=logged?totals.reduce((n,x)=>n+x.done,0):0,total=totals.reduce((n,x)=>n+x.total,0),score=Math.round(done/total*100);
  sybText('syb-profile-complete-value',score+'%');
  const profileLevel=score>=80?3:score>=40?2:1;
+ sybUpdateGlobalProfileReminder(score,company?.verification_status==='verified');
  for(const id of ['syb-profile-level','syb-buyer-aside-level'])sybText(id,'Level '+profileLevel);
  sybText('syb-profile-level-pill','L'+profileLevel);
  sybText('syb-profile-score-label',score+'%');
