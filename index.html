@@ -3381,13 +3381,61 @@ body{background:var(--syb-color-canvas)!important}
 .syb-sp-foot{color:#738092;padding:10px 13px;font-size:11px;border-top:1px solid #E9EDF2;background:#FBFCFD}
 @media(max-width:700px){#page-seller-products{padding:9px 8px 75px}.syb-sp-head h1{font-size:19px}.syb-sp-toolbar{padding:10px;gap:7px}.syb-sp-toolbar input{flex-basis:100%}.syb-sp-toolbar select{flex:1 1 130px}.syb-sp-table{min-width:660px}.syb-sp-table td,.syb-sp-table th{padding:10px 8px}}
 
+
+/* SYBANO premium compact header 2026-12-06 */
+.sy-new-header{box-shadow:0 2px 9px rgba(16,32,24,.07)!important;border-bottom:1px solid #E7ECE8!important}
+.sy-new-header .sy-topbar{min-height:61px!important;gap:17px!important}
+.sy-top-links{gap:9px!important}
+.sy-header-profile{display:none;align-items:center;gap:9px;border:1px solid transparent!important;border-radius:28px;padding:5px 9px 5px 5px;background:transparent!important;color:#192B21;min-width:0;max-width:230px}
+.sy-header-profile:hover,.sy-header-profile[aria-expanded=true]{background:#F1F8F3!important;border-color:#D9EADF!important}
+.sy-header-avatar{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:#DFF4E6;color:#007E3B;border:1px solid #C6E7D1;font-weight:800;font-size:13px;overflow:hidden}
+.sy-header-person{display:flex;flex-direction:column;text-align:left;min-width:0;gap:1px}
+.sy-header-person strong{font-size:12px;color:#203329;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:138px}
+.sy-header-person small{font-size:10px;color:#78897D}
+.sy-header-chevron{font-size:12px;color:#53675A}
+#sy-account-dropdown{top:64px!important;right:clamp(12px,3vw,50px)!important;width:min(330px,calc(100vw - 20px))!important;max-height:min(650px,calc(100dvh - 82px));border-radius:12px!important;border:1px solid #E2E8E4!important;box-shadow:0 18px 44px rgba(18,33,24,.17)!important;padding:3px 0!important}
+#sy-account-dropdown .sy-account-menu-person{align-items:center!important;padding:14px!important;gap:11px!important}
+#sy-account-dropdown .sy-account-menu-avatar{background:#DBF2E4!important;color:#087D3D!important}
+#sy-account-dropdown .sy-account-menu-links{padding:5px 6px!important}
+#sy-account-dropdown .sy-account-menu-links button{border-radius:7px!important;padding:9px 10px!important;min-height:39px!important;font-size:12px!important}
+#sy-account-dropdown .sy-account-menu-links button:hover{background:#ECF8F1!important;color:#087C3C!important}
+#sy-account-dropdown .sy-account-menu-divider{height:1px;background:#E7EBEA;margin:7px 8px}
+#sy-account-dropdown .sy-menu-verification{color:#078341!important;font-size:10px;font-weight:700}
+@media(min-width:801px){
+ .sy-header-profile{display:flex}
+ body.syb-session-active .sy-top-links #syb-top-account,
+ body.syb-session-active .sy-top-links #syb-top-register{display:none!important}
+ body:has(.page.active:not(#page-home):not(#page-products):not(#page-suppliers):not(#page-rfqs)) .sy-site-search{display:none!important}
+ body:has(.page.active:not(#page-home):not(#page-products):not(#page-suppliers):not(#page-rfqs)) .sy-subnav{display:none!important}
+ body:has(.page.active:not(#page-home):not(#page-products):not(#page-suppliers):not(#page-rfqs)) .sy-top-links{margin-left:auto}
+ .sy-workspace-shortcuts{display:none;align-items:center;gap:6px;margin-left:auto}
+ body:has(.page.active:not(#page-home):not(#page-products):not(#page-suppliers):not(#page-rfqs)) .sy-workspace-shortcuts{display:flex}
+ .sy-workspace-shortcuts button{border:0;background:transparent;color:#35483D;display:inline-flex;align-items:center;gap:6px;padding:9px 10px;border-radius:8px;font-size:12px;font-weight:650;white-space:nowrap}
+ .sy-workspace-shortcuts button:hover{background:#EAF7EF;color:#087A3D}
+ body:has(.page.active:not(#page-home):not(#page-products):not(#page-suppliers):not(#page-rfqs)) .sy-top-links>button[data-modal="rfq"]{display:none}
+}
+@media(min-width:801px) and (max-width:1150px){
+ .sy-new-header .sy-topbar{gap:10px!important}
+ .sy-workspace-shortcuts button{font-size:11px;padding:8px 6px}
+ .sy-top-logo small{display:none}
+ .sy-header-person strong{max-width:95px}
+}
+@media(max-width:800px){
+ .sy-new-header .sy-header-profile,.sy-workspace-shortcuts{display:none!important}
+ #sy-account-dropdown{top:56px!important;right:9px!important;max-height:calc(100dvh - 72px)}
+ .sy-mobile-brandbar{min-height:54px!important;padding:6px 10px!important}
+ .sy-mobile-actions{gap:6px!important}
+ .sy-mobile-brand small{font-size:8px}
+}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
  <div class="sy-topbar">
   <a href="#home" class="sy-top-logo" data-go="home" aria-label="SYBANO Home"><span class="sy-symbol">S</span><strong>SYBANO</strong><small>Global B2B Marketplace</small></a>
   <form class="sy-site-search" id="sy-site-search"><span data-icon="search"></span><input id="sy-site-query" type="search" aria-label="Search SYBANO wholesale products and buying leads" placeholder="Search products, buying leads (RFQs), suppliers..."><button type="submit">Search</button></form>
-  <div class="sy-top-links"><button data-modal="rfq"><span data-icon="file"></span> Post Buy Request</button><button type="button" id="syb-top-account" data-syb-auth="login"><span data-icon="user"></span> <span id="syb-top-account-label">Sign In</span></button><button type="button" id="syb-top-register" class="sy-join" data-syb-auth="register"><span id="syb-top-register-label">Join Free</span></button></div>
+  <nav class="sy-workspace-shortcuts" aria-label="Account quick navigation"><button type="button" data-go="home"><span data-icon="home"></span>Home</button><button type="button" data-go="messages"><span data-icon="message"></span>Messages</button><button type="button" data-go="buyer"><span data-icon="dashboard"></span>Dashboard</button><button type="button" data-go="profile"><span data-icon="user"></span>Profile</button></nav>
+  <div class="sy-top-links"><button data-modal="rfq"><span data-icon="file"></span> Post Buy Request</button><button type="button" id="sy-desktop-profile" class="sy-header-profile" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span class="sy-header-avatar" id="sy-desktop-avatar">S</span><span class="sy-header-person"><strong id="sy-desktop-name">SYBANO Member</strong><small id="sy-desktop-status">Account</small></span><span class="sy-header-chevron" aria-hidden="true">⌄</span></button><button type="button" id="syb-top-account" data-syb-auth="login"><span data-icon="user"></span> <span id="syb-top-account-label">Sign In</span></button><button type="button" id="syb-top-register" class="sy-join" data-syb-auth="register"><span id="syb-top-register-label">Join Free</span></button></div>
  </div>
  <div class="sy-subnav">
   <div class="sy-subnav-inner">
@@ -3405,6 +3453,11 @@ body{background:var(--syb-color-canvas)!important}
 <button type="button" role="menuitem" data-modal="rfq" data-account-only><span data-icon="plus"></span> Post Buying Request</button>
 <button type="button" role="menuitem" data-go="verification" data-account-only><span data-icon="shield"></span> Business Verification</button>
 <button type="button" role="menuitem" data-go="seller" data-account-only><span data-icon="store"></span> Seller Center</button>
+<button type="button" role="menuitem" data-go="products" data-account-only><span data-icon="search"></span> Find Products</button>
+<button type="button" role="menuitem" data-go="messages" data-account-only><span data-icon="message"></span> Messages</button>
+<button type="button" role="menuitem" data-go="rfqs" data-account-only><span data-icon="file"></span> Buying Requests</button>
+<button type="button" role="menuitem" data-go="buyer-report" data-account-only><span data-icon="bar-chart"></span> Report</button>
+<div class="sy-account-menu-divider" role="separator"></div>
 <button type="button" role="menuitem" id="sy-account-sign-out"><span data-icon="arrow"></span><span id="sy-account-sign-out-label">Sign in</span></button>
 </div></div>
 <div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button></div>
@@ -4372,6 +4425,10 @@ function sybRenderAccount(){
  sybText('sy-account-sign-out-label',logged?'Sign out':'Sign in');
  document.querySelectorAll('#sy-account-dropdown [data-account-only]').forEach(item=>{item.hidden=!logged;item.style.display=logged?'':'none'});
  sybText('sy-account-avatar-letter',(person?.display_name||'S').trim().slice(0,1).toUpperCase());
+ sybText('sy-desktop-name',person?.display_name||'',logged?'SYBANO Member':'Guest');
+ sybText('sy-desktop-status',company?.verification_status==='verified'?'Verified supplier':logged?'My account':'Sign in');
+ sybText('sy-desktop-avatar',(person?.display_name||'S').trim().slice(0,1).toUpperCase());
+
  const menuAvatar=document.querySelector('.sy-account-menu-avatar');if(menuAvatar)menuAvatar.textContent=(person?.display_name||'S').trim().slice(0,1).toUpperCase();
  sybText('syb-profile-status',company?.verification_status==='verified'?'✓ Verified supplier':sybVerificationRequest?.status==='pending'?'Pending review':'Not verified');
  document.getElementById('syb-profile-status')?.classList.toggle('is-verified',company?.verification_status==='verified');
@@ -4698,8 +4755,11 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-rfq-actio
 
 const syAccountBtn=document.getElementById('sy-account-avatar-button');
 const syAccountMenu=document.getElementById('sy-account-dropdown');
-function syCloseAccountMenu(){syAccountMenu.classList.add('hidden');syAccountBtn.setAttribute('aria-expanded','false')}
-syAccountBtn.addEventListener('click',e=>{e.stopPropagation();const open=syAccountMenu.classList.toggle('hidden')===false;syAccountBtn.setAttribute('aria-expanded',String(open));if(open){document.getElementById('sy-mobile-menu-panel').classList.add('hidden');document.getElementById('sy-mobile-menu-btn').setAttribute('aria-expanded','false')}});
+function syCloseAccountMenu(){syAccountMenu.classList.add('hidden');syAccountBtn.setAttribute('aria-expanded','false');document.getElementById('sy-desktop-profile')?.setAttribute('aria-expanded','false')}
+syAccountBtn.addEventListener('click',e=>{e.stopPropagation();const open=syAccountMenu.classList.toggle('hidden')===false;syAccountBtn.setAttribute('aria-expanded',String(open));document.getElementById('sy-desktop-profile')?.setAttribute('aria-expanded',String(open));if(open){document.getElementById('sy-mobile-menu-panel').classList.add('hidden');document.getElementById('sy-mobile-menu-btn').setAttribute('aria-expanded','false')}});
+const syDesktopProfile=document.getElementById('sy-desktop-profile');
+syDesktopProfile?.addEventListener('click',e=>{e.stopPropagation();syAccountBtn.click();syDesktopProfile.setAttribute('aria-expanded',String(!syAccountMenu.classList.contains('hidden')))});
+
 syAccountMenu.addEventListener('click',e=>{if(e.target.closest('[data-go],[data-modal]'))syCloseAccountMenu()});
 document.addEventListener('click',e=>{if(!e.target.closest('#sy-account-avatar-button,#sy-account-dropdown'))syCloseAccountMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')syCloseAccountMenu()});
