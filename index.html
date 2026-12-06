@@ -3869,6 +3869,16 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
  #page-profile .sp-tabs button.active{color:#C62836!important;border-bottom-color:#E53945!important}
  .bottom-nav button.active,.bottom-nav button[aria-current="page"]{color:#C62836!important;background:#FFF0F1!important}
 }
+
+/* SYBANO real editable profile and account settings 2026-12-06 */
+#page-profile #sp-tab-settings{display:flex!important;align-items:center;justify-content:center!important}
+#page-profile .sp-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#page-profile #sp-panel-settings:not(.hidden){display:block!important}
+#page-profile #syb-profile-preferences-card{border-radius:12px!important;background:#fff!important}
+#page-profile .sp-form-wide input[type=file]{display:block;width:100%;padding:10px 7px;border:1px dashed #E4BCC3;border-radius:8px;background:#FFF8F8;color:#17212C}
+#page-profile .syb-profile-feedback:not(.hidden){padding:10px 12px!important;border-radius:8px!important;font-size:12px!important}
+@media(max-width:768px){#page-profile .sp-tabs button{font-size:11px!important;min-height:50px!important;padding:8px 5px!important}#page-profile .sp-tabs{gap:0!important}}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -4150,7 +4160,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
   <section id="syb-profile-personal-card" class="sp-personal-editor">
    <form id="syb-profile-personal-form" class="syb-profile-form hidden">
     <div class="sp-form-heading"><strong>Edit account information</strong><button type="button" data-profile-cancel="personal">×</button></div>
-    <label>Full name<input name="display_name" maxlength="120" required autocomplete="name"></label>
+    <label>Full name<input name="display_name" maxlength="120" required autocomplete="name"></label><label class="sp-form-wide">Profile photo <small>JPG, PNG or WebP · maximum 2 MB</small><input type="file" name="avatar_upload" accept="image/jpeg,image/png,image/webp" aria-label="Upload your profile photo"></label>
     <label>Country / region<span class="sp-flag-select"><span data-flag-for="sp-personal-country">🌐</span><select id="sp-personal-country" name="country" required data-syb-country><option value="">Select country</option></select></span></label>
     <label>Phone country code<input name="phone_country" maxlength="8" inputmode="tel" placeholder="+234"></label>
     <label>Phone number<input name="phone_national" maxlength="25" inputmode="tel" autocomplete="tel-national"></label>
@@ -4161,7 +4171,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
   </section>
   <div class="sp-tabs" role="tablist" aria-label="Profile sections">
    <button type="button" class="active" role="tab" id="sp-tab-company" data-sp-tab="company" aria-selected="true" aria-controls="sp-panel-company">Company information <span id="sp-company-missing">0</span></button>
-   <button type="button" role="tab" id="sp-tab-sourcing" data-sp-tab="sourcing" aria-selected="false" aria-controls="sp-panel-sourcing">Sourcing preferences <span id="sp-sourcing-missing">0</span></button>
+   <button type="button" role="tab" id="sp-tab-sourcing" data-sp-tab="sourcing" aria-selected="false" aria-controls="sp-panel-sourcing">Sourcing preferences <span id="sp-sourcing-missing">0</span></button><button type="button" role="tab" id="sp-tab-settings" data-sp-tab="settings" aria-selected="false" aria-controls="sp-panel-settings">Account settings</button>
    
   </div>
   <div id="sp-panel-company" role="tabpanel" aria-labelledby="sp-tab-company" class="sp-tab-panel">
@@ -4880,7 +4890,7 @@ document.getElementById('syb-global-reminder-action')?.addEventListener('click',
 
 function sybRenderAccount(){
  const logged=!!sybUser,person=logged?sybAccountProfile:null,company=logged?sybCompany:null,source=person?.sourcing_preferences||{};
- const pref=sybPrefs();
+ const pref=source.settings||{};
  const pc=person?.country||'',cc=company?.country||'';
  sybText('syb-profile-auth',logged?'Signed in':'Sign in required');
  sybText('profile-display-name',person?.display_name||'',logged?'SYBANO Member':'Guest account');
@@ -4921,6 +4931,15 @@ function sybRenderAccount(){
  sybText('sy-desktop-avatar',(person?.display_name||'S').trim().slice(0,1).toUpperCase());
 
  const menuAvatar=document.querySelector('.sy-account-menu-avatar');if(menuAvatar)menuAvatar.textContent=(person?.display_name||'S').trim().slice(0,1).toUpperCase();
+ const avatarUrl=logged&&person?.avatar_path&&sybClient?sybClient.storage.from('sybano-avatars').getPublicUrl(person.avatar_path).data.publicUrl:null;
+ for(const target of [document.querySelector('#page-profile .sp-avatar'),menuAvatar,document.getElementById('sy-desktop-avatar'),document.querySelector('.syb-buyer-avatar'),document.querySelector('.sy-mobile-profile-avatar')]){
+  if(!target)continue;
+  if(avatarUrl){
+   let photo=target.querySelector('img[data-syb-avatar]');
+   if(!photo){photo=document.createElement('img');photo.dataset.sybAvatar='true';photo.alt='';photo.decoding='async';photo.style.cssText='width:100%;height:100%;border-radius:inherit;object-fit:cover;display:block';target.replaceChildren(photo)}
+   if(photo.src!==avatarUrl)photo.src=avatarUrl;
+  }else if(target.querySelector('img[data-syb-avatar]'))target.textContent=(person?.display_name||'S').trim().slice(0,1).toUpperCase();
+ }
  sybText('syb-profile-status',company?.verification_status==='verified'?'✓ Verified supplier':sybVerificationRequest?.status==='pending'?'Pending review':'Not verified');
  document.getElementById('syb-profile-status')?.classList.toggle('is-verified',company?.verification_status==='verified');
  sybText('syb-profile-kyc-status',company?.verification_status==='verified'?'Verified':sybVerificationRequest?.status==='pending'?'Pending Review':sybVerificationRequest?.status==='rejected'?'Rejected':company?.verification_status||'Not submitted');
@@ -4946,7 +4965,7 @@ function sybRenderAccount(){
  const groups={
   personal:spFieldsStatus([person?.display_name,sybUser?.email,pc,person?.phone_national]),
   company:spFieldsStatus([company?.name,company?.business_type,cc,company?.city,company?.categories,company?.description]),
-  sourcing:spFieldsStatus([]),
+  sourcing:spFieldsStatus([source.categories||[],source.countries||[],source.volume,source.frequency]),
   settings:spFieldsStatus([])
  };
  const totals=Object.values(groups),done=logged?totals.reduce((n,x)=>n+x.done,0):0,total=totals.reduce((n,x)=>n+x.total,0),score=Math.round(done/total*100);
@@ -5093,7 +5112,7 @@ async function sybLoadAccount(){
  if(!sybClient||!sybUser){sybAccountProfile=null;sybVerificationRequest=null;sybAccountLoadFor=null;sybRenderAccount();return}
  const userId=sybUser.id;sybAccountLoadFor=userId;
  const [person,company]=await Promise.all([
- sybClient.from('sybano_profiles').select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').eq('id',userId).maybeSingle(),
+ sybClient.from('sybano_profiles').select('id,display_name,country,account_type,phone_country,phone_national,avatar_path,sourcing_preferences,contact_sharing').eq('id',userId).maybeSingle(),
  sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').eq('owner_id',userId).limit(1).maybeSingle()
  ]);
  if(sybUser?.id!==userId)return;
@@ -5112,7 +5131,7 @@ function sybProfileToggle(section,editing){
   const company=sybCompany||{},person=sybAccountProfile||{},source=person.sourcing_preferences||{};
   const data=section==='personal'?{display_name:person.display_name||'',phone_country:person.phone_country||'',phone_national:person.phone_national||''}:
    section==='company'?{name:company.name||'',website:company.website||'',registration_number:company.registration_number||'',phone:company.phone||'',address:company.address||'',city:company.city||'',postal_code:company.postal_code||'',year_established:company.year_established||'',employee_range:company.employee_range||'',annual_revenue_range:company.annual_revenue_range||'',description:company.description||''}:
-   section==='sourcing'?{volume:source.volume||'',frequency:source.frequency||'',terms:source.terms||'',notes:source.notes||''}:sybPrefs();
+   section==='sourcing'?{volume:source.volume||'',frequency:source.frequency||'',terms:source.terms||'',notes:source.notes||''}:{...(source.settings||{language:'English',currency:'USD'})};
   for(const field of Array.from(form.elements)){
    if(!field.name||!Object.hasOwn(data,field.name)||['checkbox','radio','file'].includes(field.type))continue;
    field.value=String(data[field.name]??'');
@@ -5154,11 +5173,23 @@ document.addEventListener('submit',async e=>{
   if(section==='personal'){
    const payload={id:sybUser.id,display_name:String(data.display_name||'').trim(),country:String(data.country||'').trim(),phone_country:String(data.phone_country||'').trim(),phone_national:String(data.phone_national||'').trim()};
    if(!payload.display_name)throw Error('Full name is required');
-   const result=await sybClient.from('sybano_profiles').upsert(payload,{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').single();
+   const result=await sybClient.from('sybano_profiles').upsert(payload,{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,avatar_path,sourcing_preferences,contact_sharing').single();
    if(result.error)throw result.error;sybAccountProfile=result.data;
+   const avatar=form.elements.namedItem('avatar_upload')?.files?.[0];
+   if(avatar){
+    if(!['image/jpeg','image/png','image/webp'].includes(avatar.type)||avatar.size>2*1024*1024)throw Error('Account details saved, but profile photo must be JPG, PNG or WebP under 2 MB.');
+    const extension=avatar.type==='image/png'?'png':avatar.type==='image/webp'?'webp':'jpg';
+    const avatarPath=sybUser.id+'/'+crypto.randomUUID()+'.'+extension;
+    const uploaded=await sybClient.storage.from('sybano-avatars').upload(avatarPath,avatar,{contentType:avatar.type,upsert:false});
+    if(uploaded.error)throw new Error('Account saved but avatar upload failed: '+uploaded.error.message);
+    const updated=await sybClient.from('sybano_profiles').update({avatar_path:avatarPath}).eq('id',sybUser.id).select('avatar_path').single();
+    if(updated.error)throw new Error('Avatar uploaded but profile update failed: '+updated.error.message);
+    sybAccountProfile.avatar_path=avatarPath;
+   }
   }else if(section==='company'){
    const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:String(data.address||'').trim(),phone:String(data.phone||'').trim(),website:String(data.website||'').trim(),registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim(),year_established:data.year_established?Number(data.year_established):null,employee_range:String(data.employee_range||''),annual_revenue_range:String(data.annual_revenue_range||''),city:String(data.city||'').trim(),postal_code:String(data.postal_code||'').trim(),categories:spCollections.companyCategories.join(', '),import_countries:spCollections.importCountries.slice(),selling_platforms:[...form.querySelectorAll('input[name=selling_platforms]:checked')].map(el=>el.value)};
-   if(!payload.name||!payload.country)throw Error('Company name and country are required when adding business details.');
+   if(!payload.name||!payload.country)throw Error('Please enter your company name and country to save business details.');
+   if(sybCompany?.verification_status==='verified'||sybVerificationRequest?.status==='pending')throw Error('Company details are locked during verification or after approval. Contact support for amendments.');
    if(payload.website&&!/^https?:\/\//i.test(payload.website))throw Error('Company website must begin with https:// or http://');
    const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
    const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').single();
@@ -5175,13 +5206,14 @@ document.addEventListener('submit',async e=>{
     sybCompany.logo_path=key;
    }
   }else if(section==='sourcing'){
-   const preferences={categories:spCollections.sourceCategories.slice(),countries:spCollections.sourceCountries.slice(),volume:String(data.volume||'').trim(),frequency:String(data.frequency||''),terms:String(data.terms||''),notes:String(data.notes||'').trim()};
-   const update=await sybClient.from('sybano_profiles').upsert({id:sybUser.id,sourcing_preferences:preferences},{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').single();
+   const preferences={...(sybAccountProfile?.sourcing_preferences||{}),categories:spCollections.sourceCategories.slice(),countries:spCollections.sourceCountries.slice(),volume:String(data.volume||'').trim(),frequency:String(data.frequency||''),terms:String(data.terms||''),notes:String(data.notes||'').trim()};
+   const update=await sybClient.from('sybano_profiles').upsert({id:sybUser.id,sourcing_preferences:preferences},{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,avatar_path,sourcing_preferences,contact_sharing').single();
    if(update.error)throw update.error;sybAccountProfile=update.data;
   }else if(section==='preferences'){
-   const update=await sybClient.from('sybano_profiles').upsert({id:sybUser.id,contact_sharing:form.elements.namedItem('contact_sharing').checked},{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,sourcing_preferences,contact_sharing').single();
+   const settings={language:String(data.language||'English'),currency:String(data.currency||'USD')};
+   const update=await sybClient.from('sybano_profiles').upsert({id:sybUser.id,contact_sharing:form.elements.namedItem('contact_sharing').checked,sourcing_preferences:{...(sybAccountProfile?.sourcing_preferences||{}),settings}},{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,avatar_path,sourcing_preferences,contact_sharing').single();
    if(update.error)throw update.error;sybAccountProfile=update.data;
-   localStorage.setItem('sybano_prefs',JSON.stringify({language:data.language||'English',currency:data.currency||'USD'}));
+   // Preference values are persisted in Supabase, not in localStorage.
   }
   sectionSuccess=true;sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved securely.':'Profile information saved.');
  }catch(err){sybProfileNote('Unable to save changes: '+err.message,true)}
@@ -5204,7 +5236,7 @@ renderWorkspaces=function(){sybOriginalWorkspaceRenderer();if(sybUser)sybRenderL
 
 function go(id){if(!document.getElementById('page-'+id))return;document.body.classList.toggle('sy-show-public-footer',id==='home');document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+id));document.body.classList.toggle('sy-rfq-view',id==='rfqs');document.querySelectorAll('.nav-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.querySelectorAll('.bottom-nav button').forEach(el=>{const active=(el.dataset.go===id)||(el.dataset.tab==='browse'&&['products','suppliers','product'].includes(id))||(el.dataset.tab==='account'&&['seller','buyer','add-product','profile','verification'].includes(id));el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.side-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+id)}catch{}}
 function field(label,id,value='',required=false,type='text'){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" value="${escapeHtml(value)}" ${required?'required':''} /></div>`}
-function openModal(type){const root=document.getElementById('modal-container'),title=document.getElementById('modal-title'),body=document.getElementById('modal-content');const footer='<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" type="submit">Save Demo Draft</button></div>';let html='';if(type==='rfq'){title.textContent='Post Buying Request';html=`<div class="notice">Saved in this browser only. No seller will receive this request.</div><form id="modal-form" data-type="rfq">${field('What product are you sourcing?','title','',true)}<div class="form-grid">${field('Quantity / MOQ','quantity','',true)}${field('Destination Country','country','',true)}</div><div class="field"><label for="details">Specifications (optional)</label><textarea id="details" name="details"></textarea></div>${footer}</form>`}else if(type==='product'){title.textContent='Add Product Draft';html=`<div class="notice">Local demo only. Product is not published or available for buyers.</div><form id="modal-form" data-type="product">${field('Product title','title','',true)}<div class="form-grid"><div class="field"><label for="category">Category</label><select name="category" id="category">${categories.map(x=>`<option>${escapeHtml(x[0])}</option>`).join('')}</select></div>${field('Minimum order quantity','moq','1',true,'number')}</div><div class="field"><label for="details">Product Description</label><textarea name="details" id="details" required></textarea></div>${footer}</form>`}else if(type==='profile'){title.textContent='Edit Personal Information';html=`<div class="notice">Information is stored locally on this device; it does not create an authenticated account.</div><form id="modal-form" data-type="profile">${field('Full name','name',profile.name,true)}${field('Email','email',profile.email,false,'email')}<div class="form-grid">${field('Phone number','phone',profile.phone)}${field('Country','country',profile.country)}</div>${footer.replace('Save Demo Draft','Save Profile')}</form>`}else if(type==='company'){title.textContent='Edit Company Information';html=`<div class="notice">Company details are local demo fields. Business verification is not active.</div><form id="modal-form" data-type="company">${field('Company name','company',profile.company,true)}${footer.replace('Save Demo Draft','Save Company')}</form>`}body.innerHTML=html;root.classList.remove('hidden');document.body.style.overflow='hidden';body.querySelector('input')?.focus()}
+function openModal(type){const root=document.getElementById('modal-container'),title=document.getElementById('modal-title'),body=document.getElementById('modal-content');const footer='<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" type="submit">Save Demo Draft</button></div>';let html='';if(type==='rfq'){title.textContent='Post Buying Request';html=`<div class="notice">Saved in this browser only. No seller will receive this request.</div><form id="modal-form" data-type="rfq">${field('What product are you sourcing?','title','',true)}<div class="form-grid">${field('Quantity / MOQ','quantity','',true)}${field('Destination Country','country','',true)}</div><div class="field"><label for="details">Specifications (optional)</label><textarea id="details" name="details"></textarea></div>${footer}</form>`}else if(type==='product'){title.textContent='Add Product Draft';html=`<div class="notice">Local demo only. Product is not published or available for buyers.</div><form id="modal-form" data-type="product">${field('Product title','title','',true)}<div class="form-grid"><div class="field"><label for="category">Category</label><select name="category" id="category">${categories.map(x=>`<option>${escapeHtml(x[0])}</option>`).join('')}</select></div>${field('Minimum order quantity','moq','1',true,'number')}</div><div class="field"><label for="details">Product Description</label><textarea name="details" id="details" required></textarea></div>${footer}</form>`}else if(type==='profile'){closeModal();go('profile');sybProfileToggle('personal',true);return;title.textContent='Edit Personal Information';html=`<div class="notice">Information is stored locally on this device; it does not create an authenticated account.</div><form id="modal-form" data-type="profile">${field('Full name','name',profile.name,true)}${field('Email','email',profile.email,false,'email')}<div class="form-grid">${field('Phone number','phone',profile.phone)}${field('Country','country',profile.country)}</div>${footer.replace('Save Demo Draft','Save Profile')}</form>`}else if(type==='company'){closeModal();go('profile');sybProfileToggle('company',true);return;title.textContent='Edit Company Information';html=`<div class="notice">Company details are local demo fields. Business verification is not active.</div><form id="modal-form" data-type="company">${field('Company name','company',profile.company,true)}${footer.replace('Save Demo Draft','Save Company')}</form>`}body.innerHTML=html;root.classList.remove('hidden');document.body.style.overflow='hidden';body.querySelector('input')?.focus()}
 function closeModal(){document.getElementById('modal-container').classList.add('hidden');document.body.style.overflow=''}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-go],[data-modal],[data-close],[data-category],[data-region],[data-fav],[data-demo-inquiry],[data-demo-supplier],[data-query]');if(!el)return;if(el.tagName==='A')e.preventDefault();if(el.hasAttribute('data-go'))go(el.dataset.go);if(el.hasAttribute('data-modal'))openModal(el.dataset.modal);if(el.hasAttribute('data-close'))closeModal();if(el.hasAttribute('data-category')){document.getElementById('product-category').value=el.dataset.category;renderProducts();go('products')}if(el.hasAttribute('data-region')){const region=el.dataset.region;const selector=document.getElementById('supplier-country');if([...selector.options].some(x=>x.value===region)){selector.value=region;renderSuppliers();go('suppliers')}else{selector.value='all';renderSuppliers();go('suppliers');toast('No sample supplier for '+region+' yet')}}if(el.hasAttribute('data-query')){document.getElementById('product-search').value=el.dataset.query;renderProducts();go('products')}if(el.hasAttribute('data-fav')){const id=Number(el.dataset.fav);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save('favorites',favorites);renderProducts();toast('Favorites updated locally')}if(el.hasAttribute('data-demo-inquiry'))toast('UI sample only: real quotations require verified product listings.');if(el.hasAttribute('data-demo-supplier'))toast('UI sample only: no real supplier account is connected.')});
 document.getElementById('modal-container').addEventListener('click',e=>{if(e.target.id==='modal-container')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});document.addEventListener('submit',e=>{if(e.target.id==='modal-form'){e.preventDefault();const form=e.target,d=Object.fromEntries(new FormData(form).entries()),type=form.dataset.type;if(type==='rfq'){rfqs.push({title:d.title,quantity:d.quantity,country:d.country,details:d.details});save('rfqs',rfqs);toast('Buying request draft saved in this browser')}else if(type==='product'){drafts.push({title:d.title,category:d.category,moq:d.moq,details:d.details});save('drafts',drafts);toast('Product draft saved in this browser')}else{profile={...profile,...d};save('profile',profile);toast('Demo profile information saved locally')}renderWorkspaces();closeModal()}});
@@ -5510,7 +5542,7 @@ sybAuthForm.addEventListener('submit',async e=>{
 /* Remove unused profile UI elements from the rendered page without touching existing Supabase records. */
 (function(){
  const root=document.getElementById('page-profile');if(!root)return;
- for(const selector of ['#sp-profile-notice','.sp-score-column','#sp-panel-settings','.sp-shortcuts','.syb-profile-optional-toggle','.syb-profile-optional-caption']){
+ for(const selector of ['#sp-profile-notice','.sp-score-column','.sp-shortcuts','.syb-profile-optional-toggle','.syb-profile-optional-caption']){
   root.querySelector(selector)?.remove();
  }
  // The name is already the account heading; keep the technical node for legacy updates without duplicating it visually.
