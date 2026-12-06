@@ -3428,6 +3428,25 @@ body{background:var(--syb-color-canvas)!important}
  .sy-mobile-brand small{font-size:8px}
 }
 
+
+/* SYBANO language selector 2026-12-06 */
+.sy-header-language-wrap{position:relative;display:inline-flex;align-items:center;flex:none}
+.sy-header-language-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid transparent;border-radius:8px;background:#fff;color:#26362C;font-weight:700;font-size:12px;min-height:36px;padding:5px 8px;cursor:pointer}
+.sy-header-language-button:hover,.sy-header-language-button[aria-expanded="true"]{border-color:#CBE5D4;background:#EFF8F2}
+.sy-header-language-flag{font-size:20px;line-height:1.1}
+.sy-header-language-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:180;width:218px;max-height:330px;overflow-y:auto;background:#fff;border:1px solid #DDE7E1;box-shadow:0 15px 34px #172A2026;border-radius:11px;padding:7px}
+.sy-header-language-menu[hidden]{display:none!important}
+.sy-header-language-menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:38px;border:0;background:#fff;color:#22362A;font-size:12px;font-weight:600;border-radius:7px;padding:8px 9px}
+.sy-header-language-menu button:hover,.sy-header-language-menu button[aria-selected="true"]{background:#E9F7EE;color:#067B3B}
+.sy-header-language-menu button[aria-selected="true"]::after{content:"✓";margin-left:auto;font-size:13px}
+.sy-header-language-menu .sy-lang-flag{font-size:19px}
+.sy-header-language-hint{font-size:10px;font-weight:500;color:#6D7B73;padding:7px 9px;border-top:1px solid #ECF1ED;line-height:1.4}
+.sy-mobile-actions .sy-header-language-button{border:0!important;background:transparent!important;width:auto!important;height:36px!important;border-radius:8px!important;padding:4px 5px!important}
+.sy-mobile-actions .sy-header-language-wrap{position:static}
+.sy-mobile-actions .sy-header-language-menu{position:absolute;top:calc(100% - 1px);right:45px;max-width:calc(100vw - 24px);width:210px}
+@media(max-width:800px){.sy-header-language-wrap--desktop{display:none!important}}
+@media(min-width:801px){.sy-header-language-wrap--mobile{display:none!important}}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -3441,11 +3460,11 @@ body{background:var(--syb-color-canvas)!important}
   <div class="sy-subnav-inner">
    <button class="sy-all-categories" data-go="products"><span data-icon="grid"></span> All Categories <span data-icon="chevron"></span></button>
    <nav class="desktop-nav" aria-label="Marketplace"><button class="nav-link" data-go="products">Find Products</button><button class="nav-link" data-go="rfqs">Find Buying Leads (RFQs)</button><button class="nav-link" data-go="suppliers">Suppliers</button><button class="nav-link" data-upgrade-preview>Membership</button><button class="nav-link" data-help-preview>Help Center</button></nav>
-   <div class="sy-subnav-right"><button data-go="buyer"><span data-icon="package"></span> Buy on SYBANO</button><span class="sy-separator"></span><button data-go="seller"><span data-icon="store"></span> Sell on SYBANO</button><span class="sy-separator"></span><span class="sy-language"><span data-icon="globe"></span> English</span></div>
+   <div class="sy-subnav-right"><button data-go="buyer"><span data-icon="package"></span> Buy on SYBANO</button><span class="sy-separator"></span><button data-go="seller"><span data-icon="store"></span> Sell on SYBANO</button><span class="sy-separator"></span><div class="sy-header-language-wrap sy-header-language-wrap--desktop"><button type="button" class="sy-header-language-button" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false"><span class="sy-header-language-flag" aria-hidden="true">🇬🇧</span><span class="sy-header-language-name">English</span><span aria-hidden="true">⌄</span></button><div class="sy-header-language-menu" role="listbox" aria-label="Choose site language" hidden></div></div></div>
   </div>
  </div>
 </header>
-<div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small>Global B2B Marketplace</small></span></a><div class="sy-mobile-actions"><span class="sy-flag" aria-label="English">🇬🇧</span><button type="button" id="sy-account-avatar-button" class="sy-account-avatar-button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span id="sy-account-avatar-letter">S</span></button></div></div><div id="sy-account-dropdown" class="sy-account-dropdown hidden" role="menu" aria-label="Account menu">
+<div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small>Global B2B Marketplace</small></span></a><div class="sy-mobile-actions"><div class="sy-header-language-wrap sy-header-language-wrap--mobile"><button type="button" class="sy-header-language-button" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false"><span class="sy-header-language-flag" aria-hidden="true">🇬🇧</span><span aria-hidden="true">⌄</span></button><div class="sy-header-language-menu" role="listbox" aria-label="Choose site language" hidden></div></div><button type="button" id="sy-account-avatar-button" class="sy-account-avatar-button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span id="sy-account-avatar-letter">S</span></button></div></div><div id="sy-account-dropdown" class="sy-account-dropdown hidden" role="menu" aria-label="Account menu">
 <div class="sy-account-menu-person"><span class="sy-account-menu-avatar" aria-hidden="true">S</span><div><strong id="sy-account-menu-name">SYBANO Member</strong><small id="sy-account-menu-email">Sign in to access your account</small><span id="sy-account-menu-status">Not verified</span></div></div>
 <div class="sy-account-menu-links sy-account-menu-primary">
 <button type="button" role="menuitem" data-go="buyer" data-account-only><span data-icon="dashboard"></span> Dashboard</button>
@@ -5160,5 +5179,67 @@ function sybRenderProductManager(){
 }
 document.getElementById('syb-sp-search')?.addEventListener('input',sybRenderProductManager);
 document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderProductManager);
+</script>
+<script>
+/* Language preference is distinct from nationality and supplier country-of-origin.
+   Display flag matches the selected UI-language locale, not the user's country. */
+(function(){
+ const options=[
+  {code:"en",label:"English",flag:"🇬🇧"},
+  {code:"ha",label:"Hausa",flag:"🇳🇬"},
+  {code:"fr",label:"Français",flag:"🇫🇷"},
+  {code:"ar",label:"العربية",flag:"🇸🇦"},
+  {code:"es",label:"Español",flag:"🇪🇸"},
+  {code:"pt",label:"Português",flag:"🇵🇹"},
+  {code:"zh",label:"中文",flag:"🇨🇳"}
+ ];
+ const key="sybano_ui_language";
+ const wrappers=Array.from(document.querySelectorAll(".sy-header-language-wrap"));
+ const supported=code=>options.some(x=>x.code===code)?code:"en";
+ let selected="en";try{selected=supported(localStorage.getItem(key)||"en")}catch{}
+ function refresh(){
+  const active=options.find(x=>x.code===selected)||options[0];
+  document.documentElement.lang=active.code;
+  document.documentElement.dataset.selectedLanguage=active.code;
+  wrappers.forEach(w=>{
+   const f=w.querySelector(".sy-header-language-flag");if(f)f.textContent=active.flag;
+   const n=w.querySelector(".sy-header-language-name");if(n)n.textContent=active.label;
+   const b=w.querySelector(".sy-header-language-button");
+   if(b)b.setAttribute("aria-label","Language: "+active.label+". Select language");
+   w.querySelectorAll("[data-syb-lang]").forEach(el=>el.setAttribute("aria-selected",String(el.dataset.sybLang===selected)));
+  });
+ }
+ function close(){
+  wrappers.forEach(w=>{w.querySelector(".sy-header-language-menu").hidden=true;w.querySelector(".sy-header-language-button").setAttribute("aria-expanded","false")});
+ }
+ wrappers.forEach(w=>{
+  const menu=w.querySelector(".sy-header-language-menu"),btn=w.querySelector(".sy-header-language-button");
+  options.forEach(item=>{
+   const el=document.createElement("button");
+   el.type="button";el.setAttribute("role","option");el.dataset.sybLang=item.code;
+   const flag=document.createElement("span");flag.className="sy-lang-flag";flag.textContent=item.flag;flag.setAttribute("aria-hidden","true");
+   const name=document.createElement("span");name.textContent=item.label;
+   el.append(flag,name);
+   el.addEventListener("click",event=>{
+    event.stopPropagation();selected=item.code;try{localStorage.setItem(key,selected)}catch{}
+    refresh();close();
+    const msg=selected==="en"?"English selected":"Language preference saved. Full page translation is not yet available.";
+    const notice=document.getElementById("toast");if(typeof toast==="function"&&notice)toast(msg);
+   });
+   menu.appendChild(el);
+  });
+  const hint=document.createElement("div");hint.className="sy-header-language-hint";
+  hint.textContent="Language preference; complete translations are in development.";
+  menu.appendChild(hint);
+  btn.addEventListener("click",event=>{
+   event.stopPropagation();const wasOpen=!menu.hidden;close();
+   if(!wasOpen){menu.hidden=false;btn.setAttribute("aria-expanded","true");}
+   if(typeof syCloseAccountMenu==="function")syCloseAccountMenu();
+  });
+ });
+ document.addEventListener("click",event=>{if(!event.target.closest(".sy-header-language-wrap"))close()});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")close()});
+ refresh();
+})();
 </script>
 </body></html>
