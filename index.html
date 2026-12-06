@@ -3879,6 +3879,15 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
 #page-profile .syb-profile-feedback:not(.hidden){padding:10px 12px!important;border-radius:8px!important;font-size:12px!important}
 @media(max-width:768px){#page-profile .sp-tabs button{font-size:11px!important;min-height:50px!important;padding:8px 5px!important}#page-profile .sp-tabs{gap:0!important}}
 
+
+/* SYBANO profile panel visibility and server refresh 2026-12-06 */
+#page-profile #sp-panel-settings.hidden{display:none!important}
+#page-profile #sp-panel-settings:not(.hidden){display:block!important}
+#page-profile #sp-tab-settings[aria-selected="false"]{border-bottom-color:transparent!important}
+#page-profile #sp-tab-settings[aria-selected="true"]{color:#C62836!important;border-bottom:3px solid #E53945!important;background:#FFF6F7!important}
+#page-profile #sp-panel-settings .syb-profile-form:not(.hidden){display:grid!important}
+#page-profile #sp-panel-settings .syb-profile-form.hidden{display:none!important}
+
 </style></head>
 <body>
 <header class="header sy-new-header">
@@ -5215,7 +5224,7 @@ document.addEventListener('submit',async e=>{
    if(update.error)throw update.error;sybAccountProfile=update.data;
    // Preference values are persisted in Supabase, not in localStorage.
   }
-  sectionSuccess=true;sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved securely.':'Profile information saved.');
+  sectionSuccess=true;await sybLoadAccount();sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved in your SYBANO account.':'Changes saved in your SYBANO account.');
  }catch(err){sybProfileNote('Unable to save changes: '+err.message,true)}
  finally{sybProfileSaving=false;button.disabled=false;document.dispatchEvent(new CustomEvent('syb-profile-section-saved',{detail:{section,success:sectionSuccess}}))}
 });
