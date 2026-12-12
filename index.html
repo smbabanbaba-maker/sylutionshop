@@ -3922,15 +3922,15 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
 </div></div>
 <div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button></div>
 <aside id="syb-global-profile-reminder" aria-label="Complete profile reminder" hidden>
- <div class="syb-global-reminder-body">
+ <div class="syb-global-reminder-body"><span class="not-icon" aria-hidden="true" data-icon="package"></span>
   <div class="syb-global-reminder-content"><strong id="syb-global-reminder-title">Complete your profile for better supplier matches</strong><small id="syb-global-reminder-detail">Add your remaining business details to build trust.</small></div>
   <div class="syb-global-reminder-progress"><span id="syb-global-reminder-percent">0%</span><span class="syb-global-reminder-mini-track"><i id="syb-global-reminder-fill"></i></span></div>
-  <button type="button" class="syb-global-reminder-action" id="syb-global-reminder-action">Update →</button>
+  <button type="button" class="syb-global-reminder-action" id="syb-global-reminder-action">→ Complete Profile</button><button type="button" id="syb-global-dismiss" aria-label="Dismiss profile reminder">×</button>
  </div>
 </aside>
 <main class="wrap">
 <section id="page-home" class="page active">
-<div class="syb-notice" id="syb-profile-prompt"><div class="syb-notice-body"><div class="not-icon"><span data-icon="user"></span></div><div><strong>Optional: add your profile details for better supplier matches.</strong><p>Tell us what you source so suppliers can match you with the right offers and respond faster.</p></div></div><button class="notice-update" data-go="profile"><span data-icon="arrow"></span> Update Profile</button><button class="notice-x" type="button" id="syb-dismiss-notice" aria-label="Dismiss notice"><span data-icon="close"></span></button></div>
+<div class="syb-notice" id="syb-profile-prompt"><div class="syb-notice-body"><div class="not-icon"><span data-icon="package"></span></div><div><strong>Complete your profile. Get better buyer recommendations.</strong><p>Add your business and product details to help buyers find your company.</p></div></div><button class="notice-update" data-go="profile"><span data-icon="arrow"></span> Complete Profile</button><button class="notice-x" type="button" id="syb-dismiss-notice" aria-label="Dismiss notice"><span data-icon="close"></span></button></div>
 <div class="syb-search-hero" aria-label="Global B2B supplier and product search"><h1 class="sy-mobile-hero-title">Leading Global B2B Marketplace</h1><div class="syb-search-stack"><div class="syb-search-tabs"><button class="active" type="button" data-search-mode="products" aria-pressed="true">Products</button><button type="button" data-search-mode="suppliers" aria-pressed="false">Suppliers</button></div>
 <div class="syb-search-box"><div class="syb-search-row"><div class="syb-category-wrap"><button id="syb-cat-btn" class="syb-category-toggle" type="button"><span data-icon="menu"></span><span class="cat-label">All categories</span><span data-icon="chevron"></span></button><div class="syb-category-menu hidden" id="syb-cat-menu" role="group" aria-label="Wholesale product categories"><button type="button" data-syb-cat="all">All categories</button><button type="button" data-syb-cat="Electronics">Electronics</button><button type="button" data-syb-cat="Machinery">Machinery</button><button type="button" data-syb-cat="Agriculture">Agriculture</button><button type="button" data-syb-cat="Textiles">Textiles</button><button type="button" data-syb-cat="Construction">Construction</button><button type="button" data-syb-cat="Home & Living">Home & Living</button></div></div>
 <form id="syb-banner-search" class="syb-search-form"><input type="search" id="syb-banner-query" placeholder="Search wholesale products or suppliers" aria-label="Search products and suppliers"><button class="syb-search-submit" type="submit"><span data-icon="search"></span><span>Search</span></button></form></div>
@@ -4695,7 +4695,7 @@ function sybAuthRefresh(){
  if(topAccountLabel)topAccountLabel.textContent=signedIn?'My Account':'Sign In';
  if(topJoinLabel)topJoinLabel.textContent=signedIn?'Dashboard':'Join Free';
  document.body.classList.toggle('syb-session-active',signedIn);
- if(!signedIn){document.getElementById('syb-global-profile-reminder')?.setAttribute('hidden','');document.body.classList.remove('syb-profile-reminder-visible')}
+ if(!signedIn){document.body.classList.remove('syb-has-account');document.getElementById('syb-global-profile-reminder')?.setAttribute('hidden','');document.body.classList.remove('syb-profile-reminder-visible')}
  document.getElementById('ap-auth-box').classList.toggle('hidden',signedIn);
  document.getElementById('ap-live-status').textContent=sybUser?'Signed in. Save a draft or submit a complete product listing for approval.':'Sign in with email OTP to save your products securely to your seller account.';
  document.getElementById('seller-live-notice').textContent=sybUser?'Your listings are stored securely in your SYBANO seller account. Submission is subject to moderation.':'Sign in on Add Product to manage real products.';
@@ -4860,12 +4860,21 @@ function spUpdateCompanyCountryMirror(){const select=document.getElementById('sp
 function spSetCountrySelect(id,value){const el=document.getElementById(id);if(!el)return;const found=apCountries.find(c=>c.name===value)||apCountries.find(c=>c.code===isoCodeForCountry(value));el.value=found?.name||'';const icon=document.querySelector('[data-flag-for="'+id+'"]');if(icon)icon.innerHTML=spCountryImage(el.value);if(id==='sp-company-country')spUpdateCompanyCountryMirror()}
 function spFieldsStatus(fields){const done=fields.filter(x=>Array.isArray(x)?x.length>0:typeof x==='boolean'?x:String(x??'').trim().length>0).length;return {done,total:fields.length,missing:fields.length-done}}
 
+let dismissedReminder='';
+document.getElementById('syb-global-dismiss').addEventListener('click',()=>{
+ const bar=document.getElementById('syb-global-profile-reminder');
+ dismissedReminder=bar.dataset.key;
+ bar.hidden=true;
+ document.body.classList.remove('syb-profile-reminder-visible');
+});
 function sybUpdateGlobalProfileReminder(score,verified){
  const bar=document.getElementById('syb-global-profile-reminder');
  if(!bar)return;
  const logged=!!sybUser;
  const complete=Number(score)===100;
- const visible=logged&&!(complete&&verified);
+ document.body.classList.toggle('syb-has-account',logged);
+ bar.dataset.key=[sybUser?.id,complete,sybVerificationRequest?.status].join(':');
+ const visible=logged&&!(complete&&verified)&&bar.dataset.key!==dismissedReminder;
  bar.hidden=!visible;
  document.body.classList.toggle('syb-profile-reminder-visible',visible);
  if(!visible)return;
@@ -4876,9 +4885,9 @@ function sybUpdateGlobalProfileReminder(score,verified){
  document.getElementById('syb-global-reminder-percent').textContent=pct+'%';
  document.getElementById('syb-global-reminder-fill').style.width=pct+'%';
  if(!complete){
-  title.textContent='Complete your profile for better supplier matches';
-  detail.textContent='Profile '+pct+'% complete · Update your remaining details';
-  action.textContent='Update →';
+  title.textContent='Complete your profile. Get better buyer recommendations.';
+  detail.textContent='Add your business and product details to help buyers find your company.';
+  action.textContent='→ Complete Profile';
   action.dataset.destination='profile';
  }else if(sybVerificationRequest?.status==='pending'){
   title.textContent='Your business verification is under review';
@@ -5808,5 +5817,42 @@ html body #page-seller-products .syb-sp-state:is([data-state=pending],[data-stat
 }
 html body #page-profile #syb-profile-kyc-status[data-tone=danger],html body #page-verification #sv-preview-badge[data-review=rejected],html body #page-seller-products .syb-sp-state[data-state=rejected]{color:#b01128!important;background:#ffe1e6!important;border-color:#ffabb7!important}
 html body #page-verification #sv-preview-badge[data-review=neutral],html body #page-product .sy-pdp-identity-state[data-review=neutral],html body #page-verification #sv-phone-status{color:#475569!important;background:#edf1f5!important}
+</style>
+<style id="profile-reminder-theme">
+html body #syb-global-profile-reminder,html body #page-home #syb-profile-prompt.syb-notice{
+ background:linear-gradient(100deg,#fff0ee,#ffd7d7)!important;border:0!important;border-left:4px solid #EA0934!important;
+ border-radius:0!important;box-shadow:none!important;padding:0!important;font-family:Arial,sans-serif
+}
+html body #syb-global-profile-reminder .syb-global-reminder-body,html body #page-home #syb-profile-prompt.syb-notice{
+ max-width:none;border-left-color:#EA0934!important;gap:12px!important;padding:8px clamp(12px,2vw,40px)!important;align-items:center
+}
+html body #syb-global-profile-reminder .syb-global-reminder-body{border:0!important}
+html body #syb-global-profile-reminder .syb-global-reminder-progress{display:none}
+html body #page-home #syb-profile-prompt .syb-notice-body{flex:1;gap:12px;min-width:0}
+html body #page-home #syb-profile-prompt .not-icon,html body #syb-global-profile-reminder .not-icon{
+ display:grid!important;place-items:center;width:44px;height:44px;flex:none;background:#ffcaca!important;color:#EA0934!important;border-radius:10px
+}
+html body :is(#syb-global-profile-reminder,#syb-profile-prompt) .not-icon svg{width:23px;height:23px;color:#EA0934!important}
+html body #page-home #syb-profile-prompt strong,html body #syb-global-profile-reminder #syb-global-reminder-title{
+ color:#ad1e18!important;font:700 clamp(15px,1.1vw,20px)/1.3 Arial,sans-serif!important;white-space:normal!important;display:block!important;overflow:visible!important
+}
+html body #page-home #syb-profile-prompt p,html body #syb-global-profile-reminder #syb-global-reminder-detail{
+ display:block!important;color:#79332b!important;font:400 clamp(13px,.95vw,17px)/1.4 Arial,sans-serif!important;margin:2px 0 0!important;white-space:normal!important
+}
+html body #page-home #syb-profile-prompt .notice-update,html body #syb-global-profile-reminder #syb-global-reminder-action{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:6px;color:white!important;background:#EA0934!important;
+ border:0!important;box-shadow:none!important;border-radius:7px!important;padding:11px 17px!important;font:700 15px/1.3 Arial,sans-serif!important;white-space:nowrap
+}
+html body #page-home #syb-profile-prompt .notice-x,#syb-global-dismiss{border:0;background:transparent;color:#404854!important;cursor:pointer;font-size:23px;width:34px;height:36px;flex:none}
+body.syb-has-account #page-home #syb-profile-prompt,body.syb-has-account #syb-buyer-banner{display:none!important}
+@media(max-width:800px){
+ html body #syb-global-profile-reminder .syb-global-reminder-body,html body #page-home #syb-profile-prompt.syb-notice{flex-wrap:wrap!important;gap:5px 8px!important;padding:8px!important}
+ html body #syb-global-profile-reminder .not-icon,html body #page-home #syb-profile-prompt .not-icon{width:32px;height:32px}
+ html body #syb-global-profile-reminder #syb-global-reminder-title,html body #page-home #syb-profile-prompt strong{font-size:13px!important}
+ html body #syb-global-profile-reminder #syb-global-reminder-detail,html body #page-home #syb-profile-prompt p{font-size:12px!important}
+ html body #syb-global-profile-reminder #syb-global-reminder-action,html body #page-home #syb-profile-prompt .notice-update{order:3;margin-left:40px;font-size:12px!important;padding:8px 12px!important}
+ html body #syb-global-profile-reminder .syb-global-reminder-content,html body #page-home #syb-profile-prompt .syb-notice-body{flex:1 0 calc(100% - 90px)}
+ #syb-global-dismiss{align-self:flex-start}
+}
 </style>
 </body></html>
