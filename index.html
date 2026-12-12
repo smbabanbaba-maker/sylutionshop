@@ -4480,7 +4480,7 @@ if(supplierCountryPicker){
  supplierCountryPicker.innerHTML='<option value="all">All countries</option>'+activeCountries.map(name=>`<option value="${escapeHtml(name)}">${flagForCountry(name).flag} ${escapeHtml(name)}</option>`).join('');
 }
 function renderSuppliers(){const q=document.getElementById('supplier-search').value.toLowerCase(),country=document.getElementById('supplier-country').value;const list=suppliers.filter(s=>(country==='all'||s.country===country)&&(s.name+' '+s.category+' '+s.country).toLowerCase().includes(q));document.getElementById('all-suppliers').innerHTML=list.map(supplierCard).join('')||'<div class="card" style="padding:25px;grid-column:1/-1">No sample suppliers match your search.</div>';document.getElementById('supplier-count').textContent=list.length+' sample results';document.getElementById('home-suppliers').innerHTML=suppliers.slice(0,3).map(supplierCard).join('')}
-function renderWorkspaces(){document.getElementById('buyer-rfq-count').textContent=rfqs.length;document.getElementById('seller-product-count').textContent=drafts.length;document.getElementById('buyer-requests-list').outerHTML=`<div id="buyer-requests-list" class="${rfqs.length?'':'empty'}">${rfqs.length?rfqs.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.quantity)} · ${escapeHtml(x.country)} · Draft only</small></div><span class="badge neutral">Demo draft</span></div>`).join(''):'No requests yet. Start with your first buying request.'}</div>`;document.getElementById('seller-drafts').outerHTML=`<div id="seller-drafts" class="${drafts.length?'':'empty'}">${drafts.length?drafts.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.category)} · MOQ ${escapeHtml(x.moq)} ${escapeHtml(x.unit||"")} · ${escapeHtml(x.currency||"")} ${escapeHtml(x.price||"")} · Browser-only</small></div><span class="badge neutral">Draft</span></div>`).join(''):'No product drafts yet. Add your first product to preview the workflow.'}</div>`;document.getElementById('profile-name').textContent=profile.name||'Not provided';document.getElementById('profile-display-name').textContent=profile.name||'SYBANO Member';document.getElementById('profile-display-country').textContent=profile.country||'Your account information';document.getElementById('profile-email').textContent=profile.email||'Not provided';document.getElementById('profile-phone').textContent=profile.phone||'Not provided';document.getElementById('profile-country').textContent=profile.country||'Not provided';document.getElementById('profile-company').textContent=profile.company||'Not provided';
+function renderWorkspaces(){document.getElementById('buyer-rfq-count').textContent=rfqs.length;document.getElementById('seller-product-count').textContent=drafts.length;document.getElementById('buyer-requests-list').outerHTML=`<div id="buyer-requests-list" class="${rfqs.length?'':'empty'}">${rfqs.length?rfqs.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.quantity)} · ${escapeHtml(x.country)} · Draft only</small></div><span class="badge neutral">Demo draft</span></div>`).join(''):'No requests yet. Start with your first buying request.'}</div>`;document.getElementById('seller-drafts').outerHTML=`<div id="seller-drafts" class="${drafts.length?'':'empty'}">${drafts.length?drafts.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.category)} · MOQ ${escapeHtml(x.moq)} ${escapeHtml(x.unit||"")} · ${escapeHtml(x.currency||"")} ${escapeHtml(x.price||"")} · Browser-only</small></div><span class="badge neutral">Draft</span></div>`).join(''):'No product drafts yet. Add your first product to preview the workflow.'}</div>`;{const node=document.getElementById('profile-name');if(node)node.textContent=profile.name||'Not provided';}{const node=document.getElementById('profile-display-name');if(node)node.textContent=profile.name||'SYBANO Member';}{const node=document.getElementById('profile-display-country');if(node)node.textContent=profile.country||'Your account information';}{const node=document.getElementById('profile-email');if(node)node.textContent=profile.email||'Not provided';}{const node=document.getElementById('profile-phone');if(node)node.textContent=profile.phone||'Not provided';}{const node=document.getElementById('profile-country');if(node)node.textContent=profile.country||'Not provided';}{const node=document.getElementById('profile-company');if(node)node.textContent=profile.company||'Not provided';}
  const buyerName=profile.name||'SYBANO Member',buyerCountry=profile.country||'Country not added';
  for(const id of ['buyer-header-name','syb-buyer-profile-name']){const node=document.getElementById(id);if(node)node.textContent=buyerName}
  const buyerCountryNode=document.getElementById('syb-buyer-profile-country');if(buyerCountryNode)buyerCountryNode.textContent=buyerCountry;
@@ -4560,7 +4560,7 @@ function syShowProduct(id){
   const companyTitle=document.querySelector('.sy-pdp-company-identity strong');if(companyTitle)companyTitle.textContent=displayCompany?.name||'Supplier profile';
   const supplierName=document.querySelector('.sy-pdp-supplier-identity strong');if(supplierName)supplierName.textContent=displayCompany?.name||'Supplier profile';
   const supplierStatus=document.querySelector('.sy-pdp-rating');if(supplierStatus)supplierStatus.textContent=displayCompany?.verification_status==='verified'?'Verified supplier · Reviews not available':'Supplier not verified · Reviews not available';
-  const companyStatus=document.querySelector('.sy-pdp-identity-state');if(companyStatus)companyStatus.textContent=displayCompany?.verification_status==='verified'?'Verified supplier':'Not verified';
+  const companyStatus=document.querySelector('.sy-pdp-identity-state');if(companyStatus)companyStatus.dataset.review=displayCompany?.verification_status==='verified'?'verified':'neutral';if(companyStatus)companyStatus.textContent=displayCompany?.verification_status==='verified'?'Verified supplier':'Not verified';
   const doc=document.querySelector('.sy-pdp-company-body');if(doc)doc.setAttribute('aria-label','Supplier information is sourced from company profile; activity data is not yet available');
  }
  const fakePrice=document.querySelector('.sy-pdp-smallcap');if(fakePrice)fakePrice.textContent=product.live?'Seller listed wholesale price':'Illustrative wholesale price';
@@ -5036,6 +5036,8 @@ function svRender(){
  const countryNode=document.getElementById('sv-preview-country');if(countryNode)countryNode.innerHTML=country?spCountryImage(country)+' '+escapeHtml(country):'Country not added';
  const verified=company?.verification_status==='verified';
  sybText('sv-preview-badge',verified?'✓ Verified supplier':request?.status==='pending'?'Review pending':request?.status==='rejected'?'Review rejected':'Not verified');
+ const previewBadge=document.getElementById('sv-preview-badge');
+ if(previewBadge)previewBadge.dataset.review=verified?'verified':request?.status==='pending'?'pending':request?.status==='rejected'?'rejected':'neutral';
  const already=verified||request?.status==='pending';
  const submit=document.getElementById('sv-submit-docs');
  if(submit){submit.disabled=!logged||!company||!company.registration_number?.trim()||already;submit.textContent=verified?'Verified':request?.status==='pending'?'Pending Review':'Submit for Review'}
@@ -5756,4 +5758,55 @@ document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderPro
  refresh();
 })();
 </script>
+<style id="sybano-colour-contrast">
+/* Keep the existing red, white and grey identity and all layout rules. */
+:root,html body{
+ --sy-primary:#e31d36;--sy-primary-hover:#be1029;--sy-primary-soft:#ffebee;--sy-primary-border:#ffb8c1;
+ --green:var(--sy-primary);--green2:#f52d42;--deep:#be1029;--mint:#ffebee;
+ --syb-color-success:#007445;--syb-color-success-soft:#ceffe4;
+ --syb-success:#007445;--syb-success-soft:#ceffe4;
+ --sy-ink:#17212e;--sy-secondary:#475569;--sy-line:#dae0e7;
+ --sy-action:#dc1731;--sy-accent:#c3102a;
+ accent-color:var(--sy-action);
+}
+html body,html body main.wrap .page.active:not(#page-home){background-color:#f2f4f7!important;color:var(--sy-ink)!important}
+html body :is(.sy-new-header,.sy-topbar,.sy-mobile-brandbar,.bottom-nav,.sy-subnav){background-color:#fff!important;border-color:var(--sy-line)!important}
+html body :is(.sy-symbol,.sy-mobile-brand .sy-symbol,.sy-buyer-symbol,.syb-buyer-symbol){background:#ed1935!important;color:white!important}
+html body main.wrap .page.active :is(.card,.syb-sp-panel,.sy-rfq-card,.sp-section-card,.sp-user-card,.sv-card,.syb-buyer-panel,.syb-report-card,.ap-photo-panel,.ap-block,.sy-pdp-main,.syb-buyer-progress,.syb-progress-profile){
+ background-color:white!important;border-color:var(--sy-line)!important;box-shadow:0 2px 6px #17212e0a!important
+}
+html body main.wrap .page.active :is(.section-title,.section-head h1,.syb-sp-head h1,.sp-topline h1,.sp-section-header h2,.sy-rfq-card-title,.syb-buyer-panel h2,.ap-heading h1,.sv-head h1,.syb-sp-empty strong,.sy-pdp-title,.syb-report-card h2,.trade-catalog-title h2,.sp-user-heading h2){color:#111923!important}
+html body main.wrap .page.active :is(.section-sub,.syb-sp-head small,.syb-sp-empty p,.syb-sp-foot,.sp-section-header span:not([data-icon]),.syb-profile-summary span,.sy-rfq-excerpt,.syb-report-empty,.syb-report-note,.ap-heading p,.ap-section-heading p,.sv-step-details p,.syb-buyer-kpis small,.syb-sp-count,.empty>span){color:var(--sy-secondary)!important}
+html body main.wrap .page.active :is(input,textarea,select):not(:disabled){border-color:#bdc6d0}
+html body :is(input,textarea)::placeholder{color:#647185!important;opacity:1!important}
+html body :is(input,textarea,select,button,a):focus-visible{outline:2px solid var(--sy-action)!important;outline-offset:2px}
+html body :is(#page-home,#page-profile,#page-seller-products,#page-buyer,#page-buyer-report,#page-seller,#page-products,#page-product,#page-rfqs,#page-suppliers,#page-add-product,#page-verification,.sy-new-header,.modal) :is(.syb-search-submit,.sy-site-search button[type=submit],.syb-buyer-post,.syb-sp-add,.syb-sp-empty button,.syb-report-refresh,.btn-primary,.ap-submit,.sv-submit,.ap-action-primary,.syb-profile-form-actions button[type=submit],.sy-rfq-tabs button.active):not(:disabled),
+html body #page-home #syb-banner-search .syb-search-submit,html body #page-seller-products #syb-sp-empty button:not(:disabled),html body .syb-chat{
+ background:var(--sy-action)!important;color:white!important;border-color:var(--sy-action)!important;box-shadow:0 2px 5px #c3102a24!important
+}
+html body :is(.sy-site-search,.syb-search-form) button[type=submit] svg{color:white!important}
+html body main.wrap .page.active :is(.btn-primary,.syb-sp-add,.syb-buyer-post,.syb-search-submit,.syb-sp-empty button):not(:disabled):hover{filter:brightness(.90)}
+html body .bottom-nav button:not(.active):not([aria-current=page]){color:#344153!important}
+html body .bottom-nav button:is(.active,[aria-current=page]),html body #page-buyer .syb-buyer-nav-link.active,html body #sy-account-dropdown .sy-account-menu-primary button:hover{color:var(--sy-accent)!important;background:#ffe8ed!important;border-color:var(--sy-primary)!important}
+html body .bottom-nav button svg,html body .syb-shortcuts button svg,html body .sy-mobile-menu svg{stroke-width:2!important;color:inherit!important}
+html body main.wrap #page-home .syb-shortcuts button [data-icon],html body #page-profile .sp-edit-button,html body #page-profile .sp-edit-icon,html body #page-profile .sp-tabs button[aria-selected=true],html body #page-home .syb-search-tabs button.active{color:var(--sy-accent)!important}
+html body #page-seller-products .syb-sp-table thead th{background:#202c3c!important;color:#fff!important}
+html body #page-seller-products .syb-sp-table tbody td{border-color:#e3e7ed!important}
+html body #syb-global-profile-reminder{background:#ffe5e7!important;border-color:#ed2639!important;color:#8e1624!important}
+html:root body #page-profile .sp-user-heading #syb-profile-status[data-tone=success],
+html body #page-profile #syb-profile-kyc-status[data-tone=success],
+html body #page-verification #sv-preview-badge[data-review=verified],
+html body #page-seller-products .syb-sp-state[data-state=published],
+html body #page-product .sy-pdp-identity-state[data-review=verified]{
+ color:#006636!important;background:#cbffe2!important;border-color:#47df90!important;box-shadow:inset 0 0 0 1px #18cb7250!important
+}
+html:root body #page-profile .sp-user-heading #syb-profile-status[data-tone=warning],
+html body #page-profile #syb-profile-kyc-status[data-tone=warning],
+html body #page-verification #sv-preview-badge[data-review=pending],
+html body #page-seller-products .syb-sp-state:is([data-state=pending],[data-state=pending_review],[data-state=submitted]){
+ color:#794500!important;background:#ffed99!important;border-color:#ffc737!important
+}
+html body #page-profile #syb-profile-kyc-status[data-tone=danger],html body #page-verification #sv-preview-badge[data-review=rejected],html body #page-seller-products .syb-sp-state[data-state=rejected]{color:#b01128!important;background:#ffe1e6!important;border-color:#ffabb7!important}
+html body #page-verification #sv-preview-badge[data-review=neutral],html body #page-product .sy-pdp-identity-state[data-review=neutral],html body #page-verification #sv-phone-status{color:#475569!important;background:#edf1f5!important}
+</style>
 </body></html>
