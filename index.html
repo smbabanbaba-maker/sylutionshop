@@ -4560,7 +4560,7 @@ function syShowProduct(id){
   const companyTitle=document.querySelector('.sy-pdp-company-identity strong');if(companyTitle)companyTitle.textContent=displayCompany?.name||'Supplier profile';
   const supplierName=document.querySelector('.sy-pdp-supplier-identity strong');if(supplierName)supplierName.textContent=displayCompany?.name||'Supplier profile';
   const supplierStatus=document.querySelector('.sy-pdp-rating');if(supplierStatus)supplierStatus.textContent=displayCompany?.verification_status==='verified'?'Verified supplier · Reviews not available':'Supplier not verified · Reviews not available';
-  const companyStatus=document.querySelector('.sy-pdp-identity-state');if(companyStatus)companyStatus.textContent=displayCompany?.verification_status==='verified'?'Verified supplier':'Not verified';
+  const companyStatus=document.querySelector('.sy-pdp-identity-state');if(companyStatus)companyStatus.dataset.tone=displayCompany?.verification_status==='verified'?'success':'neutral';if(companyStatus)companyStatus.textContent=displayCompany?.verification_status==='verified'?'Verified supplier':'Not verified';
   const doc=document.querySelector('.sy-pdp-company-body');if(doc)doc.setAttribute('aria-label','Supplier information is sourced from company profile; activity data is not yet available');
  }
  const fakePrice=document.querySelector('.sy-pdp-smallcap');if(fakePrice)fakePrice.textContent=product.live?'Seller listed wholesale price':'Illustrative wholesale price';
@@ -4949,18 +4949,16 @@ function sybRenderAccount(){
    if(photo.src!==avatarUrl)photo.src=avatarUrl;
   }else if(target.querySelector('img[data-syb-avatar]'))target.textContent=(person?.display_name||'S').trim().slice(0,1).toUpperCase();
  }
- sybText('syb-profile-status',company?.verification_status==='verified'?'✓ Verified supplier':sybVerificationRequest?.status==='pending'?'Pending review':'Not verified');
- document.getElementById('syb-profile-status')?.classList.toggle('is-verified',company?.verification_status==='verified');
- sybText('syb-profile-kyc-status',company?.verification_status==='verified'?'Verified':sybVerificationRequest?.status==='pending'?'Pending Review':sybVerificationRequest?.status==='rejected'?'Rejected':company?.verification_status||'Not submitted');
- const kycStatus=document.getElementById('syb-profile-kyc-status');
- if(kycStatus){
-  const state=kycStatus.textContent.trim().toLowerCase();
-  kycStatus.dataset.tone=state==='verified'?'success':state.includes('pending')?'warning':state.includes('reject')?'danger':'neutral';
- }
- const accountStatus=document.getElementById('syb-profile-status');
- if(accountStatus){
-  const state=accountStatus.textContent.trim().toLowerCase();
-  accountStatus.dataset.tone=state.includes('verified supplier')?'success':state.includes('pending')?'warning':'neutral';
+ const businessVerified=company?.verification_status==='verified';
+ const review=logged?sybVerificationRequest?.status:null;
+ const tone=businessVerified?'success':review==='pending'?'warning':review==='rejected'?'danger':'neutral';
+ const label=businessVerified?'✓ Verified supplier':tone==='warning'?'Pending review':tone==='danger'?'Review rejected':'Not verified';
+ for(const id of ['syb-profile-status','syb-buyer-verification','syb-profile-kyc-status','sy-account-menu-status']){
+  const badge=document.getElementById(id);
+  if(!badge)continue;
+  badge.dataset.tone=tone;
+  badge.textContent=id==='sy-account-menu-status'&&!logged?'Guest account':id==='syb-profile-kyc-status'&&tone==='neutral'?'Not submitted':label;
+  badge.classList.toggle('is-verified',businessVerified);
  }
  const docForm=sybProfileNode('syb-profile-verification-form');
  if(docForm)docForm.classList.toggle('hidden',!logged||!company||company.verification_status==='verified'||sybVerificationRequest?.status==='pending');
@@ -5036,6 +5034,8 @@ function svRender(){
  const countryNode=document.getElementById('sv-preview-country');if(countryNode)countryNode.innerHTML=country?spCountryImage(country)+' '+escapeHtml(country):'Country not added';
  const verified=company?.verification_status==='verified';
  sybText('sv-preview-badge',verified?'✓ Verified supplier':request?.status==='pending'?'Review pending':request?.status==='rejected'?'Review rejected':'Not verified');
+ document.getElementById('sv-preview-badge').dataset.tone=verified?'success':request?.status==='pending'?'warning':request?.status==='rejected'?'danger':'neutral';
+ document.getElementById('sv-phone-status').dataset.tone='neutral';
  const already=verified||request?.status==='pending';
  const submit=document.getElementById('sv-submit-docs');
  if(submit){submit.disabled=!logged||!company||!company.registration_number?.trim()||already;submit.textContent=verified?'Verified':request?.status==='pending'?'Pending Review':'Submit for Review'}
@@ -5810,5 +5810,28 @@ html body main.wrap #page-verification.syb-verify-page.page.active .sv-head{back
 html body main.wrap #page-profile.page.active .sp-topline h1,html body main.wrap :is(#page-products,#page-suppliers,#page-messages) .section-head .section-sub{color:#fff!important}
 html body main.wrap #page-profile.page.active .sp-topline{background:#71001f!important;padding:12px!important}
 html body main.wrap #page-verification.syb-verify-page.page.active{background:transparent!important}
+</style>
+<style id="sybano-status-colors">
+html:root body:not([hidden]) :is(#page-profile,#page-verification,#page-buyer,#page-product,#page-seller-products,#sy-account-menu,body) :is(#syb-profile-status,#syb-profile-kyc-status,#sv-preview-badge,#syb-buyer-verification,#sy-account-menu-status,.sy-pdp-identity-state,.syb-sp-state,#sv-phone-status)[data-tone],
+html body #page-seller-products .syb-sp-state[data-state]{
+  --ink:#475569;--fill:#eef2f6;--edge:#cbd5e1;
+  border-radius:999px!important;background:var(--fill)!important;color:var(--ink)!important;
+  border:1px solid var(--edge)!important;font-weight:750!important;
+  padding:4px 9px!important;line-height:1.3!important;max-width:100%!important;
+  font-size:11px!important;display:inline-flex!important;align-items:center!important;
+  white-space:normal!important;height:auto!important;gap:4px!important;
+}
+html:root body:not([hidden]) :is(#page-profile,#page-verification,#page-buyer,#page-product,#page-seller-products,body) :is(#syb-profile-status,#syb-profile-kyc-status,#sv-preview-badge,#syb-buyer-verification,#sy-account-menu-status,.sy-pdp-identity-state,.syb-sp-state):is([data-tone=success],[data-state=published]){
+  --ink:#003a27;--fill:linear-gradient(120deg,#80ffbf,#22ed94 60%,#00db84);--edge:#00cd79;
+  box-shadow:0 2px 9px #00db8438!important;
+}
+html:root body:not([hidden]) :is(#page-profile,#page-verification,#page-buyer,#page-seller-products,body) :is(#syb-profile-status,#syb-profile-kyc-status,#sv-preview-badge,#syb-buyer-verification,#sy-account-menu-status,.syb-sp-state):is([data-tone=warning],[data-state=pending],[data-state=submitted],[data-state=pending_review]){
+  --ink:#663600;--fill:#ffe39a;--edge:#ffc337;
+}
+html:root body:not([hidden]) :is(#page-profile,#page-verification,#page-buyer,#page-seller-products,body) :is(#syb-profile-status,#syb-profile-kyc-status,#sv-preview-badge,#syb-buyer-verification,#sy-account-menu-status,.syb-sp-state):is([data-tone=danger],[data-state=rejected]){
+  --ink:#971731;--fill:#ffe3ea;--edge:#ff9eb0;
+}
+html body #page-profile .sp-verification-card button.sp-verify-open{background:linear-gradient(125deg,#74ffc0,#14ed92)!important;color:#003823!important;border:1px solid #00cc7a!important;border-radius:12px!important}
+html body #page-profile .sp-verification-card button.sp-verify-open *{color:inherit!important}
 </style>
 </body></html>
