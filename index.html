@@ -4267,14 +4267,14 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
   </div>
   <div id="sp-panel-settings" class="sp-tab-panel hidden" role="tabpanel" aria-labelledby="sp-tab-settings">
    <section id="syb-profile-preferences-card" class="sp-section-card">
-    <div class="sp-section-header"><div><h2>Buyer Profile Setting</h2><span>Contact sharing and display preferences</span></div><button type="button" class="sp-edit-button" data-profile-edit="preferences">Edit</button></div>
+    <div class="sp-section-header"><div><h2>Buyer profile settings</h2><span>Contact sharing and display preferences</span></div><button type="button" class="sp-edit-button" data-profile-edit="preferences">Edit</button></div>
     <div class="syb-profile-summary" id="syb-preferences-view">
      <div><span>Contact sharing</span><strong id="sp-contact-sharing">Disabled</strong></div><div><span>Language</span><strong id="syb-profile-language">English</strong></div><div><span>Currency</span><strong id="syb-profile-currency">USD</strong></div><div><span>Sign-in method</span><strong>Email OTP</strong></div>
     </div>
     <form id="syb-profile-preferences-form" class="syb-profile-form hidden">
      <label class="sp-form-wide sp-checkbox-row"><input type="checkbox" name="contact_sharing"> Allow contact sharing with verified suppliers when this feature is enabled</label>
      <label>Language<select name="language"><option>English</option><option>Hausa</option></select></label>
-     <label>Display currency<select name="currency"><option>USD</option><option>NGN</option><option>EUR</option><option>GBP</option><option>CNY</option><option>AED</option></select></label>
+     <label>Display currency<select name="currency"><option>USD</option><option>NGN</option><option>EUR</option><option>GBP</option><option>CNY</option><option>INR</option><option>AED</option></select></label>
      <small class="sp-form-wide">Contact-sharing preference is saved, but automatic supplier access is not yet enabled. Currency does not convert listing prices.</small>
      <div class="syb-profile-form-actions"><button type="button" data-profile-cancel="preferences">Cancel</button><button type="submit">Save settings</button></div>
     </form>
@@ -4480,7 +4480,7 @@ if(supplierCountryPicker){
  supplierCountryPicker.innerHTML='<option value="all">All countries</option>'+activeCountries.map(name=>`<option value="${escapeHtml(name)}">${flagForCountry(name).flag} ${escapeHtml(name)}</option>`).join('');
 }
 function renderSuppliers(){const q=document.getElementById('supplier-search').value.toLowerCase(),country=document.getElementById('supplier-country').value;const list=suppliers.filter(s=>(country==='all'||s.country===country)&&(s.name+' '+s.category+' '+s.country).toLowerCase().includes(q));document.getElementById('all-suppliers').innerHTML=list.map(supplierCard).join('')||'<div class="card" style="padding:25px;grid-column:1/-1">No sample suppliers match your search.</div>';document.getElementById('supplier-count').textContent=list.length+' sample results';document.getElementById('home-suppliers').innerHTML=suppliers.slice(0,3).map(supplierCard).join('')}
-function renderWorkspaces(){document.getElementById('buyer-rfq-count').textContent=rfqs.length;document.getElementById('seller-product-count').textContent=drafts.length;document.getElementById('buyer-requests-list').outerHTML=`<div id="buyer-requests-list" class="${rfqs.length?'':'empty'}">${rfqs.length?rfqs.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.quantity)} · ${escapeHtml(x.country)} · Draft only</small></div><span class="badge neutral">Demo draft</span></div>`).join(''):'No requests yet. Start with your first buying request.'}</div>`;document.getElementById('seller-drafts').outerHTML=`<div id="seller-drafts" class="${drafts.length?'':'empty'}">${drafts.length?drafts.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.category)} · MOQ ${escapeHtml(x.moq)} ${escapeHtml(x.unit||"")} · ${escapeHtml(x.currency||"")} ${escapeHtml(x.price||"")} · Browser-only</small></div><span class="badge neutral">Draft</span></div>`).join(''):'No product drafts yet. Add your first product to preview the workflow.'}</div>`;document.getElementById('profile-name').textContent=profile.name||'Not provided';document.getElementById('profile-display-name').textContent=profile.name||'SYBANO Member';document.getElementById('profile-display-country').textContent=profile.country||'Your account information';document.getElementById('profile-email').textContent=profile.email||'Not provided';document.getElementById('profile-phone').textContent=profile.phone||'Not provided';document.getElementById('profile-country').textContent=profile.country||'Not provided';document.getElementById('profile-company').textContent=profile.company||'Not provided';
+function renderWorkspaces(){document.getElementById('buyer-rfq-count').textContent=rfqs.length;document.getElementById('seller-product-count').textContent=drafts.length;document.getElementById('buyer-requests-list').outerHTML=`<div id="buyer-requests-list" class="${rfqs.length?'':'empty'}">${rfqs.length?rfqs.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.quantity)} · ${escapeHtml(x.country)} · Draft only</small></div><span class="badge neutral">Demo draft</span></div>`).join(''):'No requests yet. Start with your first buying request.'}</div>`;document.getElementById('seller-drafts').outerHTML=`<div id="seller-drafts" class="${drafts.length?'':'empty'}">${drafts.length?drafts.slice().reverse().map(x=>`<div class="record"><div><strong>${escapeHtml(x.title)}</strong><small>${escapeHtml(x.category)} · MOQ ${escapeHtml(x.moq)} ${escapeHtml(x.unit||"")} · ${escapeHtml(x.currency||"")} ${escapeHtml(x.price||"")} · Browser-only</small></div><span class="badge neutral">Draft</span></div>`).join(''):'No product drafts yet. Add your first product to preview the workflow.'}</div>`;{const node=document.getElementById('profile-name');if(node)node.textContent=profile.name||'Not provided';}{const node=document.getElementById('profile-display-name');if(node)node.textContent=profile.name||'SYBANO Member';}{const node=document.getElementById('profile-display-country');if(node)node.textContent=profile.country||'Your account information';}{const node=document.getElementById('profile-email');if(node)node.textContent=profile.email||'Not provided';}{const node=document.getElementById('profile-phone');if(node)node.textContent=profile.phone||'Not provided';}{const node=document.getElementById('profile-country');if(node)node.textContent=profile.country||'Not provided';}{const node=document.getElementById('profile-company');if(node)node.textContent=profile.company||'Not provided';}
  const buyerName=profile.name||'SYBANO Member',buyerCountry=profile.country||'Country not added';
  for(const id of ['buyer-header-name','syb-buyer-profile-name']){const node=document.getElementById(id);if(node)node.textContent=buyerName}
  const buyerCountryNode=document.getElementById('syb-buyer-profile-country');if(buyerCountryNode)buyerCountryNode.textContent=buyerCountry;
@@ -5117,7 +5117,7 @@ async function sybLoadVerification(){
  if(result.error){sybProfileNote('Verification status could not be loaded: '+result.error.message,true);return}
  sybVerificationRequest=result.data;sybRenderAccount();
 }
-async function sybLoadAccount(){
+async function sybLoadAccount(confirmSection=''){
  if(!sybClient||!sybUser){sybAccountProfile=null;sybVerificationRequest=null;sybAccountLoadFor=null;sybRenderAccount();return}
  const userId=sybUser.id;sybAccountLoadFor=userId;
  const [person,company]=await Promise.all([
@@ -5125,6 +5125,7 @@ async function sybLoadAccount(){
  sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').eq('owner_id',userId).limit(1).maybeSingle()
  ]);
  if(sybUser?.id!==userId)return;
+ if(confirmSection && (confirmSection==='company'?company.error:person.error))throw Error('Could not reload your saved details. Check your connection and refresh before retrying.');
  if(person.error)sybProfileNote('Could not load personal profile: '+person.error.message,true);
  else sybAccountProfile=person.data;
  if(company.error)sybProfileNote('Could not load company profile: '+company.error.message,true);
@@ -5177,6 +5178,7 @@ document.addEventListener('submit',async e=>{
  const section=form.id.replace('syb-profile-','').replace('-form',''),data=Object.fromEntries(new FormData(form).entries());
  if(!sybUser){sybProfileNote('Sign in before saving profile changes.',true);return}
  const button=form.querySelector('button[type=submit]');
+ const savingUser=sybUser.id,sharing=form.elements.namedItem('contact_sharing')?.checked;
  sybProfileSaving=true;button.disabled=true;let sectionSuccess=false;sybProfileNode('syb-profile-feedback').classList.add('hidden');
  try{
   if(section==='personal'){
@@ -5220,11 +5222,19 @@ document.addEventListener('submit',async e=>{
    if(update.error)throw update.error;sybAccountProfile=update.data;
   }else if(section==='preferences'){
    const settings={language:String(data.language||'English'),currency:String(data.currency||'USD')};
-   const update=await sybClient.from('sybano_profiles').upsert({id:sybUser.id,contact_sharing:form.elements.namedItem('contact_sharing').checked,sourcing_preferences:{...(sybAccountProfile?.sourcing_preferences||{}),settings}},{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,avatar_path,sourcing_preferences,contact_sharing').single();
+   const update=await sybClient.from('sybano_profiles').upsert({id:sybUser.id,contact_sharing:sharing,sourcing_preferences:{...(sybAccountProfile?.sourcing_preferences||{}),settings}},{onConflict:'id'}).select('id,display_name,country,account_type,phone_country,phone_national,avatar_path,sourcing_preferences,contact_sharing').single();
    if(update.error)throw update.error;sybAccountProfile=update.data;
    // Preference values are persisted in Supabase, not in localStorage.
   }
-  sectionSuccess=true;await sybLoadAccount();sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved in your SYBANO account.':'Changes saved in your SYBANO account.');
+  if(sybUser?.id!==savingUser)return;
+  await sybLoadAccount(section);
+  if(sybUser?.id!==savingUser)return;
+  if(section==='preferences'){
+   const saved=sybAccountProfile?.sourcing_preferences?.settings;
+   if(saved?.currency!==data.currency||saved?.language!==data.language||sybAccountProfile?.contact_sharing!==sharing)
+    throw Error('Your settings could not be confirmed. Review them and try again.');
+  }
+  sectionSuccess=true;sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved in your SYBANO account.':'Changes saved in your SYBANO account.');
  }catch(err){sybProfileNote('Unable to save changes: '+err.message,true)}
  finally{sybProfileSaving=false;button.disabled=false;document.dispatchEvent(new CustomEvent('syb-profile-section-saved',{detail:{section,success:sectionSuccess}}))}
 });
@@ -5756,4 +5766,49 @@ document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderPro
  refresh();
 })();
 </script>
+<style id="sybano-wine">
+html body{--wine:#900022;--ruby:#c50030;--gold:linear-gradient(145deg,#fff1a5,#ffd454 48%,#e8aa1c);--brand:#a50025;--red:#a50025;--primary:#a50025;background:#620019!important;min-height:100vh}
+html body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 840' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='w' x2='0' y2='1'%3E%3Cstop stop-color='%23ffacc5'/%3E%3Cstop offset='.045' stop-color='%23ff275c'/%3E%3Cstop offset='.4' stop-color='%23de003b' stop-opacity='.62'/%3E%3Cstop offset='1' stop-color='%23a50025' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cpath id='r' d='M-40 206 C180 48 230 365 600 36 L600 270 Q320 450 -40 325Z' fill='url(%23w)'/%3E%3C/defs%3E%3Cuse href='%23r'/%3E%3Cuse href='%23r' transform='translate(0 62)' opacity='.45'/%3E%3Cuse href='%23r' transform='translate(560 340) scale(-1 .75)'/%3E%3Cuse href='%23r' transform='translate(0 605)'/%3E%3Cpath d='M-40 206 C180 48 230 365 600 36 M-40 811 C180 653 230 970 600 641' fill='none' stroke='%23ffbbcb' stroke-width='1.6' opacity='.72'/%3E%3C/svg%3E") center/100% 100%,radial-gradient(ellipse at 100% 16%,#ed0041,transparent 42%),linear-gradient(155deg,#47000e,#ab0029 37%,#570012 66%,#ce0034)}
+html body :is(.sy-mobile-brandbar,.sy-new-header,.sy-topbar){background:linear-gradient(115deg,#530013,#9d0025 62%,#610015)!important;border-color:#ffffff30!important;color:white!important}
+html body :is(.sy-mobile-brand,.sy-top-logo,.sy-mobile-menu,.sy-top-links>button,.sy-workspace-shortcuts button,.sy-header-language-wrap>button,.sy-header-profile,.sy-symbol,.sy-mobile-brand strong,.sy-mobile-brand small,.sy-top-logo strong,.sy-top-logo small){color:white!important;background:transparent!important;border-color:transparent!important}
+html body :is(.sy-mobile-brand strong,.sy-top-logo strong){font:900 20px/1.1 Arial,sans-serif!important;letter-spacing:.25px!important}
+html body .sy-symbol{font:italic 900 30px/1 Arial!important;box-shadow:none!important}
+html body .bottom-nav{background:#fffafb!important;border-radius:16px 16px 0 0!important;padding:5px 6px max(5px,env(safe-area-inset-bottom))!important}
+html body .bottom-nav button.active{background:#fce1e9!important;color:#83001d!important;border-radius:11px!important}
+html body main.wrap,html body main.wrap .page.active,html body #page-home .syb-search-hero,html body #page-home .syb-home-content,html body #page-home .sy-home-stats{background:transparent!important}
+html body main.wrap .page:is(.active) :is(.card,.sy-rfq-card,.syb-sp-panel,.sv-card,.sp-user-card,.sp-section-card,.sp-tabs,.ap-block,.ap-photo-panel,.ap-auth-box,.syb-report-card,.syb-buyer-panel,.syb-buyer-progress,.sy-pdp-main,.syb-progress-profile,.sy-mobile-frequent,.trade-catalog-title,.trade-why,.syb-welcome,.syb-shortcuts,.toolbar,.syb-report-top,.syb-sp-head,.syb-buyer-banner,.syb-buyer-quick-pair>*,.sy-rfq-heading,.ap-heading,.sv-head,.sp-topline,.section-head,.sy-pdp-crumb){background:linear-gradient(150deg,#fff,#fff8fa)!important;border:1px solid #ffffffab!important;border-radius:15px!important;box-shadow:0 4px 12px #37000b20!important;color:#26161d!important}
+html body main.wrap .page.active :is(.section-head,.syb-report-top,.syb-sp-head,.ap-heading,.sv-head,.sp-topline,.sy-pdp-crumb,.toolbar,.sy-rfq-heading,.syb-welcome,.syb-shortcuts,.sy-mobile-frequent){padding:13px!important}
+html body main.wrap .page.active :is(.btn-primary,.ap-submit,.sv-submit,.ap-action-primary,.syb-search-submit,.syb-buyer-post,.syb-profile-form-actions button[type=submit]):not(:disabled),html body .sy-site-search button[type=submit]{background:var(--gold)!important;color:#351f00!important;border:1px solid #ffdd72!important;border-radius:11px!important;box-shadow:0 2px 6px #5c30001a!important}
+html body #page-home .sy-mobile-hero-title{color:#fff!important;font-family:Arial,sans-serif!important;font-size:clamp(23px,6vw,32px)!important;line-height:1.1!important;text-align:left!important;max-width:330px!important;font-weight:800!important}
+html body #page-home .syb-search-hero::before,html body #page-home .syb-search-hero::after{display:none!important}
+html body #page-home .sy-home-stats *{color:white!important}
+html body #page-home .syb-home-content{padding-block:10px!important}
+html body #page-home :is(.syb-welcome,.syb-shortcuts,.trade-catalog-title,.trade-why,.sy-mobile-frequent){margin-bottom:9px!important}
+html body #page-rfqs .sy-rfq-tabs button.active{background:#850020!important;color:white!important}
+html body .page.active :is(input,select,textarea):focus-visible{outline:2px solid #a50025!important;outline-offset:1px}
+html body main.wrap #page-home.page.active,html body main.wrap #page-buyer.page.active .syb-buyer-layout,html body main.wrap #page-buyer.page.active .syb-buyer-main{background:transparent!important}
+html body main.wrap :is(#page-home,#page-seller,#page-profile,#page-add-product,#page-verification,#page-seller-products,#page-buyer-report,#page-product,#page-buyer,#page-messages,#page-suppliers).page.active :is(.btn-primary,.ap-submit,.sv-submit,.ap-action-primary,.syb-sp-add,.syb-report-refresh,.syb-buyer-post,.syb-profile-form-actions button[type=submit],.ap-auth-fields button,.supplier button,.empty .btn-outline,#syb-banner-search .syb-search-submit):not(:disabled){background:var(--gold)!important;color:#341b00!important;border:1px solid #ffd668!important;border-radius:10px!important}
+html body #page-home #syb-banner-search .syb-search-submit *{color:#351f00!important}
+html body main.wrap #page-profile.page.active .sp-tabs{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:0!important;height:auto!important}
+html body main.wrap #page-profile.page.active .sp-tabs button[data-sp-tab]{display:flex!important;min-width:0!important;width:100%!important;white-space:normal!important;line-height:1.2!important;justify-content:center!important;align-items:center!important;padding:9px 3px!important;font-size:12px!important;height:auto!important}
+html body main.wrap .page.active :is(.sp-topline,.sv-head,.syb-sp-head,.section-head,.ap-heading,.sy-rfq-heading,.syb-report-top){margin-bottom:12px!important}
+html body main.wrap .page.active :is(.sp-topline,.sv-head,.syb-sp-head,.section-head,.ap-heading,.sy-rfq-heading,.syb-report-top) h1{font-family:Arial,sans-serif!important;font-size:clamp(21px,3vw,29px)!important;line-height:1.15!important}
+html body main.wrap .page.active :is(.sp-user-card,.sp-section-card,.syb-buyer-panel,.syb-buyer-progress,.syb-progress-profile){margin-bottom:10px!important}
+html body .bottom-nav button.active *{color:#820020!important}
+html body main.wrap #page-profile .sp-tabs #sp-tab-settings{display:flex!important;align-items:center!important}
+html body main.wrap #page-profile.page.active,html body main.wrap #page-buyer.page.active{background:transparent!important}
+html body main.wrap #page-profile .sp-tabs [aria-selected=true]{background:#ffe6ec!important;color:#930023!important;border-color:#a50025!important}
+html body .sy-new-header .sy-topbar :is(.sy-top-links>button,.sy-top-links>button *,.sy-header-profile strong,.sy-header-profile small),html body .sy-mobile-brandbar .sy-mobile-brand .sy-symbol{color:white!important}
+html body .sy-new-header .sy-subnav .sy-header-language-wrap>button{color:#3f2130!important}
+html body main.wrap .page.active :is(.section-head,.syb-report-top,.syb-sp-head,.ap-heading,.sv-head,.sp-topline,.sy-rfq-heading){background:transparent!important;color:white!important;border:none!important;box-shadow:none!important;padding-inline:4px!important}
+html body main.wrap .page.active :is(.section-head,.syb-report-top,.syb-sp-head,.ap-heading,.sv-head,.sp-topline,.sy-rfq-heading) :is(h1,h2,p,.eyebrow,.breadcrumb,.kicker,small,.ap-eyebrow,.syb-sp-eyebrow,.syb-report-eyebrow,.sv-eyebrow){color:#fff!important}
+html body main.wrap .page.active :is(.section-head,.syb-report-top,.syb-sp-head,.ap-heading,.sv-head,.sp-topline,.sy-rfq-heading) button:not(:disabled){background:#fff8fa!important;color:#890022!important}
+html body main.wrap #page-seller-products .syb-sp-head button.syb-sp-add,html body #page-seller-products .syb-sp-empty button,html body #page-add-product .ap-auth-box .ap-auth-fields button{background:var(--gold)!important;color:#351f00!important;border-color:#ffda74!important}
+html body #page-home #syb-banner-query{border-color:#e8c6d0!important}
+html body main.wrap .page.active :is(.syb-report-controls,.sy-rfq-tabs){background:#fff8fb!important;padding:6px!important;border-radius:13px!important}
+html body main.wrap #page-verification.syb-verify-page.page.active .sv-head{background:#71001f!important;padding:14px!important}
+html body main.wrap #page-profile.page.active .sp-topline h1,html body main.wrap :is(#page-products,#page-suppliers,#page-messages) .section-head .section-sub{color:#fff!important}
+html body main.wrap #page-profile.page.active .sp-topline{background:#71001f!important;padding:12px!important}
+html body main.wrap #page-verification.syb-verify-page.page.active{background:transparent!important}
+</style>
 </body></html>
