@@ -4832,7 +4832,7 @@ const spFieldValues=[
   {id:'sp-source-category-select',state:'sourceCategories',out:'sp-source-category-chips',country:false},
   {id:'sp-source-country-add',state:'sourceCountries',out:'sp-source-country-chips',country:true}
 ];
-function spFlag(code){const c=apCountries.find(x=>x.code===code);return c?'<span class="sp-national-flag"><img alt="" decoding="async" src="'+apFlagUrl(c.code)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'"><span class="sp-flag-fallback" style="display:none">'+flagEmojiForCode(c.code)+'</span></span>':'🌐'}
+function spFlag(code){const c=apCountries.find(x=>x.code===code);return c?'<span class="sp-national-flag"><img width="21" height="14" alt="" decoding="async" src="'+apFlagUrl(c.code)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline\'"><span class="sp-flag-fallback" style="display:none">'+flagEmojiForCode(c.code)+'</span></span>':'🌐'}
 function spCountryImage(name){const code=isoCodeForCountry(name);return code?spFlag(code):'🌐'}
 function spPopulateCountries(){
  for(const el of document.querySelectorAll('#page-profile [data-syb-country]')){
@@ -5078,7 +5078,7 @@ function svRender(){
  sybText('sv-phone-status',phone?'Added · not verified':'Not verified');
  sybText('sv-preview-name',profile?.display_name||'',logged?'SYBANO Member':'Guest account');
  const country=company?.country||profile?.country||'';
- const countryNode=document.getElementById('sv-preview-country');if(countryNode)countryNode.innerHTML=country?spCountryImage(country)+' '+escapeHtml(country):'Country not added';
+ const countryNode=document.getElementById('sv-preview-country');if(countryNode)countryNode.innerHTML=country?spCountryImage(country)+'<span class="sy-country-label">'+escapeHtml(country)+'</span>':'Country not added';
  const verified=company?.verification_status==='verified';
  sybText('sv-preview-badge',verified?'✓ Verified supplier':request?.status==='pending'?'Review pending':request?.status==='rejected'?'Review rejected':'Not verified');
  const previewBadge=document.getElementById('sv-preview-badge');
@@ -6144,5 +6144,20 @@ body.syb-session-active #sy-account-dropdown .lv-free{display:inline-block;backg
 #page-buyer #syb-buyer-profile-country .sp-national-flag img[style*="display:none"],#page-buyer #syb-buyer-profile-country .sp-national-flag img[style*="display: none"]{display:none!important}
 #page-buyer #syb-buyer-profile-country .sp-flag-fallback{font-size:12px;line-height:14px}
 #page-buyer .syb-buyer-country-name{min-width:0;overflow-wrap:anywhere}
+</style>
+<style id="sybano-global-country-flag-standard">
+/* All national flags are icons, never responsive content photographs. */
+html body .sp-national-flag{display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;width:21px!important;min-width:21px!important;max-width:21px!important;height:14px!important;min-height:14px!important;max-height:14px!important;flex:0 0 21px!important;overflow:hidden!important;padding:0!important;margin:0!important;line-height:1!important}
+html body img:is(.country-flag-img,.sy-country-flag,.sy-rfq-country-flag,.sy-rfq-flag),html body .sp-national-flag>img,html body img[src^="https://flagcdn.com/"],html body #ap-country-flag img,html body .ap-country-choice img{display:inline-block!important;width:21px!important;min-width:0!important;max-width:21px!important;height:14px!important;min-height:0!important;max-height:14px!important;aspect-ratio:auto!important;flex:0 0 21px!important;object-fit:contain!important;object-position:center!important;vertical-align:middle!important;border:0!important;border-radius:1px!important;box-shadow:none!important;opacity:1!important;filter:none!important;transform:none!important;image-rendering:auto!important}
+html body .sp-national-flag>img[style*="display:none"],html body .sp-national-flag>img[style*="display: none"]{display:none!important}
+html body .sp-flag-fallback{font-size:12px!important;line-height:14px!important}
+html body #sv-preview-country,html body #syb-buyer-profile-country{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;line-height:1.35!important;font-size:11px!important;flex-wrap:nowrap!important}
+html body #page-verification .sv-preview>div{flex:1;min-width:0;max-width:100%}
+html body #page-verification .sv-preview #sv-preview-badge{align-self:flex-start;width:auto!important;max-width:100%;padding:2px 5px;border-radius:4px}
+html body .sy-country-label{min-width:0;overflow-wrap:anywhere}
+/* Language selector has its own intentionally compact icon dimensions. */
+html body .sy-header-language-wrap .sy-header-language-menu button[data-syb-lang] .sy-lang-flag img{width:23px!important;max-width:23px!important;height:16px!important;max-height:16px!important;flex-basis:23px!important}
+html body .sy-header-language-button .sy-header-language-flag img{width:24px!important;max-width:24px!important;height:16px!important;max-height:16px!important;flex-basis:24px!important}
+html body .sy-header-language-button .sy-header-language-flag{width:24px!important;max-width:24px!important;height:16px!important;flex:0 0 24px!important}
 </style>
 </body></html>
