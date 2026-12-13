@@ -3889,7 +3889,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
 #page-profile #sp-panel-settings .syb-profile-form.hidden{display:none!important}
 
 </style><script>
-(()=>{const hash=location.hash.slice(1);if(/^(buyer|buyer-report|seller|seller-products|profile|verification|messages|add-product|products|suppliers|rfqs|product-(?:\d+|[0-9a-f-]{36}))$/.test(hash))document.documentElement.classList.add('syb-route-boot');
+(()=>{document.documentElement.classList.add('syb-initial-loading');const hash=location.hash.slice(1);if(/^(buyer|buyer-report|seller|seller-products|profile|verification|messages|add-product|products|suppliers|rfqs|product-(?:\d+|[0-9a-f-]{36}))$/.test(hash))document.documentElement.classList.add('syb-route-boot');
 const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="#f1f3f5"/><g fill="none" stroke="#a5aeb8" stroke-width="2"><rect x="96" y="53" width="48" height="36" rx="5"/><circle cx="109" cy="64" r="4"/><path d="m98 84 13-13 8 7 10-13 13 15"/></g><text x="120" y="110" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#667085">Image unavailable</text></svg>');
 document.addEventListener('error',e=>{const img=e.target;if(img?.tagName!=='IMG'||img.dataset.sybOriginal||img.dataset.sybMediaFailed)return;const url=img.currentSrc||img.getAttribute('src')||'';if(!/https:\/\/(?:images\.unsplash\.com\/|[^/]+\/storage\/v1\/object\/public\/sybano-product-media\/)/i.test(url))return;img.dataset.sybMediaFailed='1';img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=fallback},true);
 })();
@@ -3920,6 +3920,34 @@ body.syb-auth-error .syb-boot-loading-copy,body.syb-auth-error .syb-boot-spinner
 body.syb-auth-error .syb-boot-error-copy{display:block!important}
 .syb-boot-card button{color:#fff;background:#EA0934;border:0;border-radius:6px;padding:7px 12px;font-size:12px}
 @media(prefers-reduced-motion:reduce){.syb-boot-spinner{animation:none}}
+</style><style id="syb-minimal-loading-system">
+/* Lightweight indeterminate progress, no artificial delays or branded splash. */
+html.syb-initial-loading::after{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:2147483646;background:#fbe6ea;pointer-events:none}
+html.syb-initial-loading::before{content:"";position:fixed;top:0;left:0;width:32%;height:3px;background:#EA0934;z-index:2147483647;pointer-events:none;animation:sybRefreshLine 1.15s ease-in-out infinite}
+@keyframes sybRefreshLine{0%{transform:translateX(-100%)}100%{transform:translateX(315%)}}
+.syb-sk{display:block!important;background:linear-gradient(105deg,#e9edf0 25%,#f6f7f8 48%,#e9edf0 72%)!important;background-size:220% 100%!important;border-radius:5px!important;animation:sybSkeleton 1.5s linear infinite!important;pointer-events:none}
+@keyframes sybSkeleton{to{background-position:-220% 0}}
+.syb-sk-product{display:grid;gap:8px;min-width:0;padding:9px;background:#fff;border:1px solid #e9edf0;border-radius:9px;pointer-events:none}
+.syb-sk-product .syb-sk-photo{width:100%;aspect-ratio:1.25}
+.syb-sk-product .syb-sk-line{height:10px;width:90%}.syb-sk-product .syb-sk-line.short{width:56%}.syb-sk-product .syb-sk-line.price{width:36%;height:13px}
+.syb-sk-list{grid-column:1/-1;display:grid;gap:8px;padding:8px;width:100%;min-width:0}
+.syb-sk-list-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #edf0f2;border-radius:7px;background:white}
+.syb-sk-list-item>.syb-sk{width:48px;height:48px;flex:none}.syb-sk-list-item>div{display:grid;gap:8px;flex:1}.syb-sk-list-item>div>i{height:10px;width:80%}.syb-sk-list-item>div>i:last-child{width:45%}
+body.syb-auth-boot:has(main.wrap>.page.active:is(#page-profile,#page-verification,#page-buyer,#page-buyer-report,#page-seller,#page-seller-products,#page-messages,#page-add-product)) .syb-account-boot-panel{position:static!important;display:block!important;background:#f4f5f7!important;padding:12px clamp(8px,2vw,24px)!important;max-width:1440px;margin:0 auto}
+body.syb-auth-boot .syb-account-boot-panel .syb-boot-card{display:none!important}
+body.syb-auth-boot main.wrap>.page.active:is(#page-profile,#page-verification,#page-buyer,#page-buyer-report,#page-seller,#page-seller-products,#page-messages,#page-add-product){display:none!important}
+.syb-account-skeleton{display:none}
+body.syb-auth-boot .syb-account-skeleton{display:grid;grid-template-columns:minmax(140px,18%) minmax(0,1fr) minmax(160px,20%);gap:12px}
+.syb-sk-card{padding:14px;border:1px solid #e8ebee;background:#fff;border-radius:9px;display:grid;gap:11px;align-content:start;min-width:0}
+.syb-sk-card>i{height:12px;width:85%}.syb-sk-card>i:nth-child(even){width:61%}.syb-sk-card>.syb-sk-avatar{width:40px;height:40px;border-radius:50%!important}
+.syb-sk-main{display:grid;gap:10px;min-width:0}.syb-sk-main .syb-sk-card{min-height:125px}.syb-sk-main .syb-sk-card:first-child{min-height:90px}
+.syb-auth-placeholder-avatar,.syb-auth-placeholder-lines i{background:linear-gradient(105deg,#e9edf0 25%,#f6f7f8 48%,#e9edf0 72%)!important;background-size:220% 100%!important;animation:sybSkeleton 1.5s linear infinite!important}
+html body button[data-syb-busy="1"]{position:relative!important;color:transparent!important;opacity:1!important;min-height:30px}
+html body button[data-syb-busy="1"]>*{visibility:hidden!important}
+html body button[data-syb-busy="1"]::after{content:"";position:absolute;top:50%;left:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border:2px solid #ffffff65;border-top-color:#fff;border-radius:50%;animation:sybBootSpin .75s linear infinite;box-sizing:border-box}
+html body button[data-syb-busy="1"].syb-busy-dark::after{border-color:#e5e7eb;border-top-color:#EA0934}
+@media(max-width:800px){body.syb-auth-boot .syb-account-skeleton{grid-template-columns:1fr;gap:9px}.syb-account-skeleton>.syb-sk-card{display:none}.syb-sk-main .syb-sk-card{min-height:110px}}
+@media(prefers-reduced-motion:reduce){html.syb-initial-loading::before,.syb-sk,.syb-auth-placeholder-avatar,.syb-auth-placeholder-lines i,html body button[data-syb-busy="1"]::after{animation:none!important}}
 </style></head>
 <body class="syb-auth-boot">
 <header class="header sy-new-header">
@@ -3974,7 +4002,7 @@ body.syb-auth-error .syb-boot-error-copy{display:block!important}
   <button type="button" class="syb-global-reminder-action" id="syb-global-reminder-action">→ Complete Profile</button><button type="button" id="syb-global-dismiss" aria-label="Dismiss profile reminder">×</button>
  </div>
 </aside>
-<div class="syb-account-boot-panel" role="status" aria-live="polite"><div class="syb-boot-card"><span class="syb-boot-spinner" aria-hidden="true"></span><strong class="syb-boot-loading-copy">Loading your workspace…</strong><strong class="syb-boot-error-copy">Account could not be loaded</strong><small class="syb-boot-loading-copy">Checking your account and saved details.</small><button type="button" class="syb-boot-error-copy" data-syb-boot-retry>Try again</button></div></div>
+<div class="syb-account-boot-panel" role="status" aria-label="Loading account" aria-live="polite"><div class="syb-account-skeleton" aria-hidden="true"><div class="syb-sk-card"><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i></div><div class="syb-sk-main"><div class="syb-sk-card"><i class="syb-sk syb-sk-avatar"></i><i class="syb-sk"></i><i class="syb-sk"></i></div><div class="syb-sk-card"><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i></div><div class="syb-sk-card"><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i></div></div><div class="syb-sk-card"><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i><i class="syb-sk"></i></div></div><div class="syb-boot-card"><strong class="syb-boot-error-copy">Account could not be loaded</strong><button type="button" class="syb-boot-error-copy" data-syb-boot-retry>Try again</button></div></div>
 <main class="wrap">
 <section id="page-home" class="page active">
 <div class="syb-notice" id="syb-profile-prompt"><div class="syb-notice-body"><div class="not-icon"><span data-icon="package"></span></div><div><strong>Complete your profile. Get better buyer recommendations.</strong><p>Add your business and product details to help buyers find your company.</p></div></div><button class="notice-update" data-go="profile"><span data-icon="arrow"></span> Complete Profile</button><button class="notice-x" type="button" id="syb-dismiss-notice" aria-label="Dismiss notice"><span data-icon="close"></span></button></div>
@@ -4090,7 +4118,7 @@ body.syb-auth-error .syb-boot-error-copy{display:block!important}
  <div id="sg-lesson" hidden><div class="sg-progress" aria-hidden="true"><span id="sg-progress-fill"></span></div><div class="sg-lesson-top"><span id="sg-count"></span><button type="button" id="sg-close" aria-label="Close guide">×</button></div><h3 id="sg-title"></h3><p id="sg-text"></p><button type="button" id="sg-action"></button><div class="sg-controls"><button type="button" id="sg-prev">← Previous</button><button type="button" id="sg-next">Next →</button></div></div>
  </section>
    <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Your buying request drafts</h2><button type="button" data-modal="rfq">+ New request</button></div><div id="buyer-requests-list" class="syb-buyer-requests-list empty">No requests yet. Start with your first buying request.</div></section>
-   <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Recommended wholesale products</h2><button data-go="products">View all ›</button></div><div id="syb-buyer-recommendations" class="syb-buyer-rec-list"><div class="syb-buyer-rec-empty">Approved products from verified suppliers will appear here.</div></div></section>
+   <section class="syb-buyer-panel"><div class="syb-buyer-panel-head"><h2>Recommended wholesale products</h2><button data-go="products">View all ›</button></div><div id="syb-buyer-recommendations" class="syb-buyer-rec-list"><div class="syb-sk-list" role="status" aria-label="Loading recommendations"><div class="syb-sk-list-item"><i class="syb-sk"></i><div><i class="syb-sk"></i><i class="syb-sk"></i></div></div></div></div></section>
   </div>
   <aside class="syb-buyer-aside">
    <section class="syb-buyer-panel syb-buyer-profile"><div class="syb-buyer-profile-top"><span class="syb-buyer-avatar">S</span><div><strong id="syb-buyer-profile-name">SYBANO Member</strong><small id="syb-buyer-profile-country">Your country</small><button type="button" class="syb-level-inline" id="syb-buyer-aside-level" title="Profile completeness level">Level 1</button></div></div><div class="syb-buyer-profile-status">Verification: <strong id="syb-buyer-verification">Not verified</strong></div><h3>Account overview</h3><div><span>Quotations received</span><strong>—</strong></div><div><span>Connected RFQs</span><strong>—</strong></div><button data-go="profile" class="syb-buyer-profile-action">Manage Account →</button></section>
@@ -4564,21 +4592,27 @@ function sybPublicCard(p){
  const country=company?.country||p.country_of_origin||'';
  return '<article class="prod trade-product"><div class="prod-visual" style="background:#f4f8f5"><button type="button" class="sy-product-open" data-product-open="'+escapeHtml(p.id)+'" aria-label="View '+escapeHtml(p.title)+'"></button><span class="trade-new">Wholesale listing</span>'+(img?'<img class="sample-image" '+sybImageAttrs(img,'card')+' alt="'+escapeHtml(p.title)+'" loading="lazy" width="480" height="480">':'<div class="illustration" style="display:block">📦</div>')+'</div><div class="trade-prod-body"><button type="button" class="trade-prod-name sy-product-title-open" data-product-open="'+escapeHtml(p.id)+'">'+escapeHtml(p.title)+'</button><div class="trade-prod-price"><strong>'+escapeHtml(p.currency)+' '+escapeHtml(p.unit_price??'Quote required')+'</strong><small>/ '+escapeHtml(p.unit)+'</small></div><div class="trade-prod-moq">Minimum order: '+escapeHtml(p.min_order_quantity)+' '+escapeHtml(p.unit)+'</div><div class="trade-supplier-meta"><div class="trade-country">'+countryFlagMarkup(country)+'<span>'+escapeHtml(country||'Country unavailable')+'</span></div></div><div class="trade-demo-label">'+escapeHtml(name)+' · Verified company</div><button type="button" class="trade-contact" data-product-open="'+escapeHtml(p.id)+'">View Product Details</button></div></article>';
 }
+
+function sybProductSkeletons(n=4){return Array.from({length:n},()=>'<div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div>').join('')}
+function sybListSkeletons(n=3){return '<div class="syb-sk-list" role="status" aria-label="Loading products">'+Array.from({length:n},()=>'<div class="syb-sk-list-item" aria-hidden="true"><i class="syb-sk"></i><div><i class="syb-sk"></i><i class="syb-sk"></i></div></div>').join('')+'</div>'}
+function sybButtonBusy(button,busy,dark=false){if(!button)return;if(busy){if(!button.hasAttribute('aria-label')){button.dataset.sybBusyLabel='1';button.setAttribute('aria-label',button.textContent.trim()||'Processing')}button.dataset.sybBusy='1';button.setAttribute('aria-busy','true');button.classList.toggle('syb-busy-dark',dark)}else{delete button.dataset.sybBusy;button.removeAttribute('aria-busy');button.classList.remove('syb-busy-dark');if(button.dataset.sybBusyLabel){button.removeAttribute('aria-label');delete button.dataset.sybBusyLabel}}}
+
 function renderProducts(){
  const q=document.getElementById('product-search').value.trim().toLowerCase(),cat=document.getElementById('product-category').value,order=document.getElementById('product-sort').value;
  const all=sybPublicProducts.slice(),list=all.filter(p=>(cat==='all'||p.category===cat)&&(p.title+' '+p.category+' '+(p.description||'')).toLowerCase().includes(q));
  if(order==='az')list.sort((a,b)=>a.title.localeCompare(b.title));if(order==='za')list.sort((a,b)=>b.title.localeCompare(a.title));
  const empty='<div class="card" style="padding:18px;grid-column:1/-1">'+(sybPublicLoadError?'Marketplace products could not be loaded. <button type="button" data-syb-retry-market>Try again</button>':!sybPublicLoaded?'Loading marketplace products…':'No approved wholesale products available'+(q?' for this search':'')+' yet. Sellers can submit listings for review.')+'</div>';
+ const loading=!sybPublicLoaded&&!sybPublicLoadError;
  const version=sybPublicRevision+':'+sybPublicLoaded+':'+sybPublicLoadError;
- if(sybHomeRenderedRevision!==version){document.getElementById('home-products').innerHTML=all.length?all.slice(0,12).map(sybPublicCard).join(''):empty;sybHomeRenderedRevision=version;}
- const key=JSON.stringify([version,q,cat,order]);if(sybMarketplaceRenderKey!==key){document.getElementById('all-products').innerHTML=list.length?list.map(sybPublicCard).join(''):empty;sybMarketplaceRenderKey=key;}
- document.getElementById('product-count').textContent=sybPublicLoadError?'Unable to load listings':!sybPublicLoaded?'Loading listings…':list.length+' approved listings';
+ if(sybHomeRenderedRevision!==version){document.getElementById('home-products').innerHTML=all.length?all.slice(0,12).map(sybPublicCard).join(''):loading?sybProductSkeletons(6):empty;sybHomeRenderedRevision=version;}
+ const key=JSON.stringify([version,q,cat,order]);if(sybMarketplaceRenderKey!==key){document.getElementById('all-products').innerHTML=list.length?list.map(sybPublicCard).join(''):loading?sybProductSkeletons(8):empty;sybMarketplaceRenderKey=key;}
+ document.getElementById('product-count').textContent=sybPublicLoadError?'Unable to load listings':!sybPublicLoaded?'':list.length+' approved listings';
  document.getElementById('buyer-fav-count').textContent=favorites.length;
 }
 function sybRenderBuyerRecommendations(){
  const root=document.getElementById('syb-buyer-recommendations');if(!root)return;
  const rows=sybPublicProducts.filter(p=>sybVerifiedCompanies[p.company_id]).slice(0,6);
- if(!rows.length&&(!sybPublicLoaded||sybPublicLoadError)){root.innerHTML='<div class="syb-buyer-rec-empty">'+(sybPublicLoadError?'Unable to load products. <button type="button" data-syb-retry-market>Try again</button>':'Loading recommendations…')+'</div>';return}
+ if(!rows.length&&(!sybPublicLoaded||sybPublicLoadError)){root.innerHTML=sybPublicLoadError?'<div class="syb-buyer-rec-empty">Unable to load products. <button type="button" data-syb-retry-market>Try again</button></div>':sybListSkeletons(3);return}
  if(!rows.length){root.innerHTML='<div class="syb-buyer-rec-empty"><div class="sg-empty-content"><strong>No wholesale products available yet</strong><p>Published listings from verified suppliers will appear here.</p><button type="button" data-go="products">Browse marketplace →</button></div></div>';return}
  root.innerHTML=rows.map(p=>{
  const img=p.image_paths?.[0]?sybClient.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:'';
@@ -4884,7 +4918,7 @@ async function sybSaveProduct(submit){
  const details=sybDetailsKeys.filter(k=>String(d[k]||'').trim()).map(k=>sybFieldLabels[k]+': '+String(d[k]).trim()).join('\n');
  const description=d.details.trim()+(details?'\n\nProduct specifications:\n'+details:'');
  const payload={company_id:sybCompany.id,owner_id:sybUser.id,title:d.title.trim(),description,category:d.category,country_of_origin:d.country.trim(),currency:d.currency,unit:d.unit.toLowerCase(),unit_price:Number(d.price),min_order_quantity:Number(d.moq),status:'draft'};
- sybSaving=true;const saveButton=document.getElementById('ap-save-draft'),reviewButton=document.getElementById('ap-submit-review');saveButton.disabled=reviewButton.disabled=true;
+ sybSaving=true;const saveButton=document.getElementById('ap-save-draft'),reviewButton=document.getElementById('ap-submit-review');saveButton.disabled=reviewButton.disabled=true;sybButtonBusy(submit?reviewButton:saveButton,true);
  try{
   let row;
   if(sybEditing){
@@ -4911,7 +4945,7 @@ async function sybSaveProduct(submit){
   }
   sybEditing=null;form.reset();sybCategorySet('');apSetCountry('');sybPhotoClear();await sybLoadListings();await sybLoadPublicProducts();go('seller');toast(submit?'Product submitted for review':'Product draft saved to your SYBANO account');
  }catch(err){toast(err.message||'Unable to save product');sybStatus('Save error: '+(err.message||String(err)))}
- finally{sybSaving=false;saveButton.disabled=reviewButton.disabled=false}
+ finally{sybSaving=false;saveButton.disabled=reviewButton.disabled=false;sybButtonBusy(saveButton,false);sybButtonBusy(reviewButton,false)}
 }
 document.getElementById('ap-form').addEventListener('submit',e=>{e.preventDefault();sybSaveProduct(false)});
 document.getElementById('ap-submit-review').addEventListener('click',()=>sybSaveProduct(true));
@@ -5246,7 +5280,7 @@ document.getElementById('sv-submit-docs').addEventListener('click',async()=>{
  try{for(const [column,file] of files)prepared.push([column,file,svValidateFile(file)])}
  catch(err){svShowResult(err.message,true);return}
  const button=document.getElementById('sv-submit-docs'),keys=[];
- button.disabled=true;button.textContent='Submitting...';sybProfileSaving=true;
+ button.disabled=true;sybButtonBusy(button,true);sybProfileSaving=true;
  try{
   const companyId=sybCompany.id,userId=sybUser.id,payload={company_id:companyId,owner_id:userId,status:'pending'};
   for(const [column,file,ext] of prepared){
@@ -5265,7 +5299,7 @@ document.getElementById('sv-submit-docs').addEventListener('click',async()=>{
  }catch(err){
   if(keys.length&&sybUser)await sybClient.storage.from('sybano-verification-docs').remove(keys);
   svShowResult('Unable to submit documents: '+err.message,true);
- }finally{sybProfileSaving=false;svRender()}
+ }finally{sybProfileSaving=false;sybButtonBusy(button,false);svRender()}
 });
 
 async function sybLoadVerification(){
@@ -5341,7 +5375,7 @@ document.addEventListener('submit',async e=>{
  const section=form.id.replace('syb-profile-','').replace('-form',''),data=Object.fromEntries(new FormData(form).entries());
  if(!sybUser){sybProfileNote('Sign in before saving profile changes.',true);return}
  const button=form.querySelector('button[type=submit]');
- sybProfileSaving=true;button.disabled=true;let sectionSuccess=false;sybProfileNode('syb-profile-feedback').classList.add('hidden');
+ sybProfileSaving=true;button.disabled=true;sybButtonBusy(button,true);let sectionSuccess=false;sybProfileNode('syb-profile-feedback').classList.add('hidden');
  try{
   if(section==='personal'){
    const payload={id:sybUser.id,display_name:String(data.display_name||'').trim(),country:String(data.country||'').trim(),phone_country:String(data.phone_country||'').trim(),phone_national:String(data.phone_national||'').trim()};
@@ -5390,7 +5424,7 @@ document.addEventListener('submit',async e=>{
   }
   await sybLoadAccount(section);sectionSuccess=true;sybProfileToggle(section,false);sybRenderAccount();sybProfileNote(section==='company'?'Company information saved in your SYBANO account.':'Changes saved in your SYBANO account.');
  }catch(err){sybProfileNote('Unable to save changes: '+err.message,true)}
- finally{sybProfileSaving=false;button.disabled=false;document.dispatchEvent(new CustomEvent('syb-profile-section-saved',{detail:{section,success:sectionSuccess}}))}
+ finally{sybProfileSaving=false;button.disabled=false;sybButtonBusy(button,false);document.dispatchEvent(new CustomEvent('syb-profile-section-saved',{detail:{section,success:sectionSuccess}}))}
 });
 
 async function sybInit(){
@@ -5405,7 +5439,8 @@ async function sybInit(){
   document.body.classList.remove('syb-auth-boot','syb-auth-error');sybRenderAccount();
   sybClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;if(user?.id!==sybUser?.id){sybUser=user;sybCompany=null;sybAccountProfile=null;sybVerificationRequest=null;sybListings=[];sybAuthRefresh();if(sybUser)setTimeout(async()=>{try{const owner=sybUser?.id;const loadedCompany=await sybLoadAccount();if(owner&&sybUser?.id===owner)await sybLoadListings(loadedCompany===true)}catch(e){console.warn('Account refresh failed',e.message)}},0);else{sybRenderAccount();renderWorkspaces()}setTimeout(sybLoadPublicProducts,0)}});
   await publicLoad;
- }catch(err){document.body.classList.remove('syb-auth-boot');document.body.classList.add('syb-auth-error');sybStatus('Account unavailable: '+err.message)}
+ }catch(err){document.body.classList.remove('syb-auth-boot');document.body.classList.add('syb-auth-error');sybStatus('Account unavailable: '+err.message);if(!sybClient){sybPublicLoadError=true;renderProducts();sybRenderBuyerRecommendations()}}
+ finally{document.documentElement.classList.remove('syb-initial-loading')}
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-syb-boot-retry]'))location.reload()});
 sybInit();
@@ -5565,7 +5600,7 @@ function sybOpenAuth(mode='login',returnTo='buyer'){
 }
 function sybCloseAuth(){sybAuthShade.hidden=true;document.body.style.overflow='';sybAuthFeedback.textContent=''}
 function sybAuthMessage(message,isError=false){sybAuthFeedback.textContent=message;sybAuthFeedback.classList.toggle('is-error',isError)}
-function sybAuthSetBusy(value){sybAuthBusy=value;document.querySelectorAll('#syb-auth-form button,#syb-auth-shade .syb-auth-switch').forEach(b=>b.disabled=value)}
+function sybAuthSetBusy(value,button=document.getElementById('syb-auth-submit')){sybAuthBusy=value;document.querySelectorAll('#syb-auth-form button,#syb-auth-shade .syb-auth-switch').forEach(b=>b.disabled=value);if(value)sybButtonBusy(button,true,button.id==='syb-auth-resend');else document.querySelectorAll('#syb-auth-shade button[data-syb-busy]').forEach(b=>sybButtonBusy(b,false))}
 document.querySelectorAll('[data-syb-auth]').forEach(b=>b.addEventListener('click',()=>{
  const action=b.dataset.sybAuth;
  if(sybUser){
@@ -5580,7 +5615,7 @@ sybAuthShade.addEventListener('click',e=>{if(e.target===sybAuthShade)sybCloseAut
 document.getElementById('syb-auth-switch').addEventListener('click',()=>sybAuthReset(sybAuthMode==='login'?'register':'login'));
 document.getElementById('syb-auth-change-email').addEventListener('click',()=>sybAuthReset(sybAuthMode));
 document.getElementById('syb-auth-resend').addEventListener('click',async()=>{
- if(sybAuthBusy||!sybClient)return;sybAuthSetBusy(true);sybAuthMessage('');
+ if(sybAuthBusy||!sybClient)return;sybAuthSetBusy(true,document.getElementById('syb-auth-resend'));sybAuthMessage('');
  try{
   const options={shouldCreateUser:sybAuthMode==='register'};
   if(sybAuthMode==='register')options.data={full_name:sybAuthName.value.trim()};
@@ -6126,7 +6161,7 @@ html body main.wrap #page-profile.profile-workspace.active{width:100%!important;
  };
  save.onclick=async()=>{
   if(sybProfileSaving||owner!==sybUser?.id){note.textContent='Close and try again.';return}
-  sybProfileSaving=save.disabled=cancel.disabled=input.disabled=true;note.textContent='Saving…';
+  sybProfileSaving=save.disabled=cancel.disabled=input.disabled=true;sybButtonBusy(save,true);
   try{
    const file=input.files[0],key=owner+'/'+crypto.randomUUID()+'.'+(file.type==='image/jpeg'?'jpg':file.type.split('/')[1]);
    const upload=await sybClient.storage.from('sybano-avatars').upload(key,file,{contentType:file.type,upsert:false});
@@ -6136,7 +6171,7 @@ html body main.wrap #page-profile.profile-workspace.active{width:100%!important;
    if(sybUser?.id===owner){sybAccountProfile={...sybAccountProfile,avatar_path:result.data.avatar_path};sybRenderAccount();document.querySelector('[name=avatar_upload]').value=''}
    dialog.close();
   }catch{note.textContent='Could not save your photo. Please try again.';save.disabled=false}
-  finally{sybProfileSaving=cancel.disabled=input.disabled=false}
+  finally{sybProfileSaving=cancel.disabled=input.disabled=false;sybButtonBusy(save,false)}
  };
 })();
 </script>
