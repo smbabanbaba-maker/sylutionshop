@@ -4765,6 +4765,9 @@ html:root body.hub-online #page-product .sy-pdp-aside-leads{display:none!importa
 #page-product .sy-check i.confirmed{background:#00864c;color:white}
 #page-product .sy-check span{font-size:12px!important;color:#596b80!important}
 @media(max-width:720px){#page-product .sy-pdp-company-cols{grid-template-columns:minmax(0,1fr)!important}}
+</style><style>
+html body .page .sy-company-flag{display:inline-flex!important;vertical-align:middle!important;align-items:center;justify-content:center;width:1.35em!important;min-width:18px!important;max-width:25px!important;height:1em!important;min-height:12px;max-height:17px;margin:0 6px 2px 0!important;padding:0!important;border:0!important;background:transparent!important;flex:none}
+html body .page .sy-company-flag img.country-flag-img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:2px!important;box-shadow:0 0 0 1px #15203618!important;margin:0!important}
 </style></head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
@@ -5315,6 +5318,10 @@ function flagForCountry(value){
  const code=isoCodeForCountry(country);
  return {country:country||'Country not specified',code,flag:flagEmojiForCode(code)};
 }
+function syCompanyFlag(country){
+ if(!country||!isoCodeForCountry(country))return '';
+ return '<span class="sy-company-flag" role="img" aria-label="'+escapeHtml('Supplier country: '+country)+'" title="'+escapeHtml(country)+'">'+countryFlagMarkup(country)+'</span>';
+}
 function countryFlagMarkup(value){
  const d=flagForCountry(value);
  if(!d.code)return '<span class="country-flag-empty" aria-hidden="true">🌐</span>';
@@ -5411,8 +5418,8 @@ async function sybUploadProductImage(file,owner,productId){
 function sybPublicCard(p){
  const img=p.image_paths?.[0]?sybClient?.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:'';
  const company=sybVerifiedCompanies[p.company_id],name=company?.name||'Supplier';
- const country=company?.country||p.country_of_origin||'';
- return '<article class="prod trade-product"><div class="prod-visual" style="background:#f4f8f5"><button type="button" class="sy-product-open" data-product-open="'+escapeHtml(p.id)+'" aria-label="View '+escapeHtml(p.title)+'"></button><span class="trade-new">Wholesale listing</span>'+(img?'<img class="sample-image" '+sybImageAttrs(img,'card')+' alt="'+escapeHtml(p.title)+'" loading="lazy" width="480" height="480">':'<div class="illustration" style="display:block">📦</div>')+'</div><div class="trade-prod-body"><button type="button" class="trade-prod-name sy-product-title-open" data-product-open="'+escapeHtml(p.id)+'">'+escapeHtml(p.title)+'</button><div class="trade-prod-price"><strong>'+escapeHtml(p.currency)+' '+escapeHtml(p.unit_price??'Quote required')+'</strong><small>/ '+escapeHtml(p.unit)+'</small></div><div class="trade-prod-moq">Minimum order: '+escapeHtml(p.min_order_quantity)+' '+escapeHtml(p.unit)+'</div><div class="trade-supplier-meta"><div class="trade-country">'+countryFlagMarkup(country)+'<span>'+escapeHtml(country||'Country unavailable')+'</span></div></div><div class="trade-demo-label">'+escapeHtml(name)+' · Verified company</div><button type="button" class="trade-contact" data-product-open="'+escapeHtml(p.id)+'">View Product Details</button></div></article>';
+ const country=company?.country||'';
+ return '<article class="prod trade-product"><div class="prod-visual" style="background:#f4f8f5"><button type="button" class="sy-product-open" data-product-open="'+escapeHtml(p.id)+'" aria-label="View '+escapeHtml(p.title)+'"></button><span class="trade-new">Wholesale listing</span>'+(img?'<img class="sample-image" '+sybImageAttrs(img,'card')+' alt="'+escapeHtml(p.title)+'" loading="lazy" width="480" height="480">':'<div class="illustration" style="display:block">📦</div>')+'</div><div class="trade-prod-body"><button type="button" class="trade-prod-name sy-product-title-open" data-product-open="'+escapeHtml(p.id)+'">'+escapeHtml(p.title)+'</button><div class="trade-prod-price"><strong>'+escapeHtml(p.currency)+' '+escapeHtml(p.unit_price??'Quote required')+'</strong><small>/ '+escapeHtml(p.unit)+'</small></div><div class="trade-prod-moq">Minimum order: '+escapeHtml(p.min_order_quantity)+' '+escapeHtml(p.unit)+'</div><div class="trade-supplier-meta"><div class="trade-country"><span>'+escapeHtml(country||'Country unavailable')+'</span></div></div><div class="trade-demo-label">'+syCompanyFlag(country)+escapeHtml(name)+' · Verified company</div><button type="button" class="trade-contact" data-product-open="'+escapeHtml(p.id)+'">View Product Details</button></div></article>';
 }
 
 function sybProductSkeletons(n=4){return Array.from({length:n},()=>'<div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div>').join('')}
@@ -5525,7 +5532,7 @@ function syTradeDetail(p,c,raw,x,origin){
  const verified=c?.verification_status==='verified',status=verified?'Verified supplier':p.live?'Not verified':'Demo supplier';
  const avatar=()=>{const el=document.createElement('span');el.className='sm-logo';el.textContent=company.slice(0,2).toUpperCase();if(c?.logo_path){const img=new Image();img.alt='';img.onerror=()=>img.remove();img.src=sybClient.storage.from('sybano-company-media').getPublicUrl(c.logo_path).data.publicUrl;el.append(img)}return el};
  for(const k of ['.sy-pdp-company-icon','.sy-pdp-avatar'])q(k).replaceChildren(avatar());
- for(const k of ['.sy-pdp-supplier-name strong','.sy-pdp-company-identity strong'])q(k).textContent=company;
+ for(const k of ['.sy-pdp-supplier-name strong','.sy-pdp-company-identity strong'])q(k).innerHTML=syCompanyFlag(c?.country)+esc(company);
  const unit=p.unit||'unit',moq=raw?.min_order_quantity||(demo?500:null),base=raw?.unit_price||(demo?1800:null);
  const price=n=>{try{return new Intl.NumberFormat('en-US',{style:'currency',currency:raw?.currency||'USD',minimumFractionDigits:0,maximumFractionDigits:6}).format(n)}catch{return String(n)}};
  const tiers=base?[[moq,base],...syTradeTiers(f.tiers,moq)||[]]:[];
@@ -5538,7 +5545,7 @@ function syTradeDetail(p,c,raw,x,origin){
  q('.sm-facts').innerHTML=(f.availability?'<b class="sm-stock" data-stock="'+(f.availability==='In Stock')+'">'+esc(f.availability)+'</b>':'')+
  (f.negotiation?'<div>⇄ '+esc(f.negotiation)+'</div>':'')+row('Origin',chip(origin))+(country?row('Supplier country',chip(country)):'')+(markets.length?row('Export markets',flags):'')+
  ['packaging','paymentTerms','tradeTerms','port','leadTime'].filter(k=>f[k]).map(k=>row(sybFieldLabels[k],esc(f[k]))).join('');
- const summary=q('.sm-summary');summary.innerHTML='<div><b>'+esc(company)+'</b><div>'+(country?chip(country):'')+' '+esc(status)+'</div></div>';summary.prepend(avatar());
+ const summary=q('.sm-summary');summary.innerHTML='<div><b>'+syCompanyFlag(c?.country)+esc(company)+'</b><div>'+esc(country)+' '+esc(status)+'</div></div>';summary.prepend(avatar());
  summary.onclick=()=>q('.sx-store button').click();
  const spec=q('#sy-pdp-specs');
  const fields=[['Product',p.title],['Category',p.category],['Minimum order',moq?moq+' '+unit:p.moq],['Country of origin',origin],...Object.entries(f).filter(([k])=>!['tiers','markets','specifications'].includes(k)).map(([k,v])=>[sybFieldLabels[k]||k,v])];
@@ -7067,7 +7074,7 @@ function stores(){
  if(!sel.dataset.live){sel.dataset.live='1';sel.replaceChildren(new Option('All countries','all'))}
  for(const c of rows)if(c.country&&![...sel.options].some(o=>o.value===c.country))sel.add(new Option(c.country,c.country))
  const list=c=>sybPublicProducts.filter(p=>p.company_id===c.id)
- const card=c=>'<article class="supplier hub"><b>'+esc(c.name)+'</b><p>✓ Verified supplier · '+esc(c.country)+'</p><p>'+esc(c.business_type)+' · '+list(c).length+' listings</p>'+btn('store','Visit store',c.id)+'</article>'
+ const card=c=>'<article class="supplier hub"><b>'+syCompanyFlag(c.country)+esc(c.name)+'</b><p>✓ Verified supplier · '+esc(c.country)+'</p><p>'+esc(c.business_type)+' · '+list(c).length+' listings</p>'+btn('store','Visit store',c.id)+'</article>'
  const found=rows.filter(c=>(sel.value==='all'||sel.value===c.country)&&[c.name,c.country,c.business_type,...list(c).map(p=>p.category)].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
  $('#all-suppliers').innerHTML=found.map(card).join('')||'<p>No matching suppliers with public products.</p>'
  $('#supplier-count').textContent=found.length+(found.length===1?' supplier':' suppliers')
@@ -7084,6 +7091,7 @@ function stores(){
  let view=$('#hub-store')
  if(!view){view=document.createElement('div');view.id='hub-store';$('#page-suppliers').prepend(view)}
  view.innerHTML=c?'<div class="hub">'+box(c.name,esc(c.country)+' · '+esc(c.business_type)+'<p>'+btn('copy','Copy store link',c.id)+btn('directory','All suppliers')+'</p>')+'</div><div class="products">'+list(c).map(sybPublicCard).join('')+'</div>':''
+ if(c&&view.querySelector('article>b'))view.querySelector('article>b').insertAdjacentHTML('afterbegin',syCompanyFlag(c.country))
  for(const el of $('#page-suppliers').children)if(el!==view)el.classList.toggle('hub-off',!!c)
 }
 const staff=()=>String(sybUser?.app_metadata?.sybano_staff)==='true'
