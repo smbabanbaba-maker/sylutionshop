@@ -4746,7 +4746,26 @@ html:root body #page-home .trade-cats button{width:auto!important;border-radius:
 #hub-filter label{display:flex;align-items:center;gap:12px;font-size:13px}#hub-filter select{width:60%;margin-left:auto;min-width:0}
 html:root body.hub-online #page-product .sy-pdp-aside-leads{display:none!important}
 #page-messages .hub>input{border:1px solid #dae2ef;background:#f5f8fc;padding:12px;width:100%;border-radius:10px}
-.hub article[hidden]{display:none!important}</style></head>
+.hub article[hidden]{display:none!important}</style><style>
+#page-product .sy-pdp-company-cols>div{min-width:0}
+#page-product .sy-pdp-company-cols h3{font-size:17px!important;margin:0 0 6px}
+#page-product .sy-pdp-company-cols p{font-size:13px!important;line-height:1.5;color:#495973!important;margin:0 0 10px}
+#page-product .sy-pdp-country-preview{font-size:13px!important;display:flex;flex-wrap:wrap}
+#page-product .sy-pdp-awaiting{display:block!important;margin-top:8px!important}
+#page-product .sy-tags{display:flex;flex-wrap:wrap;gap:7px}
+#page-product .sy-destination{font:500 13px/1.4 system-ui;display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid #dfe5ec;border-radius:6px;padding:6px 8px;color:#17243a;max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#page-product .sy-destination img{width:21px!important;height:14px!important;object-fit:cover;flex:none;border-radius:2px}
+#page-product .sy-destination[aria-pressed=true]{background:#e8f8ef;border-color:#008450;color:#00683c}
+#page-product .sy-ship{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+#page-product .sy-ship select,#page-product .sy-ship button{min-width:0;max-width:100%;padding:9px;font-size:13px;border-radius:8px;flex:1 1 150px}
+#page-product .sy-ship select{background:white;border:1px solid #dce3ed}
+#page-product .sy-ship button{background:#e30638;color:white;border:0;font-weight:650}
+#page-product .sy-pdp-verify-rows .sy-check{display:flex!important;flex-wrap:wrap;align-items:center;gap:5px 8px;font-size:13px!important;padding:8px 0}
+#page-product .sy-check i{display:grid;place-items:center;font:800 13px system-ui;width:19px;height:19px;border-radius:50%;background:#edf1f5;color:#60728b}
+#page-product .sy-check i.confirmed{background:#00864c;color:white}
+#page-product .sy-check span{font-size:12px!important;color:#596b80!important}
+@media(max-width:720px){#page-product .sy-pdp-company-cols{grid-template-columns:minmax(0,1fr)!important}}
+</style></head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -5532,11 +5551,41 @@ function syTradeDetail(p,c,raw,x,origin){
  q('.sy-pdp-supplier-rows').innerHTML=row('Business type',esc(c?.business_type||(demo?'Exporter · Demo':'Not specified')))+row('Main export markets',flags);
  q('.sy-pdp-signals h3').textContent='Company overview';
  q('.sy-pdp-signal-grid').innerHTML=[['Year established',c?.year_established],['Employees',c?.employee_range],['Annual revenue',c?.annual_revenue_range],['Public products',p.company_id?sybPublicProducts.filter(a=>a.company_id===p.company_id).length:null],['Business type',c?.business_type],['Export markets',markets.length||null],['Minimum order',moq?moq+' '+unit:p.moq],['Lead time',f.leadTime]].filter(([,v])=>v).map(([a,b])=>row(a,esc(b))).join('');
- q('.sy-pdp-company-cols p').textContent=demo?'Illustrative destinations for this sample listing.':'Destinations listed by the supplier.';
- q('.sy-pdp-awaiting').setAttribute('aria-label','Export destinations');
- q('.sy-pdp-country-preview').innerHTML='<span id="sy-pdp-export-origin">'+chip(origin)+'</span>';
- q('.sy-pdp-awaiting').innerHTML=flags;
- q('.sy-pdp-verify-rows').innerHTML=row('Company profile',esc(status))+row('Verification level','Not published');
+ const section=q('.sy-pdp-company-cols')
+ const destinations=[...new Set(markets.map(v=>isoCodeForCountry(v)||v))]
+ const listed=destinations.length>0
+ const options=listed?destinations:['US','UM','GB','AE','TN']
+ const label=v=>apCountries.find(a=>a.code===v)?.name||v
+ const supplierCountry=c?.country||country
+ section.querySelector('p').textContent=demo?'Illustrative destinations for this sample listing.':listed?'Based on destinations listed by the supplier.':'Select a country to ask about shipping. Delivery is not confirmed.'
+ q('.sy-pdp-country-preview').innerHTML='<span id="sy-pdp-export-origin">'+(supplierCountry?'Supplier country '+chip(supplierCountry):'Supplier country not provided')+'</span>'
+ const area=q('.sy-pdp-awaiting')
+ area.setAttribute('aria-label',listed?'Supplier export markets':'Suggested shipping destinations')
+ const badge=v=>'<button type="button" class="sy-destination" data-destination="'+esc(label(v))+'" aria-pressed="false">'+countryFlagMarkup(v==='UM'?'US':v)+'<span>'+esc(label(v))+'</span></button>'
+ area.innerHTML='<div class="sy-tags">'+options.map(badge).join('')+'</div>'
+ if(!demo&&p.live){
+ const select=document.createElement('select')
+ select.setAttribute('aria-label','Choose a shipping destination')
+ select.add(new Option('Choose another country',''))
+ apCountries.forEach(a=>select.add(new Option(a.name,a.name)))
+ const action=document.createElement('div')
+ action.className='sy-ship'
+ action.append(select)
+ const ask=document.createElement('button')
+ ask.type='button';ask.textContent='Ask about shipping';ask.setAttribute('data-pdp-inquiry','')
+ action.append(ask);area.append(action)
+ const update=name=>{
+ area.dataset.selected=name
+ area.querySelectorAll('[data-destination]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.destination===name)))
+ ask.textContent='Ask about shipping'
+ ask.setAttribute('aria-label',name?'Ask about shipping to '+name:'Ask about shipping')
+ }
+ update('')
+ area.querySelectorAll('[data-destination]').forEach(el=>el.onclick=()=>{select.value=el.dataset.destination;update(el.dataset.destination)})
+ select.onchange=()=>{const name=select.value;if(name&&![...area.querySelectorAll('[data-destination]')].some(b=>b.dataset.destination===name)){const list=area.querySelector('.sy-tags');list.insertAdjacentHTML('beforeend',badge(name));list.lastElementChild.onclick=()=>{select.value=name;update(name)}}update(name)}
+ }else{area.dataset.selected='';area.querySelectorAll('button').forEach(el=>el.disabled=true)}
+ const check=(name,yes,ok,unknown)=>'<div class="sy-check"><i aria-hidden="true" class="'+(yes?'confirmed':'pending')+'">'+(yes?'✓':'–')+'</i><b>'+esc(name)+'</b><span>'+esc(yes?ok:unknown)+'</span></div>'
+ q('.sy-pdp-verify-rows').innerHTML=check('Business verification',verified,'Verified by SYBANO','Not verified')+check('Phone number',false,'','Not published')+check('Account email',false,'','Not published')+check('Work email',false,'','Not published')
  q('.sm-head b').textContent=p.title;q('.sm-head small').textContent=[base?price(base)+' / '+unit:p.samplePrice,moq?'Min. '+moq+' '+unit:p.moq,f.tradeTerms].filter(Boolean).join(' · ');
  const thumb=q('.sm-head img');thumb.hidden=!p.image;if(p.image)thumb.src=p.image;
  q('.sm-top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
@@ -7141,6 +7190,7 @@ function compose(kind,key){
  (['rfq','review'].includes(kind)?'<p>Public post. Do not include private contact details.</p>':'')+
  (kind==='block'?'<p>Stop future messages between these accounts?</p>':'<label>Details<textarea name="body" maxlength="1200" required></textarea></label>')+
  '<p role="alert"></p><button>'+names[kind]+'</button></form>')
+ if(kind==='inquiry'&&dialog.querySelector('[name=destination]'))dialog.querySelector('[name=destination]').value=$('.sy-pdp-awaiting')?.dataset.selected||''
  dialog.querySelector('form').onsubmit=async e=>{
  e.preventDefault()
  const form=e.target,f=Object.fromEntries(new FormData(form))
@@ -7176,7 +7226,7 @@ async function details(){
  $('.sy-pdp-details').append(tools)
  if(!ready)return
  for(const el of all('[data-pdp-chat]'))el.textContent='Chat'
- for(const el of all('[data-pdp-inquiry]'))el.textContent='Send inquiry'
+ for(const el of all('[data-pdp-inquiry]:not(.sy-ship button)'))el.textContent='Send inquiry'
  $('.sy-pdp-aside-note').textContent='Sign in to send a private message or request a quotation.'
  const reviews=all('.sy-pdp-panel').find(x=>/Buyer Reviews/.test(x.textContent))
  if(!reviews)return
