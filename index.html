@@ -5066,7 +5066,7 @@ function sybRenderAccount(){
  const companyCounter=document.getElementById('sp-company-fieldcount');
  if(companyCounter)companyCounter.dataset.completionTone=companyFieldCount===15?'complete':'partial';
  const buyerName=sybProfileNode('syb-buyer-profile-name');if(buyerName&&logged)buyerName.textContent=person?.display_name||'SYBANO Member';
- const buyerCountry=sybProfileNode('syb-buyer-profile-country');if(buyerCountry&&logged)buyerCountry.innerHTML=pc?spCountryImage(pc)+' '+escapeHtml(pc):'Country not added';
+ const buyerCountry=sybProfileNode('syb-buyer-profile-country');if(buyerCountry&&logged)buyerCountry.innerHTML=pc?spCountryImage(pc)+'<span class="syb-buyer-country-name">'+escapeHtml(pc)+'</span>':'Country not added';
 }
 spPopulateCountries();
 /* Verification: real auth-owned document submissions; no fake SMS or email-OTP state. */
@@ -6134,5 +6134,15 @@ body.syb-session-active #sy-account-dropdown .lv-free{display:inline-block;backg
 #sy-account-dropdown .sy-account-menu-divider{margin:3px 4px!important}
 #sy-account-dropdown .sy-account-menu-primary .lv-upgrade-action{color:#d98400!important}
 @media(max-width:800px){#sy-account-dropdown{width:min(268px,calc(100vw - 18px))!important;max-height:calc(100dvh - 105px)!important}}
+</style>
+<style id="syb-buyer-compact-country">
+/* Keep account country flags within their intended icon bounds, independent of SVG intrinsic size. */
+#page-buyer .syb-buyer-profile-top>div{flex:1;min-width:0;max-width:100%}
+#page-buyer #syb-buyer-profile-country{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:nowrap!important;min-width:0!important;margin:2px 0 4px!important;font-size:11px!important;line-height:1.35!important;color:#475467!important}
+#page-buyer #syb-buyer-profile-country .sp-national-flag{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:21px!important;min-width:21px!important;max-width:21px!important;height:14px!important;min-height:14px!important;max-height:14px!important;flex:0 0 21px!important;overflow:hidden!important;vertical-align:middle!important}
+#page-buyer #syb-buyer-profile-country .sp-national-flag img{display:block!important;width:21px!important;min-width:0!important;max-width:21px!important;height:14px!important;max-height:14px!important;object-fit:contain!important;opacity:1!important;filter:none!important;border-radius:1px!important}
+#page-buyer #syb-buyer-profile-country .sp-national-flag img[style*="display:none"],#page-buyer #syb-buyer-profile-country .sp-national-flag img[style*="display: none"]{display:none!important}
+#page-buyer #syb-buyer-profile-country .sp-flag-fallback{font-size:12px;line-height:14px}
+#page-buyer .syb-buyer-country-name{min-width:0;overflow-wrap:anywhere}
 </style>
 </body></html>
