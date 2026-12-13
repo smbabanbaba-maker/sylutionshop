@@ -4163,7 +4163,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
  </aside>
  <div class="sp-main">
   <section class="sp-user-card">
-   <div class="sp-avatar" aria-hidden="true">S</div>
+   <button type="button" id="photo-trigger" aria-label="Change profile photo"><span class="sp-avatar" aria-hidden="true">S</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h4l2-3h6l2 3h4v15H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
    <div class="sp-user-details">
     <div class="sp-user-heading"><strong id="profile-display-name">SYBANO Member</strong><span id="sp-header-country" class="sp-flagged">🌐 Country</span><span id="syb-profile-status" class="sp-verification-badge">Not verified</span><span id="syb-profile-level-pill" class="syb-level-inline" title="Profile completeness level, not a verified seller tier">L1</span></div>
     <div class="sp-user-grid">
@@ -5902,6 +5902,86 @@ html body main.wrap #page-profile.profile-workspace.active{width:100%!important;
  if(extra)business.after(extra);
  const nav=root.querySelector('.pw-nav');
  nav.querySelectorAll('[data-icon]').forEach(node=>{if(!node.children.length&&typeof icons!=='undefined')node.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+(icons[node.dataset.icon]||'')+'</svg>'});
+})();
+</script>
+<style>
+#page-profile.profile-workspace .sp-main .sp-user-card{display:grid!important;grid-template-columns:auto minmax(0,1fr) 30px!important;align-items:start!important;gap:14px!important;padding:16px!important;background:white!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-details{display:block!important;min-width:0!important;grid-column:2!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-heading{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;margin:0 0 15px!important}
+#page-profile.profile-workspace .sp-main #profile-display-name{font-size:16px!important;color:#000!important;overflow-wrap:anywhere}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid{grid-template-columns:1fr .9fr 1.35fr 1fr!important;gap:14px!important;margin:0!important;padding:0!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid>div>span{font-size:14px!important;color:#475467!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid>div>strong{color:#000!important;font-weight:500!important;overflow-wrap:anywhere}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-edit-icon{position:static!important;grid-column:3!important;grid-row:1!important}
+@media(min-width:800px){#page-profile.profile-workspace .sp-main .sp-tabs{width:100%!important;max-width:none!important}#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-heading #profile-display-name{flex:0 1 auto!important;width:auto!important;grid-column:auto!important}}
+#photo-trigger{position:relative;background:transparent;padding:0;border:0;cursor:pointer;grid-column:1;grid-row:1;align-self:start}
+#page-profile #photo-trigger .sp-avatar{display:grid!important;place-items:center;width:68px!important;height:68px!important;border-radius:50%!important;overflow:hidden;min-width:0!important;min-height:0!important}
+#photo-trigger svg{position:absolute;right:-2px;bottom:-2px;background:#EA0934;color:white;border-radius:50%;padding:4px;border:2px solid white;width:26px;height:26px}
+#page-profile .sp-user-card:has(#syb-profile-status.is-verified) #photo-trigger svg{background:#219653}
+#page-profile.profile-workspace .sp-main #syb-company-view>div.sp-company-business-type{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:12px!important;grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid #eee}
+#page-profile #syb-company-view .sp-company-business-type>span{text-transform:uppercase;letter-spacing:.7px;color:#475467!important}
+#page-profile #syb-company-view #syb-profile-business-type{background:#f2f4f7;padding:6px 12px;border-radius:18px;font-size:14px!important}
+#photo-editor{width:min(400px,92vw);border:0;border-radius:16px;padding:24px;text-align:center;color:black;margin:auto}
+#photo-editor::backdrop{background:#10182888}
+#photo-editor img{width:126px;height:126px;border-radius:50%;object-fit:cover;margin:16px auto}
+#photo-editor button,#photo-editor label{display:inline-block;padding:10px 14px;border-radius:8px;border:1px solid #ddd;cursor:pointer;background:white;color:black}
+#photo-editor #photo-save{background:#EA0934;color:white}
+#photo-editor button:disabled{opacity:.55}
+#photo-editor p{font-size:13px;margin:12px 0}
+@media(max-width:1540px){#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:799px){
+#page-profile.profile-workspace .sp-main .sp-user-card{gap:10px!important;padding:12px!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-details{display:contents!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-heading{grid-column:2!important;grid-row:1!important;margin:0!important;gap:5px!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid{grid-column:1/-1!important;grid-template-columns:1fr!important;gap:7px!important}
+#page-profile #photo-trigger .sp-avatar{width:52px!important;height:52px!important}
+}
+</style>
+<dialog id="photo-editor" aria-labelledby="photo-title">
+<h2 id="photo-title">Profile photo</h2>
+<img hidden alt="Profile photo preview">
+<p>JPG, PNG or WebP · Up to 2 MB</p>
+<label>Choose photo<input hidden type="file" accept="image/jpeg,image/png,image/webp"></label>
+<p role="status">Anyone with the photo link can view it.</p>
+<button id="photo-close">Cancel</button> <button id="photo-save" disabled>Save photo</button>
+</dialog>
+<script>
+(()=>{
+ const dialog=document.querySelector('#photo-editor'),input=dialog.querySelector('input'),preview=dialog.querySelector('img'),save=dialog.querySelector('#photo-save'),cancel=dialog.querySelector('#photo-close'),note=dialog.querySelector('[role=status]');
+ let url,owner;
+ document.querySelector('#photo-trigger').onclick=()=>{
+  if(!sybUser){document.querySelector('.sp-user-card .sp-edit-icon').click();return}
+  owner=sybUser.id;
+  const current=document.querySelector('#photo-trigger img');
+  preview.hidden=!current;if(current)preview.src=current.src;
+  note.textContent='Anyone with the photo link can view it.';
+  dialog.showModal();
+ };
+ cancel.onclick=()=>dialog.close();
+ dialog.oncancel=e=>{if(cancel.disabled)e.preventDefault()};
+ dialog.onclose=()=>{input.value='';save.disabled=true;preview.removeAttribute('src');URL.revokeObjectURL(url);url=null};
+ input.onchange=async()=>{
+  const file=input.files[0];save.disabled=true;preview.hidden=true;
+  URL.revokeObjectURL(url);
+  if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>2097152){note.textContent='Choose a JPG, PNG or WebP up to 2 MB.';return}
+  preview.src=url=URL.createObjectURL(file);
+  try{await preview.decode();if(input.files[0]!==file)return;preview.hidden=false;save.disabled=false;note.textContent='Anyone with the photo link can view it.'}
+  catch{if(input.files[0]===file)note.textContent='Cannot open this photo. Choose another image.'}
+ };
+ save.onclick=async()=>{
+  if(sybProfileSaving||owner!==sybUser?.id){note.textContent='Close and try again.';return}
+  sybProfileSaving=save.disabled=cancel.disabled=input.disabled=true;note.textContent='Saving…';
+  try{
+   const file=input.files[0],key=owner+'/'+crypto.randomUUID()+'.'+(file.type==='image/jpeg'?'jpg':file.type.split('/')[1]);
+   const upload=await sybClient.storage.from('sybano-avatars').upload(key,file,{contentType:file.type,upsert:false});
+   if(upload.error)throw upload.error;
+   const result=await sybClient.from('sybano_profiles').upsert({id:owner,avatar_path:key},{onConflict:'id'}).select('avatar_path').single();
+   if(result.error)throw result.error;
+   if(sybUser?.id===owner){sybAccountProfile={...sybAccountProfile,avatar_path:result.data.avatar_path};sybRenderAccount();document.querySelector('[name=avatar_upload]').value=''}
+   dialog.close();
+  }catch{note.textContent='Could not save your photo. Please try again.';save.disabled=false}
+  finally{sybProfileSaving=cancel.disabled=input.disabled=false}
+ };
 })();
 </script>
 </body></html>
