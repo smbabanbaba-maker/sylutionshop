@@ -4449,7 +4449,75 @@ html body #syb-global-profile-reminder .not-icon{width:24px!important;height:24p
 #page-product #sy-pdp-photo{width:100%!important;height:auto!important;max-height:330px;object-fit:contain!important}
 }
 </style>
-</head>
+<style>
+#page-product{--accent:#ea0934;overflow-wrap:anywhere}
+#page-product .sy-pdp-layout,#page-product .sy-pdp-main{gap:10px}
+#page-product .sy-pdp-primary{padding:12px;gap:12px}
+#page-product .sy-pdp-details{border:1px solid #e5e7eb;padding:14px;border-radius:9px;gap:10px}
+#page-product .sy-pdp-pricebox{background:white;border:0;border-top:1px solid #eee;border-radius:0;padding:10px 0}
+#page-product #sy-pdp-title{font-size:clamp(19px,1.5vw,26px)!important;letter-spacing:-.03em}
+#page-product #sy-pdp-price{font-size:clamp(26px,2.2vw,38px);letter-spacing:-.04em}
+#page-product .sy-pdp-cta{background:var(--accent)!important;color:white!important;border:0}
+#page-product .sy-pdp-takeaway{border-top:1px solid #eee;padding:12px 0;background:white}
+#page-product .sy-pdp-takeaway p,#sy-pdp-description{white-space:pre-line;line-height:1.65;font-size:14px}
+#page-product .sy-pdp-company{background:linear-gradient(#fff0f3,#fff);border-color:#f6dce3}
+#page-product .sy-pdp-supplier{gap:10px;padding:13px}
+#page-product .sy-pdp-supplier-head .verified{color:#08734c!important;background:#e4faef!important}
+#page-product .sy-pdp-gallery-note{display:none}
+#page-product .sy-pdp-thumbs{overflow:auto;gap:6px;align-items:start}
+#page-product .sy-pdp-thumbs button{flex:none;width:54px;height:54px;border-radius:7px}
+#page-product .sy-pdp-thumbs button.active{border:2px solid var(--accent)}
+#page-product .sy-pdp-hero-photo{touch-action:pan-y;position:relative}
+#page-product #sy-pdp-photo{object-fit:contain!important;cursor:zoom-in}
+#page-product .sx-round{background:white;border:1px solid #ddd;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:23px;box-shadow:0 2px 7px #0001;cursor:pointer;color:#222}
+#page-product .sx-round.is-saved{background:#ea0934!important;color:white!important}
+#page-product .sy-pdp-hero-photo button{position:absolute;top:50%;left:9px;right:auto;z-index:4}
+#page-product .sy-pdp-hero-photo button:last-child{right:9px;left:auto;top:10px;transform:none;right:9px}
+#page-product .sy-pdp-hero-photo button.sx-next{right:9px;left:auto}
+#page-product [hidden]{display:none!important}
+#page-product .sx-store{padding:12px;background:#f5f6f8;border-radius:8px;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#page-product .sx-link{color:#bc0b34;background:none;border:0;font-weight:600;font-size:13px;padding:7px}
+#page-product .sx-strip{display:none}
+#page-product .sx-strip img{width:48px;height:48px;object-fit:cover;border-radius:7px}
+#page-product .sx-label{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px}
+#page-product .sx-label small{display:block;margin-top:4px;color:#596273}
+#page-product .sx-strip .sy-pdp-cta,#page-product .sx-strip .sy-pdp-alt{width:auto;min-height:40px;padding:0 18px;margin:0}
+#page-product .sx-strip{position:fixed;z-index:1100;left:0;right:0;background:white;align-items:center;gap:10px;padding:9px 3vw;box-shadow:0 1px 12px #10223320}
+#page-product .sx-desc{display:block;max-width:100%;max-height:560px;margin:12px auto;object-fit:contain}
+#page-product .sx-fold{max-height:265px;overflow:hidden}
+#page-product dialog{border:0;border-radius:12px;padding:0;max-width:95vw;max-height:93vh;margin:auto}
+#page-product dialog::backdrop{background:#10131be6}
+#page-product dialog img{display:block;max-width:92vw;max-height:88vh}
+#page-product dialog button{position:absolute;top:8px;right:8px}
+@media(min-width:961px){
+#page-product .sy-pdp-layout{grid-template-columns:minmax(0,1fr) minmax(275px,23%)}
+#page-product .sy-pdp-primary{grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+#page-product .sy-pdp-gallery{display:grid;grid-template-columns:54px minmax(0,1fr);gap:9px;align-content:start}
+#page-product .sy-pdp-hero-photo{grid-column:2;grid-row:1;aspect-ratio: .9}
+#page-product .sy-pdp-thumbs{grid-column:1;grid-row:1;flex-direction:column;margin:0;max-height:30vw}
+#page-product .sy-pdp-gallery>:is(a,.sy-social-share,.sx-store){grid-column:1/-1}
+#page-product .sy-pdp-aside{position:sticky;top:74px;max-height:calc(100vh - 85px);overflow:auto;scrollbar-width:thin}
+#page-product .sy-pdp-similar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#page-product .sy-pdp-similar>*{min-width:0;width:100%}
+#page-product.active.sx-scrolled:not(.sy-private-preview) .sx-strip{display:flex;top:0}
+body:has(#page-product.active.sx-scrolled:not(.sy-private-preview)) .sy-new-header{visibility:hidden}
+}
+@media(max-width:960px){
+#page-product .sy-pdp-layout{display:flex;flex-direction:column;align-items:stretch}
+#page-product .sy-pdp-main,#page-product .sy-pdp-aside{display:contents}
+#page-product .sy-pdp-primary{display:flex;flex-direction:column;order:-2;padding:8px}
+#page-product .sy-pdp-supplier{order:-1}
+#page-product .sx-store{display:none}
+#page-product .sy-pdp-similar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-product.active:not(.sy-private-preview) .sx-strip{display:flex;bottom:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+#page-product .sx-strip>:is(img,.sx-label,.sx-round),body:has(#page-product.active:not(.sy-private-preview)) .bottom-nav{display:none!important}
+#page-product .sx-strip button{flex:1}
+#page-product .sx-strip .sy-pdp-cta{flex:2}
+#page-product{padding-bottom:86px}
+#page-product .sy-pdp-details{padding:10px}
+#page-product .sy-pdp-hero-photo{display:grid;place-items:center;aspect-ratio:1.1!important}
+}
+</style></head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -4548,16 +4616,18 @@ html body #syb-global-profile-reminder .not-icon{width:24px!important;height:24p
  <div class="sy-rfq-grid" id="sy-all-rfq-grid" aria-live="polite"></div>
 </section>
 <section id="page-product" class="page sy-pdp" aria-label="Wholesale product details">
- <nav class="sy-pdp-crumb" aria-label="Breadcrumb"><button data-go="home">Home</button><span>/</span><button data-go="products">Wholesale Products</button><span>/</span><span id="sy-pdp-crumb-title">Product details</span></nav>
+ <dialog class="sx-view" aria-label="Enlarged product photo"><img alt="Enlarged product"><button class="sx-round" aria-label="Close">×</button></dialog>
+<div class="sx-strip"><img alt=""><div class="sx-label"><b></b><small></small></div><button class="sy-pdp-alt" data-pdp-chat>Chat info</button><button class="sy-pdp-cta" data-pdp-inquiry>Draft Inquiry</button><button class="sx-round" data-pdp-save aria-label="Save product">♡</button><button class="sx-round" data-pdp-share aria-label="Copy product link">↗</button></div>
+<nav class="sy-pdp-crumb" aria-label="Breadcrumb"><button data-go="home">Home</button><span>/</span><button data-go="products">Wholesale Products</button><span>/</span><span id="sy-pdp-crumb-title">Product details</span></nav>
  <p class="sy-pdp-demo-disclosure"><span data-icon="info"></span> Product detail preview — prices, photos and supplier information are illustrative. No real offers, verified sellers, certificates or reviews are connected.</p>
  <div class="sy-pdp-layout">
   <div class="sy-pdp-main">
    <div class="sy-pdp-primary">
-    <div class="sy-pdp-gallery"><div class="sy-pdp-hero-photo"><img id="sy-pdp-photo" alt="Sample product photograph" src="" width="760" height="760"><span class="sy-pdp-demo-tag">Sample product</span></div><div class="sy-pdp-thumbs"><button class="active" type="button" data-pdp-photo="0" aria-label="View product sample image"><img id="sy-pdp-thumb" alt="Product image thumbnail" src="" width="72" height="72"></button><div class="sy-pdp-gallery-note">Illustrative photo · More images require a real supplier listing.</div></div><a id="syb-original-image-link" class="syb-original-image-link" href="#" target="_blank" rel="noopener noreferrer" hidden>View original image ↗</a><div class="sy-social-share" aria-label="Share this wholesale product"><span class="sy-social-label">Share on</span><button class="sy-social-btn sy-facebook" type="button" data-social-share="facebook" title="Share on Facebook" aria-label="Share product on Facebook"><img src="https://cdn.simpleicons.org/facebook/1877F2" width="21" height="21" loading="lazy" alt="Facebook" decoding="async"></button><button class="sy-social-btn sy-x" type="button" data-social-share="x" title="Share on X" aria-label="Share product on X"><img src="https://cdn.simpleicons.org/x/111111" width="21" height="21" loading="lazy" alt="X" decoding="async"></button><button class="sy-social-btn sy-linkedin" type="button" data-social-share="linkedin" title="Share on LinkedIn" aria-label="Share product on LinkedIn"><svg class="sy-linkedin-mark" viewBox="0 0 24 24" width="21" height="21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></button><button class="sy-social-btn sy-whatsapp" type="button" data-social-share="whatsapp" title="Share on WhatsApp" aria-label="Share product on WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" width="21" height="21" loading="lazy" alt="WhatsApp" decoding="async"></button><button class="sy-social-btn sy-copylink" type="button" data-social-share="copy" title="Copy product link" aria-label="Copy product link"><span data-icon="copy"></span></button></div></div>
-    <div class="sy-pdp-details"><div class="sy-pdp-overline"><span id="sy-pdp-category">Product category</span><span class="sy-pdp-soft-pill">DEMO LISTING</span></div><h1 id="sy-pdp-title">Product details</h1><div class="sy-pdp-rating"><span class="sy-pdp-statusdot"></span> Supplier not verified <span>·</span> Reviews not available</div><div class="sy-pdp-pricebox"><span class="sy-pdp-smallcap">Illustrative wholesale price</span><div class="sy-pdp-price"><strong id="sy-pdp-price">Quote required</strong><small id="sy-pdp-unit"></small></div><div class="sy-pdp-pricehint">Final quotation, quantity discounts and availability must be confirmed by the supplier.</div></div><div class="sy-pdp-keyfacts"><div><span data-icon="package"></span><small>Minimum order</small><strong id="sy-pdp-moq">—</strong></div><div><span data-icon="globe"></span><small>Sample country</small><strong id="sy-pdp-country">—</strong></div><div><span data-icon="credit"></span><small>Payment terms</small><strong>Not provided</strong></div><div><span data-icon="send"></span><small>Trade terms</small><strong>Not provided</strong></div></div><div class="sy-pdp-takeaway"><h3>Buying information</h3><p>Confirm specifications, target quantity, packaging, shipping destination and payment terms before negotiating a B2B purchase.</p></div><div class="sy-pdp-actions"><button class="sy-pdp-cta" type="button" data-pdp-inquiry><span data-icon="mail"></span> Request Quotation</button><button class="sy-pdp-alt" type="button" data-pdp-save><span data-icon="heart"></span> Save Product</button><button class="sy-pdp-alt" type="button" data-pdp-share><span data-icon="share"></span> Share</button></div></div>
+    <div class="sy-pdp-gallery"><div class="sy-pdp-hero-photo"><img id="sy-pdp-photo" alt="Sample product photograph" src="" width="760" height="760"><span class="sy-pdp-demo-tag">Sample product</span><button class="sx-round" data-sx-step="-1" aria-label="Previous photo">‹</button><button class="sx-round sx-next" data-sx-step="1" aria-label="Next photo">›</button><button class="sx-round" data-pdp-save aria-label="Save product">♡</button></div><div class="sy-pdp-thumbs"><button class="active" type="button" data-pdp-photo="0" aria-label="View product sample image"><img id="sy-pdp-thumb" alt="Product image thumbnail" src="" width="72" height="72"></button><div class="sy-pdp-gallery-note">Illustrative photo · More images require a real supplier listing.</div></div><a id="syb-original-image-link" class="syb-original-image-link" href="#" target="_blank" rel="noopener noreferrer" hidden>View original image ↗</a><div class="sy-social-share" aria-label="Share this wholesale product"><span class="sy-social-label">Share on</span><button class="sy-social-btn sy-facebook" type="button" data-social-share="facebook" title="Share on Facebook" aria-label="Share product on Facebook"><img src="https://cdn.simpleicons.org/facebook/1877F2" width="21" height="21" loading="lazy" alt="Facebook" decoding="async"></button><button class="sy-social-btn sy-x" type="button" data-social-share="x" title="Share on X" aria-label="Share product on X"><img src="https://cdn.simpleicons.org/x/111111" width="21" height="21" loading="lazy" alt="X" decoding="async"></button><button class="sy-social-btn sy-linkedin" type="button" data-social-share="linkedin" title="Share on LinkedIn" aria-label="Share product on LinkedIn"><svg class="sy-linkedin-mark" viewBox="0 0 24 24" width="21" height="21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></button><button class="sy-social-btn sy-whatsapp" type="button" data-social-share="whatsapp" title="Share on WhatsApp" aria-label="Share product on WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" width="21" height="21" loading="lazy" alt="WhatsApp" decoding="async"></button><button class="sy-social-btn sy-copylink" type="button" data-social-share="copy" title="Copy product link" aria-label="Copy product link"><span data-icon="copy"></span></button></div><div class="sx-store"><b></b><button class="sx-link">Supplier details ↓</button></div></div>
+    <div class="sy-pdp-details"><div class="sy-pdp-overline"><span id="sy-pdp-category">Product category</span><span class="sy-pdp-soft-pill">DEMO LISTING</span></div><h1 id="sy-pdp-title">Product details</h1><div class="sy-pdp-rating"><span class="sy-pdp-statusdot"></span> Supplier not verified <span>·</span> Reviews not available</div><div class="sy-pdp-pricebox"><span class="sy-pdp-smallcap">Illustrative wholesale price</span><div class="sy-pdp-price"><strong id="sy-pdp-price">Quote required</strong><small id="sy-pdp-unit"></small></div><div class="sy-pdp-pricehint">Final quotation, quantity discounts and availability must be confirmed by the supplier.</div></div><div class="sy-pdp-keyfacts"><div><span data-icon="package"></span><small>Minimum order</small><strong id="sy-pdp-moq">—</strong></div><div><span data-icon="globe"></span><small>Sample country</small><strong id="sy-pdp-country">—</strong></div><div><span data-icon="credit"></span><small>Payment terms</small><strong>Not provided</strong></div><div><span data-icon="send"></span><small>Trade terms</small><strong>Not provided</strong></div></div><div class="sy-pdp-takeaway"><h3>Buying information</h3><p>Confirm specifications, target quantity, packaging, shipping destination and payment terms before negotiating a B2B purchase.</p></div><div class="sy-pdp-actions"><button class="sy-pdp-cta" type="button" data-pdp-inquiry><span data-icon="mail"></span> Draft Inquiry</button><button class="sy-pdp-alt" type="button" data-pdp-save><span data-icon="heart"></span> Save Product</button><button class="sy-pdp-alt" type="button" data-pdp-share><span data-icon="share"></span> Share</button></div></div>
    </div>
    <section class="sy-pdp-panel"><h2>Product Specifications</h2><div class="sy-pdp-specs" id="sy-pdp-specs"></div></section>
-   <section class="sy-pdp-panel"><h2>Description & Sourcing Notes</h2><p id="sy-pdp-description"></p><div class="sy-pdp-notice">This is an illustrative catalogue listing. Technical claims, certifications, origin and quality must be supported by the real supplier before publication.</div></section>
+   <section class="sy-pdp-panel"><h2>Product description</h2><div class="sx-copy sx-fold"><p id="sy-pdp-description"></p><img loading="lazy" class="sx-desc" alt="Product detail"></div><button class="sx-link sx-expand">Show more ⌄</button><div class="sy-pdp-notice">This is an illustrative catalogue listing. Technical claims, certifications, origin and quality must be supported by the real supplier before publication.</div></section>
    <section class="sy-pdp-panel"><h2>Product Certificates</h2><div class="sy-pdp-empty"><span data-icon="file"></span><strong>No certificates available</strong><p>Real suppliers will be able to submit documents for review. Verification is not active for these samples.</p></div></section>
    <section class="sy-pdp-panel"><h2>Buyer Reviews</h2><div class="sy-pdp-empty"><span data-icon="star"></span><strong>No verified reviews yet</strong><p>Ratings will appear only after genuine reviews are supported.</p></div></section>
 
@@ -4567,9 +4637,10 @@ html body #syb-global-profile-reminder .not-icon{width:24px!important;height:24p
     <div class="sy-pdp-company-cols"><div><h3>Export Markets</h3><p>Countries served and shipping coverage will appear when a real supplier provides the information.</p><div class="sy-pdp-country-preview"><span id="sy-pdp-export-origin"></span><span>Other export markets: Not provided</span></div><div class="sy-pdp-awaiting"><span data-icon="globe"></span> Market distribution analytics not available</div></div>
     <div><h3>Verification Information</h3><p>Verification status is shown only after the documents are reviewed.</p><div class="sy-pdp-verify-rows"><div><span data-icon="file"></span><span>Business documents</span><strong>Not submitted</strong></div><div><span data-icon="mail"></span><span>Business email</span><strong>Not verified</strong></div><div><span data-icon="user"></span><span>Contact identity</span><strong>Not verified</strong></div><div><span data-icon="shield"></span><span>External validation</span><strong>Not available</strong></div></div></div></div></div>
    </section>
-   <section class="sy-pdp-panel"><div class="sy-pdp-heading"><h2>Related Products</h2><button data-go="products">Explore all <span data-icon="arrow"></span></button></div><div class="sy-pdp-similar" id="sy-pdp-similar"></div></section>
+   <section class="sy-pdp-panel sx-catalog" hidden><div class="sy-pdp-heading"><h2>Products from this supplier</h2><button>View all</button></div><div class="sy-pdp-similar"></div></section>
+   <section class="sy-pdp-panel"><div class="sy-pdp-heading"><h2>Similar Products</h2><button data-go="products">Explore all <span data-icon="arrow"></span></button></div><div class="sy-pdp-similar" id="sy-pdp-similar"></div></section>
   </div>
-  <aside class="sy-pdp-aside"><div class="sy-pdp-supplier"><div class="sy-pdp-supplier-head"><h2>Supplier Information</h2><span>DEMO</span></div><div class="sy-pdp-supplier-name"><div class="sy-pdp-avatar"><span data-icon="building"></span></div><div><strong>Sample supplier profile</strong><small>Not registered · Not verified</small></div></div><div class="sy-pdp-supplier-country"><span id="sy-pdp-side-country"></span></div><div class="sy-pdp-supplier-rows"><div><span>Business type</span><strong>Not provided</strong></div><div><span>Response rate</span><strong>Not available</strong></div><div><span>Company documents</span><strong>Not submitted</strong></div><div><span>Export markets</span><strong>Not provided</strong></div></div><button class="sy-pdp-cta" type="button" data-pdp-inquiry><span data-icon="mail"></span> Request Quotation</button><button class="sy-pdp-alt" type="button" data-pdp-chat>Contact Supplier via Chat</button><p class="sy-pdp-aside-note">Real supplier messaging will become available after backend integration.</p></div><section class="sy-pdp-aside-leads"><div class="sy-pdp-aside-lead-title"><span>Buying Opportunities</span><small>DEMO</small></div><p>Explore sample sourcing requests relevant to this marketplace.</p><div id="sy-pdp-leads"></div><button class="sy-pdp-all-leads" data-go="rfqs">Explore All Buying Leads <span data-icon="arrow"></span></button></section></aside>
+  <aside class="sy-pdp-aside"><div class="sy-pdp-supplier"><div class="sy-pdp-supplier-head"><h2>Supplier Information</h2><span>DEMO</span></div><div class="sy-pdp-supplier-name"><div class="sy-pdp-avatar"><span data-icon="building"></span></div><div><strong>Sample supplier profile</strong><small>Not registered · Not verified</small></div></div><div class="sy-pdp-supplier-country"><span id="sy-pdp-side-country"></span></div><button class="sx-visit sx-link" hidden>Visit store ↓</button><div class="sy-pdp-supplier-rows"><div><span>Business type</span><strong>Not provided</strong></div><div><span>Response rate</span><strong>Not available</strong></div><div><span>Company documents</span><strong>Not submitted</strong></div><div><span>Export markets</span><strong>Not provided</strong></div></div><button class="sy-pdp-cta" type="button" data-pdp-inquiry><span data-icon="mail"></span> Draft Inquiry</button><button class="sy-pdp-alt" type="button" data-pdp-chat>Chat unavailable</button><p class="sy-pdp-aside-note">Chat is unavailable. Inquiries are saved on this device only.</p></div><section class="sy-pdp-aside-leads"><div class="sy-pdp-aside-lead-title"><span>Top Buying Leads</span><small>DEMO</small></div><p>Explore sample sourcing requests relevant to this marketplace.</p><div id="sy-pdp-leads"></div><button class="sy-pdp-all-leads" data-go="rfqs">Explore All Buying Leads <span data-icon="arrow"></span></button></section></aside>
  </div>
 </section>
 <section id="page-products" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Products</span><h1 class="section-title" style="margin-top:6px">Explore wholesale products</h1><p class="section-sub">Browse wholesale products from approved suppliers.</p></div></div><div class="notice">Only approved supplier listings appear here. Seller quotations and messaging are not yet live.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="product-search" placeholder="Search products..." aria-label="Search products"/></div><select id="product-category" class="select" aria-label="Filter category"><option value="all">All categories</option></select><select id="product-sort" class="select" aria-label="Sort products"><option value="default">Best matches</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select><span id="product-count" class="view-note"></span></div><div id="all-products" class="products"><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div></div></section>
@@ -5194,6 +5265,63 @@ document.addEventListener('click',e=>{
  if(button&&syCurrentProduct){e.preventDefault();syShareProduct(syCurrentProduct,button.dataset.socialShare)}
 });
 let syCurrentProduct=null;
+function sxProduct(product,company,pics,parsed,where){
+ const root=document.getElementById('page-product'),q=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s));
+ const verified=company?.verification_status==='verified',name=company?.name||(product.live?'Supplier profile':'Sample supplier'),status=verified?'Verified':'Not verified';
+ const hero=q('#sy-pdp-photo'),box=hero.parentElement,dialog=q('dialog.sx-view');
+ const put=(s,t)=>{q(s).textContent=t};
+ put('.sy-pdp-supplier-name strong',name);put('.sy-pdp-company-identity strong',name);
+ put('.sy-pdp-supplier-name small',product.live?status:'Demo supplier');
+ put('.sy-pdp-supplier-head span',product.live?status:'DEMO');
+ q('.sy-pdp-supplier-head span').classList.toggle('verified',verified);
+ put('.sy-pdp-identity-state',product.live?status:'Demo · Not verified');
+ q('.sy-pdp-identity-state').dataset.review=verified?'verified':'neutral';
+ put('.sy-pdp-rating',(verified?'Verified supplier':product.live?'Supplier not verified':'Sample product')+' · Reviews unavailable');
+ all('.sy-pdp-verify-rows strong,.sy-pdp-supplier-rows strong').forEach(el=>el.textContent='Not available');
+ if(company?.country){
+ const country=flagForCountry(company.country).country;
+ q('#sy-pdp-side-country').innerHTML=q('#sy-pdp-company-country').innerHTML=countryFlagMarkup(country)+' '+escapeHtml(country);
+ }
+ put('.sy-pdp-keyfacts>div:nth-child(2) small',product.live?'Origin':'Sample origin');
+ const extras=parsed?.extras||{};
+ const moq=product.live?product.moq+' '+product.unit:product.moq;
+ put('#sy-pdp-moq',moq||'On request');
+ const facts=all('.sy-pdp-keyfacts>div');
+ [['Availability',extras.availability],['Lead time',extras.leadTime]].forEach(([k,v],i)=>{facts[i+2].querySelector('small').textContent=k;facts[i+2].querySelector('strong').textContent=v||'Ask supplier'});
+ put('.sy-pdp-takeaway h3','Key highlights');
+ put('.sy-pdp-takeaway p',[extras.brand,extras.specifications,extras.subcategory].filter(Boolean).join('\n')||[product.category,where.country,moq?'Minimum order: '+moq:''].filter(Boolean).join(' · '));
+ put('.sx-label b',(product.samplePrice||'On request')+' / '+(product.unit||'unit')+'  ·  '+product.title);
+ put('.sx-label small','Minimum order: '+(moq||'On request')+'  ·  '+name);
+ put('.sx-store b',name+' · '+status);
+ for(const el of all('.sx-strip img,.sx-desc')){el.hidden=!product.image;if(product.image)el.src=product.image;else el.removeAttribute('src')}
+ const jump=el=>window.scrollTo({top:el.getBoundingClientRect().top+scrollY-88,behavior:'smooth'});
+ q('.sx-store button').onclick=()=>jump(q('.sy-pdp-company-identity').closest('section'));
+ const store=q('.sx-catalog'),items=product.live&&product.company_id?sybPublicProducts.filter(p=>p.company_id===product.company_id):[];
+ store.hidden=!items.length;q('.sx-visit').hidden=!items.length;
+ q('.sx-visit').onclick=()=>jump(store);
+ const list=store.querySelector('.sy-pdp-similar'),more=store.querySelector('button');
+ list.innerHTML=items.slice(0,5).map(sybPublicCard).join('');more.hidden=items.length<=5;
+ more.onclick=()=>{list.innerHTML=items.map(sybPublicCard).join('');more.hidden=true};
+ if(product.live)q('#sy-pdp-similar').innerHTML=sybPublicProducts.filter(p=>p.id!==product.id&&p.category===product.category).slice(0,5).map(sybPublicCard).join('');
+ q('#sy-pdp-similar').closest('section').hidden=!q('#sy-pdp-similar').children.length;
+ const fold=q('.sx-copy'),toggle=q('.sx-expand');
+ fold.classList.add('sx-fold');toggle.textContent='Show more ⌄';toggle.setAttribute('aria-expanded','false');
+ toggle.onclick=()=>{const closed=fold.classList.toggle('sx-fold');toggle.textContent=closed?'Show more ⌄':'Show less ⌃';toggle.setAttribute('aria-expanded',String(!closed))};
+ const measure=()=>toggle.hidden=fold.classList.contains('sx-fold')&&fold.scrollHeight<=267;
+ q('.sx-desc').onload=measure;requestAnimationFrame(measure);
+ const thumbs=all('[data-syb-gallery]');
+ function step(n){if(thumbs.length<2)return;const i=thumbs.findIndex(t=>t.classList.contains('active'));const next=thumbs[(i+n+thumbs.length)%thumbs.length];next.click();next.scrollIntoView({block:'nearest',inline:'nearest'})}
+ for(const b of all('[data-sx-step]')){b.hidden=thumbs.length<2;b.onclick=()=>step(Number(b.dataset.sxStep))}
+ let start,swipe=false;
+ box.ontouchstart=e=>{start=e.touches[0];swipe=false};
+ box.ontouchend=e=>{if(!start)return;const end=e.changedTouches[0],dx=end.clientX-start.clientX;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(end.clientY-start.clientY)){swipe=true;step(dx<0?1:-1)}start=null};
+ hero.tabIndex=0;hero.setAttribute('role','button');hero.setAttribute('aria-label','Enlarge '+product.title);
+ hero.onclick=()=>{if(swipe){swipe=false;return}dialog.querySelector('img').src=pics[Math.max(0,thumbs.findIndex(t=>t.classList.contains('active')))]||product.image;dialog.showModal()};
+ hero.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();hero.click()}if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)};
+ dialog.onclick=()=>dialog.close();
+ root.classList.remove('sx-scrolled');
+}
+window.addEventListener('scroll',()=>{const p=document.getElementById('page-product');if(p?.classList.contains('active'))p.classList.toggle('sx-scrolled',scrollY>240)},{passive:true});
 function syShowProduct(id){
  const own=typeof sybListings!=='undefined'?sybListings.find(x=>x.id===id):null;
  const published=sybPublicProducts.find(x=>x.id===id);
@@ -5243,11 +5371,12 @@ function syShowProduct(id){
  ...Object.entries(parsed.extras).map(([key,value])=>[sybFieldLabels[key]||key,value])
  ]:[['Product name',product.title],['Category',product.category||'Not provided'],['Minimum order',product.moq||'Not provided'],['Country (sample)',where.country],['Unit',product.unit||'Not provided'],['Shipping / Incoterms','Not provided'],['Packaging / Technical grade','Not provided'],['Stock availability','Not provided']];
  document.getElementById('sy-pdp-specs').innerHTML=fields.map(([a,b])=>'<div><span>'+escapeHtml(a)+'</span><strong>'+escapeHtml(b)+'</strong></div>').join('');
- const similar=demos.filter(x=>x.id!==product.id&&x.category===product.category).slice(0,4);
+ const similar=demos.filter(x=>x.id!==product.id&&x.category===product.category).slice(0,5);
  document.getElementById('sy-pdp-similar').innerHTML=similar.map(productCard).join('')||'<p class="sy-pdp-muted">No other sample products in this category.</p>';
  const terms=String(product.title||'').toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3);const matches=(typeof syRfqRecords!=='undefined'?syRfqRecords:[]).filter(l=>{const name=String(l.title||'').toLowerCase();return terms.some(w=>name.includes(w))});const leads=matches.slice(0,3);
  document.getElementById('sy-pdp-leads').innerHTML=leads.length?leads.map(l=>'<div class="sy-pdp-mini-lead"><span>Sample RFQ</span><strong>'+escapeHtml(l.title)+'</strong><small>'+escapeHtml(l.qty)+' · '+escapeHtml(l.terms)+' · '+escapeHtml(l.location)+'</small><p>'+escapeHtml(l.desc)+'</p></div>').join(''):'<p class="sy-pdp-mini-empty">No matching sample buying leads for this product.</p>';
- const isPrivate=product.live&&!published;document.getElementById('page-product').classList.toggle('sy-private-preview',!!isPrivate);img.hidden=!product.image;document.querySelector('.sy-pdp-hero-photo').classList.toggle('sy-no-product-photo',!product.image);const fav=favorites.includes(product.id);
+ const isPrivate=product.live&&!published;document.getElementById('page-product').classList.toggle('sy-private-preview',!!isPrivate);img.hidden=!product.image;document.querySelector('.sy-pdp-hero-photo').classList.toggle('sy-no-product-photo',!product.image);sxProduct(product,product.live?(own?sybCompany:sybVerifiedCompanies[product.company_id]):null,pics,parsed,where);
+ const fav=favorites.includes(product.id);
  document.querySelectorAll('[data-pdp-save]').forEach(x=>x.classList.toggle('is-saved',fav));
  go('product');
  if(!product.live||published){try{history.replaceState(null,'','#product-'+encodeURIComponent(product.id))}catch{}}
