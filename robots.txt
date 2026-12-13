@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sybano.com/api/catalog?feed=sitemap&v=2
