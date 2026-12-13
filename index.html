@@ -5689,16 +5689,24 @@ document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderPro
    Display flag matches the selected UI-language locale, not the user's country. */
 (function(){
  const options=[
-  {code:"en",label:"English",flag:"🇬🇧"},
-  {code:"ha",label:"Hausa",flag:"🇳🇬"},
-  {code:"fr",label:"Français",flag:"🇫🇷"},
-  {code:"ar",label:"العربية",flag:"🇸🇦"},
-  {code:"es",label:"Español",flag:"🇪🇸"},
-  {code:"pt",label:"Português",flag:"🇵🇹"},
-  {code:"zh",label:"中文",flag:"🇨🇳"}
+  {code:"en",label:"English",flag:"🇬🇧",country:"gb"},
+  {code:"ha",label:"Hausa",flag:"🇳🇬",country:"ng"},
+  {code:"fr",label:"Français",flag:"🇫🇷",country:"fr"},
+  {code:"ar",label:"العربية",flag:"🇸🇦",country:"sa"},
+  {code:"es",label:"Español",flag:"🇪🇸",country:"es"},
+  {code:"pt",label:"Português",flag:"🇵🇹",country:"pt"},
+  {code:"zh",label:"中文",flag:"🇨🇳",country:"cn"}
  ];
  const key="sybano_ui_language";
  const wrappers=Array.from(document.querySelectorAll(".sy-header-language-wrap"));
+ function renderLanguageFlag(node,item){
+  const img=document.createElement("img");
+  img.src="https://flagcdn.com/w40/"+item.country+".png";
+  img.srcset="https://flagcdn.com/w80/"+item.country+".png 2x";
+  img.width=24;img.height=16;img.alt="";img.decoding="async";
+  img.onerror=()=>{node.textContent=item.flag};
+  node.replaceChildren(img);
+ }
  const supported=code=>options.some(x=>x.code===code)?code:"en";
  let selected="en";try{selected=supported(localStorage.getItem(key)||"en")}catch{}
  function refresh(){
@@ -5706,7 +5714,7 @@ document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderPro
   document.documentElement.lang=active.code;
   document.documentElement.dataset.selectedLanguage=active.code;
   wrappers.forEach(w=>{
-   const f=w.querySelector(".sy-header-language-flag");if(f)f.textContent=active.flag;
+   const f=w.querySelector(".sy-header-language-flag");if(f)renderLanguageFlag(f,active);
    const n=w.querySelector(".sy-header-language-name");if(n)n.textContent=active.label;
    const b=w.querySelector(".sy-header-language-button");
    if(b)b.setAttribute("aria-label","Language: "+active.label+". Select language");
@@ -5721,7 +5729,7 @@ document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderPro
   options.forEach(item=>{
    const el=document.createElement("button");
    el.type="button";el.setAttribute("role","option");el.dataset.sybLang=item.code;
-   const flag=document.createElement("span");flag.className="sy-lang-flag";flag.textContent=item.flag;flag.setAttribute("aria-hidden","true");
+   const flag=document.createElement("span");flag.className="sy-lang-flag";renderLanguageFlag(flag,item);flag.setAttribute("aria-hidden","true");
    const name=document.createElement("span");name.textContent=item.label;
    el.append(flag,name);
    el.addEventListener("click",event=>{
@@ -6101,4 +6109,11 @@ body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-
 (()=>{const title=document.getElementById('sy-workspace-title'),mobile=document.querySelector('.sy-mobile-workspace-label');const update=()=>{const active=document.querySelector('.page.active')?.id;const label=['page-buyer','page-buyer-report'].includes(active)?'Buyer Workspace':'Supplier Workspace';title.textContent=label;mobile.textContent=label};const root=document.getElementById('page-profile')?.parentElement; if(root)new MutationObserver(update).observe(root,{subtree:true,attributes:true,attributeFilter:['class']});update()})();
 </script>
 
+<style id="syb-language-real-flags">
+.sy-header-language-flag,.sy-header-language-menu .sy-lang-flag{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 25px;width:25px;height:18px;line-height:1!important;vertical-align:middle}
+.sy-header-language-flag img,.sy-header-language-menu .sy-lang-flag img{display:block!important;width:25px!important;height:17px!important;object-fit:cover;border-radius:2px;border:1px solid #0000000d;box-sizing:border-box}
+.sy-header-language-button{gap:7px!important}
+.sy-header-language-menu button{gap:10px!important}
+@media(max-width:800px){.sy-header-language-flag,.sy-header-language-menu .sy-lang-flag{width:23px;height:16px;flex-basis:23px}.sy-header-language-flag img,.sy-header-language-menu .sy-lang-flag img{width:23px!important;height:15px!important}}
+</style>
 </body></html>
