@@ -3893,7 +3893,13 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
 <header class="header sy-new-header">
  <div class="sy-topbar">
   <a href="#home" class="sy-top-logo" data-go="home" aria-label="SYBANO Home"><span class="sy-symbol">S</span><strong>SYBANO</strong><small>Global B2B Marketplace</small></a>
-  <form class="sy-site-search" id="sy-site-search"><span data-icon="search"></span><input id="sy-site-query" type="search" aria-label="Search SYBANO wholesale products and buying leads" placeholder="Search products, buying leads (RFQs), suppliers..."><button type="submit">Search</button></form>
+  <nav class="sy-clean-public-nav" aria-label="Marketplace navigation">
+ <button type="button" class="nav-link" data-go="rfqs">Find Buying Leads (RFQs)</button>
+ <button type="button" data-go="add-product">Post Product</button>
+ <button type="button" data-upgrade-preview>Upgrade Membership</button>
+ <button type="button" data-go="seller">Supplier Center</button>
+ <details class="sy-clean-more"><summary aria-label="More marketplace navigation">More <span aria-hidden="true">⌄</span></summary><div class="sy-clean-more-panel"><button type="button" data-go="home">Marketplace Home</button><button type="button" data-go="products">Find Products</button><button type="button" data-go="suppliers">Find Suppliers</button><button type="button" data-go="buyer">Buyer Center</button><button type="button" data-modal="rfq">Post Buying Request</button><button type="button" data-help-preview>Help Center</button></div></details>
+ </nav>
   <div class="sy-workspace-context"><span id="sy-workspace-title">Supplier Workspace</span><span class="sy-workspace-plan">Free plan</span><button type="button" class="sy-workspace-upgrade" data-upgrade-preview>Upgrade <span aria-hidden="true">›</span></button></div>
   <nav class="sy-workspace-shortcuts" aria-label="Account quick navigation"><button type="button" data-go="home"><span data-icon="home"></span>Home</button><button type="button" data-go="messages"><span data-icon="message"></span>Messages</button><button type="button" data-go="buyer"><span data-icon="dashboard"></span>Dashboard</button><button type="button" data-go="profile"><span data-icon="user"></span>Profile</button></nav>
   <div class="sy-top-links"><button type="button" class="sy-workspace-membership" data-upgrade-preview><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 4.5 4 4.5-7 4.5 7L21 7l-2 12H5L3 7Z"/><path d="M5 16h14"/></svg><span>Upgrade Membership</span></button><button data-modal="rfq"><span data-icon="file"></span> Post Buy Request</button><button type="button" id="sy-desktop-profile" class="sy-header-profile" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span class="sy-header-avatar" id="sy-desktop-avatar">S</span><span class="sy-header-person"><strong id="sy-desktop-name">SYBANO Member</strong><small id="sy-desktop-status">Account</small><small class="sy-workspace-account-plan">Free plan</small></span><span class="sy-header-chevron" aria-hidden="true">⌄</span></button><button type="button" id="syb-top-account" data-syb-auth="login"><span data-icon="user"></span> <span id="syb-top-account-label">Sign In</span></button><button type="button" id="syb-top-register" class="sy-join" data-syb-auth="register"><span id="syb-top-register-label">Join Free</span></button><div class="sy-header-language-wrap sy-header-language-wrap--desktop sy-workspace-language"><button type="button" class="sy-header-language-button" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false"><span class="sy-header-language-flag" aria-hidden="true">🇬🇧</span><span aria-hidden="true">⌄</span></button><div class="sy-header-language-menu" role="listbox" aria-label="Choose site language" hidden></div></div></div>
@@ -3928,7 +3934,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
 <button type="button" role="menuitem" data-go="seller" data-account-only><span data-icon="store"></span> Seller Center / My Shop</button>
 <button type="button" role="menuitem" id="sy-account-sign-out"><span data-icon="arrow"></span><span id="sy-account-sign-out-label">Sign in</span></button>
 </div></div>
-<div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button></div>
+<div class="sy-mobile-menu-panel hidden" id="sy-mobile-menu-panel"><button data-go="home">Home</button><button data-go="products">Find Products</button><button data-go="rfqs">Buying Leads (RFQs)</button><button data-go="suppliers">Find Suppliers</button><button data-go="seller">Seller Center</button><button data-go="add-product">+ Add Product</button><button data-go="buyer">Buyer Center</button><button data-upgrade-preview>Upgrade Membership</button><button data-help-preview>Help Center</button><button data-modal="rfq">Post Buying Request</button></div>
 <aside id="syb-global-profile-reminder" aria-label="Complete profile reminder" hidden>
  <div class="syb-global-reminder-body"><span class="not-icon" aria-hidden="true" data-icon="package"></span>
   <div class="syb-global-reminder-content"><strong id="syb-global-reminder-title">Complete your profile for better supplier matches</strong><small id="syb-global-reminder-detail">Add your remaining business details to build trust.</small></div>
@@ -3974,6 +3980,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
   <button type="button" data-rfq-category="Raw Materials" aria-pressed="false">Raw Materials</button>
   <button type="button" data-rfq-category="Components" aria-pressed="false">Components</button>
  </div></div>
+ <div class="sy-clean-rfq-search"><form class="sy-site-search" id="sy-site-search"><span data-icon="search"></span><input id="sy-site-query" type="search" aria-label="Search buying leads and buyers" placeholder="Search buying leads and buyers"><button type="submit">Search</button></form></div>
  <p class="sy-rfq-disclosure"><span data-icon="info"></span> Design preview: these are example RFQs, buyer identities, locations and quotation terms. No live requests, reviews or verification levels are connected.</p>
  <div class="sy-rfq-grid" id="sy-all-rfq-grid" aria-live="polite"></div>
 </section>
@@ -5413,7 +5420,7 @@ document.querySelectorAll('[data-help-preview]').forEach(btn=>btn.addEventListen
 document.querySelectorAll('[data-info-preview]').forEach(btn=>btn.addEventListener('click',()=>toast(btn.dataset.infoPreview+' is not published yet')));
 syRenderRfqs();
 document.querySelectorAll('[data-rfq-category]').forEach(el=>el.addEventListener('click',()=>syRenderRfqs(el.dataset.rfqCategory)));
-document.getElementById('sy-site-search').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('sy-site-query').value.trim();if(!q){go('rfqs');return;}const hit=syRfqRecords.some(r=>(r.title+' '+r.desc).toLowerCase().includes(q.toLowerCase()));if(hit){go('rfqs');document.getElementById('sy-all-rfq-grid').innerHTML=syRfqRecords.map((r,i)=>({r,i})).filter(x=>(x.r.title+' '+x.r.desc).toLowerCase().includes(q.toLowerCase())).map(x=>syRfqCard(x.r,x.i)).join('');}else{document.getElementById('product-search').value=q;renderProducts();go('products')}});
+document.getElementById('sy-site-search').addEventListener('submit',e=>{e.preventDefault();const q=document.getElementById('sy-site-query').value.trim().toLowerCase();const active=document.querySelector('#page-rfqs [data-rfq-category].active')?.dataset.rfqCategory||'All RFQs';const rows=syRfqRecords.map((r,i)=>({r,i})).filter(({r})=>(active==='All RFQs'||r.category===active)&&[r.title,r.desc,r.buyer,r.country].join(' ').toLowerCase().includes(q));document.getElementById('sy-all-rfq-grid').innerHTML=rows.map(({r,i})=>syRfqCard(r,i)).join('')||'<p class="sy-rfq-empty">No sample buying leads match this search.</p>';});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-rfq-action],[data-rfq-favorite],[data-rfq-copy]');if(!el)return;if(el.hasAttribute('data-rfq-action'))toast('This is a visual demo: no live buyer messaging or quotations are enabled');if(el.hasAttribute('data-rfq-favorite'))toast('Demo RFQ — saving needs a real buyer account');if(el.hasAttribute('data-rfq-copy')){const index=Number(el.dataset.rfqCopy);if(navigator.clipboard?.writeText){navigator.clipboard.writeText(syRfqRecords[index].title).then(()=>toast('Demo RFQ title copied')).catch(()=>toast('Copy unavailable'))}else toast('Copy feature unavailable here')}});
 
 const syAccountBtn=document.getElementById('sy-account-avatar-button');
@@ -6323,4 +6330,70 @@ img.sample-image,#sy-pdp-photo,.syb-buyer-rec-item img,.syb-sp-product img,.sy-p
 @media(min-width:1200px){#page-home .syb-search-hero{background-image:linear-gradient(110deg,rgba(37,16,24,.86),rgba(79,25,38,.68) 58%,rgba(50,15,26,.71)),image-set(url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1600&q=82") 1x,url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=3200&q=82") 2x)!important}}
 </style>
 <style>.syb-original-image-link{display:inline-flex;align-items:center;color:#b91030;font-size:12px;font-weight:650;padding:6px 0;text-decoration:none}.syb-original-image-link[hidden]{display:none!important}</style>
+<style id="syb-clean-single-header">
+/* One calm masthead; search belongs to the marketplace content, not a duplicate header. */
+.sy-clean-public-nav{display:none}
+.sy-clean-rfq-search{margin:10px 0 12px;max-width:100%}
+.sy-clean-rfq-search .sy-site-search{display:flex!important;max-width:100%!important;width:100%!important;height:43px!important;box-shadow:none!important}
+.sy-clean-more{position:relative;flex:none}
+.sy-clean-more summary{display:flex;align-items:center;gap:4px;list-style:none;cursor:pointer;font-size:13px;white-space:nowrap;color:#344054;padding:8px 3px}
+.sy-clean-more summary::-webkit-details-marker{display:none}
+.sy-clean-more-panel{position:absolute;top:calc(100% + 8px);right:0;min-width:190px;background:white;border:1px solid #e5e7eb;border-radius:7px;box-shadow:0 8px 22px #11182714;padding:5px;z-index:180}
+.sy-clean-more-panel button{display:block!important;width:100%;text-align:left;padding:8px!important;border-radius:4px!important}
+@media(min-width:801px){
+html body .sy-new-header{background:#fff!important;border-bottom:1px solid #e7e9ed!important;box-shadow:none!important;overflow:visible!important}
+html body .sy-new-header .sy-topbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;min-height:58px!important;height:auto!important;padding:7px clamp(12px,2vw,32px)!important;max-width:none!important;flex-wrap:nowrap!important;overflow:visible!important}
+html body .sy-new-header .sy-top-logo{display:grid!important;grid-template-columns:31px auto;gap:0 6px!important;align-items:center!important;flex:0 0 auto!important;border-right:1px solid #e8eaed;padding-right:14px!important}
+html body .sy-new-header .sy-top-logo .sy-symbol{grid-row:1/3;width:31px!important;height:31px!important;font-size:20px!important}
+html body .sy-new-header .sy-top-logo strong{font-size:21px!important;line-height:1.05!important;font-weight:850!important;letter-spacing:-.65px!important}
+html body .sy-new-header .sy-top-logo small{display:block!important;font-size:8px!important;padding:0!important;border:0!important;line-height:1.2!important;font-weight:500!important}
+html body .sy-new-header .sy-subnav,html body .sy-new-header .sy-workspace-shortcuts,html body .sy-new-header .sy-top-links>button[data-modal="rfq"]{display:none!important}
+html body:has(.page.active:is(#page-home,#page-rfqs,#page-products,#page-suppliers,#page-product)) .sy-clean-public-nav{display:flex!important;align-items:center;gap:clamp(8px,1.3vw,20px);min-width:0;flex:0 1 auto}
+html body .sy-clean-public-nav button{background:transparent!important;border:0!important;color:#20242c!important;font-size:13px!important;font-weight:550!important;white-space:nowrap;padding:7px 0!important;line-height:1.3!important}
+html body .sy-clean-public-nav button:hover,html body .sy-clean-public-nav button.active{color:#EA0934!important;background:transparent!important}
+html body .sy-clean-more-panel button{padding:9px 10px!important}
+html body .sy-clean-more-panel button:hover{background:#fff1f3!important}
+html body .sy-new-header .sy-top-links{display:flex!important;align-items:center!important;margin-left:auto!important;gap:11px!important;flex:0 0 auto!important}
+html body .sy-new-header .sy-top-links .sy-workspace-language{display:inline-flex!important}
+html body .sy-new-header .sy-header-language-button{background:#fff!important;padding:3px 4px!important;border:0!important;min-height:31px!important;gap:5px!important}
+html body .sy-new-header #sy-desktop-profile{border:0!important;border-radius:6px!important;background:transparent!important;padding:3px!important;gap:8px!important;max-width:215px!important}
+html body .sy-new-header #sy-desktop-profile:hover,html body .sy-new-header #sy-desktop-profile[aria-expanded="true"]{background:#f7f8fa!important}
+html body .sy-new-header .sy-header-avatar{height:35px!important;width:35px!important;flex:0 0 35px!important;border:1px solid #edf0f2!important}
+html body .sy-new-header .sy-header-person strong{font-size:13px!important;font-weight:600!important;max-width:165px!important}
+html body.syb-session-active .sy-new-header #sy-desktop-status{display:none!important}
+html body.syb-session-active .sy-new-header .sy-workspace-account-plan{display:block!important;color:#c4790b!important;font-size:11px!important;font-weight:600!important}
+html body:not(.syb-session-active) .sy-new-header #sy-desktop-profile{display:none!important}
+html body:not(.syb-session-active) .sy-new-header #syb-top-account,html body:not(.syb-session-active) .sy-new-header #syb-top-register{display:flex!important}
+html body .sy-new-header #sy-desktop-profile .sy-header-chevron{display:none!important}
+html body:has(.page.active:is(#page-home,#page-rfqs,#page-products,#page-suppliers,#page-product)) .sy-new-header .sy-workspace-context,html body:has(.page.active:is(#page-home,#page-rfqs,#page-products,#page-suppliers,#page-product)) .sy-new-header .sy-workspace-membership{display:none!important}
+html body .sy-new-header #sy-workspace-title{font-size:17px!important;font-weight:550!important}
+html body .sy-new-header .sy-workspace-plan{font-size:11px!important;padding:4px 9px!important}
+html body .sy-new-header .sy-workspace-membership{font-size:13px!important;font-weight:650!important}
+html body #sy-account-dropdown{top:60px!important;right:22px!important}
+html body #syb-global-profile-reminder{top:58px!important;box-shadow:none!important}
+html body .syb-global-reminder-body{min-height:48px!important;padding:6px 12px!important}
+html body #page-home .syb-notice{min-height:49px!important;padding-block:7px!important}
+}
+@media(min-width:801px) and (max-width:1150px){
+html body .sy-new-header .sy-topbar{gap:11px!important;padding-inline:12px!important}
+html body .sy-clean-public-nav{gap:9px!important}
+html body .sy-clean-public-nav button{font-size:12px!important}
+html body .sy-clean-public-nav>button[data-upgrade-preview]{display:none!important}
+html body .sy-new-header .sy-header-person strong{max-width:105px!important}
+}
+@media(min-width:801px) and (max-width:950px){
+html body .sy-clean-public-nav>button[data-go="seller"]{display:none!important}
+html body .sy-new-header .sy-workspace-context{gap:6px!important}
+html body .sy-new-header .sy-workspace-upgrade{display:none!important}
+html body .sy-new-header .sy-workspace-membership span{display:none!important}
+}
+@media(max-width:800px){
+html body .sy-mobile-brandbar{height:54px!important;min-height:54px!important;max-height:54px!important;box-shadow:none!important}
+html body .sy-clean-rfq-search .sy-site-search{height:39px!important}
+html body .sy-clean-rfq-search .sy-site-search button{padding-inline:12px!important}
+}
+</style>
+<script>
+(()=>{const menu=document.querySelector('.sy-clean-more');if(!menu)return;document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('.sy-clean-more-panel button'))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false})})();
+</script>
 </body></html>
