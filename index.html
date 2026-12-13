@@ -3907,7 +3907,13 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
  </div>
 </header>
 <div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small class="sy-mobile-market-label">Global B2B Marketplace</small><small class="sy-mobile-workspace-label">Supplier Workspace</small></span></a><div class="sy-mobile-actions"><button type="button" class="sy-mobile-workspace-upgrade" data-upgrade-preview aria-label="Upgrade membership"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 4.5 4 4.5-7 4.5 7L21 7l-2 12H5L3 7Z"/><path d="M5 16h14"/></svg></button><div class="sy-header-language-wrap sy-header-language-wrap--mobile"><button type="button" class="sy-header-language-button" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false"><span class="sy-header-language-flag" aria-hidden="true">🇬🇧</span><span aria-hidden="true">⌄</span></button><div class="sy-header-language-menu" role="listbox" aria-label="Choose site language" hidden></div></div><button type="button" id="sy-account-avatar-button" class="sy-account-avatar-button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span id="sy-account-avatar-letter">S</span></button></div></div><div id="sy-account-dropdown" class="sy-account-dropdown hidden" role="menu" aria-label="Account menu">
-<div class="sy-account-menu-person"><span class="sy-account-menu-avatar" aria-hidden="true">S</span><div><strong id="sy-account-menu-name">SYBANO Member</strong><small id="sy-account-menu-email">Sign in to access your account</small><span id="sy-account-menu-status">Not verified</span> <button type="button" id="lv-menu" hidden>Level</button></div></div>
+<div class="sy-account-menu-person"><span class="sy-account-menu-avatar" aria-hidden="true">S</span><div><strong id="sy-account-menu-name">SYBANO Member</strong><small id="sy-account-menu-email">Sign in to access your account</small><div class="lv-account-meta"><span id="sy-account-menu-status">Not verified</span><button type="button" id="lv-menu" hidden>Level</button><span class="lv-free" data-account-only>Free</span></div></div></div>
+<section id="lv-box" aria-labelledby="lv-title" hidden>
+ <div class="lv-head"><h2 id="lv-title">Verification Details</h2><button id="lv-close" type="button" aria-label="Close verification details">×</button></div>
+ <div id="lv-checks"></div>
+ <button type="button" id="lv-link">Learn more about verification <span aria-hidden="true">›</span></button>
+ <details class="lv-progress"><summary>Profile completeness <span id="lv-score"></span></summary><div id="lv-list"></div></details>
+</section>
 <div class="sy-account-menu-links sy-account-menu-primary">
 <button type="button" role="menuitem" data-go="buyer" data-account-only><span data-icon="dashboard"></span> Dashboard</button>
 <button type="button" role="menuitem" data-go="products" data-account-only><span data-icon="search"></span> Find Products</button>
@@ -3918,6 +3924,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
 <button type="button" role="menuitem" data-go="buyer-report" data-account-only><span data-icon="bar-chart"></span> Report</button>
 <button type="button" role="menuitem" data-go="verification" data-account-only><span data-icon="shield"></span> Verification</button>
 <div class="sy-account-menu-divider" role="separator"></div>
+<button type="button" role="menuitem" class="lv-upgrade-action" data-upgrade-preview data-account-only><span aria-hidden="true">♛</span> Upgrade Membership</button>
 <button type="button" role="menuitem" data-go="seller" data-account-only><span data-icon="store"></span> Seller Center / My Shop</button>
 <button type="button" role="menuitem" id="sy-account-sign-out"><span data-icon="arrow"></span><span id="sy-account-sign-out-label">Sign in</span></button>
 </div></div>
@@ -5020,7 +5027,7 @@ function sybRenderAccount(){
   if(!logged)lvBox.close();
   const row=(title,ok,status)=>'<div class="lv-row '+(ok?'done':'')+'"><i aria-hidden="true">'+(ok?'✓':'×')+'</i>'+title+'<small>'+status+'</small></div>';
   const email=!!sybUser?.email_confirmed_at,verified=company?.verification_status==='verified';
-  document.getElementById('lv-checks').innerHTML=row('Account email',email,email?'Verified':'Not verified')+row('Phone number',false,'Unavailable')+row('Business documents',verified,verified?'Verified':sybVerificationRequest?.status==='pending'?'In review':'Not verified')+row('Work email',false,'Unavailable');
+  document.getElementById('lv-checks').innerHTML=row('Verify phone number',false,'Unavailable')+row('Verify account email',email,email?'Verified':'Not verified')+row('Verify business documents',verified,verified?'Verified':sybVerificationRequest?.status==='pending'?'In review':'Not verified')+row('Verify work email',false,'Unavailable');
   sybText('lv-score','Profile Level '+profileLevel+' · '+score+'% complete · '+done+' of '+total+' details');
   const names={personal:['Account','Full name','Email','Country','Phone number'],company:['Company','Company name','Business type','Country','City','Categories','Description'],sourcing:['Sourcing','Categories','Countries','Volume','Frequency']};
   document.getElementById('lv-list').innerHTML=Object.entries(names).map(([key,[title,...labels]])=>'<details><summary>'+title+' · '+groups[key].done+'/'+groups[key].total+'</summary>'+labels.map((label,i)=>{const ok=spFieldsStatus([levelFields[key][i]]).done;return row(label,ok,ok?'Added':'Missing')}).join('')+'</details>').join('');
@@ -6021,50 +6028,19 @@ html body main.wrap #page-profile.profile-workspace.active{width:100%!important;
 #page-profile #syb-progress-profile #syb-profile-score-fill{background:var(--score-ring)!important}
 @media(prefers-reduced-motion:no-preference){#sp-score-wheel,#syb-progress-profile,#syb-buyer-progress-ring{transition:--filled .55s ease-out!important}}
 </style>
-<style>
-#page-profile.profile-workspace #syb-profile-level-pill,#syb-buyer-aside-level,#sy-account-dropdown #lv-menu{cursor:pointer;border:0;border-radius:7px!important;font-size:13px!important;padding:5px 9px!important;color:#137442!important;background:#e6f7ed!important;display:inline-flex!important;width:auto!important;min-height:26px!important;align-items:center;gap:5px}
-#syb-profile-level-pill:after,#lv-menu:after,#syb-buyer-aside-level:after{content:"⌄";line-height:1}
-#lv-menu[hidden],#sy-account-dropdown #lv-menu[hidden]{display:none!important}
-#lv-box{font-family:Arial,sans-serif;position:fixed;inset:auto;margin:0;border:1px solid #e3e7eb;border-radius:15px;padding:18px;width:min(355px,calc(100vw - 24px));max-height:calc(100dvh - 30px);overflow:auto;background:white;color:#000;box-shadow:0 10px 40px #14233429;font-size:14px;overscroll-behavior:contain}
-#lv-box::backdrop{background:#16223018}
-#lv-box header,#lv-box .lv-row{display:flex;align-items:center;gap:9px;position:static;background:white;padding:6px 0;height:auto;box-shadow:none}
-#lv-box header{border-bottom:1px solid #eee;padding:0 0 13px}
-#lv-box h2{font-size:16px;margin:0;color:#137442}
-#lv-box button{margin-left:auto;border:0;border-radius:7px;background:#f4f5f7;color:black;padding:6px 10px;font-size:16px}
-#lv-box .lv-row small{margin-left:auto;color:#B54708}
-#lv-box .lv-row i{display:grid;place-items:center;width:18px;height:18px;border-radius:100%;font:bold 13px Arial;background:#fff0ee;color:#D92D20}
-#lv-box .done i{color:white;background:#219653}
-#lv-box .done small{color:#137442}
-#lv-box summary{cursor:pointer;font-weight:600;padding:10px 0}
-#lv-box details{border-top:1px solid #eee}
-#lv-box p{margin:12px 0;font-size:13px;color:#475467}
-#lv-box #lv-link{background:#EA0934;color:white;width:100%;margin-top:12px;font-size:14px;padding:11px}
-</style>
-<dialog id="lv-box" aria-labelledby="lv-title">
-<header><h2 id="lv-title">Verification Details</h2><button aria-label="Close">×</button></header>
-<div id="lv-checks"></div>
-<p id="lv-score"></p><div id="lv-list"></div>
-<button id="lv-link">Open Verification Center →</button>
-</dialog>
 <script>
 (()=>{
- const box=document.getElementById('lv-box');
- box.querySelector('button').onclick=()=>box.close();
- box.onclick=e=>{if(e.target===box&&!box.matches(':hover'))box.close()};
- document.getElementById('lv-link').onclick=()=>{box.close();go('verification')};
+ const box=document.getElementById('lv-box'),menu=document.getElementById('sy-account-dropdown'),level=document.getElementById('lv-menu');
+ function setOpen(open){box.hidden=!open;level.setAttribute('aria-expanded',String(open));for(const id of ['syb-profile-level-pill','syb-buyer-aside-level'])document.getElementById(id)?.setAttribute('aria-expanded',String(open))}
+ box.close=()=>setOpen(false);
+ document.getElementById('lv-close').onclick=()=>setOpen(false);
+ document.getElementById('lv-link').onclick=()=>{setOpen(false);syCloseAccountMenu();go('verification')};
  for(const id of ['lv-menu','syb-profile-level-pill','syb-buyer-aside-level']){
-  const el=document.getElementById(id);
-  el.setAttribute('aria-haspopup','dialog');el.setAttribute('aria-controls','lv-box');el.title='View verification and profile details';
-  el.onclick=e=>{
-   e.stopPropagation();
-   if(!sybUser){go('profile');return}
-   const r=el.getBoundingClientRect();
-   box.style.maxHeight='calc(100dvh - 30px)';box.showModal();box.scrollTop=0;
-   const w=box.offsetWidth,h=box.offsetHeight;
-   box.style.left=Math.max(12,Math.min(innerWidth-w-12,r.right-w))+'px';
-   const top=innerWidth<600?15:Math.max(12,Math.min(innerHeight-h-12,r.bottom+7));box.style.top=top+'px';box.style.maxHeight='calc(100dvh - '+(top+12)+'px)';
-  };
+  const trigger=document.getElementById(id);if(!trigger)continue;
+  trigger.removeAttribute('aria-haspopup');trigger.setAttribute('aria-controls','lv-box');trigger.setAttribute('aria-expanded','false');trigger.title='View verification and profile details';
+  trigger.onclick=e=>{e.stopPropagation();if(!sybUser){go('profile');return}const open=menu.classList.contains('hidden')||box.hidden; if(open&&menu.classList.contains('hidden'))syAccountBtn.click();setOpen(open)};
  }
+ new MutationObserver(()=>{if(menu.classList.contains('hidden'))setOpen(false)}).observe(menu,{attributes:true,attributeFilter:['class']});
 })();
 </script>
 <script>sybRenderAccount()</script>
@@ -6123,5 +6099,40 @@ img.country-flag-img,img.sy-country-flag,img.sy-rfq-country-flag,#page-profile .
 .sy-header-language-wrap .sy-header-language-menu button[data-syb-lang]{min-height:34px!important;padding:6px 9px!important;gap:9px!important;line-height:1.35!important}
 .sy-header-language-wrap .sy-header-language-menu button[data-syb-lang] .sy-lang-flag{display:inline-flex!important;width:23px!important;min-width:23px!important;max-width:23px!important;height:16px!important;flex:0 0 23px!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
 .sy-header-language-wrap .sy-header-language-menu button[data-syb-lang] .sy-lang-flag img{display:block!important;width:23px!important;min-width:23px!important;max-width:23px!important;height:16px!important;min-height:16px!important;max-height:16px!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;filter:none!important;image-rendering:auto!important;transform:none!important}
+</style>
+<style id="syb-compact-account-verification">
+#sy-account-dropdown{width:min(278px,calc(100vw - 20px))!important;padding:0!important;border-radius:9px!important;border:1px solid #e3e7eb!important;box-shadow:0 8px 25px #17233324!important;background:#fff!important;max-height:calc(100dvh - 86px)!important;overflow-y:auto!important}
+#sy-account-dropdown .sy-account-menu-person{padding:10px 12px!important;gap:9px!important;min-height:0!important;align-items:center!important}
+#sy-account-dropdown .sy-account-menu-avatar{width:36px!important;height:36px!important;flex:0 0 36px!important;overflow:hidden}
+#sy-account-dropdown .sy-account-menu-person strong{font-size:13px!important;font-weight:650!important;line-height:1.25!important}
+#sy-account-dropdown .sy-account-menu-person small{font-size:11px!important;line-height:1.35!important}
+#sy-account-dropdown .lv-account-meta{display:flex!important;align-items:center!important;flex-wrap:wrap;gap:4px;margin-top:2px}
+#sy-account-dropdown #sy-account-menu-status{font-size:10px!important;color:#3b444e!important;font-weight:500!important;line-height:1.2}
+#sy-account-dropdown #lv-menu,#page-profile.profile-workspace #syb-profile-level-pill,#syb-buyer-aside-level{display:inline-flex!important;align-items:center;gap:3px;cursor:pointer;background:#eaf7ef!important;color:#087740!important;border:1px solid #cce9d6!important;border-radius:5px!important;padding:2px 5px!important;font-size:10px!important;font-weight:700!important;min-height:18px!important;width:auto!important;line-height:1.2!important}
+#sy-account-dropdown #lv-menu::after{content:"⌄";font-size:10px}
+#sy-account-dropdown #lv-menu[hidden],#sy-account-dropdown [hidden]{display:none!important}
+#sy-account-dropdown .lv-free{display:none}
+body.syb-session-active #sy-account-dropdown .lv-free{display:inline-block;background:#eef0f3;color:#555;border-radius:9px;font-size:10px;line-height:1.4;padding:1px 7px}
+#lv-box{position:static!important;inset:auto!important;width:auto!important;max-height:none!important;margin:6px 7px!important;padding:10px!important;border:1px solid #e9edf0!important;border-radius:7px!important;background:#fafcfc!important;box-shadow:0 2px 6px #17233309!important;color:#111;font:12px/1.35 Inter,Arial,sans-serif!important;overflow:visible!important}
+#lv-box[hidden]{display:none!important}
+#lv-box .lv-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;gap:6px}
+#lv-box h2{font-size:13px!important;font-weight:650!important;line-height:1.25!important;color:#087740!important;margin:0!important}
+#lv-box #lv-close{border:0!important;background:transparent!important;color:#58616b!important;font-size:15px!important;padding:0 4px!important;min-height:18px!important;width:auto!important;line-height:1!important}
+#lv-box .lv-row{display:grid!important;grid-template-columns:15px minmax(0,1fr) auto;align-items:center;gap:6px;padding:5px 0!important;background:transparent!important;min-height:0;font-size:11px!important;font-weight:500}
+#lv-box .lv-row i{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#fce8e8;color:#d93838;font:bold 11px/1 Arial;font-style:normal}
+#lv-box .lv-row.done i{background:#0c9956;color:white}
+#lv-box .lv-row small{font-size:9px!important;color:#9a541e!important;white-space:nowrap;text-align:right}
+#lv-box .lv-row.done small{color:#087740!important}
+#lv-box #lv-link{display:flex!important;justify-content:space-between;align-items:center;text-align:left;width:100%!important;padding:5px 0!important;background:transparent!important;border:0!important;font-size:11px!important;color:#087a9d!important;min-height:22px!important;font-weight:550!important}
+#lv-box .lv-progress{margin-top:4px;border-top:1px solid #e5e9ec;padding-top:4px}
+#lv-box summary{cursor:pointer;font-size:10px;font-weight:600;padding:4px 0;line-height:1.35}
+#lv-score{display:block;font-size:9px;color:#59636d;font-weight:400;margin-left:11px;margin-top:2px}
+#lv-list details{border-top:1px solid #e7eaed}
+#sy-account-dropdown .sy-account-menu-primary{padding:3px 5px!important}
+#sy-account-dropdown .sy-account-menu-primary button{min-height:30px!important;padding:5px 9px!important;gap:8px!important;font-size:11px!important;font-weight:550!important;border-radius:4px!important;line-height:1.2!important}
+#sy-account-dropdown .sy-account-menu-primary button span[data-icon] svg{width:14px!important;height:14px!important}
+#sy-account-dropdown .sy-account-menu-divider{margin:3px 4px!important}
+#sy-account-dropdown .sy-account-menu-primary .lv-upgrade-action{color:#d98400!important}
+@media(max-width:800px){#sy-account-dropdown{width:min(268px,calc(100vw - 18px))!important;max-height:calc(100dvh - 105px)!important}}
 </style>
 </body></html>
