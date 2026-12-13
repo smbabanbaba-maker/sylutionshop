@@ -4744,7 +4744,9 @@ html:root body #page-home .trade-cats{width:100%!important;height:auto!important
 html:root body #page-home .trade-cats button{width:auto!important;border-radius:10px;background:#f5f8ff!important}
 @media(max-width:800px){html:root body #page-home.page .sy-desktop-showcase{display:none!important}}
 #hub-filter label{display:flex;align-items:center;gap:12px;font-size:13px}#hub-filter select{width:60%;margin-left:auto;min-width:0}
-</style></head>
+html:root body.hub-online #page-product .sy-pdp-aside-leads{display:none!important}
+#page-messages .hub>input{border:1px solid #dae2ef;background:#f5f8fc;padding:12px;width:100%;border-radius:10px}
+.hub article[hidden]{display:none!important}</style></head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -4855,7 +4857,7 @@ html:root body #page-home .trade-cats button{width:auto!important;border-radius:
    </div>
    <section class="sy-pdp-panel"><h2>Product Specifications</h2><div class="sy-pdp-specs" id="sy-pdp-specs"></div><button class="sm-show">Show more</button></section>
    <section class="sy-pdp-panel"><h2>Product description</h2><div class="sx-copy sx-fold"><p id="sy-pdp-description"></p><img loading="lazy" class="sx-desc" alt="Product detail"></div><button class="sx-link sx-expand">Show more ⌄</button><div class="sy-pdp-notice">This is an illustrative catalogue listing. Technical claims, certifications, origin and quality must be supported by the real supplier before publication.</div></section>
-   <section class="sy-pdp-panel"><h2>Product Certificates</h2><div class="sy-pdp-empty"><span data-icon="file"></span><strong>No certificates available</strong><p>Real suppliers will be able to submit documents for review. Verification is not active for these samples.</p></div></section>
+   <section class="sy-pdp-panel"><h2>Product Certificates</h2><div class="sy-pdp-empty"><span data-icon="file"></span><strong>No certificates available</strong><p>Ask the supplier for any product-specific certificates before ordering.</p></div></section>
    <section class="sy-pdp-panel"><h2>Buyer Reviews</h2><div class="sy-pdp-empty"><span data-icon="star"></span><strong>No verified reviews yet</strong><p>Ratings will appear only after genuine reviews are supported.</p></div></section>
 
    <section class="sy-pdp-company" aria-labelledby="sy-pdp-company-title">
@@ -4871,7 +4873,7 @@ html:root body #page-home .trade-cats button{width:auto!important;border-radius:
  </div>
 </section>
 <section id="page-products" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Products</span><h1 class="section-title" style="margin-top:6px">Explore wholesale products</h1><p class="section-sub">Browse wholesale products from approved suppliers.</p></div></div><div class="notice">Only approved supplier listings appear here. Seller quotations and messaging are not yet live.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="product-search" placeholder="Search products..." aria-label="Search products"/></div><select id="product-category" class="select" aria-label="Filter category"><option value="all">All categories</option></select><select id="product-sort" class="select" aria-label="Sort products"><option value="default">Best matches</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select><span id="product-count" class="view-note"></span></div><div id="all-products" class="products"><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div></div></section>
-<section id="page-suppliers" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Suppliers</span><h1 class="section-title" style="margin-top:6px">Find suppliers for your business</h1><p class="section-sub">Review the supplier discovery experience before backend integration.</p></div><button class="btn btn-outline" data-go="buyer">Post a buying request →</button></div><div class="notice">Supplier identities shown here are UI examples, not registered or verified companies.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="supplier-search" placeholder="Search supplier category or country..."/></div><select class="select" id="supplier-country"><option value="all">All countries</option><option>Nigeria</option><option>China</option><option>India</option></select><span id="supplier-count" class="view-note"></span></div><div id="all-suppliers" class="supplier-grid"></div></section>
+<section id="page-suppliers" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Suppliers</span><h1 class="section-title" style="margin-top:6px">Find suppliers for your business</h1><p class="section-sub">Search by supplier name, business type or country.</p></div><button class="btn btn-outline" data-modal="rfq">Post a buying request →</button></div><div class="notice">Supplier identities shown here are UI examples, not registered or verified companies.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="supplier-search" placeholder="Search supplier category or country..."/></div><select class="select" id="supplier-country"><option value="all">All countries</option><option>Nigeria</option><option>China</option><option>India</option></select><span id="supplier-count" class="view-note"></span></div><div id="all-suppliers" class="supplier-grid"></div></section>
 <section id="page-buyer" class="page syb-buyer-page" aria-label="Buyer workspace dashboard">
  <div class="syb-buyer-topbar"><div class="syb-buyer-brand"><span class="syb-buyer-symbol">S</span><strong>SYBANO</strong><span class="syb-buyer-title">Buyer Workspace</span></div><button class="syb-buyer-top-account" data-go="profile"><span data-icon="user"></span><span id="buyer-header-name">My Account</span><span aria-hidden="true">⌄</span></button></div>
  <div class="syb-buyer-banner" id="syb-buyer-banner"><span class="syb-buyer-banner-icon" data-icon="shield"></span><div><strong>Your account is ready to explore SYBANO</strong><p>Browse wholesale products now. Add business details whenever you are ready.</p></div><button type="button" data-go="profile">Edit Profile <span aria-hidden="true">→</span></button><button class="syb-buyer-close" type="button" aria-label="Dismiss profile reminder" id="syb-buyer-dismiss">×</button></div>
@@ -7019,7 +7021,7 @@ function stores(){
  const card=c=>'<article class="supplier hub"><b>'+esc(c.name)+'</b><p>✓ Verified supplier · '+esc(c.country)+'</p><p>'+esc(c.business_type)+' · '+list(c).length+' listings</p>'+btn('store','Visit store',c.id)+'</article>'
  const found=rows.filter(c=>(sel.value==='all'||sel.value===c.country)&&[c.name,c.country,c.business_type,...list(c).map(p=>p.category)].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
  $('#all-suppliers').innerHTML=found.map(card).join('')||'<p>No matching suppliers with public products.</p>'
- $('#supplier-count').textContent=found.length+' suppliers'
+ $('#supplier-count').textContent=found.length+(found.length===1?' supplier':' suppliers')
  const region=$('.sy-region-grid')
  if(region){
  region.classList.add('hub')
@@ -7034,6 +7036,23 @@ function stores(){
  if(!view){view=document.createElement('div');view.id='hub-store';$('#page-suppliers').prepend(view)}
  view.innerHTML=c?'<div class="hub">'+box(c.name,esc(c.country)+' · '+esc(c.business_type)+'<p>'+btn('copy','Copy store link',c.id)+btn('directory','All suppliers')+'</p>')+'</div><div class="products">'+list(c).map(sybPublicCard).join('')+'</div>':''
  for(const el of $('#page-suppliers').children)if(el!==view)el.classList.toggle('hub-off',!!c)
+}
+const staff=()=>String(sybUser?.app_metadata?.sybano_staff)==='true'
+const queue=document.createElement('section')
+queue.className='hub'
+$('#page-seller .ws-main').prepend(queue)
+async function moderation(){
+ queue.replaceChildren()
+ if(!staff())return
+ const reviewer=sybUser.id
+ queue.innerHTML=btn('queue','Review submitted products')
+ const result=await sybClient.from('sybano_products').select('id,title,description,currency,unit_price,unit,min_order_quantity,image_paths,company_id').eq('status','submitted').limit(50)
+ if(!staff()||reviewer!==sybUser.id)return
+ if(result.error){queue.append('Could not load submissions.');return}
+ queue.innerHTML=btn('queue','Refresh submissions')+'<h2>Pending products · '+result.data.length+'</h2>'+result.data.map(item=>{
+ const photo=item.image_paths?.[0]?sybClient.storage.from('sybano-product-media').getPublicUrl(item.image_paths[0]).data.publicUrl:''
+ return '<details><summary>'+esc(item.title)+'</summary>'+box(item.currency+' '+item.unit_price+' / '+item.unit,'Minimum order '+esc(item.min_order_quantity)+' · Supplier '+esc(item.company_id)+'<p>'+esc(item.description)+'</p>'+(photo?'<img alt="Submission" width="130" src="'+esc(photo)+'">':'No photo')+'<p>'+btn('published','Approve publication',item.id)+btn('rejected','Reject',item.id)+'</p>')+'</details>'
+ }).join('')
 }
 const storeURL=id=>location.origin+location.pathname+'?store='+encodeURIComponent(id)+'#suppliers'
 const inbox=$('#page-messages .card'), board=document.createElement('div')
@@ -7054,13 +7073,36 @@ function render(){
  const mine=e=>e.actor===user
  const label=e=>e.kind.toUpperCase()+' · '+e.subject
  const content=e=>'<small>'+esc(date(e))+'</small><p>'+esc(e.body)+'</p>'
+ let previous=inbox.querySelector('input')?.value||''
  inbox.innerHTML=!user?btn('login','Sign in for messages'):'<h2>Inbox · '+notices.length+' unread</h2>'+ (notices.length?btn('read','Mark all shown as read'):'')+messages.map(e=>box(label(e),'<b>'+(mine(e)?'Sent to '+e.recipient.slice(0,8):(!e.seen?'New · ':'')+'From '+e.actor.slice(0,8))+'</b> · '+content(e)+btn('chat','Reply',e.id)+btn('quote','Send quote',e.id)+(!mine(e)?btn('block','Block',e.id)+btn('report','Report',e.id):''))).join('')+(messages.length?'':'<p>No messages yet. Contact a supplier from a product page.</p>')+events.filter(e=>e.kind==='block').map(e=>box('Blocked · '+e.recipient.slice(0,8),btn('unblock','Unblock',e.id))).join('')
+ if(user&&messages.length){
+ const input=document.createElement('input')
+ input.type='search';input.placeholder='Search conversations';input.value=previous
+ const filter=()=>{for(const a of inbox.querySelectorAll('article'))a.hidden=!a.textContent.toLowerCase().includes(input.value.toLowerCase())}
+ input.oninput=filter;inbox.prepend(input);filter()
+ }
  const query=($('#page-rfqs input')?.value||'').toLowerCase()
  const cards=rfqs.filter(e=>(e.subject+' '+e.body).toLowerCase().includes(query)).map(e=>box(e.subject,content(e)+(mine(e)?btn('withdraw','Close request',e.id):btn('quote','Send quote',e.id)+btn('report','Report',e.id))))
  board.innerHTML=btn('rfq','Post buying request')+btn('refresh','Refresh')+'<h2>Open requests</h2>'+(cards.join('')||'<p>No matching requests.</p>')
  $('#sy-home-rfq-grid').innerHTML=cards.slice(0,3).join('')||'<p>No open requests.</p>'
  $('#sy-home-rfq-grid').classList.add('hub')
- const stats=$('#hub-stats')||document.createElement('div');stats.id='hub-stats';stats.className='hub'
+ const count=(selector,n,hint)=>{
+ const el=$(selector)
+ if(!el)return
+ el.querySelector('strong').textContent=n
+ el.querySelector('.kpi-foot,small:last-child').textContent=hint
+}
+count('.syb-buyer-kpis>div:nth-child(3)',messages.filter(e=>!mine(e)&&e.kind==='quote').length,'Recent offers received')
+count('.syb-buyer-kpis>div:nth-child(4)',notices.length,'Recent inbox')
+count('#page-seller .kpi:nth-child(3)',messages.filter(e=>!mine(e)&&e.kind==='inquiry').length,'Recent inquiries')
+count('#page-seller .kpi:nth-child(4)',messages.filter(e=>mine(e)&&e.kind==='quote').length,'Recent offers sent')
+const since=Date.now()-Number($('#syb-report-period').value)*86400000
+for(const [i,k] of ['quote','inquiry'].entries()){
+ const card=all('#page-buyer-report .syb-report-card')[i],set=messages.filter(e=>e.kind===k&&Date.parse(e.created_at)>=since)
+ card.querySelector('.syb-report-empty').textContent=set.filter(mine).length+' sent · '+set.filter(e=>!mine(e)).length+' received'
+ card.querySelector('.syb-report-note').textContent='Based on the latest 250 account events within the selected period.'
+}
+const stats=$('#hub-stats')||document.createElement('div');stats.id='hub-stats';stats.className='hub'
  stats.innerHTML=box('Recent account activity',messages.filter(e=>!mine(e)&&e.kind==='inquiry').length+' inquiries received · '+messages.filter(e=>e.kind==='quote').length+' quotes exchanged · '+notices.length+' unread messages')
  $('#page-buyer-report').prepend(stats)
 }
@@ -7073,7 +7115,7 @@ async function sync(){
  const [a,b]=await Promise.all([table().select('*').eq('kind','rfq').eq('closed',false).order('created_at',{ascending:false}).limit(100),uid?table().select('*').or('actor.eq.'+uid+',recipient.eq.'+uid).order('created_at',{ascending:false}).limit(250):{data:[]}])
  if(a.error?.code==="PGRST205"||a.error?.code==="42P01")unavailable=true; if(a.error||b.error||uid!==(sybUser?.id||''))return
  const old=events[0]?.id
- ready=true;events=b.data;rfqs=a.data
+ if(ready&&JSON.stringify(events)===JSON.stringify(b.data)&&JSON.stringify(rfqs)===JSON.stringify(a.data))return;ready=true;events=b.data;rfqs=a.data
  if(old&&events[0]?.id!==old&&events[0]?.recipient===user)toast('New message in your inbox')
  render()
  if(uid&&!channel)channel=sybClient.channel('trade-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'syb_events',filter:'recipient=eq.'+uid},()=>sync()).subscribe()
@@ -7101,6 +7143,7 @@ function compose(kind,key){
  if(f.stars)entry.stars=Number(f.stars)
  entry.body=[f.quantity,f.destination,f.price,f.terms,f.body||'Blocked'].filter(Boolean).join('\n')
  form.querySelector('button').disabled=true
+ if(!sybUser||user!==sybUser.id){dialog.close();return}
  const res=await table().insert(entry)
  form.querySelector('button').disabled=false
  if(res.error){form.querySelector('[role=alert]').textContent=res.error.code==='23505'?'Already submitted.':'Submission failed. Check the listing, account and message permissions, then retry.';return}
@@ -7112,6 +7155,13 @@ let last='',meta=$('meta[name=description]'),defaultTitle=document.title,default
 async function details(){
  const p=product(), active=$('#page-product.active'),old=$('#hub-tools')
  old?.remove()
+ if(active&&!p){
+  for(const el of all('[data-pdp-chat]'))el.textContent='Chat unavailable'
+  for(const el of all('[data-pdp-inquiry]'))el.textContent='Draft inquiry'
+  $('.sy-pdp-aside-note').textContent='Private preview or sample. No message will be sent.'
+  all('.sy-pdp-panel>.hub').forEach(el=>el.remove())
+  all('.sy-pdp-panel .sy-pdp-empty').forEach(el=>el.classList.remove('hub-off'))
+ }
  if(!active||!p){document.title=defaultTitle;if(meta)meta.content=defaultDescription;return}
  document.title=p.title+' | '+sybVerifiedCompanies[p.company_id].name+' | SYBANO'
  if(meta)meta.content=(p.title+' · '+p.category+' · '+(p.description||'')).slice(0,155)
@@ -7122,6 +7172,7 @@ async function details(){
  if(!ready)return
  for(const el of all('[data-pdp-chat]'))el.textContent='Chat'
  for(const el of all('[data-pdp-inquiry]'))el.textContent='Send inquiry'
+ $('.sy-pdp-aside-note').textContent='Sign in to send a private message or request a quotation.'
  const reviews=all('.sy-pdp-panel').find(x=>/Buyer Reviews/.test(x.textContent))
  if(!reviews)return
  const res=await table().select('*').eq('kind','review').eq('closed',false).eq('product',p.id).order('created_at',{ascending:false}).limit(50)
@@ -7156,6 +7207,15 @@ document.addEventListener('click',async e=>{
  if(k==='close')return dialog.close()
  if(k==='login')return sybOpenAuth('login','messages')
  if(k==='help')return help()
+ if(k==='queue')return moderation()
+ if(['published','rejected'].includes(k)&&staff()){
+ if(!confirm('Change this submission to '+k+'?'))return
+ el.disabled=true
+ const result=await sybClient.from('sybano_products').update({status:k}).eq('id',id).eq('status','submitted').select('id').single()
+ el.disabled=false
+ if(result.error)return toast('Review was not saved. Check staff access and current status.')
+ toast('Review saved');moderation();sybFetchPublicProducts().catch(()=>toast('Refresh the catalog to see changes'));return
+ }
  if(k==='convert')return convert()
  if(k==='region'){$('#supplier-country').value=id;$('#supplier-search').value='';go('suppliers');stores();return}
  if(k==='copy'){try{await navigator.clipboard.writeText(storeURL(id));toast('Store link copied')}catch{panel('Store link',esc(storeURL(id)))}return}
@@ -7171,6 +7231,10 @@ document.addEventListener('click',async e=>{
  }
  compose(k,id)
 },true)
+$('#syb-report-period').addEventListener('change',render)
+$('#syb-report-refresh').addEventListener('click',()=>{render();sync()})
+$('#supplier-search').addEventListener('input',stores)
+$('#supplier-country').addEventListener('change',stores)
 $('#sy-site-query').addEventListener('input',render)
 $('#sy-site-search').addEventListener('submit',e=>{if(ready){e.preventDefault();e.stopImmediatePropagation();render()}},true)
 $('#sy-all-rfq-grid').before(board)
@@ -7183,7 +7247,7 @@ const refresh=()=>{
  if(revision!==sybPublicRevision){revision=sybPublicRevision;stores()}
  if(storeId()&&location.hash!=='#suppliers')history.replaceState(null,'',location.pathname+location.hash);const key=[location.hash,product()?.id,ready,uid,revision].join('/')
  if(key!==last){
- last=key;if(location.hash==="#suppliers")stores()
+ last=key;if(location.hash==="#suppliers")stores();if(staff()&&$("#page-seller.active"))moderation();else queue.replaceChildren()
  document.body.classList.toggle('hub-online',ready)
  if(ready)$('#sy-rfq-heading').textContent='Buying requests'
  details()
