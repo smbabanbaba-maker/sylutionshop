@@ -3888,8 +3888,40 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
 #page-profile #sp-panel-settings .syb-profile-form:not(.hidden){display:grid!important}
 #page-profile #sp-panel-settings .syb-profile-form.hidden{display:none!important}
 
+</style><script>
+(()=>{const hash=location.hash.slice(1);if(/^(buyer|buyer-report|seller|seller-products|profile|verification|messages|add-product|products|suppliers|rfqs|product(?:-[a-z0-9-]+)?)$/.test(hash))document.documentElement.classList.add('syb-route-boot');
+const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="#f1f3f5"/><g fill="none" stroke="#a5aeb8" stroke-width="2"><rect x="96" y="53" width="48" height="36" rx="5"/><circle cx="109" cy="64" r="4"/><path d="m98 84 13-13 8 7 10-13 13 15"/></g><text x="120" y="110" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#667085">Image unavailable</text></svg>');
+document.addEventListener('error',e=>{const img=e.target;if(img?.tagName!=='IMG'||img.dataset.sybOriginal||img.dataset.sybMediaFailed)return;const url=img.currentSrc||img.getAttribute('src')||'';if(!/https:\/\/(?:images\.unsplash\.com\/|[^/]+\/storage\/v1\/object\/public\/sybano-product-media\/)/i.test(url))return;img.dataset.sybMediaFailed='1';img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=fallback},true);
+})();
+</script>
+<style id="syb-stable-refresh">
+html.syb-route-boot #page-home{display:none!important}
+body.syb-auth-boot .sy-new-header #sy-desktop-profile,body.syb-auth-boot .sy-new-header #syb-top-account,body.syb-auth-boot .sy-new-header #syb-top-register,body.syb-auth-error .sy-new-header #sy-desktop-profile,body.syb-auth-error .sy-new-header #syb-top-account,body.syb-auth-error .sy-new-header #syb-top-register{display:none!important}
+.syb-auth-placeholder,.syb-auth-retry,.syb-account-boot-panel{display:none!important}
+@media(min-width:801px){
+html body.syb-auth-boot .syb-auth-placeholder{display:flex!important;width:150px;min-height:35px;align-items:center;gap:8px}
+html body.syb-auth-error .syb-auth-retry{display:inline-flex!important;font-size:12px;color:#b91030;background:white;border:1px solid #e5e7eb;border-radius:5px;padding:7px 9px}
+}
+.syb-auth-placeholder-avatar{width:34px;height:34px;border-radius:50%;background:#e9edf1;flex:none}
+.syb-auth-placeholder-lines{display:grid;gap:6px;flex:1}
+.syb-auth-placeholder-lines i{height:8px;width:95%;background:#e9edf1;border-radius:4px}.syb-auth-placeholder-lines i:last-child{width:55%}
+body.syb-auth-boot #sy-account-avatar-button{pointer-events:none;opacity:.65}
+body.syb-auth-boot #sy-account-dropdown,body.syb-auth-error #sy-account-dropdown{display:none!important}
+html body.syb-auth-boot #syb-profile-prompt,html body.syb-auth-error #syb-profile-prompt{display:none!important}
+html body:not(.syb-session-active) #syb-profile-prompt{display:none!important}
+body.syb-auth-boot main.wrap>.page.active:is(#page-profile,#page-verification,#page-buyer,#page-buyer-report,#page-seller,#page-seller-products,#page-messages,#page-add-product),body.syb-auth-error main.wrap>.page.active:is(#page-profile,#page-verification,#page-buyer,#page-buyer-report,#page-seller,#page-seller-products,#page-messages,#page-add-product){visibility:hidden!important;pointer-events:none!important}
+body:is(.syb-auth-boot,.syb-auth-error):has(main.wrap>.page.active:is(#page-profile,#page-verification,#page-buyer,#page-buyer-report,#page-seller,#page-seller-products,#page-messages,#page-add-product)) .syb-account-boot-panel{display:grid!important;place-items:center;position:fixed;inset:80px 0 0;background:#f4f5f7;z-index:60;padding:16px}
+.syb-boot-card{display:grid;justify-items:center;gap:9px;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:25px;width:min(320px,100%);font-size:13px;color:#20242c}
+.syb-boot-card small{color:#667085;font-size:11px}
+.syb-boot-spinner{width:24px;height:24px;border:2px solid #f3dbe1;border-top-color:#EA0934;border-radius:50%;animation:sybBootSpin .8s linear infinite}
+@keyframes sybBootSpin{to{transform:rotate(360deg)}}
+.syb-boot-error-copy{display:none!important}
+body.syb-auth-error .syb-boot-loading-copy,body.syb-auth-error .syb-boot-spinner{display:none!important}
+body.syb-auth-error .syb-boot-error-copy{display:block!important}
+.syb-boot-card button{color:#fff;background:#EA0934;border:0;border-radius:6px;padding:7px 12px;font-size:12px}
+@media(prefers-reduced-motion:reduce){.syb-boot-spinner{animation:none}}
 </style></head>
-<body>
+<body class="syb-auth-boot">
 <header class="header sy-new-header">
  <div class="sy-topbar">
   <a href="#home" class="sy-top-logo" data-go="home" aria-label="SYBANO Home"><span class="sy-symbol">S</span><strong>SYBANO</strong><small>Global B2B Marketplace</small></a>
@@ -3902,7 +3934,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
  </nav>
   <div class="sy-workspace-context"><span id="sy-workspace-title">Supplier Workspace</span><span class="sy-workspace-plan">Free plan</span><button type="button" class="sy-workspace-upgrade" data-upgrade-preview>Upgrade <span aria-hidden="true">›</span></button></div>
   <nav class="sy-workspace-shortcuts" aria-label="Account quick navigation"><button type="button" data-go="home"><span data-icon="home"></span>Home</button><button type="button" data-go="messages"><span data-icon="message"></span>Messages</button><button type="button" data-go="buyer"><span data-icon="dashboard"></span>Dashboard</button><button type="button" data-go="profile"><span data-icon="user"></span>Profile</button></nav>
-  <div class="sy-top-links"><button type="button" class="sy-workspace-membership" data-upgrade-preview><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 4.5 4 4.5-7 4.5 7L21 7l-2 12H5L3 7Z"/><path d="M5 16h14"/></svg><span>Upgrade Membership</span></button><button data-modal="rfq"><span data-icon="file"></span> Post Buy Request</button><button type="button" id="sy-desktop-profile" class="sy-header-profile" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span class="sy-header-avatar" id="sy-desktop-avatar">S</span><span class="sy-header-person"><strong id="sy-desktop-name">SYBANO Member</strong><small id="sy-desktop-status">Account</small><small class="sy-workspace-account-plan">Free plan</small></span><span class="sy-header-chevron" aria-hidden="true">⌄</span></button><button type="button" id="syb-top-account" data-syb-auth="login"><span data-icon="user"></span> <span id="syb-top-account-label">Sign In</span></button><button type="button" id="syb-top-register" class="sy-join" data-syb-auth="register"><span id="syb-top-register-label">Join Free</span></button><div class="sy-header-language-wrap sy-header-language-wrap--desktop sy-workspace-language"><button type="button" class="sy-header-language-button" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false"><span class="sy-header-language-flag" aria-hidden="true">🇬🇧</span><span aria-hidden="true">⌄</span></button><div class="sy-header-language-menu" role="listbox" aria-label="Choose site language" hidden></div></div></div>
+  <div class="sy-top-links"><div class="syb-auth-placeholder" role="status" aria-live="polite"><span class="syb-auth-placeholder-avatar"></span><span class="syb-auth-placeholder-lines"><i></i><i></i></span></div><button type="button" class="syb-auth-retry" data-syb-boot-retry>Retry account</button><button type="button" class="sy-workspace-membership" data-upgrade-preview><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 4.5 4 4.5-7 4.5 7L21 7l-2 12H5L3 7Z"/><path d="M5 16h14"/></svg><span>Upgrade Membership</span></button><button data-modal="rfq"><span data-icon="file"></span> Post Buy Request</button><button type="button" id="sy-desktop-profile" class="sy-header-profile" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span class="sy-header-avatar" id="sy-desktop-avatar">S</span><span class="sy-header-person"><strong id="sy-desktop-name">SYBANO Member</strong><small id="sy-desktop-status">Account</small><small class="sy-workspace-account-plan">Free plan</small></span><span class="sy-header-chevron" aria-hidden="true">⌄</span></button><button type="button" id="syb-top-account" data-syb-auth="login"><span data-icon="user"></span> <span id="syb-top-account-label">Sign In</span></button><button type="button" id="syb-top-register" class="sy-join" data-syb-auth="register"><span id="syb-top-register-label">Join Free</span></button><div class="sy-header-language-wrap sy-header-language-wrap--desktop sy-workspace-language"><button type="button" class="sy-header-language-button" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false"><span class="sy-header-language-flag" aria-hidden="true">🇬🇧</span><span aria-hidden="true">⌄</span></button><div class="sy-header-language-menu" role="listbox" aria-label="Choose site language" hidden></div></div></div>
  </div>
  <div class="sy-subnav">
   <div class="sy-subnav-inner">
@@ -3942,6 +3974,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
   <button type="button" class="syb-global-reminder-action" id="syb-global-reminder-action">→ Complete Profile</button><button type="button" id="syb-global-dismiss" aria-label="Dismiss profile reminder">×</button>
  </div>
 </aside>
+<div class="syb-account-boot-panel" role="status" aria-live="polite"><div class="syb-boot-card"><span class="syb-boot-spinner" aria-hidden="true"></span><strong class="syb-boot-loading-copy">Loading your workspace…</strong><strong class="syb-boot-error-copy">Account could not be loaded</strong><small class="syb-boot-loading-copy">Checking your account and saved details.</small><button type="button" class="syb-boot-error-copy" data-syb-boot-retry>Try again</button></div></div>
 <main class="wrap">
 <section id="page-home" class="page active">
 <div class="syb-notice" id="syb-profile-prompt"><div class="syb-notice-body"><div class="not-icon"><span data-icon="package"></span></div><div><strong>Complete your profile. Get better buyer recommendations.</strong><p>Add your business and product details to help buyers find your company.</p></div></div><button class="notice-update" data-go="profile"><span data-icon="arrow"></span> Complete Profile</button><button class="notice-x" type="button" id="syb-dismiss-notice" aria-label="Dismiss notice"><span data-icon="close"></span></button></div>
@@ -5015,6 +5048,7 @@ function renderScoreTone(score){
  }
 }
 function sybRenderAccount(){
+ if(document.body.classList.contains('syb-auth-boot')&&!sybUser)return;
  const logged=!!sybUser,person=logged?sybAccountProfile:null,company=logged?sybCompany:null,source=person?.sourcing_preferences||{};
  const pref=source.settings||{};
  const pc=person?.country||'',cc=company?.country||'';
@@ -5054,9 +5088,7 @@ function sybRenderAccount(){
  sybText('sy-account-avatar-letter',(person?.display_name||'S').trim().slice(0,1).toUpperCase());
  sybText('sy-desktop-name',person?.display_name||'',logged?'SYBANO Member':'Guest');
  sybText('sy-desktop-status',company?.verification_status==='verified'?'Verified supplier':logged?'My account':'Sign in');
- sybText('sy-desktop-avatar',(person?.display_name||'S').trim().slice(0,1).toUpperCase());
-
- const menuAvatar=document.querySelector('.sy-account-menu-avatar');if(menuAvatar)menuAvatar.textContent=(person?.display_name||'S').trim().slice(0,1).toUpperCase();
+ const menuAvatar=document.querySelector('.sy-account-menu-avatar');
  const avatarUrl=logged&&person?.avatar_path&&sybClient?sybClient.storage.from('sybano-avatars').getPublicUrl(person.avatar_path).data.publicUrl:null;
  for(const target of [document.querySelector('#page-profile .sp-avatar'),menuAvatar,document.getElementById('sy-desktop-avatar'),document.querySelector('.syb-buyer-avatar'),document.querySelector('.sy-mobile-profile-avatar')]){
   if(!target)continue;
@@ -5064,7 +5096,7 @@ function sybRenderAccount(){
    let photo=target.querySelector('img[data-syb-avatar]');
    if(!photo){photo=document.createElement('img');photo.dataset.sybAvatar='true';photo.alt='';photo.decoding='async';photo.style.cssText='width:100%;height:100%;border-radius:inherit;object-fit:cover;display:block';target.replaceChildren(photo)}
    if(photo.src!==avatarUrl)photo.src=avatarUrl;
-  }else if(target.querySelector('img[data-syb-avatar]'))target.textContent=(person?.display_name||'S').trim().slice(0,1).toUpperCase();
+  }else{const letter=(person?.display_name||'S').trim().slice(0,1).toUpperCase();if(target.textContent!==letter||target.querySelector('img'))target.textContent=letter}
  }
  sybText('syb-profile-status',company?.verification_status==='verified'?'✓ Verified supplier':sybVerificationRequest?.status==='pending'?'Pending review':'Not verified');
  document.getElementById('syb-profile-status')?.classList.toggle('is-verified',company?.verification_status==='verified');
@@ -5252,12 +5284,13 @@ async function sybLoadAccount(confirmSection=''){
  sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').eq('owner_id',userId).limit(1).maybeSingle()
  ]);
  if(sybUser?.id!==userId)return;
+ if(document.body.classList.contains('syb-auth-boot')&&(person.error||company.error))throw Error('Account details could not be loaded.');
  if(confirmSection && (confirmSection==='company'?company.error:person.error))throw Error('Could not confirm the saved details. Refresh to check your profile.');
  if(person.error)sybProfileNote('Could not load personal profile: '+person.error.message,true);
  else sybAccountProfile=person.data;
  if(company.error)sybProfileNote('Could not load company profile: '+company.error.message,true);
  else sybCompany=company.data;
- sybRenderAccount();await sybLoadVerification();
+ await sybLoadVerification();
  return !company.error;
 }
 
@@ -5364,20 +5397,23 @@ async function sybInit(){
  try{
   if(!window.supabase?.createClient)throw Error('Supabase authentication library unavailable');
   sybClient=window.supabase.createClient(sybSupabaseUrl,sybSupabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  const {data,error}=await sybClient.auth.getUser();if(error&&error.name!=='AuthSessionMissingError')console.warn('SYBANO auth',error.message);
-  sybUser=data?.user||null;sybAuthRefresh();
   const publicLoad=sybLoadPublicProducts();
-  if(sybUser){const owner=sybUser.id;const loadedCompany=await sybLoadAccount();if(sybUser?.id===owner)await sybLoadListings(loadedCompany===true)}else sybRenderAccount();
+  const {data,error}=await sybClient.auth.getUser();
+  if(error&&error.name!=='AuthSessionMissingError')throw error;
+  sybUser=data?.user||null;sybAuthRefresh();
+  if(sybUser){const owner=sybUser.id;const loadedCompany=await sybLoadAccount();if(sybUser?.id===owner){sybLoadListings(loadedCompany===true).catch(e=>console.warn('Listings load failed',e.message))}}
+  document.body.classList.remove('syb-auth-boot','syb-auth-error');sybRenderAccount();
+  sybClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;if(user?.id!==sybUser?.id){sybUser=user;sybCompany=null;sybAccountProfile=null;sybVerificationRequest=null;sybListings=[];sybAuthRefresh();if(sybUser)setTimeout(async()=>{try{const owner=sybUser?.id;const loadedCompany=await sybLoadAccount();if(owner&&sybUser?.id===owner)await sybLoadListings(loadedCompany===true)}catch(e){console.warn('Account refresh failed',e.message)}},0);else{sybRenderAccount();renderWorkspaces()}setTimeout(sybLoadPublicProducts,0)}});
   await publicLoad;
-  sybClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;if(user?.id!==sybUser?.id){sybUser=user;sybCompany=null;sybAccountProfile=null;sybVerificationRequest=null;sybListings=[];sybAuthRefresh();if(sybUser)setTimeout(async()=>{const owner=sybUser?.id;const loadedCompany=await sybLoadAccount();if(owner&&sybUser?.id===owner)await sybLoadListings(loadedCompany===true)},0);else{sybRenderAccount();renderWorkspaces()}setTimeout(sybLoadPublicProducts,0)}});
- }catch(err){sybStatus('Sign-in unavailable: '+err.message)}
+ }catch(err){document.body.classList.remove('syb-auth-boot');document.body.classList.add('syb-auth-error');sybStatus('Account unavailable: '+err.message)}
 }
+document.addEventListener('click',e=>{if(e.target.closest('[data-syb-boot-retry]'))location.reload()});
 sybInit();
 document.getElementById('syb-buyer-dismiss').addEventListener('click',()=>document.getElementById('syb-buyer-banner').classList.add('hidden'));
 const sybOriginalWorkspaceRenderer=renderWorkspaces;
 renderWorkspaces=function(){sybOriginalWorkspaceRenderer();if(sybUser)sybRenderListings();sybRenderAccount()};
 
-function go(id){if(!document.getElementById('page-'+id))return;document.body.classList.toggle('sy-show-public-footer',id==='home');document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+id));document.body.classList.toggle('sy-rfq-view',id==='rfqs');document.querySelectorAll('.nav-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.querySelectorAll('.bottom-nav button').forEach(el=>{const active=(el.dataset.go===id)||(el.dataset.tab==='browse'&&['products','suppliers','product'].includes(id))||(el.dataset.tab==='account'&&['seller','buyer','add-product','profile','verification'].includes(id));el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.side-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+id)}catch{}}
+function go(id){if(!document.getElementById('page-'+id))return;document.body.classList.toggle('sy-show-public-footer',id==='home');document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+id));document.body.classList.toggle('sy-rfq-view',id==='rfqs');document.querySelectorAll('.nav-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.querySelectorAll('.bottom-nav button').forEach(el=>{const active=(el.dataset.go===id)||(el.dataset.tab==='browse'&&['products','suppliers','product'].includes(id))||(el.dataset.tab==='account'&&['seller','buyer','add-product','profile','verification'].includes(id));el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.side-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.documentElement.classList.remove('syb-route-boot');window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+id)}catch{}}
 function field(label,id,value='',required=false,type='text'){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" value="${escapeHtml(value)}" ${required?'required':''} /></div>`}
 function openModal(type){const root=document.getElementById('modal-container'),title=document.getElementById('modal-title'),body=document.getElementById('modal-content');const footer='<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" type="submit">Save Demo Draft</button></div>';let html='';if(type==='rfq'){title.textContent='Post Buying Request';html=`<div class="notice">Saved in this browser only. No seller will receive this request.</div><form id="modal-form" data-type="rfq">${field('What product are you sourcing?','title','',true)}<div class="form-grid">${field('Quantity / MOQ','quantity','',true)}${field('Destination Country','country','',true)}</div><div class="field"><label for="details">Specifications (optional)</label><textarea id="details" name="details"></textarea></div>${footer}</form>`}else if(type==='product'){title.textContent='Add Product Draft';html=`<div class="notice">Local demo only. Product is not published or available for buyers.</div><form id="modal-form" data-type="product">${field('Product title','title','',true)}<div class="form-grid"><div class="field"><label for="category">Category</label><select name="category" id="category">${categories.map(x=>`<option>${escapeHtml(x[0])}</option>`).join('')}</select></div>${field('Minimum order quantity','moq','1',true,'number')}</div><div class="field"><label for="details">Product Description</label><textarea name="details" id="details" required></textarea></div>${footer}</form>`}else if(type==='profile'){closeModal();go('profile');sybProfileToggle('personal',true);return;title.textContent='Edit Personal Information';html=`<div class="notice">Information is stored locally on this device; it does not create an authenticated account.</div><form id="modal-form" data-type="profile">${field('Full name','name',profile.name,true)}${field('Email','email',profile.email,false,'email')}<div class="form-grid">${field('Phone number','phone',profile.phone)}${field('Country','country',profile.country)}</div>${footer.replace('Save Demo Draft','Save Profile')}</form>`}else if(type==='company'){closeModal();go('profile');sybProfileToggle('company',true);return;title.textContent='Edit Company Information';html=`<div class="notice">Company details are local demo fields. Business verification is not active.</div><form id="modal-form" data-type="company">${field('Company name','company',profile.company,true)}${footer.replace('Save Demo Draft','Save Company')}</form>`}body.innerHTML=html;root.classList.remove('hidden');document.body.style.overflow='hidden';body.querySelector('input')?.focus()}
 function closeModal(){document.getElementById('modal-container').classList.add('hidden');document.body.style.overflow=''}
