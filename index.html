@@ -4577,7 +4577,15 @@ body:has(#page-product.active.sx-scrolled:not(.sy-private-preview)) .sy-new-head
 #page-product .sx-strip .sy-pdp-alt{max-width:105px;flex:auto}
 #page-product .sy-pdp-similar>*{width:100%;min-width:0}
 }
-</style></head>
+</style><style>
+#page-profile.profile-workspace .sp-main #syb-profile-company-form.syb-trade-only > :not(.syb-company-extra,.syb-profile-form-actions,.syb-trade-help),
+#page-profile.profile-workspace .sp-main #syb-profile-company-form.syb-trade-only .syb-company-extra-fields > :not(.sp-platforms,:has(#sp-import-add)),
+#page-profile #syb-profile-company-form.syb-trade-only .syb-company-extra > :is(summary,p),
+#page-profile #syb-profile-company-form:not(.syb-trade-only) .syb-trade-help{display:none!important}
+#page-profile #syb-profile-company-form.syb-trade-only .syb-trade-help{grid-column:1/-1;padding:10px 12px;border-radius:8px;font-size:13px;line-height:1.5;background:#f2f6fa;color:#263448}
+#page-profile #syb-profile-company-form.syb-trade-only .syb-company-extra-fields>*{grid-column:1/-1!important;min-width:0}
+</style>
+</head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -4929,6 +4937,7 @@ body:has(#page-product.active.sx-scrolled:not(.sy-private-preview)) .sy-new-head
      <div class="sp-company-full-row"><span>Platform I sell on</span><strong id="sp-company-platforms">Not added</strong></div>
     </div>
     <form id="syb-profile-company-form" class="syb-profile-form sp-edit-company-form hidden" aria-label="Edit company information">
+  <div class="syb-trade-help"><strong>Trade preferences</strong><br>Edit import history and selling platforms here. Contact support to change verified company details.</div>
   <div class="sp-form-heading"><strong>Company information · optional for buyers</strong><button type="button" data-profile-cancel="company" aria-label="Close company editor">×</button></div>
   <fieldset class="sp-business-choices"><legend>Business type <em>*</em></legend>
    <label><input type="radio" name="business_type" value="Online retailer"> Online retailer</label>
@@ -6105,6 +6114,11 @@ function sybProfileToggle(section,editing){
   }
   if(section==='personal')spSetCountrySelect('sp-personal-country',person.country||'');
   if(section==='company'){
+   const tradeOnly=company.verification_status==='verified';
+   form.classList.toggle('syb-trade-only',tradeOnly);
+   form.noValidate=tradeOnly;
+   const tradePanel=form.querySelector('.syb-company-extra');
+   if(tradePanel)tradePanel.open=tradeOnly;
    spSetCountrySelect('sp-company-country',company.country||person.country||'');
    for(const radio of form.querySelectorAll('input[name=business_type]'))radio.checked=radio.value===company.business_type;
    for(const checkbox of form.querySelectorAll('input[name=selling_platforms]'))checkbox.checked=(company.selling_platforms||[]).includes(checkbox.value);
@@ -6154,10 +6168,19 @@ document.addEventListener('submit',async e=>{
     if(updated.error)throw new Error('Avatar uploaded but profile update failed: '+updated.error.message);
     sybAccountProfile.avatar_path=avatarPath;
    }
+  }else if(section==='company' && sybCompany?.verification_status==='verified'){
+   if(sybVerificationRequest?.status==='pending')throw Error('Company changes are paused while verification is pending.');
+   if(!form.classList.contains('syb-trade-only'))throw Error('Reopen the company editor to update trade preferences.');
+   const imports=spCollections.importCountries.slice();
+   const platforms=Array.from(form.querySelectorAll('input[name=selling_platforms]:checked'),el=>el.value);
+   const saved=await sybClient.rpc('sybano_save_trade_preferences',{p_company:sybCompany.id,p_imports:imports,p_platforms:platforms});
+   if(saved.error)throw saved.error;
+   if(saved.data!==true)throw Error('Trade preferences could not be saved. Refresh your profile and try again.');
+   sybCompany={...sybCompany,import_countries:imports,selling_platforms:platforms};
   }else if(section==='company'){
    const payload={owner_id:sybUser.id,name:String(data.name||'').trim(),country:String(data.country||'').trim(),business_type:String(data.business_type||'').trim(),address:String(data.address||'').trim(),phone:String(data.phone||'').trim(),website:String(data.website||'').trim(),registration_number:String(data.registration_number||'').trim(),description:String(data.description||'').trim(),year_established:data.year_established?Number(data.year_established):null,employee_range:String(data.employee_range||''),annual_revenue_range:String(data.annual_revenue_range||''),city:String(data.city||'').trim(),postal_code:String(data.postal_code||'').trim(),categories:spCollections.companyCategories.join(', '),import_countries:spCollections.importCountries.slice(),selling_platforms:[...form.querySelectorAll('input[name=selling_platforms]:checked')].map(el=>el.value)};
    if(!payload.name||!payload.country)throw Error('Please enter your company name and country to save business details.');
-   if(sybCompany?.verification_status==='verified'||sybVerificationRequest?.status==='pending')throw Error('Company details are locked during verification or after approval. Contact support for amendments.');
+   if(sybVerificationRequest?.status==='pending')throw Error('Company changes are paused while verification is pending.');
    if(payload.website&&!/^https?:\/\//i.test(payload.website))throw Error('Company website must begin with https:// or http://');
    const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
    const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').single();
