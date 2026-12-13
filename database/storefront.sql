@@ -16,10 +16,10 @@ revoke all on public.sybano_storefronts from anon, authenticated;
 grant select on public.sybano_storefronts to anon, authenticated;
 grant insert, update, delete on public.sybano_storefronts to authenticated;
 create policy storefront_public on public.sybano_storefronts for select to anon,authenticated using (published);
-create policy storefront_owner_read on public.sybano_storefronts for select to authenticated using (exists (select 1 from public.sybano_companies c where c.id=company_id and c.owner_id=(select auth.uid())));
-create policy storefront_owner_insert on public.sybano_storefronts for insert to authenticated with check (exists (select 1 from public.sybano_companies c where c.id=company_id and c.owner_id=(select auth.uid())));
-create policy storefront_owner_update on public.sybano_storefronts for update to authenticated using (exists (select 1 from public.sybano_companies c where c.id=company_id and c.owner_id=(select auth.uid()))) with check (exists (select 1 from public.sybano_companies c where c.id=company_id and c.owner_id=(select auth.uid())));
-create policy storefront_owner_delete on public.sybano_storefronts for delete to authenticated using (exists (select 1 from public.sybano_companies c where c.id=company_id and c.owner_id=(select auth.uid())));
+create policy storefront_owner_read on public.sybano_storefronts for select to authenticated using (exists (select 1 from public.sybano_companies c where c.id=sybano_storefronts.company_id and c.owner_id=(select auth.uid())));
+create policy storefront_owner_insert on public.sybano_storefronts for insert to authenticated with check (exists (select 1 from public.sybano_companies c where c.id=sybano_storefronts.company_id and c.owner_id=(select auth.uid())));
+create policy storefront_owner_update on public.sybano_storefronts for update to authenticated using (exists (select 1 from public.sybano_companies c where c.id=sybano_storefronts.company_id and c.owner_id=(select auth.uid()))) with check (exists (select 1 from public.sybano_companies c where c.id=sybano_storefronts.company_id and c.owner_id=(select auth.uid())));
+create policy storefront_owner_delete on public.sybano_storefronts for delete to authenticated using (exists (select 1 from public.sybano_companies c where c.id=sybano_storefronts.company_id and c.owner_id=(select auth.uid())));
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('sybano-storefront-media','sybano-storefront-media',true,5242880,array['image/jpeg','image/png','image/webp']);
 create policy storefront_media_insert on storage.objects for insert to authenticated with check (bucket_id='sybano-storefront-media' and (storage.foldername(name))[1]=(select auth.uid())::text);
@@ -74,8 +74,8 @@ create policy review_add on public.sybano_store_reviews for insert to authentica
 create policy review_remove on public.sybano_store_reviews for delete to authenticated using (reviewer_id=(select auth.uid()));
 create policy thread_read on public.sybano_store_threads for select to authenticated using (buyer_id=(select auth.uid()) or exists(select 1 from public.sybano_companies c where c.id=sybano_store_threads.company_id and c.owner_id=(select auth.uid())));
 create policy thread_add on public.sybano_store_threads for insert to authenticated with check (buyer_id=(select auth.uid()) and exists(select 1 from public.sybano_storefronts s where s.company_id=sybano_store_threads.company_id and s.published) and not exists(select 1 from public.sybano_companies c where c.id=sybano_store_threads.company_id and c.owner_id=(select auth.uid())));
-create policy message_read on public.sybano_store_messages for select to authenticated using (exists(select 1 from public.sybano_store_threads t where t.id=thread_id));
-create policy message_add on public.sybano_store_messages for insert to authenticated with check (sender_id=(select auth.uid()) and exists(select 1 from public.sybano_store_threads t where t.id=thread_id));
+create policy message_read on public.sybano_store_messages for select to authenticated using (exists(select 1 from public.sybano_store_threads t where t.id=sybano_store_messages.thread_id));
+create policy message_add on public.sybano_store_messages for insert to authenticated with check (sender_id=(select auth.uid()) and exists(select 1 from public.sybano_store_threads t where t.id=sybano_store_messages.thread_id));
 
 commit;
 -- Images are public by design. Never upload identity or verification documents here.
