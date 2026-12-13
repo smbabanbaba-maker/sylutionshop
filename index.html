@@ -5024,7 +5024,7 @@ function sybRenderAccount(){
  menuLevel.hidden=!logged;menuLevel.textContent='Level '+profileLevel;
  const lvBox=document.getElementById('lv-box');
  if(lvBox){
-  if(!logged)lvBox.close();
+  if(!logged){if(typeof lvBox.close==='function')lvBox.close();else lvBox.hidden=true;}
   const row=(title,ok,status)=>'<div class="lv-row '+(ok?'done':'')+'"><i aria-hidden="true">'+(ok?'✓':'×')+'</i>'+title+'<small>'+status+'</small></div>';
   const email=!!sybUser?.email_confirmed_at,verified=company?.verification_status==='verified';
   document.getElementById('lv-checks').innerHTML=row('Verify phone number',false,'Unavailable')+row('Verify account email',email,email?'Verified':'Not verified')+row('Verify business documents',verified,verified?'Verified':sybVerificationRequest?.status==='pending'?'In review':'Not verified')+row('Verify work email',false,'Unavailable');
