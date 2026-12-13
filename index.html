@@ -3948,7 +3948,508 @@ html body button[data-syb-busy="1"]::after{content:"";position:absolute;top:50%;
 html body button[data-syb-busy="1"].syb-busy-dark::after{border-color:#e5e7eb;border-top-color:#EA0934}
 @media(max-width:800px){body.syb-auth-boot .syb-account-skeleton{grid-template-columns:1fr;gap:9px}.syb-account-skeleton>.syb-sk-card{display:none}.syb-sk-main .syb-sk-card{min-height:110px}}
 @media(prefers-reduced-motion:reduce){html.syb-initial-loading::before,.syb-sk,.syb-auth-placeholder-avatar,.syb-auth-placeholder-lines i,html body button[data-syb-busy="1"]::after{animation:none!important}}
-</style></head>
+</style><style id="sybano-colour-contrast">
+/* Keep the existing red, white and grey identity and all layout rules. */
+:root,html body{
+ --sy-primary:#EA0934;--sy-primary-hover:#be1029;--sy-primary-soft:#ffebee;--sy-primary-border:#ffb8c1;
+ --green:var(--sy-primary);--green2:#EA0934;--deep:#be1029;--mint:#ffebee;
+ --syb-color-success:#219653;--syb-color-success-soft:#ceffe4;
+ --syb-success:#219653;--syb-success-soft:#ceffe4;
+ --sy-ink:#000000;--sy-secondary:#000000;--sy-line:#dae0e7;
+ --sy-action:#EA0934;--sy-accent:#EA0934;
+ accent-color:var(--sy-action);
+}
+html body,html body main.wrap .page.active:not(#page-home){background-color:#f2f4f7!important;color:var(--sy-ink)!important}
+html body :is(.sy-new-header,.sy-topbar,.sy-mobile-brandbar,.bottom-nav,.sy-subnav){background-color:#fff!important;border-color:var(--sy-line)!important}
+html body :is(.sy-symbol,.sy-mobile-brand .sy-symbol,.sy-buyer-symbol,.syb-buyer-symbol){background:#EA0934!important;color:white!important}
+html body main.wrap .page.active :is(.card,.syb-sp-panel,.sy-rfq-card,.sp-section-card,.sp-user-card,.sv-card,.syb-buyer-panel,.syb-report-card,.ap-photo-panel,.ap-block,.sy-pdp-main,.syb-buyer-progress,.syb-progress-profile){
+ background-color:white!important;border-color:var(--sy-line)!important;box-shadow:0 2px 6px #17212e0a!important
+}
+html body main.wrap .page.active :is(.section-title,.section-head h1,.syb-sp-head h1,.sp-topline h1,.sp-section-header h2,.sy-rfq-card-title,.syb-buyer-panel h2,.ap-heading h1,.sv-head h1,.syb-sp-empty strong,.sy-pdp-title,.syb-report-card h2,.trade-catalog-title h2,.sp-user-heading h2){color:#000000!important}
+html body main.wrap .page.active :is(.section-sub,.syb-sp-head small,.syb-sp-empty p,.syb-sp-foot,.sp-section-header span:not([data-icon]),.syb-profile-summary span,.sy-rfq-excerpt,.syb-report-empty,.syb-report-note,.ap-heading p,.ap-section-heading p,.sv-step-details p,.syb-buyer-kpis small,.syb-sp-count,.empty>span){color:var(--sy-secondary)!important}
+html body main.wrap .page.active :is(input,textarea,select):not(:disabled){border-color:#bdc6d0}
+html body :is(input,textarea)::placeholder{color:#000000!important;opacity:1!important}
+html body :is(input,textarea,select,button,a):focus-visible{outline:2px solid var(--sy-action)!important;outline-offset:2px}
+html body :is(#page-home,#page-profile,#page-seller-products,#page-buyer,#page-buyer-report,#page-seller,#page-products,#page-product,#page-rfqs,#page-suppliers,#page-add-product,#page-verification,.sy-new-header,.modal) :is(.syb-search-submit,.sy-site-search button[type=submit],.syb-buyer-post,.syb-sp-add,.syb-sp-empty button,.syb-report-refresh,.btn-primary,.ap-submit,.sv-submit,.ap-action-primary,.syb-profile-form-actions button[type=submit],.sy-rfq-tabs button.active):not(:disabled),
+html body #page-home #syb-banner-search .syb-search-submit,html body #page-seller-products #syb-sp-empty button:not(:disabled),html body .syb-chat{
+ background:var(--sy-action)!important;color:white!important;border-color:var(--sy-action)!important;box-shadow:0 2px 5px #c3102a24!important
+}
+html body :is(.sy-site-search,.syb-search-form) button[type=submit] svg{color:white!important}
+html body main.wrap .page.active :is(.btn-primary,.syb-sp-add,.syb-buyer-post,.syb-search-submit,.syb-sp-empty button):not(:disabled):hover{filter:brightness(.90)}
+html body .bottom-nav button:not(.active):not([aria-current=page]){color:#000000!important}
+html body .bottom-nav button:is(.active,[aria-current=page]),html body #page-buyer .syb-buyer-nav-link.active,html body #sy-account-dropdown .sy-account-menu-primary button:hover{color:var(--sy-accent)!important;background:#ffe8ed!important;border-color:var(--sy-primary)!important}
+html body .bottom-nav button svg,html body .syb-shortcuts button svg,html body .sy-mobile-menu svg{stroke-width:2!important;color:inherit!important}
+html body main.wrap #page-home .syb-shortcuts button [data-icon],html body #page-profile .sp-edit-button,html body #page-profile .sp-edit-icon,html body #page-profile .sp-tabs button[aria-selected=true],html body #page-home .syb-search-tabs button.active{color:var(--sy-accent)!important}
+html body #page-seller-products .syb-sp-table thead th{background:#202c3c!important;color:#fff!important}
+html body #page-seller-products .syb-sp-table tbody td{border-color:#e3e7ed!important}
+html body #syb-global-profile-reminder{background:#ffe5e7!important;border-color:#EA0934!important;color:#8e1624!important}
+html:root body #page-profile .sp-user-heading #syb-profile-status[data-tone=success],
+html body #page-profile #syb-profile-kyc-status[data-tone=success],
+html body #page-verification #sv-preview-badge[data-review=verified],
+html body #page-seller-products .syb-sp-state[data-state=published],
+html body #page-product .sy-pdp-identity-state[data-review=verified]{
+ color:#043b21!important;background:linear-gradient(90deg,#219653 4px,#dcfce7 4px)!important;border-color:#219653!important;box-shadow:inset 0 0 0 1px #21965350!important
+}
+html:root body #page-profile .sp-user-heading #syb-profile-status[data-tone=warning],
+html body #page-profile #syb-profile-kyc-status[data-tone=warning],
+html body #page-verification #sv-preview-badge[data-review=pending],
+html body #page-seller-products .syb-sp-state:is([data-state=pending],[data-state=pending_review],[data-state=submitted]){
+ color:#B54708!important;background:#fff4e5!important;border-color:#B54708!important
+}
+html body #page-profile #syb-profile-kyc-status[data-tone=danger],html body #page-verification #sv-preview-badge[data-review=rejected],html body #page-seller-products .syb-sp-state[data-state=rejected]{color:#b01128!important;background:#ffe1e6!important;border-color:#ffabb7!important}
+html body #page-verification #sv-preview-badge[data-review=neutral],html body #page-product .sy-pdp-identity-state[data-review=neutral],html body #page-verification #sv-phone-status{color:#000000!important;background:#edf1f5!important}
+</style>
+<style id="profile-reminder-theme">
+html body #syb-global-profile-reminder,html body #page-home #syb-profile-prompt.syb-notice{
+ background:linear-gradient(100deg,#fff0ee,#ffd7d7)!important;border:0!important;border-left:4px solid #EA0934!important;
+ border-radius:0!important;box-shadow:none!important;padding:0!important;font-family:Arial,sans-serif
+}
+html body #syb-global-profile-reminder .syb-global-reminder-body,html body #page-home #syb-profile-prompt.syb-notice{
+ max-width:none;border-left-color:#EA0934!important;gap:12px!important;padding:8px clamp(12px,2vw,40px)!important;align-items:center
+}
+html body #syb-global-profile-reminder .syb-global-reminder-body{border:0!important}
+html body #syb-global-profile-reminder .syb-global-reminder-progress{display:none}
+html body #page-home #syb-profile-prompt .syb-notice-body{flex:1;gap:12px;min-width:0}
+html body #page-home #syb-profile-prompt .not-icon,html body #syb-global-profile-reminder .not-icon{
+ display:grid!important;place-items:center;width:44px;height:44px;flex:none;background:#ffcaca!important;color:#EA0934!important;border-radius:10px
+}
+html body :is(#syb-global-profile-reminder,#syb-profile-prompt) .not-icon svg{width:23px;height:23px;color:#EA0934!important}
+html body #page-home #syb-profile-prompt strong,html body #syb-global-profile-reminder #syb-global-reminder-title{
+ color:#000000!important;font:700 clamp(15px,1.1vw,20px)/1.3 Arial,sans-serif!important;white-space:normal!important;display:block!important;overflow:visible!important
+}
+html body #page-home #syb-profile-prompt p,html body #syb-global-profile-reminder #syb-global-reminder-detail{
+ display:block!important;color:#000000!important;font:400 clamp(13px,.95vw,17px)/1.4 Arial,sans-serif!important;margin:2px 0 0!important;white-space:normal!important
+}
+html body #page-home #syb-profile-prompt .notice-update,html body #syb-global-profile-reminder #syb-global-reminder-action{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:6px;color:white!important;background:#EA0934!important;
+ border:0!important;box-shadow:none!important;border-radius:7px!important;padding:11px 17px!important;font:700 15px/1.3 Arial,sans-serif!important;white-space:nowrap
+}
+html body #page-home #syb-profile-prompt .notice-x,#syb-global-dismiss{border:0;background:transparent;color:#000000!important;cursor:pointer;font-size:23px;width:34px;height:36px;flex:none}
+body.syb-has-account #page-home #syb-profile-prompt,body.syb-has-account #syb-buyer-banner{display:none!important}
+@media(max-width:800px){
+ html body #syb-global-profile-reminder .syb-global-reminder-body,html body #page-home #syb-profile-prompt.syb-notice{flex-wrap:wrap!important;gap:5px 8px!important;padding:8px!important}
+ html body #syb-global-profile-reminder .not-icon,html body #page-home #syb-profile-prompt .not-icon{width:32px;height:32px}
+ html body #syb-global-profile-reminder #syb-global-reminder-title,html body #page-home #syb-profile-prompt strong{font-size:13px!important}
+ html body #syb-global-profile-reminder #syb-global-reminder-detail,html body #page-home #syb-profile-prompt p{font-size:12px!important}
+ html body #syb-global-profile-reminder #syb-global-reminder-action,html body #page-home #syb-profile-prompt .notice-update{order:3;margin-left:40px;font-size:12px!important;padding:8px 12px!important}
+ html body #syb-global-profile-reminder .syb-global-reminder-content,html body #page-home #syb-profile-prompt .syb-notice-body{flex:1 0 calc(100% - 90px)}
+ #syb-global-dismiss{align-self:flex-start}
+}
+</style>
+<style id="sybano-black-type">
+html body main.wrap .page.active :is(.section-title,.section-head h1,.syb-sp-head h1,.sp-topline h1,.sp-section-header h2,.sp-user-heading h2,.sy-rfq-card-title,.syb-buyer-panel h2,.ap-heading h1,.sv-head h1,.syb-sp-empty strong,.sy-pdp-title,.syb-report-card h2,.trade-catalog-title h2){color:#000000!important;font-weight:800!important}
+html body main.wrap .page.active :is(.section-sub,.syb-sp-head small,.syb-sp-empty p,.syb-sp-foot,.sy-rfq-excerpt,.ap-heading p,.sv-step-details p,.syb-report-empty,.syb-report-note){font-weight:500!important}
+html body #page-home #syb-profile-prompt strong,html body #syb-global-profile-reminder #syb-global-reminder-title{color:#000000!important;font-weight:800!important}
+html body #page-home #syb-profile-prompt p,html body #syb-global-profile-reminder #syb-global-reminder-detail{color:#000000!important;font-weight:500!important}
+html body input::placeholder,html body textarea::placeholder{color:#606873!important}
+</style>
+<style id="workspace-profile">
+/* Profile workspace: scoped to keep marketplace pages intact. */
+body:has(#page-profile.active) main.wrap{width:100%!important;max-width:none!important;padding:0!important}
+html body main.wrap #page-profile.profile-workspace.active{width:100%!important;max-width:1920px!important;margin:auto!important;padding:12px!important;--pw-offset:175px;--pw-cols:3;--pw-edge:#dbe1e8}
+#page-profile.profile-workspace :is(.sp-topline,.syb-progress-profile,.sp-unified-toolbar){display:none!important}
+#page-profile.profile-workspace .sp-layout{display:grid!important;grid-template-columns:clamp(195px,15vw,270px) minmax(0,1fr) clamp(240px,19vw,320px)!important;align-items:start!important;gap:14px!important;width:100%!important;max-width:none!important;margin:0!important}
+#page-profile.profile-workspace .sp-main{display:flex!important;flex-direction:column!important;min-width:0!important;max-width:none!important;width:100%!important;gap:12px!important;grid-area:1/2!important}
+#page-profile.profile-workspace .sp-main>*{min-width:0!important;width:100%!important;margin:0!important}
+#page-profile.profile-workspace :is(.pw-nav,.sp-score-column){position:sticky!important;top:var(--pw-offset)!important;align-self:start!important;max-height:calc(100dvh - var(--pw-offset) - 12px);overflow:auto;min-width:0;width:100%!important}
+#page-profile .pw-nav{grid-area:1/1;display:grid;gap:5px;background:#1d2939;padding:14px 10px;border-radius:12px}
+#page-profile .pw-nav strong{color:#ced6e1;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;padding:7px 12px 12px}
+#page-profile .pw-nav button{display:flex;align-items:center;gap:10px;font:500 14px/1.3 Arial,sans-serif;text-align:left;color:#f3f6fa;background:transparent;min-height:44px;padding:9px 12px;border:0;border-radius:8px}
+#page-profile .pw-nav button:is(:hover,[aria-current]){background:#354357;box-shadow:inset 3px 0 #ff4262}
+#page-profile .pw-nav button:first-of-type{background:#EA0934;color:white;margin-bottom:10px;font-weight:700}
+#page-profile .pw-nav svg{width:18px;height:18px;vertical-align:middle}
+#page-profile.profile-workspace .sp-score-column{display:block!important;grid-area:1/3!important}
+#page-profile.profile-workspace :is(.sp-score-card,.sp-score-heading,.sp-score-breakdown,.sp-score-items,.sp-score-summary){display:block!important;width:auto!important;height:auto!important;max-height:none!important;visibility:visible!important}
+#page-profile.profile-workspace .sp-score-card{padding:18px!important;background:#fff;border:1px solid var(--pw-edge);border-radius:12px;position:static!important}
+#page-profile .sp-score-heading h2{font-size:18px!important;margin:0!important}
+#page-profile.profile-workspace #sp-score-wheel{display:grid!important;place-items:center;width:98px!important;height:98px!important;border-radius:50%;margin:16px auto!important;background:radial-gradient(closest-side,#fff 81%,transparent 83%),conic-gradient(#EA0934 calc(var(--sp-score)*1%),#edf0f4 0)!important}
+#page-profile #sp-score-wheel strong{font-size:23px;color:black}
+#page-profile.profile-workspace .sp-score-items button{display:grid!important;grid-template-columns:10px 1fr auto!important;gap:7px!important;align-items:center;text-align:left;background:white;width:100%;padding:13px 0!important;font-size:13px!important;border:0;border-top:1px solid #edf0f3}
+#page-profile .sp-score-items small{color:#B54708;font-size:11px}
+#page-profile .sp-score-summary{font-size:13px;line-height:1.5;color:#465364;margin-bottom:14px}
+#page-profile.profile-workspace :is(#sp-score-expand,#sp-score-mobile-label,.sp-auth-state){display:none!important}
+#page-profile.profile-workspace .sp-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;background:white!important;border-radius:10px!important}
+#page-profile.profile-workspace .sp-tabs button[data-sp-tab],#page-profile.profile-workspace .sp-tabs #sp-tab-settings{display:flex!important;align-items:center!important;justify-content:center!important;height:auto!important;min-height:52px!important;white-space:normal!important;width:auto!important;min-width:0!important;font:600 14px/1.3 Arial,sans-serif!important;padding:9px 6px!important}
+#page-profile.profile-workspace .sp-tabs button[aria-selected=true]{background:#fff4f6!important;border-bottom:3px solid #EA0934!important}
+#page-profile.profile-workspace :is(.sp-tab-panel.hidden,.syb-profile-form.hidden,.syb-profile-summary.hidden,.sp-personal-editor:has(form.hidden),.sp-edit-address-grid:empty,.sp-edit-address-grid,.sp-section-header .hidden){display:none!important}
+#page-profile.profile-workspace .sp-personal-editor:has(form:not(.hidden)){display:block!important}
+#page-profile.profile-workspace .sp-section-card,#page-profile.profile-workspace .sp-user-card{padding:18px!important;border:1px solid var(--pw-edge)!important;border-radius:12px!important}
+#page-profile.profile-workspace .sp-section-header{display:flex!important;align-items:center;justify-content:space-between;border-bottom:1px solid #e8ecf0;padding:0 0 12px!important;margin:0 0 16px!important}
+#page-profile.profile-workspace .sp-section-header h2{font-size:19px!important}
+#page-profile.profile-workspace .sp-section-header .sp-edit-button:not(.hidden){display:inline-flex!important;align-items:center;gap:6px;border:1px solid #ffc5cf!important;background:#fff5f7!important;color:#c7002a!important;padding:8px 15px!important;border-radius:8px}
+#page-profile.profile-workspace .sp-main:has(#syb-profile-company-form:not(.hidden)) #syb-company-view,#page-profile.profile-workspace .sp-main:has(#syb-profile-personal-form:not(.hidden)) .sp-user-card{display:none!important}
+#page-profile.profile-workspace .sp-main :is(#syb-profile-company-form,#syb-profile-personal-form,#syb-profile-preferences-form,#syb-profile-sourcing-form):not(.hidden){display:grid!important;grid-template-columns:repeat(var(--pw-cols),minmax(0,1fr))!important;gap:18px 16px!important;align-items:start!important;scroll-margin-top:calc(var(--pw-offset) + 80px);padding:0!important;background:white!important}
+#page-profile.profile-workspace .sp-main #syb-profile-personal-form:not(.hidden){padding:16px!important}
+#page-profile.profile-workspace .sp-main form.syb-profile-form>:is(.sp-form-wide,.sp-form-heading,.syb-profile-form-actions,fieldset,details,small,.sp-edit-row-label){grid-column:1/-1!important}
+#page-profile.profile-workspace .sp-main #syb-profile-company-form>.sp-form-heading{display:none!important}
+#page-profile.profile-workspace .sp-main form.syb-profile-form label{display:flex!important;flex-direction:column!important;gap:7px!important;align-items:stretch!important;font:500 14px/1.35 Arial,sans-serif!important;margin:0!important;min-width:0!important;color:#000!important}
+#page-profile.profile-workspace .sp-main form.syb-profile-form label small{font-size:12px!important;color:#566270!important;margin:0!important}
+#page-profile.profile-workspace .sp-main form.syb-profile-form :is(input:not([type=radio],[type=checkbox],[type=file]),select,textarea){width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;padding:10px 12px!important;font:400 14px Arial,sans-serif!important;color:#000!important;border:1px solid #c7cfd8!important;background-color:#fff!important;border-radius:8px!important;box-shadow:none!important}
+#page-profile.profile-workspace .sp-main form.syb-profile-form .sp-flag-select select{padding-left:42px!important}
+#page-profile.profile-workspace .sp-main form.syb-profile-form textarea{height:96px!important}
+#page-profile.profile-workspace .sp-main form.syb-profile-form fieldset{display:grid!important;grid-template-columns:repeat(var(--pw-cols),minmax(0,1fr))!important;gap:8px!important;border:0!important;padding:0!important;margin:0!important;min-width:0!important}
+#page-profile.profile-workspace .sp-main form.syb-profile-form legend{padding:0 0 9px;font-size:14px}
+#page-profile.profile-workspace .sp-main form.syb-profile-form :is(fieldset label,.sp-checkbox-row){flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-height:40px!important;height:auto!important;padding:8px 10px!important;border:1px solid #dce2e8!important;border-radius:8px!important;font-size:13px!important;cursor:pointer}
+#page-profile.profile-workspace .sp-main form.syb-profile-form fieldset label:has(:checked){background:#fff2f5!important;border-color:#EA0934!important}
+#page-profile.profile-workspace .sp-main form.syb-profile-form input:is([type=radio],[type=checkbox]){width:16px!important;height:16px!important;min-height:0!important;flex:none;margin:0!important;accent-color:#EA0934}
+#page-profile.profile-workspace .sp-main form.syb-profile-form .syb-profile-form-actions{display:flex!important;gap:10px!important;justify-content:flex-start!important;position:sticky!important;bottom:0!important;background:white!important;z-index:8;border-top:1px solid var(--pw-edge);padding:12px 0!important}
+#page-profile.profile-workspace .syb-profile-form-actions button{min-height:42px!important;padding:8px 18px!important;font-weight:600!important;border-radius:8px!important}
+#page-profile.profile-workspace .syb-profile-form-actions button[type=submit]{order:-1;background:#EA0934!important;color:white!important}
+#page-profile.profile-workspace .syb-profile-form-actions button[type=button]{background:white!important;color:#c3102a!important;border:1px solid #f4a8b5!important}
+@media(max-width:1240px){#page-profile.profile-workspace .pw-nav{display:none}#page-profile.profile-workspace .sp-layout{grid-template-columns:0 minmax(0,1fr) 240px!important}}
+@media(max-width:1050px){html body main.wrap #page-profile.profile-workspace.active{--pw-cols:2}}
+@media(max-width:900px){
+ #page-profile.profile-workspace .sp-layout{display:block!important}
+ #page-profile.profile-workspace .sp-score-column{display:none!important}
+ #page-profile.profile-workspace #syb-progress-profile{display:flex!important;margin-bottom:10px!important}
+ #page-profile.profile-workspace .sp-main form.syb-profile-form .syb-profile-form-actions{bottom:64px!important}
+}
+@media(max-width:640px){
+ html body main.wrap #page-profile.profile-workspace.active{--pw-cols:1;padding:8px!important}
+ #page-profile.profile-workspace .sp-tabs button[data-sp-tab],#page-profile.profile-workspace .sp-tabs #sp-tab-settings{font-size:11px!important}
+ #page-profile.profile-workspace .sp-main #syb-profile-company-form fieldset{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page-profile.profile-workspace .sp-main #syb-profile-company-form fieldset label{font-size:12px!important;padding:7px!important}
+ #page-profile.profile-workspace .sp-section-card{padding:13px!important}
+}
+@media(min-width:800px){#page-profile.profile-workspace .sp-main .sp-user-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 20px!important}#page-profile.profile-workspace .sp-main .sp-user-grid>div{display:grid!important;grid-template-columns:1fr!important;min-width:0;gap:4px!important;padding:0!important}#page-profile.profile-workspace .sp-main .sp-user-grid>div>strong{overflow-wrap:anywhere;font-size:14px!important;font-weight:600!important}}
+</style>
+<style>
+#page-profile.profile-workspace .sp-main .sp-user-card{display:grid!important;grid-template-columns:auto minmax(0,1fr) 30px!important;align-items:start!important;gap:14px!important;padding:16px!important;background:white!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-details{display:block!important;min-width:0!important;grid-column:2!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-heading{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;margin:0 0 15px!important}
+#page-profile.profile-workspace .sp-main #profile-display-name{font-size:16px!important;color:#000!important;overflow-wrap:anywhere}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid{grid-template-columns:1fr .9fr 1.35fr 1fr!important;gap:14px!important;margin:0!important;padding:0!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid>div>span{font-size:14px!important;color:#475467!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid>div>strong{color:#000!important;font-weight:500!important;overflow-wrap:anywhere}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-edit-icon{position:static!important;grid-column:3!important;grid-row:1!important}
+@media(min-width:800px){#page-profile.profile-workspace .sp-main .sp-tabs{width:100%!important;max-width:none!important}#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-heading #profile-display-name{flex:0 1 auto!important;width:auto!important;grid-column:auto!important}}
+#photo-trigger{position:relative;background:transparent;padding:0;border:0;cursor:pointer;grid-column:1;grid-row:1;align-self:start}
+#page-profile #photo-trigger .sp-avatar{display:grid!important;place-items:center;width:68px!important;height:68px!important;border-radius:50%!important;overflow:hidden;min-width:0!important;min-height:0!important}
+#photo-trigger svg{position:absolute;right:-2px;bottom:-2px;background:#EA0934;color:white;border-radius:50%;padding:4px;border:2px solid white;width:26px;height:26px}
+#page-profile .sp-user-card:has(#syb-profile-status.is-verified) #photo-trigger svg{background:#219653}
+#page-profile.profile-workspace .sp-main #syb-company-view>div.sp-company-business-type{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:12px!important;grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid #eee}
+#page-profile #syb-company-view .sp-company-business-type>span{text-transform:uppercase;letter-spacing:.7px;color:#475467!important}
+#page-profile #syb-company-view #syb-profile-business-type{background:#f2f4f7;padding:6px 12px;border-radius:18px;font-size:14px!important}
+#photo-editor{width:min(400px,92vw);border:0;border-radius:16px;padding:24px;text-align:center;color:black;margin:auto}
+#photo-editor::backdrop{background:#10182888}
+#photo-editor img{width:126px;height:126px;border-radius:50%;object-fit:cover;margin:16px auto}
+#photo-editor button,#photo-editor label{display:inline-block;padding:10px 14px;border-radius:8px;border:1px solid #ddd;cursor:pointer;background:white;color:black}
+#photo-editor #photo-save{background:#EA0934;color:white}
+#photo-editor button:disabled{opacity:.55}
+#photo-editor p{font-size:13px;margin:12px 0}
+@media(max-width:1540px){#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:799px){
+#page-profile.profile-workspace .sp-main .sp-user-card{gap:10px!important;padding:12px!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-details{display:contents!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-heading{grid-column:2!important;grid-row:1!important;margin:0!important;gap:5px!important}
+#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid{grid-column:1/-1!important;grid-template-columns:1fr!important;gap:7px!important}
+#page-profile #photo-trigger .sp-avatar{width:52px!important;height:52px!important}
+}
+</style>
+<style>
+@property --filled {syntax:"<percentage>";initial-value:0%;inherits:true}
+#page-profile.profile-workspace #sp-score-wheel,#page-profile.profile-workspace #syb-progress-profile #syb-profile-score-label,#page-buyer #syb-buyer-progress #syb-buyer-progress-ring{
+ background:radial-gradient(closest-side,#fff 80%,transparent 83%),conic-gradient(var(--score-ring,#D92D20) var(--filled),#edf0f4 0)!important;color:#000!important;
+}
+#page-profile.profile-workspace #sp-score-wheel{margin:15px auto 8px!important}
+#page-profile.profile-workspace #score-caption,#page-profile.profile-workspace #syb-progress-profile #syb-profile-score-grade{color:var(--score-ink)!important;font-weight:700!important;text-align:center}
+#score-caption{font-size:16px;margin-bottom:8px}
+#page-profile #syb-progress-profile #syb-profile-score-fill{background:var(--score-ring)!important}
+@media(prefers-reduced-motion:no-preference){#sp-score-wheel,#syb-progress-profile,#syb-buyer-progress-ring{transition:--filled .55s ease-out!important}}
+</style>
+<style>
+/* Compact supplier workspace masthead — scoped to account/workspace pages. */
+.sy-workspace-context,.sy-top-links .sy-workspace-membership,.sy-workspace-language,.sy-workspace-account-plan,.sy-mobile-workspace-label,.sy-mobile-actions .sy-mobile-workspace-upgrade{display:none!important}
+@media(min-width:801px){
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-new-header .sy-topbar{min-height:66px!important;padding:7px clamp(12px,1.25vw,24px)!important;gap:15px!important;justify-content:flex-start;max-width:none}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-logo{display:grid!important;grid-template-columns:35px auto;gap:0 7px!important;align-items:center;flex:none;padding-right:15px;border-right:1px solid #e5e7eb}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-logo .sy-symbol{grid-row:1/3}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-logo strong{font-size:24px!important;line-height:1.05!important;letter-spacing:-.9px}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-logo small{display:block!important;font-size:9px!important;border:0!important;padding:0!important;line-height:1.2!important}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-workspace-shortcuts{display:none!important}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-workspace-context{display:flex!important;align-items:center;gap:11px;white-space:nowrap;min-width:0}
+#sy-workspace-title{font-size:19px;font-weight:550;letter-spacing:-.35px;color:#161616}
+.sy-workspace-plan{border-radius:30px;padding:5px 12px;background:#f0f2f5;color:#434957;font-size:12px;line-height:1.2}
+.sy-workspace-upgrade{border:0;background:none;padding:4px 0;color:#161616;font-size:13px;font-weight:550;white-space:nowrap}
+.sy-workspace-upgrade span{color:#e78a00;font-size:17px}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-links{margin-left:auto!important;gap:13px!important}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-links .sy-workspace-membership{display:inline-flex!important;color:#e58a00!important;font-size:15px!important;font-weight:700!important;gap:6px}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-workspace-language{display:inline-flex!important}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) #sy-desktop-profile{max-width:260px!important;padding:2px!important;gap:9px!important}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-header-avatar{width:40px!important;height:40px!important;flex-basis:40px!important}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-header-person strong{font-size:15px!important;max-width:190px!important;font-weight:600!important}
+body.syb-session-active:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) #sy-desktop-status{display:none}
+body.syb-session-active:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-workspace-account-plan{display:block!important;color:#e58a00!important;font-size:12px!important;font-weight:650}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) #sy-desktop-profile .sy-header-chevron{display:none}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) #sy-account-dropdown{top:66px!important;right:22px!important}
+}
+@media(min-width:801px) and (max-width:1100px){
+#sy-workspace-title{font-size:15px}.sy-workspace-context{gap:6px!important}.sy-workspace-plan{padding:4px 7px}.sy-top-links .sy-workspace-membership span{display:none}.sy-header-person strong{max-width:120px!important}
+}
+@media(max-width:800px){
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-mobile-market-label{display:none!important}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-mobile-workspace-label{display:block!important;font-size:9px!important}
+body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-mobile-actions .sy-mobile-workspace-upgrade{display:grid!important;background:none!important;border:0!important;color:#e58a00!important;width:29px!important;height:32px!important;border-radius:5px!important}
+}
+</style>
+<style id="syb-language-real-flags">
+/* SVG flags stay crisp at all screen pixel densities. Preserve official colors and proportions. */
+.sy-header-language-flag,.sy-header-language-menu .sy-lang-flag{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:21px;line-height:1!important;vertical-align:middle;overflow:visible}
+.sy-header-language-flag img,.sy-header-language-menu .sy-lang-flag img{display:block!important;width:30px!important;height:21px!important;object-fit:contain!important;border-radius:1px;border:0!important;box-sizing:border-box;opacity:1!important;filter:none!important;image-rendering:auto!important}
+.sy-header-language-button{gap:8px!important}
+.sy-header-language-menu button{gap:11px!important;min-height:40px!important}
+.sy-header-language-menu{background:#fff!important}
+img.country-flag-img,img.sy-country-flag,img.sy-rfq-country-flag,#page-profile .sp-national-flag img,.ap-country-choice img,#ap-country-flag img{object-fit:contain!important;opacity:1!important;filter:none!important;image-rendering:auto!important}
+@media(max-width:800px){.sy-header-language-flag,.sy-header-language-menu .sy-lang-flag{width:27px;height:19px;flex-basis:27px}.sy-header-language-flag img,.sy-header-language-menu .sy-lang-flag img{width:27px!important;height:19px!important}}
+</style>
+<style id="syb-language-dropdown-compact">
+/* Compact language menu only; keep the selected flag in the header unchanged. */
+.sy-header-language-wrap .sy-header-language-menu button[data-syb-lang]{min-height:34px!important;padding:6px 9px!important;gap:9px!important;line-height:1.35!important}
+.sy-header-language-wrap .sy-header-language-menu button[data-syb-lang] .sy-lang-flag{display:inline-flex!important;width:23px!important;min-width:23px!important;max-width:23px!important;height:16px!important;flex:0 0 23px!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
+.sy-header-language-wrap .sy-header-language-menu button[data-syb-lang] .sy-lang-flag img{display:block!important;width:23px!important;min-width:23px!important;max-width:23px!important;height:16px!important;min-height:16px!important;max-height:16px!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;filter:none!important;image-rendering:auto!important;transform:none!important}
+</style>
+<style id="syb-compact-account-verification">
+#sy-account-dropdown{width:min(278px,calc(100vw - 20px))!important;padding:0!important;border-radius:9px!important;border:1px solid #e3e7eb!important;box-shadow:0 8px 25px #17233324!important;background:#fff!important;max-height:calc(100dvh - 86px)!important;overflow-y:auto!important}
+#sy-account-dropdown .sy-account-menu-person{padding:10px 12px!important;gap:9px!important;min-height:0!important;align-items:center!important}
+#sy-account-dropdown .sy-account-menu-avatar{width:36px!important;height:36px!important;flex:0 0 36px!important;overflow:hidden}
+#sy-account-dropdown .sy-account-menu-person strong{font-size:13px!important;font-weight:650!important;line-height:1.25!important}
+#sy-account-dropdown .sy-account-menu-person small{font-size:11px!important;line-height:1.35!important}
+#sy-account-dropdown .lv-account-meta{display:flex!important;align-items:center!important;flex-wrap:wrap;gap:4px;margin-top:2px}
+#sy-account-dropdown #sy-account-menu-status{font-size:10px!important;color:#3b444e!important;font-weight:500!important;line-height:1.2}
+#sy-account-dropdown #lv-menu,#page-profile.profile-workspace #syb-profile-level-pill,#syb-buyer-aside-level{display:inline-flex!important;align-items:center;gap:3px;cursor:pointer;background:#eaf7ef!important;color:#087740!important;border:1px solid #cce9d6!important;border-radius:5px!important;padding:2px 5px!important;font-size:10px!important;font-weight:700!important;min-height:18px!important;width:auto!important;line-height:1.2!important}
+#sy-account-dropdown #lv-menu::after{content:"⌄";font-size:10px}
+#sy-account-dropdown #lv-menu[hidden],#sy-account-dropdown [hidden]{display:none!important}
+#sy-account-dropdown .lv-free{display:none}
+body.syb-session-active #sy-account-dropdown .lv-free{display:inline-block;background:#eef0f3;color:#555;border-radius:9px;font-size:10px;line-height:1.4;padding:1px 7px}
+#lv-box{position:static!important;inset:auto!important;width:auto!important;max-height:none!important;margin:6px 7px!important;padding:10px!important;border:1px solid #e9edf0!important;border-radius:7px!important;background:#fafcfc!important;box-shadow:0 2px 6px #17233309!important;color:#111;font:12px/1.35 Inter,Arial,sans-serif!important;overflow:visible!important}
+#lv-box[hidden]{display:none!important}
+#lv-box .lv-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;gap:6px}
+#lv-box h2{font-size:13px!important;font-weight:650!important;line-height:1.25!important;color:#087740!important;margin:0!important}
+#lv-box #lv-close{border:0!important;background:transparent!important;color:#58616b!important;font-size:15px!important;padding:0 4px!important;min-height:18px!important;width:auto!important;line-height:1!important}
+#lv-box .lv-row{display:grid!important;grid-template-columns:15px minmax(0,1fr) auto;align-items:center;gap:6px;padding:5px 0!important;background:transparent!important;min-height:0;font-size:11px!important;font-weight:500}
+#lv-box .lv-row i{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#fce8e8;color:#d93838;font:bold 11px/1 Arial;font-style:normal}
+#lv-box .lv-row.done i{background:#0c9956;color:white}
+#lv-box .lv-row small{font-size:9px!important;color:#9a541e!important;white-space:nowrap;text-align:right}
+#lv-box .lv-row.done small{color:#087740!important}
+#lv-box #lv-link{display:flex!important;justify-content:space-between;align-items:center;text-align:left;width:100%!important;padding:5px 0!important;background:transparent!important;border:0!important;font-size:11px!important;color:#087a9d!important;min-height:22px!important;font-weight:550!important}
+#lv-box .lv-progress{margin-top:4px;border-top:1px solid #e5e9ec;padding-top:4px}
+#lv-box summary{cursor:pointer;font-size:10px;font-weight:600;padding:4px 0;line-height:1.35}
+#lv-score{display:block;font-size:9px;color:#59636d;font-weight:400;margin-left:11px;margin-top:2px}
+#lv-list details{border-top:1px solid #e7eaed}
+#sy-account-dropdown .sy-account-menu-primary{padding:3px 5px!important}
+#sy-account-dropdown .sy-account-menu-primary button{min-height:30px!important;padding:5px 9px!important;gap:8px!important;font-size:11px!important;font-weight:550!important;border-radius:4px!important;line-height:1.2!important}
+#sy-account-dropdown .sy-account-menu-primary button span[data-icon] svg{width:14px!important;height:14px!important}
+#sy-account-dropdown .sy-account-menu-divider{margin:3px 4px!important}
+#sy-account-dropdown .sy-account-menu-primary .lv-upgrade-action{color:#d98400!important}
+@media(max-width:800px){#sy-account-dropdown{width:min(268px,calc(100vw - 18px))!important;max-height:calc(100dvh - 105px)!important}}
+</style>
+<style id="syb-buyer-compact-country">
+/* Keep account country flags within their intended icon bounds, independent of SVG intrinsic size. */
+#page-buyer .syb-buyer-profile-top>div{flex:1;min-width:0;max-width:100%}
+#page-buyer #syb-buyer-profile-country{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:nowrap!important;min-width:0!important;margin:2px 0 4px!important;font-size:11px!important;line-height:1.35!important;color:#475467!important}
+#page-buyer #syb-buyer-profile-country .sp-national-flag{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:21px!important;min-width:21px!important;max-width:21px!important;height:14px!important;min-height:14px!important;max-height:14px!important;flex:0 0 21px!important;overflow:hidden!important;vertical-align:middle!important}
+#page-buyer #syb-buyer-profile-country .sp-national-flag img{display:block!important;width:21px!important;min-width:0!important;max-width:21px!important;height:14px!important;max-height:14px!important;object-fit:contain!important;opacity:1!important;filter:none!important;border-radius:1px!important}
+#page-buyer #syb-buyer-profile-country .sp-national-flag img[style*="display:none"],#page-buyer #syb-buyer-profile-country .sp-national-flag img[style*="display: none"]{display:none!important}
+#page-buyer #syb-buyer-profile-country .sp-flag-fallback{font-size:12px;line-height:14px}
+#page-buyer .syb-buyer-country-name{min-width:0;overflow-wrap:anywhere}
+</style>
+<style id="sybano-global-country-flag-standard">
+/* All national flags are icons, never responsive content photographs. */
+html body .sp-national-flag{display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;width:21px!important;min-width:21px!important;max-width:21px!important;height:14px!important;min-height:14px!important;max-height:14px!important;flex:0 0 21px!important;overflow:hidden!important;padding:0!important;margin:0!important;line-height:1!important}
+html body img:is(.country-flag-img,.sy-country-flag,.sy-rfq-country-flag,.sy-rfq-flag),html body .sp-national-flag>img,html body img[src^="https://flagcdn.com/"],html body #ap-country-flag img,html body .ap-country-choice img{display:inline-block!important;width:21px!important;min-width:0!important;max-width:21px!important;height:14px!important;min-height:0!important;max-height:14px!important;aspect-ratio:auto!important;flex:0 0 21px!important;object-fit:contain!important;object-position:center!important;vertical-align:middle!important;border:0!important;border-radius:1px!important;box-shadow:none!important;opacity:1!important;filter:none!important;transform:none!important;image-rendering:auto!important}
+html body .sp-national-flag>img[style*="display:none"],html body .sp-national-flag>img[style*="display: none"]{display:none!important}
+html body .sp-flag-fallback{font-size:12px!important;line-height:14px!important}
+html body #sv-preview-country,html body #syb-buyer-profile-country{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;line-height:1.35!important;font-size:11px!important;flex-wrap:nowrap!important}
+html body #page-verification .sv-preview>div{flex:1;min-width:0;max-width:100%}
+html body #page-verification .sv-preview #sv-preview-badge{align-self:flex-start;width:auto!important;max-width:100%;padding:2px 5px;border-radius:4px}
+html body .sy-country-label{min-width:0;overflow-wrap:anywhere}
+/* Language selector has its own intentionally compact icon dimensions. */
+html body .sy-header-language-wrap .sy-header-language-menu button[data-syb-lang] .sy-lang-flag img{width:23px!important;max-width:23px!important;height:16px!important;max-height:16px!important;flex-basis:23px!important}
+html body .sy-header-language-button .sy-header-language-flag img{width:24px!important;max-width:24px!important;height:16px!important;max-height:16px!important;flex-basis:24px!important}
+html body .sy-header-language-button .sy-header-language-flag{width:24px!important;max-width:24px!important;height:16px!important;flex:0 0 24px!important}
+</style>
+<style id="syb-buyer-modern-guide">
+#page-buyer{--sg-primary:#EA0934;--sg-orange:#e8790b;--sg-muted:#667085}
+#page-buyer .syb-learn-panel{padding:14px!important}
+#page-buyer .sg-tag{background:#f3f4f6;color:#475467;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:600}
+#page-buyer .sg-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 18px;background:linear-gradient(110deg,#fff1f3 0%,#fff7ef 100%);border:1px solid #ffdde1;border-radius:9px;overflow:hidden}
+#page-buyer .sg-hero-copy{min-width:0;flex:1}
+#page-buyer .sg-kicker{font-size:9px;letter-spacing:1px;font-weight:750;color:#b91c3b;display:block;margin-bottom:5px}
+#page-buyer .sg-hero strong{display:block;font-size:19px;line-height:1.25;color:#111827;font-weight:760}
+#page-buyer .sg-hero p{font-size:12px;color:#475467;line-height:1.55;margin:5px 0 11px;max-width:440px}
+#page-buyer #sg-open,#page-buyer #sg-action{border:0;background:#EA0934;color:white;border-radius:6px;font-weight:650;font-size:12px;padding:8px 12px;display:inline-flex;align-items:center;gap:9px}
+#page-buyer .sg-illustration{width:clamp(85px,21%,145px);flex:none;color:#d72b47}
+#page-buyer .sg-illustration svg{width:100%;height:auto;display:block}
+#page-buyer .sg-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+#page-buyer .sg-shortcuts button{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #e8eaee;background:white;border-radius:7px;color:#202630;font-size:11px;font-weight:600;min-height:36px;padding:6px}
+#page-buyer .sg-shortcuts button span[data-icon]{color:#EA0934;flex:none}
+#page-buyer .sg-shortcuts button svg{width:15px;height:15px}
+#page-buyer .sg-shortcuts button:hover{background:#fff4f5;border-color:#f9c0ca}
+#page-buyer #sg-lesson[hidden]{display:none!important}
+#page-buyer #sg-lesson{margin-top:10px;border:1px solid #e5e7eb;border-radius:8px;padding:12px;background:#fff}
+#page-buyer .sg-progress{height:4px;border-radius:4px;background:#f1f2f4;overflow:hidden}
+#page-buyer #sg-progress-fill{display:block;height:100%;width:25%;background:#EA0934;transition:width .18s}
+#page-buyer .sg-lesson-top,#page-buyer .sg-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
+#page-buyer #sg-count{font-size:10px;font-weight:700;color:#667085}
+#page-buyer #sg-close{border:0;background:transparent;font-size:19px;color:#475467;line-height:1;padding:1px 5px}
+#page-buyer #sg-title{font-size:15px;margin:4px 0;color:#111827}
+#page-buyer #sg-text{font-size:12px;line-height:1.6;color:#475467;margin:6px 0 10px}
+#page-buyer .sg-controls{border-top:1px solid #f0f1f3;padding-top:8px}
+#page-buyer .sg-controls button{border:1px solid #e4e7ec;border-radius:5px;background:white;color:#202630;font-size:11px;padding:6px 10px}
+#page-buyer .sg-controls button:disabled{opacity:.4}
+#page-buyer #buyer-requests-list.empty{min-height:96px!important;height:auto!important;padding:12px!important}
+#page-buyer .syb-buyer-rec-empty{padding:12px!important}
+#page-buyer .sg-empty-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;width:100%;font-size:12px}
+#page-buyer .sg-empty-content strong{color:#344054;font-size:12px;font-weight:650}
+#page-buyer .sg-empty-content p{color:#667085!important;margin:0;font-size:11px;line-height:1.5}
+#page-buyer .sg-empty-content button{background:transparent;border:0;color:#c81032!important;font-size:11px;font-weight:700;padding:4px 6px}
+#page-buyer .sg-empty-symbol{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#fff0f2;color:#EA0934;font-size:17px;line-height:1}
+#page-buyer .syb-buyer-panel-head button,#page-buyer .syb-buyer-empty-line button,#page-buyer .syb-buyer-setup-link{color:#c81032!important}
+#page-buyer .syb-buyer-quick-pair button:nth-child(1){border-left:3px solid #EA0934!important}
+#page-buyer .syb-buyer-quick-pair button:nth-child(2){border-left:3px solid #ff9320!important}
+#page-buyer .syb-buyer-kpis>div:nth-child(1){background:#fff2f4!important}
+#page-buyer .syb-buyer-kpis>div:nth-child(2){background:#fff7ed!important}
+#page-buyer .syb-buyer-kpis>div:nth-child(3){background:#f4f6f8!important}
+#page-buyer .syb-buyer-kpis>div:nth-child(4){background:#f5f6f9!important}
+#page-buyer .syb-buyer-kpis>div:nth-child(1)>strong{color:#c81032!important}
+#page-buyer .syb-buyer-kpis>div:nth-child(2)>strong{color:#b45309!important}
+#page-buyer .syb-buyer-kpis>div:nth-child(3)>strong,#page-buyer .syb-buyer-kpis>div:nth-child(4)>strong{color:#475467!important}
+#page-buyer .syb-buyer-setup button:first-child{border-left:3px solid #EA0934!important}
+#page-buyer .syb-buyer-setup button:nth-child(2){border-left:3px solid #ff9320!important}
+#page-buyer .syb-buyer-profile-action{background:#fff2f4!important;color:#c81032!important;border-color:#fbd7de!important}
+@media(max-width:800px){#page-buyer .syb-learn-panel{padding:10px!important}#page-buyer .sg-hero{padding:12px;gap:5px}#page-buyer .sg-hero strong{font-size:16px}#page-buyer .sg-hero p{font-size:11px}#page-buyer .sg-illustration{width:76px}#page-buyer .sg-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#page-buyer .sg-shortcuts button{justify-content:flex-start;padding:7px}}
+@media(prefers-reduced-motion:reduce){#page-buyer #sg-progress-fill{transition:none}}
+</style>
+<style id="syb-performance-polish">
+/* Consistent responsive workspace layout; don't mask overflow with clipped controls. */
+#page-buyer .syb-buyer-topbar{display:none!important}
+#page-buyer .syb-buyer-main,#page-buyer .syb-buyer-aside,#page-buyer .syb-buyer-panel{min-width:0;max-width:100%}
+#page-buyer .syb-buyer-panel-head h2{min-width:0;overflow-wrap:anywhere}
+#page-buyer button[data-syb-retry-market],#home-products button[data-syb-retry-market],#all-products button[data-syb-retry-market]{border:0;background:none;color:#c81032;font-weight:700;padding:4px 7px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.page *,.sy-new-header *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+<style id="syb-hidpi-media">
+/* Preserve native image and vector sharpness; avoid forced GPU scaling and filters. */
+img.sample-image,#sy-pdp-photo,.syb-buyer-rec-item img,.syb-sp-product img,.sy-pdp-thumbs img{image-rendering:auto!important;filter:none!important}
+#sy-pdp-photo{object-fit:contain!important}
+#page-home .trade-product img.sample-image,#page-products .trade-product img.sample-image{max-width:100%;object-fit:contain}
+@media(min-width:1200px){#page-home .syb-search-hero{background-image:linear-gradient(110deg,rgba(37,16,24,.86),rgba(79,25,38,.68) 58%,rgba(50,15,26,.71)),image-set(url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1600&q=82") 1x,url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=3200&q=82") 2x)!important}}
+</style>
+<style>.syb-original-image-link{display:inline-flex;align-items:center;color:#b91030;font-size:12px;font-weight:650;padding:6px 0;text-decoration:none}.syb-original-image-link[hidden]{display:none!important}</style>
+<style id="syb-clean-single-header">
+/* One calm masthead; search belongs to the marketplace content, not a duplicate header. */
+.sy-clean-public-nav{display:none}
+.sy-clean-rfq-search{margin:10px 0 12px;max-width:100%}
+.sy-clean-rfq-search .sy-site-search{display:flex!important;max-width:100%!important;width:100%!important;height:43px!important;box-shadow:none!important}
+.sy-clean-more{position:relative;flex:none}
+.sy-clean-more summary{display:flex;align-items:center;gap:4px;list-style:none;cursor:pointer;font-size:13px;white-space:nowrap;color:#344054;padding:8px 3px}
+.sy-clean-more summary::-webkit-details-marker{display:none}
+.sy-clean-more-panel{position:absolute;top:calc(100% + 8px);right:0;min-width:190px;background:white;border:1px solid #e5e7eb;border-radius:7px;box-shadow:0 8px 22px #11182714;padding:5px;z-index:180}
+.sy-clean-more-panel button{display:block!important;width:100%;text-align:left;padding:8px!important;border-radius:4px!important}
+@media(min-width:801px){
+html body .sy-new-header{background:#fff!important;border-bottom:1px solid #e7e9ed!important;box-shadow:none!important;overflow:visible!important}
+html body .sy-new-header .sy-topbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;min-height:58px!important;height:auto!important;padding:7px clamp(12px,2vw,32px)!important;max-width:none!important;flex-wrap:nowrap!important;overflow:visible!important}
+html body .sy-new-header .sy-top-logo{display:grid!important;grid-template-columns:31px auto;gap:0 6px!important;align-items:center!important;flex:0 0 auto!important;border-right:1px solid #e8eaed;padding-right:14px!important}
+html body .sy-new-header .sy-top-logo .sy-symbol{grid-row:1/3;width:31px!important;height:31px!important;font-size:20px!important}
+html body .sy-new-header .sy-top-logo strong{font-size:21px!important;line-height:1.05!important;font-weight:850!important;letter-spacing:-.65px!important}
+html body .sy-new-header .sy-top-logo small{display:block!important;font-size:8px!important;padding:0!important;border:0!important;line-height:1.2!important;font-weight:500!important}
+html body .sy-new-header .sy-subnav,html body .sy-new-header .sy-workspace-shortcuts,html body .sy-new-header .sy-top-links>button[data-modal="rfq"]{display:none!important}
+html body:has(.page.active:is(#page-home,#page-rfqs,#page-products,#page-suppliers,#page-product)) .sy-clean-public-nav{display:flex!important;align-items:center;gap:clamp(8px,1.3vw,20px);min-width:0;flex:0 1 auto}
+html body .sy-clean-public-nav button{background:transparent!important;border:0!important;color:#20242c!important;font-size:13px!important;font-weight:550!important;white-space:nowrap;padding:7px 0!important;line-height:1.3!important}
+html body .sy-clean-public-nav button:hover,html body .sy-clean-public-nav button.active{color:#EA0934!important;background:transparent!important}
+html body .sy-clean-more-panel button{padding:9px 10px!important}
+html body .sy-clean-more-panel button:hover{background:#fff1f3!important}
+html body .sy-new-header .sy-top-links{display:flex!important;align-items:center!important;margin-left:auto!important;gap:11px!important;flex:0 0 auto!important}
+html body .sy-new-header .sy-top-links .sy-workspace-language{display:inline-flex!important}
+html body .sy-new-header .sy-header-language-button{background:#fff!important;padding:3px 4px!important;border:0!important;min-height:31px!important;gap:5px!important}
+html body .sy-new-header #sy-desktop-profile{border:0!important;border-radius:6px!important;background:transparent!important;padding:3px!important;gap:8px!important;max-width:215px!important}
+html body .sy-new-header #sy-desktop-profile:hover,html body .sy-new-header #sy-desktop-profile[aria-expanded="true"]{background:#f7f8fa!important}
+html body .sy-new-header .sy-header-avatar{height:35px!important;width:35px!important;flex:0 0 35px!important;border:1px solid #edf0f2!important}
+html body .sy-new-header .sy-header-person strong{font-size:13px!important;font-weight:600!important;max-width:165px!important}
+html body.syb-session-active .sy-new-header #sy-desktop-status{display:none!important}
+html body.syb-session-active .sy-new-header .sy-workspace-account-plan{display:block!important;color:#c4790b!important;font-size:11px!important;font-weight:600!important}
+html body:not(.syb-session-active) .sy-new-header #sy-desktop-profile{display:none!important}
+html body:not(.syb-session-active) .sy-new-header #syb-top-account,html body:not(.syb-session-active) .sy-new-header #syb-top-register{display:flex!important}
+html body .sy-new-header #sy-desktop-profile .sy-header-chevron{display:none!important}
+html body:has(.page.active:is(#page-home,#page-rfqs,#page-products,#page-suppliers,#page-product)) .sy-new-header .sy-workspace-context,html body:has(.page.active:is(#page-home,#page-rfqs,#page-products,#page-suppliers,#page-product)) .sy-new-header .sy-workspace-membership{display:none!important}
+html body .sy-new-header #sy-workspace-title{font-size:17px!important;font-weight:550!important}
+html body .sy-new-header .sy-workspace-plan{font-size:11px!important;padding:4px 9px!important}
+html body .sy-new-header .sy-workspace-membership{font-size:13px!important;font-weight:650!important}
+html body #sy-account-dropdown{top:60px!important;right:22px!important}
+html body #syb-global-profile-reminder{top:58px!important;box-shadow:none!important}
+html body .syb-global-reminder-body{min-height:48px!important;padding:6px 12px!important}
+html body #page-home .syb-notice{min-height:49px!important;padding-block:7px!important}
+}
+@media(min-width:801px) and (max-width:1150px){
+html body .sy-new-header .sy-topbar{gap:11px!important;padding-inline:12px!important}
+html body .sy-clean-public-nav{gap:9px!important}
+html body .sy-clean-public-nav button{font-size:12px!important}
+html body .sy-clean-public-nav>button[data-upgrade-preview]{display:none!important}
+html body .sy-new-header .sy-header-person strong{max-width:105px!important}
+}
+@media(min-width:801px) and (max-width:950px){
+html body .sy-clean-public-nav>button[data-go="seller"]{display:none!important}
+html body .sy-new-header .sy-workspace-context{gap:6px!important}
+html body .sy-new-header .sy-workspace-upgrade{display:none!important}
+html body .sy-new-header .sy-workspace-membership span{display:none!important}
+}
+@media(max-width:800px){
+html body .sy-mobile-brandbar{height:54px!important;min-height:54px!important;max-height:54px!important;box-shadow:none!important}
+html body .sy-clean-rfq-search .sy-site-search{height:39px!important}
+html body .sy-clean-rfq-search .sy-site-search button{padding-inline:12px!important}
+}
+</style>
+<style>
+@media(max-width:800px){html body.syb-auth-error .sy-mobile-actions .syb-auth-retry{display:inline-flex!important;color:#b91030;background:white;border:1px solid #e5e7eb;border-radius:5px;padding:5px;font-size:10px}html body.syb-auth-error #sy-account-avatar-button{display:none!important}}
+</style>
+<style id="syb-refresh-final-override">
+html body:is(.syb-auth-boot,.syb-auth-error) .sy-new-header :is(#sy-desktop-profile,#syb-top-account,#syb-top-register){display:none!important}
+html body.syb-auth-boot #syb-global-profile-reminder{display:none!important}
+html body.syb-auth-boot #syb-profile-prompt{display:none!important}
+html body.syb-auth-boot #syb-buyer-banner{display:none!important}
+html body.syb-auth-boot .sy-mobile-actions #sy-account-avatar-button{visibility:hidden!important}
+html body.syb-auth-boot .sy-mobile-actions::after{content:"";width:30px;height:30px;border-radius:50%;background:#e9edf0;flex:none}
+</style>
+<style id="syb-compact-listings-mobile">
+html body{font-family:Inter,Arial,system-ui,sans-serif!important}html body :is(button,input,select,textarea){font-family:inherit!important}
+html body #syb-global-profile-reminder .syb-global-reminder-body{min-height:42px!important;padding:5px 12px!important;gap:8px!important;flex-wrap:nowrap!important}
+html body #syb-global-profile-reminder .not-icon{width:27px!important;height:27px!important;border-radius:5px!important}
+html body #syb-global-profile-reminder .not-icon svg{width:16px!important;height:16px!important}
+html body #syb-global-profile-reminder .syb-global-reminder-content{flex:1 1 0!important;min-width:0!important}
+html body #syb-global-profile-reminder #syb-global-reminder-title{font:650 13px/1.25 Arial,sans-serif!important;overflow-wrap:anywhere}
+html body #syb-global-profile-reminder #syb-global-reminder-detail{font:400 11px/1.25 Arial,sans-serif!important;margin:1px 0 0!important}
+html body #syb-global-profile-reminder #syb-global-reminder-action{order:0!important;margin:0!important;font:650 11px/1.2 Arial,sans-serif!important;min-height:27px!important;padding:5px 9px!important;flex:none;border-radius:5px!important}
+html body #syb-global-profile-reminder #syb-global-dismiss{font-size:17px!important;width:22px!important;height:28px!important;align-self:center!important;flex:none}
+.sy-listing-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.sy-listing-head h3{margin:0!important;font-size:15px!important}.sy-listing-head button{border:0;background:none;color:#c81032;font-size:11px;padding:4px;font-weight:650}
+.sy-listing-panel>p{font-size:11px!important;color:#667085!important;margin:4px 0 9px!important}
+.sy-listing-tabs{display:flex;gap:4px;margin:6px 0 10px;overflow-x:auto}.sy-listing-tabs button{background:#f5f6f8;border:1px solid #e7e9ed;border-radius:5px;font-size:11px;font-weight:550;color:#344054;white-space:nowrap;padding:6px 9px}.sy-listing-tabs button[aria-pressed=true]{color:#b91030;background:#fff0f3;border-color:#f7c4cf}
+.sy-lc-list{display:grid;gap:7px;min-width:0}.sy-lc-empty{padding:18px 8px;color:#667085;font-size:12px;text-align:center}
+.sy-listing-card{padding:9px;border:1px solid #e6e9ed;border-radius:8px;background:#fff;min-width:0}
+.sy-lc-main{display:flex;align-items:flex-start;gap:8px;min-width:0}.sy-lc-main>img,.sy-lc-placeholder{width:46px!important;height:46px!important;flex:0 0 46px;object-fit:contain;border:1px solid #edf0f2;border-radius:5px;background:#f7f8fa}.sy-lc-placeholder{display:grid;place-items:center;color:#8a96a3}
+.sy-lc-copy{display:grid;gap:2px;flex:1;min-width:0}.sy-lc-copy strong{font-size:12px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}.sy-lc-copy small{font-size:10px;color:#667085;line-height:1.35;overflow-wrap:anywhere}.sy-lc-price{font-size:12px;font-weight:650;color:#222}
+.sy-lc-state{font-size:9px;font-weight:650;line-height:1.2;background:#eef0f3;color:#475467;border-radius:10px;padding:4px 7px;flex:none;text-transform:capitalize}.sy-lc-state[data-state=published]{background:#eaf7ef;color:#087740}.sy-lc-state:is([data-state=submitted],[data-state=pending],[data-state=pending_review]){background:#fff4e3;color:#97550a}.sy-lc-state[data-state=rejected]{background:#ffe8ec;color:#b91030}
+.sy-lc-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid #f0f1f3}
+html body .sy-lc-actions button{background:white!important;color:#344054!important;border:1px solid #e0e4e9!important;border-radius:5px!important;padding:5px 9px!important;font-size:11px!important;font-weight:550!important;min-height:27px!important;line-height:1.3!important;box-shadow:none!important}
+html body .sy-lc-actions .sy-lc-primary{background:#EA0934!important;color:#fff!important;border-color:#EA0934!important}
+#sy-mobile-listings{display:none}
+#page-product.sy-private-preview :is(.sy-social-share,[data-pdp-share],[data-pdp-inquiry],[data-pdp-save]){display:none!important}
+#page-product #sy-pdp-photo[hidden]{display:none!important}.sy-no-product-photo{min-height:160px;display:grid;place-items:center;background:#f4f5f7!important}.sy-no-product-photo::before{content:"No product image";font-size:12px;color:#667085}
+@media(max-width:800px){
+html body #syb-global-profile-reminder .syb-global-reminder-body{min-height:40px!important;padding:5px 7px!important;gap:5px!important}
+html body #syb-global-profile-reminder #syb-global-reminder-title{font-size:11px!important;line-height:1.25!important}
+html body #syb-global-profile-reminder #syb-global-reminder-detail{display:none!important}
+html body #syb-global-profile-reminder #syb-global-reminder-action{font-size:10px!important;padding:5px 7px!important}
+html body #syb-global-profile-reminder .not-icon{width:24px!important;height:24px!important}
+#page-seller .sy-listing-panel{padding:10px!important;min-width:0}
+#page-seller-products .syb-sp-table-wrap{display:none!important}#page-seller-products #sy-mobile-listings{display:grid!important;padding:8px!important}
+#page-seller-products #sy-mobile-listings:empty{display:none!important}
+#page-product .sy-pdp-primary,#page-product .sy-pdp-details,#page-product .sy-pdp-gallery{min-width:0;max-width:100%}
+#page-product #sy-pdp-title{font-size:17px!important;line-height:1.35!important;overflow-wrap:anywhere}
+#page-product .sy-pdp-hero-photo{max-width:100%;overflow:hidden}
+#page-product #sy-pdp-photo{width:100%!important;height:auto!important;max-height:330px;object-fit:contain!important}
+}
+</style>
+</head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -5934,171 +6435,10 @@ document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderPro
  refresh();
 })();
 </script>
-<style id="sybano-colour-contrast">
-/* Keep the existing red, white and grey identity and all layout rules. */
-:root,html body{
- --sy-primary:#EA0934;--sy-primary-hover:#be1029;--sy-primary-soft:#ffebee;--sy-primary-border:#ffb8c1;
- --green:var(--sy-primary);--green2:#EA0934;--deep:#be1029;--mint:#ffebee;
- --syb-color-success:#219653;--syb-color-success-soft:#ceffe4;
- --syb-success:#219653;--syb-success-soft:#ceffe4;
- --sy-ink:#000000;--sy-secondary:#000000;--sy-line:#dae0e7;
- --sy-action:#EA0934;--sy-accent:#EA0934;
- accent-color:var(--sy-action);
-}
-html body,html body main.wrap .page.active:not(#page-home){background-color:#f2f4f7!important;color:var(--sy-ink)!important}
-html body :is(.sy-new-header,.sy-topbar,.sy-mobile-brandbar,.bottom-nav,.sy-subnav){background-color:#fff!important;border-color:var(--sy-line)!important}
-html body :is(.sy-symbol,.sy-mobile-brand .sy-symbol,.sy-buyer-symbol,.syb-buyer-symbol){background:#EA0934!important;color:white!important}
-html body main.wrap .page.active :is(.card,.syb-sp-panel,.sy-rfq-card,.sp-section-card,.sp-user-card,.sv-card,.syb-buyer-panel,.syb-report-card,.ap-photo-panel,.ap-block,.sy-pdp-main,.syb-buyer-progress,.syb-progress-profile){
- background-color:white!important;border-color:var(--sy-line)!important;box-shadow:0 2px 6px #17212e0a!important
-}
-html body main.wrap .page.active :is(.section-title,.section-head h1,.syb-sp-head h1,.sp-topline h1,.sp-section-header h2,.sy-rfq-card-title,.syb-buyer-panel h2,.ap-heading h1,.sv-head h1,.syb-sp-empty strong,.sy-pdp-title,.syb-report-card h2,.trade-catalog-title h2,.sp-user-heading h2){color:#000000!important}
-html body main.wrap .page.active :is(.section-sub,.syb-sp-head small,.syb-sp-empty p,.syb-sp-foot,.sp-section-header span:not([data-icon]),.syb-profile-summary span,.sy-rfq-excerpt,.syb-report-empty,.syb-report-note,.ap-heading p,.ap-section-heading p,.sv-step-details p,.syb-buyer-kpis small,.syb-sp-count,.empty>span){color:var(--sy-secondary)!important}
-html body main.wrap .page.active :is(input,textarea,select):not(:disabled){border-color:#bdc6d0}
-html body :is(input,textarea)::placeholder{color:#000000!important;opacity:1!important}
-html body :is(input,textarea,select,button,a):focus-visible{outline:2px solid var(--sy-action)!important;outline-offset:2px}
-html body :is(#page-home,#page-profile,#page-seller-products,#page-buyer,#page-buyer-report,#page-seller,#page-products,#page-product,#page-rfqs,#page-suppliers,#page-add-product,#page-verification,.sy-new-header,.modal) :is(.syb-search-submit,.sy-site-search button[type=submit],.syb-buyer-post,.syb-sp-add,.syb-sp-empty button,.syb-report-refresh,.btn-primary,.ap-submit,.sv-submit,.ap-action-primary,.syb-profile-form-actions button[type=submit],.sy-rfq-tabs button.active):not(:disabled),
-html body #page-home #syb-banner-search .syb-search-submit,html body #page-seller-products #syb-sp-empty button:not(:disabled),html body .syb-chat{
- background:var(--sy-action)!important;color:white!important;border-color:var(--sy-action)!important;box-shadow:0 2px 5px #c3102a24!important
-}
-html body :is(.sy-site-search,.syb-search-form) button[type=submit] svg{color:white!important}
-html body main.wrap .page.active :is(.btn-primary,.syb-sp-add,.syb-buyer-post,.syb-search-submit,.syb-sp-empty button):not(:disabled):hover{filter:brightness(.90)}
-html body .bottom-nav button:not(.active):not([aria-current=page]){color:#000000!important}
-html body .bottom-nav button:is(.active,[aria-current=page]),html body #page-buyer .syb-buyer-nav-link.active,html body #sy-account-dropdown .sy-account-menu-primary button:hover{color:var(--sy-accent)!important;background:#ffe8ed!important;border-color:var(--sy-primary)!important}
-html body .bottom-nav button svg,html body .syb-shortcuts button svg,html body .sy-mobile-menu svg{stroke-width:2!important;color:inherit!important}
-html body main.wrap #page-home .syb-shortcuts button [data-icon],html body #page-profile .sp-edit-button,html body #page-profile .sp-edit-icon,html body #page-profile .sp-tabs button[aria-selected=true],html body #page-home .syb-search-tabs button.active{color:var(--sy-accent)!important}
-html body #page-seller-products .syb-sp-table thead th{background:#202c3c!important;color:#fff!important}
-html body #page-seller-products .syb-sp-table tbody td{border-color:#e3e7ed!important}
-html body #syb-global-profile-reminder{background:#ffe5e7!important;border-color:#EA0934!important;color:#8e1624!important}
-html:root body #page-profile .sp-user-heading #syb-profile-status[data-tone=success],
-html body #page-profile #syb-profile-kyc-status[data-tone=success],
-html body #page-verification #sv-preview-badge[data-review=verified],
-html body #page-seller-products .syb-sp-state[data-state=published],
-html body #page-product .sy-pdp-identity-state[data-review=verified]{
- color:#043b21!important;background:linear-gradient(90deg,#219653 4px,#dcfce7 4px)!important;border-color:#219653!important;box-shadow:inset 0 0 0 1px #21965350!important
-}
-html:root body #page-profile .sp-user-heading #syb-profile-status[data-tone=warning],
-html body #page-profile #syb-profile-kyc-status[data-tone=warning],
-html body #page-verification #sv-preview-badge[data-review=pending],
-html body #page-seller-products .syb-sp-state:is([data-state=pending],[data-state=pending_review],[data-state=submitted]){
- color:#B54708!important;background:#fff4e5!important;border-color:#B54708!important
-}
-html body #page-profile #syb-profile-kyc-status[data-tone=danger],html body #page-verification #sv-preview-badge[data-review=rejected],html body #page-seller-products .syb-sp-state[data-state=rejected]{color:#b01128!important;background:#ffe1e6!important;border-color:#ffabb7!important}
-html body #page-verification #sv-preview-badge[data-review=neutral],html body #page-product .sy-pdp-identity-state[data-review=neutral],html body #page-verification #sv-phone-status{color:#000000!important;background:#edf1f5!important}
-</style>
-<style id="profile-reminder-theme">
-html body #syb-global-profile-reminder,html body #page-home #syb-profile-prompt.syb-notice{
- background:linear-gradient(100deg,#fff0ee,#ffd7d7)!important;border:0!important;border-left:4px solid #EA0934!important;
- border-radius:0!important;box-shadow:none!important;padding:0!important;font-family:Arial,sans-serif
-}
-html body #syb-global-profile-reminder .syb-global-reminder-body,html body #page-home #syb-profile-prompt.syb-notice{
- max-width:none;border-left-color:#EA0934!important;gap:12px!important;padding:8px clamp(12px,2vw,40px)!important;align-items:center
-}
-html body #syb-global-profile-reminder .syb-global-reminder-body{border:0!important}
-html body #syb-global-profile-reminder .syb-global-reminder-progress{display:none}
-html body #page-home #syb-profile-prompt .syb-notice-body{flex:1;gap:12px;min-width:0}
-html body #page-home #syb-profile-prompt .not-icon,html body #syb-global-profile-reminder .not-icon{
- display:grid!important;place-items:center;width:44px;height:44px;flex:none;background:#ffcaca!important;color:#EA0934!important;border-radius:10px
-}
-html body :is(#syb-global-profile-reminder,#syb-profile-prompt) .not-icon svg{width:23px;height:23px;color:#EA0934!important}
-html body #page-home #syb-profile-prompt strong,html body #syb-global-profile-reminder #syb-global-reminder-title{
- color:#000000!important;font:700 clamp(15px,1.1vw,20px)/1.3 Arial,sans-serif!important;white-space:normal!important;display:block!important;overflow:visible!important
-}
-html body #page-home #syb-profile-prompt p,html body #syb-global-profile-reminder #syb-global-reminder-detail{
- display:block!important;color:#000000!important;font:400 clamp(13px,.95vw,17px)/1.4 Arial,sans-serif!important;margin:2px 0 0!important;white-space:normal!important
-}
-html body #page-home #syb-profile-prompt .notice-update,html body #syb-global-profile-reminder #syb-global-reminder-action{
- display:inline-flex!important;align-items:center;justify-content:center;gap:6px;color:white!important;background:#EA0934!important;
- border:0!important;box-shadow:none!important;border-radius:7px!important;padding:11px 17px!important;font:700 15px/1.3 Arial,sans-serif!important;white-space:nowrap
-}
-html body #page-home #syb-profile-prompt .notice-x,#syb-global-dismiss{border:0;background:transparent;color:#000000!important;cursor:pointer;font-size:23px;width:34px;height:36px;flex:none}
-body.syb-has-account #page-home #syb-profile-prompt,body.syb-has-account #syb-buyer-banner{display:none!important}
-@media(max-width:800px){
- html body #syb-global-profile-reminder .syb-global-reminder-body,html body #page-home #syb-profile-prompt.syb-notice{flex-wrap:wrap!important;gap:5px 8px!important;padding:8px!important}
- html body #syb-global-profile-reminder .not-icon,html body #page-home #syb-profile-prompt .not-icon{width:32px;height:32px}
- html body #syb-global-profile-reminder #syb-global-reminder-title,html body #page-home #syb-profile-prompt strong{font-size:13px!important}
- html body #syb-global-profile-reminder #syb-global-reminder-detail,html body #page-home #syb-profile-prompt p{font-size:12px!important}
- html body #syb-global-profile-reminder #syb-global-reminder-action,html body #page-home #syb-profile-prompt .notice-update{order:3;margin-left:40px;font-size:12px!important;padding:8px 12px!important}
- html body #syb-global-profile-reminder .syb-global-reminder-content,html body #page-home #syb-profile-prompt .syb-notice-body{flex:1 0 calc(100% - 90px)}
- #syb-global-dismiss{align-self:flex-start}
-}
-</style>
-<style id="sybano-black-type">
-html body main.wrap .page.active :is(.section-title,.section-head h1,.syb-sp-head h1,.sp-topline h1,.sp-section-header h2,.sp-user-heading h2,.sy-rfq-card-title,.syb-buyer-panel h2,.ap-heading h1,.sv-head h1,.syb-sp-empty strong,.sy-pdp-title,.syb-report-card h2,.trade-catalog-title h2){color:#000000!important;font-weight:800!important}
-html body main.wrap .page.active :is(.section-sub,.syb-sp-head small,.syb-sp-empty p,.syb-sp-foot,.sy-rfq-excerpt,.ap-heading p,.sv-step-details p,.syb-report-empty,.syb-report-note){font-weight:500!important}
-html body #page-home #syb-profile-prompt strong,html body #syb-global-profile-reminder #syb-global-reminder-title{color:#000000!important;font-weight:800!important}
-html body #page-home #syb-profile-prompt p,html body #syb-global-profile-reminder #syb-global-reminder-detail{color:#000000!important;font-weight:500!important}
-html body input::placeholder,html body textarea::placeholder{color:#606873!important}
-</style>
-<style id="workspace-profile">
-/* Profile workspace: scoped to keep marketplace pages intact. */
-body:has(#page-profile.active) main.wrap{width:100%!important;max-width:none!important;padding:0!important}
-html body main.wrap #page-profile.profile-workspace.active{width:100%!important;max-width:1920px!important;margin:auto!important;padding:12px!important;--pw-offset:175px;--pw-cols:3;--pw-edge:#dbe1e8}
-#page-profile.profile-workspace :is(.sp-topline,.syb-progress-profile,.sp-unified-toolbar){display:none!important}
-#page-profile.profile-workspace .sp-layout{display:grid!important;grid-template-columns:clamp(195px,15vw,270px) minmax(0,1fr) clamp(240px,19vw,320px)!important;align-items:start!important;gap:14px!important;width:100%!important;max-width:none!important;margin:0!important}
-#page-profile.profile-workspace .sp-main{display:flex!important;flex-direction:column!important;min-width:0!important;max-width:none!important;width:100%!important;gap:12px!important;grid-area:1/2!important}
-#page-profile.profile-workspace .sp-main>*{min-width:0!important;width:100%!important;margin:0!important}
-#page-profile.profile-workspace :is(.pw-nav,.sp-score-column){position:sticky!important;top:var(--pw-offset)!important;align-self:start!important;max-height:calc(100dvh - var(--pw-offset) - 12px);overflow:auto;min-width:0;width:100%!important}
-#page-profile .pw-nav{grid-area:1/1;display:grid;gap:5px;background:#1d2939;padding:14px 10px;border-radius:12px}
-#page-profile .pw-nav strong{color:#ced6e1;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;padding:7px 12px 12px}
-#page-profile .pw-nav button{display:flex;align-items:center;gap:10px;font:500 14px/1.3 Arial,sans-serif;text-align:left;color:#f3f6fa;background:transparent;min-height:44px;padding:9px 12px;border:0;border-radius:8px}
-#page-profile .pw-nav button:is(:hover,[aria-current]){background:#354357;box-shadow:inset 3px 0 #ff4262}
-#page-profile .pw-nav button:first-of-type{background:#EA0934;color:white;margin-bottom:10px;font-weight:700}
-#page-profile .pw-nav svg{width:18px;height:18px;vertical-align:middle}
-#page-profile.profile-workspace .sp-score-column{display:block!important;grid-area:1/3!important}
-#page-profile.profile-workspace :is(.sp-score-card,.sp-score-heading,.sp-score-breakdown,.sp-score-items,.sp-score-summary){display:block!important;width:auto!important;height:auto!important;max-height:none!important;visibility:visible!important}
-#page-profile.profile-workspace .sp-score-card{padding:18px!important;background:#fff;border:1px solid var(--pw-edge);border-radius:12px;position:static!important}
-#page-profile .sp-score-heading h2{font-size:18px!important;margin:0!important}
-#page-profile.profile-workspace #sp-score-wheel{display:grid!important;place-items:center;width:98px!important;height:98px!important;border-radius:50%;margin:16px auto!important;background:radial-gradient(closest-side,#fff 81%,transparent 83%),conic-gradient(#EA0934 calc(var(--sp-score)*1%),#edf0f4 0)!important}
-#page-profile #sp-score-wheel strong{font-size:23px;color:black}
-#page-profile.profile-workspace .sp-score-items button{display:grid!important;grid-template-columns:10px 1fr auto!important;gap:7px!important;align-items:center;text-align:left;background:white;width:100%;padding:13px 0!important;font-size:13px!important;border:0;border-top:1px solid #edf0f3}
-#page-profile .sp-score-items small{color:#B54708;font-size:11px}
-#page-profile .sp-score-summary{font-size:13px;line-height:1.5;color:#465364;margin-bottom:14px}
-#page-profile.profile-workspace :is(#sp-score-expand,#sp-score-mobile-label,.sp-auth-state){display:none!important}
-#page-profile.profile-workspace .sp-tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;background:white!important;border-radius:10px!important}
-#page-profile.profile-workspace .sp-tabs button[data-sp-tab],#page-profile.profile-workspace .sp-tabs #sp-tab-settings{display:flex!important;align-items:center!important;justify-content:center!important;height:auto!important;min-height:52px!important;white-space:normal!important;width:auto!important;min-width:0!important;font:600 14px/1.3 Arial,sans-serif!important;padding:9px 6px!important}
-#page-profile.profile-workspace .sp-tabs button[aria-selected=true]{background:#fff4f6!important;border-bottom:3px solid #EA0934!important}
-#page-profile.profile-workspace :is(.sp-tab-panel.hidden,.syb-profile-form.hidden,.syb-profile-summary.hidden,.sp-personal-editor:has(form.hidden),.sp-edit-address-grid:empty,.sp-edit-address-grid,.sp-section-header .hidden){display:none!important}
-#page-profile.profile-workspace .sp-personal-editor:has(form:not(.hidden)){display:block!important}
-#page-profile.profile-workspace .sp-section-card,#page-profile.profile-workspace .sp-user-card{padding:18px!important;border:1px solid var(--pw-edge)!important;border-radius:12px!important}
-#page-profile.profile-workspace .sp-section-header{display:flex!important;align-items:center;justify-content:space-between;border-bottom:1px solid #e8ecf0;padding:0 0 12px!important;margin:0 0 16px!important}
-#page-profile.profile-workspace .sp-section-header h2{font-size:19px!important}
-#page-profile.profile-workspace .sp-section-header .sp-edit-button:not(.hidden){display:inline-flex!important;align-items:center;gap:6px;border:1px solid #ffc5cf!important;background:#fff5f7!important;color:#c7002a!important;padding:8px 15px!important;border-radius:8px}
-#page-profile.profile-workspace .sp-main:has(#syb-profile-company-form:not(.hidden)) #syb-company-view,#page-profile.profile-workspace .sp-main:has(#syb-profile-personal-form:not(.hidden)) .sp-user-card{display:none!important}
-#page-profile.profile-workspace .sp-main :is(#syb-profile-company-form,#syb-profile-personal-form,#syb-profile-preferences-form,#syb-profile-sourcing-form):not(.hidden){display:grid!important;grid-template-columns:repeat(var(--pw-cols),minmax(0,1fr))!important;gap:18px 16px!important;align-items:start!important;scroll-margin-top:calc(var(--pw-offset) + 80px);padding:0!important;background:white!important}
-#page-profile.profile-workspace .sp-main #syb-profile-personal-form:not(.hidden){padding:16px!important}
-#page-profile.profile-workspace .sp-main form.syb-profile-form>:is(.sp-form-wide,.sp-form-heading,.syb-profile-form-actions,fieldset,details,small,.sp-edit-row-label){grid-column:1/-1!important}
-#page-profile.profile-workspace .sp-main #syb-profile-company-form>.sp-form-heading{display:none!important}
-#page-profile.profile-workspace .sp-main form.syb-profile-form label{display:flex!important;flex-direction:column!important;gap:7px!important;align-items:stretch!important;font:500 14px/1.35 Arial,sans-serif!important;margin:0!important;min-width:0!important;color:#000!important}
-#page-profile.profile-workspace .sp-main form.syb-profile-form label small{font-size:12px!important;color:#566270!important;margin:0!important}
-#page-profile.profile-workspace .sp-main form.syb-profile-form :is(input:not([type=radio],[type=checkbox],[type=file]),select,textarea){width:100%!important;min-width:0!important;max-width:100%!important;height:44px!important;padding:10px 12px!important;font:400 14px Arial,sans-serif!important;color:#000!important;border:1px solid #c7cfd8!important;background-color:#fff!important;border-radius:8px!important;box-shadow:none!important}
-#page-profile.profile-workspace .sp-main form.syb-profile-form .sp-flag-select select{padding-left:42px!important}
-#page-profile.profile-workspace .sp-main form.syb-profile-form textarea{height:96px!important}
-#page-profile.profile-workspace .sp-main form.syb-profile-form fieldset{display:grid!important;grid-template-columns:repeat(var(--pw-cols),minmax(0,1fr))!important;gap:8px!important;border:0!important;padding:0!important;margin:0!important;min-width:0!important}
-#page-profile.profile-workspace .sp-main form.syb-profile-form legend{padding:0 0 9px;font-size:14px}
-#page-profile.profile-workspace .sp-main form.syb-profile-form :is(fieldset label,.sp-checkbox-row){flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;min-height:40px!important;height:auto!important;padding:8px 10px!important;border:1px solid #dce2e8!important;border-radius:8px!important;font-size:13px!important;cursor:pointer}
-#page-profile.profile-workspace .sp-main form.syb-profile-form fieldset label:has(:checked){background:#fff2f5!important;border-color:#EA0934!important}
-#page-profile.profile-workspace .sp-main form.syb-profile-form input:is([type=radio],[type=checkbox]){width:16px!important;height:16px!important;min-height:0!important;flex:none;margin:0!important;accent-color:#EA0934}
-#page-profile.profile-workspace .sp-main form.syb-profile-form .syb-profile-form-actions{display:flex!important;gap:10px!important;justify-content:flex-start!important;position:sticky!important;bottom:0!important;background:white!important;z-index:8;border-top:1px solid var(--pw-edge);padding:12px 0!important}
-#page-profile.profile-workspace .syb-profile-form-actions button{min-height:42px!important;padding:8px 18px!important;font-weight:600!important;border-radius:8px!important}
-#page-profile.profile-workspace .syb-profile-form-actions button[type=submit]{order:-1;background:#EA0934!important;color:white!important}
-#page-profile.profile-workspace .syb-profile-form-actions button[type=button]{background:white!important;color:#c3102a!important;border:1px solid #f4a8b5!important}
-@media(max-width:1240px){#page-profile.profile-workspace .pw-nav{display:none}#page-profile.profile-workspace .sp-layout{grid-template-columns:0 minmax(0,1fr) 240px!important}}
-@media(max-width:1050px){html body main.wrap #page-profile.profile-workspace.active{--pw-cols:2}}
-@media(max-width:900px){
- #page-profile.profile-workspace .sp-layout{display:block!important}
- #page-profile.profile-workspace .sp-score-column{display:none!important}
- #page-profile.profile-workspace #syb-progress-profile{display:flex!important;margin-bottom:10px!important}
- #page-profile.profile-workspace .sp-main form.syb-profile-form .syb-profile-form-actions{bottom:64px!important}
-}
-@media(max-width:640px){
- html body main.wrap #page-profile.profile-workspace.active{--pw-cols:1;padding:8px!important}
- #page-profile.profile-workspace .sp-tabs button[data-sp-tab],#page-profile.profile-workspace .sp-tabs #sp-tab-settings{font-size:11px!important}
- #page-profile.profile-workspace .sp-main #syb-profile-company-form fieldset{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #page-profile.profile-workspace .sp-main #syb-profile-company-form fieldset label{font-size:12px!important;padding:7px!important}
- #page-profile.profile-workspace .sp-section-card{padding:13px!important}
-}
-@media(min-width:800px){#page-profile.profile-workspace .sp-main .sp-user-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 20px!important}#page-profile.profile-workspace .sp-main .sp-user-grid>div{display:grid!important;grid-template-columns:1fr!important;min-width:0;gap:4px!important;padding:0!important}#page-profile.profile-workspace .sp-main .sp-user-grid>div>strong{overflow-wrap:anywhere;font-size:14px!important;font-weight:600!important}}
-</style>
+
+
+
+
 <script>
 (()=>{
  const root=document.getElementById('page-profile');
@@ -6111,39 +6451,7 @@ html body main.wrap #page-profile.profile-workspace.active{width:100%!important;
  nav.querySelectorAll('[data-icon]').forEach(node=>{if(!node.children.length&&typeof icons!=='undefined')node.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+(icons[node.dataset.icon]||'')+'</svg>'});
 })();
 </script>
-<style>
-#page-profile.profile-workspace .sp-main .sp-user-card{display:grid!important;grid-template-columns:auto minmax(0,1fr) 30px!important;align-items:start!important;gap:14px!important;padding:16px!important;background:white!important}
-#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-details{display:block!important;min-width:0!important;grid-column:2!important}
-#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-heading{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:9px!important;margin:0 0 15px!important}
-#page-profile.profile-workspace .sp-main #profile-display-name{font-size:16px!important;color:#000!important;overflow-wrap:anywhere}
-#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid{grid-template-columns:1fr .9fr 1.35fr 1fr!important;gap:14px!important;margin:0!important;padding:0!important}
-#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid>div>span{font-size:14px!important;color:#475467!important}
-#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid>div>strong{color:#000!important;font-weight:500!important;overflow-wrap:anywhere}
-#page-profile.profile-workspace .sp-main .sp-user-card .sp-edit-icon{position:static!important;grid-column:3!important;grid-row:1!important}
-@media(min-width:800px){#page-profile.profile-workspace .sp-main .sp-tabs{width:100%!important;max-width:none!important}#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-heading #profile-display-name{flex:0 1 auto!important;width:auto!important;grid-column:auto!important}}
-#photo-trigger{position:relative;background:transparent;padding:0;border:0;cursor:pointer;grid-column:1;grid-row:1;align-self:start}
-#page-profile #photo-trigger .sp-avatar{display:grid!important;place-items:center;width:68px!important;height:68px!important;border-radius:50%!important;overflow:hidden;min-width:0!important;min-height:0!important}
-#photo-trigger svg{position:absolute;right:-2px;bottom:-2px;background:#EA0934;color:white;border-radius:50%;padding:4px;border:2px solid white;width:26px;height:26px}
-#page-profile .sp-user-card:has(#syb-profile-status.is-verified) #photo-trigger svg{background:#219653}
-#page-profile.profile-workspace .sp-main #syb-company-view>div.sp-company-business-type{display:flex!important;flex-flow:row wrap!important;align-items:center!important;gap:12px!important;grid-column:1/-1;padding-bottom:12px;border-bottom:1px solid #eee}
-#page-profile #syb-company-view .sp-company-business-type>span{text-transform:uppercase;letter-spacing:.7px;color:#475467!important}
-#page-profile #syb-company-view #syb-profile-business-type{background:#f2f4f7;padding:6px 12px;border-radius:18px;font-size:14px!important}
-#photo-editor{width:min(400px,92vw);border:0;border-radius:16px;padding:24px;text-align:center;color:black;margin:auto}
-#photo-editor::backdrop{background:#10182888}
-#photo-editor img{width:126px;height:126px;border-radius:50%;object-fit:cover;margin:16px auto}
-#photo-editor button,#photo-editor label{display:inline-block;padding:10px 14px;border-radius:8px;border:1px solid #ddd;cursor:pointer;background:white;color:black}
-#photo-editor #photo-save{background:#EA0934;color:white}
-#photo-editor button:disabled{opacity:.55}
-#photo-editor p{font-size:13px;margin:12px 0}
-@media(max-width:1540px){#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-@media(max-width:799px){
-#page-profile.profile-workspace .sp-main .sp-user-card{gap:10px!important;padding:12px!important}
-#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-details{display:contents!important}
-#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-heading{grid-column:2!important;grid-row:1!important;margin:0!important;gap:5px!important}
-#page-profile.profile-workspace .sp-main .sp-user-card .sp-user-grid{grid-column:1/-1!important;grid-template-columns:1fr!important;gap:7px!important}
-#page-profile #photo-trigger .sp-avatar{width:52px!important;height:52px!important}
-}
-</style>
+
 <dialog id="photo-editor" aria-labelledby="photo-title">
 <h2 id="photo-title">Profile photo</h2>
 <img hidden alt="Profile photo preview">
@@ -6191,17 +6499,7 @@ html body main.wrap #page-profile.profile-workspace.active{width:100%!important;
  };
 })();
 </script>
-<style>
-@property --filled {syntax:"<percentage>";initial-value:0%;inherits:true}
-#page-profile.profile-workspace #sp-score-wheel,#page-profile.profile-workspace #syb-progress-profile #syb-profile-score-label,#page-buyer #syb-buyer-progress #syb-buyer-progress-ring{
- background:radial-gradient(closest-side,#fff 80%,transparent 83%),conic-gradient(var(--score-ring,#D92D20) var(--filled),#edf0f4 0)!important;color:#000!important;
-}
-#page-profile.profile-workspace #sp-score-wheel{margin:15px auto 8px!important}
-#page-profile.profile-workspace #score-caption,#page-profile.profile-workspace #syb-progress-profile #syb-profile-score-grade{color:var(--score-ink)!important;font-weight:700!important;text-align:center}
-#score-caption{font-size:16px;margin-bottom:8px}
-#page-profile #syb-progress-profile #syb-profile-score-fill{background:var(--score-ring)!important}
-@media(prefers-reduced-motion:no-preference){#sp-score-wheel,#syb-progress-profile,#syb-buyer-progress-ring{transition:--filled .55s ease-out!important}}
-</style>
+
 <script>
 (()=>{
  const box=document.getElementById('lv-box'),menu=document.getElementById('sy-account-dropdown'),level=document.getElementById('lv-menu');
@@ -6219,173 +6517,17 @@ html body main.wrap #page-profile.profile-workspace.active{width:100%!important;
 </script>
 <script>sybRenderAccount()</script>
 
-<style>
-/* Compact supplier workspace masthead — scoped to account/workspace pages. */
-.sy-workspace-context,.sy-top-links .sy-workspace-membership,.sy-workspace-language,.sy-workspace-account-plan,.sy-mobile-workspace-label,.sy-mobile-actions .sy-mobile-workspace-upgrade{display:none!important}
-@media(min-width:801px){
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-new-header .sy-topbar{min-height:66px!important;padding:7px clamp(12px,1.25vw,24px)!important;gap:15px!important;justify-content:flex-start;max-width:none}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-logo{display:grid!important;grid-template-columns:35px auto;gap:0 7px!important;align-items:center;flex:none;padding-right:15px;border-right:1px solid #e5e7eb}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-logo .sy-symbol{grid-row:1/3}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-logo strong{font-size:24px!important;line-height:1.05!important;letter-spacing:-.9px}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-logo small{display:block!important;font-size:9px!important;border:0!important;padding:0!important;line-height:1.2!important}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-workspace-shortcuts{display:none!important}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-workspace-context{display:flex!important;align-items:center;gap:11px;white-space:nowrap;min-width:0}
-#sy-workspace-title{font-size:19px;font-weight:550;letter-spacing:-.35px;color:#161616}
-.sy-workspace-plan{border-radius:30px;padding:5px 12px;background:#f0f2f5;color:#434957;font-size:12px;line-height:1.2}
-.sy-workspace-upgrade{border:0;background:none;padding:4px 0;color:#161616;font-size:13px;font-weight:550;white-space:nowrap}
-.sy-workspace-upgrade span{color:#e78a00;font-size:17px}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-links{margin-left:auto!important;gap:13px!important}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-top-links .sy-workspace-membership{display:inline-flex!important;color:#e58a00!important;font-size:15px!important;font-weight:700!important;gap:6px}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-workspace-language{display:inline-flex!important}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) #sy-desktop-profile{max-width:260px!important;padding:2px!important;gap:9px!important}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-header-avatar{width:40px!important;height:40px!important;flex-basis:40px!important}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-header-person strong{font-size:15px!important;max-width:190px!important;font-weight:600!important}
-body.syb-session-active:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) #sy-desktop-status{display:none}
-body.syb-session-active:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-workspace-account-plan{display:block!important;color:#e58a00!important;font-size:12px!important;font-weight:650}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) #sy-desktop-profile .sy-header-chevron{display:none}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) #sy-account-dropdown{top:66px!important;right:22px!important}
-}
-@media(min-width:801px) and (max-width:1100px){
-#sy-workspace-title{font-size:15px}.sy-workspace-context{gap:6px!important}.sy-workspace-plan{padding:4px 7px}.sy-top-links .sy-workspace-membership span{display:none}.sy-header-person strong{max-width:120px!important}
-}
-@media(max-width:800px){
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-mobile-market-label{display:none!important}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-mobile-workspace-label{display:block!important;font-size:9px!important}
-body:has(.page.active:is(#page-profile,#page-seller,#page-seller-products,#page-add-product,#page-verification,#page-messages,#page-buyer,#page-buyer-report)) .sy-mobile-actions .sy-mobile-workspace-upgrade{display:grid!important;background:none!important;border:0!important;color:#e58a00!important;width:29px!important;height:32px!important;border-radius:5px!important}
-}
-</style>
+
 <script>
 (()=>{const title=document.getElementById('sy-workspace-title'),mobile=document.querySelector('.sy-mobile-workspace-label');const update=()=>{const active=document.querySelector('.page.active')?.id;const label=['page-buyer','page-buyer-report'].includes(active)?'Buyer Workspace':'Supplier Workspace';title.textContent=label;mobile.textContent=label};const root=document.getElementById('page-profile')?.parentElement; if(root){const observer=new MutationObserver(update);root.querySelectorAll('.page').forEach(page=>observer.observe(page,{attributes:true,attributeFilter:['class']}))}update()})();
 </script>
 
-<style id="syb-language-real-flags">
-/* SVG flags stay crisp at all screen pixel densities. Preserve official colors and proportions. */
-.sy-header-language-flag,.sy-header-language-menu .sy-lang-flag{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 30px;width:30px;height:21px;line-height:1!important;vertical-align:middle;overflow:visible}
-.sy-header-language-flag img,.sy-header-language-menu .sy-lang-flag img{display:block!important;width:30px!important;height:21px!important;object-fit:contain!important;border-radius:1px;border:0!important;box-sizing:border-box;opacity:1!important;filter:none!important;image-rendering:auto!important}
-.sy-header-language-button{gap:8px!important}
-.sy-header-language-menu button{gap:11px!important;min-height:40px!important}
-.sy-header-language-menu{background:#fff!important}
-img.country-flag-img,img.sy-country-flag,img.sy-rfq-country-flag,#page-profile .sp-national-flag img,.ap-country-choice img,#ap-country-flag img{object-fit:contain!important;opacity:1!important;filter:none!important;image-rendering:auto!important}
-@media(max-width:800px){.sy-header-language-flag,.sy-header-language-menu .sy-lang-flag{width:27px;height:19px;flex-basis:27px}.sy-header-language-flag img,.sy-header-language-menu .sy-lang-flag img{width:27px!important;height:19px!important}}
-</style>
-<style id="syb-language-dropdown-compact">
-/* Compact language menu only; keep the selected flag in the header unchanged. */
-.sy-header-language-wrap .sy-header-language-menu button[data-syb-lang]{min-height:34px!important;padding:6px 9px!important;gap:9px!important;line-height:1.35!important}
-.sy-header-language-wrap .sy-header-language-menu button[data-syb-lang] .sy-lang-flag{display:inline-flex!important;width:23px!important;min-width:23px!important;max-width:23px!important;height:16px!important;flex:0 0 23px!important;align-items:center!important;justify-content:center!important;overflow:visible!important}
-.sy-header-language-wrap .sy-header-language-menu button[data-syb-lang] .sy-lang-flag img{display:block!important;width:23px!important;min-width:23px!important;max-width:23px!important;height:16px!important;min-height:16px!important;max-height:16px!important;object-fit:contain!important;border:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;filter:none!important;image-rendering:auto!important;transform:none!important}
-</style>
-<style id="syb-compact-account-verification">
-#sy-account-dropdown{width:min(278px,calc(100vw - 20px))!important;padding:0!important;border-radius:9px!important;border:1px solid #e3e7eb!important;box-shadow:0 8px 25px #17233324!important;background:#fff!important;max-height:calc(100dvh - 86px)!important;overflow-y:auto!important}
-#sy-account-dropdown .sy-account-menu-person{padding:10px 12px!important;gap:9px!important;min-height:0!important;align-items:center!important}
-#sy-account-dropdown .sy-account-menu-avatar{width:36px!important;height:36px!important;flex:0 0 36px!important;overflow:hidden}
-#sy-account-dropdown .sy-account-menu-person strong{font-size:13px!important;font-weight:650!important;line-height:1.25!important}
-#sy-account-dropdown .sy-account-menu-person small{font-size:11px!important;line-height:1.35!important}
-#sy-account-dropdown .lv-account-meta{display:flex!important;align-items:center!important;flex-wrap:wrap;gap:4px;margin-top:2px}
-#sy-account-dropdown #sy-account-menu-status{font-size:10px!important;color:#3b444e!important;font-weight:500!important;line-height:1.2}
-#sy-account-dropdown #lv-menu,#page-profile.profile-workspace #syb-profile-level-pill,#syb-buyer-aside-level{display:inline-flex!important;align-items:center;gap:3px;cursor:pointer;background:#eaf7ef!important;color:#087740!important;border:1px solid #cce9d6!important;border-radius:5px!important;padding:2px 5px!important;font-size:10px!important;font-weight:700!important;min-height:18px!important;width:auto!important;line-height:1.2!important}
-#sy-account-dropdown #lv-menu::after{content:"⌄";font-size:10px}
-#sy-account-dropdown #lv-menu[hidden],#sy-account-dropdown [hidden]{display:none!important}
-#sy-account-dropdown .lv-free{display:none}
-body.syb-session-active #sy-account-dropdown .lv-free{display:inline-block;background:#eef0f3;color:#555;border-radius:9px;font-size:10px;line-height:1.4;padding:1px 7px}
-#lv-box{position:static!important;inset:auto!important;width:auto!important;max-height:none!important;margin:6px 7px!important;padding:10px!important;border:1px solid #e9edf0!important;border-radius:7px!important;background:#fafcfc!important;box-shadow:0 2px 6px #17233309!important;color:#111;font:12px/1.35 Inter,Arial,sans-serif!important;overflow:visible!important}
-#lv-box[hidden]{display:none!important}
-#lv-box .lv-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;gap:6px}
-#lv-box h2{font-size:13px!important;font-weight:650!important;line-height:1.25!important;color:#087740!important;margin:0!important}
-#lv-box #lv-close{border:0!important;background:transparent!important;color:#58616b!important;font-size:15px!important;padding:0 4px!important;min-height:18px!important;width:auto!important;line-height:1!important}
-#lv-box .lv-row{display:grid!important;grid-template-columns:15px minmax(0,1fr) auto;align-items:center;gap:6px;padding:5px 0!important;background:transparent!important;min-height:0;font-size:11px!important;font-weight:500}
-#lv-box .lv-row i{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#fce8e8;color:#d93838;font:bold 11px/1 Arial;font-style:normal}
-#lv-box .lv-row.done i{background:#0c9956;color:white}
-#lv-box .lv-row small{font-size:9px!important;color:#9a541e!important;white-space:nowrap;text-align:right}
-#lv-box .lv-row.done small{color:#087740!important}
-#lv-box #lv-link{display:flex!important;justify-content:space-between;align-items:center;text-align:left;width:100%!important;padding:5px 0!important;background:transparent!important;border:0!important;font-size:11px!important;color:#087a9d!important;min-height:22px!important;font-weight:550!important}
-#lv-box .lv-progress{margin-top:4px;border-top:1px solid #e5e9ec;padding-top:4px}
-#lv-box summary{cursor:pointer;font-size:10px;font-weight:600;padding:4px 0;line-height:1.35}
-#lv-score{display:block;font-size:9px;color:#59636d;font-weight:400;margin-left:11px;margin-top:2px}
-#lv-list details{border-top:1px solid #e7eaed}
-#sy-account-dropdown .sy-account-menu-primary{padding:3px 5px!important}
-#sy-account-dropdown .sy-account-menu-primary button{min-height:30px!important;padding:5px 9px!important;gap:8px!important;font-size:11px!important;font-weight:550!important;border-radius:4px!important;line-height:1.2!important}
-#sy-account-dropdown .sy-account-menu-primary button span[data-icon] svg{width:14px!important;height:14px!important}
-#sy-account-dropdown .sy-account-menu-divider{margin:3px 4px!important}
-#sy-account-dropdown .sy-account-menu-primary .lv-upgrade-action{color:#d98400!important}
-@media(max-width:800px){#sy-account-dropdown{width:min(268px,calc(100vw - 18px))!important;max-height:calc(100dvh - 105px)!important}}
-</style>
-<style id="syb-buyer-compact-country">
-/* Keep account country flags within their intended icon bounds, independent of SVG intrinsic size. */
-#page-buyer .syb-buyer-profile-top>div{flex:1;min-width:0;max-width:100%}
-#page-buyer #syb-buyer-profile-country{display:flex!important;align-items:center!important;gap:5px!important;flex-wrap:nowrap!important;min-width:0!important;margin:2px 0 4px!important;font-size:11px!important;line-height:1.35!important;color:#475467!important}
-#page-buyer #syb-buyer-profile-country .sp-national-flag{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:21px!important;min-width:21px!important;max-width:21px!important;height:14px!important;min-height:14px!important;max-height:14px!important;flex:0 0 21px!important;overflow:hidden!important;vertical-align:middle!important}
-#page-buyer #syb-buyer-profile-country .sp-national-flag img{display:block!important;width:21px!important;min-width:0!important;max-width:21px!important;height:14px!important;max-height:14px!important;object-fit:contain!important;opacity:1!important;filter:none!important;border-radius:1px!important}
-#page-buyer #syb-buyer-profile-country .sp-national-flag img[style*="display:none"],#page-buyer #syb-buyer-profile-country .sp-national-flag img[style*="display: none"]{display:none!important}
-#page-buyer #syb-buyer-profile-country .sp-flag-fallback{font-size:12px;line-height:14px}
-#page-buyer .syb-buyer-country-name{min-width:0;overflow-wrap:anywhere}
-</style>
-<style id="sybano-global-country-flag-standard">
-/* All national flags are icons, never responsive content photographs. */
-html body .sp-national-flag{display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;width:21px!important;min-width:21px!important;max-width:21px!important;height:14px!important;min-height:14px!important;max-height:14px!important;flex:0 0 21px!important;overflow:hidden!important;padding:0!important;margin:0!important;line-height:1!important}
-html body img:is(.country-flag-img,.sy-country-flag,.sy-rfq-country-flag,.sy-rfq-flag),html body .sp-national-flag>img,html body img[src^="https://flagcdn.com/"],html body #ap-country-flag img,html body .ap-country-choice img{display:inline-block!important;width:21px!important;min-width:0!important;max-width:21px!important;height:14px!important;min-height:0!important;max-height:14px!important;aspect-ratio:auto!important;flex:0 0 21px!important;object-fit:contain!important;object-position:center!important;vertical-align:middle!important;border:0!important;border-radius:1px!important;box-shadow:none!important;opacity:1!important;filter:none!important;transform:none!important;image-rendering:auto!important}
-html body .sp-national-flag>img[style*="display:none"],html body .sp-national-flag>img[style*="display: none"]{display:none!important}
-html body .sp-flag-fallback{font-size:12px!important;line-height:14px!important}
-html body #sv-preview-country,html body #syb-buyer-profile-country{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;line-height:1.35!important;font-size:11px!important;flex-wrap:nowrap!important}
-html body #page-verification .sv-preview>div{flex:1;min-width:0;max-width:100%}
-html body #page-verification .sv-preview #sv-preview-badge{align-self:flex-start;width:auto!important;max-width:100%;padding:2px 5px;border-radius:4px}
-html body .sy-country-label{min-width:0;overflow-wrap:anywhere}
-/* Language selector has its own intentionally compact icon dimensions. */
-html body .sy-header-language-wrap .sy-header-language-menu button[data-syb-lang] .sy-lang-flag img{width:23px!important;max-width:23px!important;height:16px!important;max-height:16px!important;flex-basis:23px!important}
-html body .sy-header-language-button .sy-header-language-flag img{width:24px!important;max-width:24px!important;height:16px!important;max-height:16px!important;flex-basis:24px!important}
-html body .sy-header-language-button .sy-header-language-flag{width:24px!important;max-width:24px!important;height:16px!important;flex:0 0 24px!important}
-</style>
-<style id="syb-buyer-modern-guide">
-#page-buyer{--sg-primary:#EA0934;--sg-orange:#e8790b;--sg-muted:#667085}
-#page-buyer .syb-learn-panel{padding:14px!important}
-#page-buyer .sg-tag{background:#f3f4f6;color:#475467;border-radius:5px;padding:3px 7px;font-size:10px;font-weight:600}
-#page-buyer .sg-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 18px;background:linear-gradient(110deg,#fff1f3 0%,#fff7ef 100%);border:1px solid #ffdde1;border-radius:9px;overflow:hidden}
-#page-buyer .sg-hero-copy{min-width:0;flex:1}
-#page-buyer .sg-kicker{font-size:9px;letter-spacing:1px;font-weight:750;color:#b91c3b;display:block;margin-bottom:5px}
-#page-buyer .sg-hero strong{display:block;font-size:19px;line-height:1.25;color:#111827;font-weight:760}
-#page-buyer .sg-hero p{font-size:12px;color:#475467;line-height:1.55;margin:5px 0 11px;max-width:440px}
-#page-buyer #sg-open,#page-buyer #sg-action{border:0;background:#EA0934;color:white;border-radius:6px;font-weight:650;font-size:12px;padding:8px 12px;display:inline-flex;align-items:center;gap:9px}
-#page-buyer .sg-illustration{width:clamp(85px,21%,145px);flex:none;color:#d72b47}
-#page-buyer .sg-illustration svg{width:100%;height:auto;display:block}
-#page-buyer .sg-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
-#page-buyer .sg-shortcuts button{display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid #e8eaee;background:white;border-radius:7px;color:#202630;font-size:11px;font-weight:600;min-height:36px;padding:6px}
-#page-buyer .sg-shortcuts button span[data-icon]{color:#EA0934;flex:none}
-#page-buyer .sg-shortcuts button svg{width:15px;height:15px}
-#page-buyer .sg-shortcuts button:hover{background:#fff4f5;border-color:#f9c0ca}
-#page-buyer #sg-lesson[hidden]{display:none!important}
-#page-buyer #sg-lesson{margin-top:10px;border:1px solid #e5e7eb;border-radius:8px;padding:12px;background:#fff}
-#page-buyer .sg-progress{height:4px;border-radius:4px;background:#f1f2f4;overflow:hidden}
-#page-buyer #sg-progress-fill{display:block;height:100%;width:25%;background:#EA0934;transition:width .18s}
-#page-buyer .sg-lesson-top,#page-buyer .sg-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
-#page-buyer #sg-count{font-size:10px;font-weight:700;color:#667085}
-#page-buyer #sg-close{border:0;background:transparent;font-size:19px;color:#475467;line-height:1;padding:1px 5px}
-#page-buyer #sg-title{font-size:15px;margin:4px 0;color:#111827}
-#page-buyer #sg-text{font-size:12px;line-height:1.6;color:#475467;margin:6px 0 10px}
-#page-buyer .sg-controls{border-top:1px solid #f0f1f3;padding-top:8px}
-#page-buyer .sg-controls button{border:1px solid #e4e7ec;border-radius:5px;background:white;color:#202630;font-size:11px;padding:6px 10px}
-#page-buyer .sg-controls button:disabled{opacity:.4}
-#page-buyer #buyer-requests-list.empty{min-height:96px!important;height:auto!important;padding:12px!important}
-#page-buyer .syb-buyer-rec-empty{padding:12px!important}
-#page-buyer .sg-empty-content{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;width:100%;font-size:12px}
-#page-buyer .sg-empty-content strong{color:#344054;font-size:12px;font-weight:650}
-#page-buyer .sg-empty-content p{color:#667085!important;margin:0;font-size:11px;line-height:1.5}
-#page-buyer .sg-empty-content button{background:transparent;border:0;color:#c81032!important;font-size:11px;font-weight:700;padding:4px 6px}
-#page-buyer .sg-empty-symbol{display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#fff0f2;color:#EA0934;font-size:17px;line-height:1}
-#page-buyer .syb-buyer-panel-head button,#page-buyer .syb-buyer-empty-line button,#page-buyer .syb-buyer-setup-link{color:#c81032!important}
-#page-buyer .syb-buyer-quick-pair button:nth-child(1){border-left:3px solid #EA0934!important}
-#page-buyer .syb-buyer-quick-pair button:nth-child(2){border-left:3px solid #ff9320!important}
-#page-buyer .syb-buyer-kpis>div:nth-child(1){background:#fff2f4!important}
-#page-buyer .syb-buyer-kpis>div:nth-child(2){background:#fff7ed!important}
-#page-buyer .syb-buyer-kpis>div:nth-child(3){background:#f4f6f8!important}
-#page-buyer .syb-buyer-kpis>div:nth-child(4){background:#f5f6f9!important}
-#page-buyer .syb-buyer-kpis>div:nth-child(1)>strong{color:#c81032!important}
-#page-buyer .syb-buyer-kpis>div:nth-child(2)>strong{color:#b45309!important}
-#page-buyer .syb-buyer-kpis>div:nth-child(3)>strong,#page-buyer .syb-buyer-kpis>div:nth-child(4)>strong{color:#475467!important}
-#page-buyer .syb-buyer-setup button:first-child{border-left:3px solid #EA0934!important}
-#page-buyer .syb-buyer-setup button:nth-child(2){border-left:3px solid #ff9320!important}
-#page-buyer .syb-buyer-profile-action{background:#fff2f4!important;color:#c81032!important;border-color:#fbd7de!important}
-@media(max-width:800px){#page-buyer .syb-learn-panel{padding:10px!important}#page-buyer .sg-hero{padding:12px;gap:5px}#page-buyer .sg-hero strong{font-size:16px}#page-buyer .sg-hero p{font-size:11px}#page-buyer .sg-illustration{width:76px}#page-buyer .sg-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#page-buyer .sg-shortcuts button{justify-content:flex-start;padding:7px}}
-@media(prefers-reduced-motion:reduce){#page-buyer #sg-progress-fill{transition:none}}
-</style>
+
+
+
+
+
+
 <script>
 (()=>{
  const steps=[
@@ -6401,135 +6543,13 @@ html body .sy-header-language-button .sy-header-language-flag{width:24px!importa
  $('sg-close').onclick=close;$('sg-prev').onclick=()=>{if(index>0){index--;render()}};$('sg-next').onclick=()=>{if(index===steps.length-1){index=0;close();opener.textContent='Review guide →'}else{index++;render()}};
 })();
 </script>
-<style id="syb-performance-polish">
-/* Consistent responsive workspace layout; don't mask overflow with clipped controls. */
-#page-buyer .syb-buyer-topbar{display:none!important}
-#page-buyer .syb-buyer-main,#page-buyer .syb-buyer-aside,#page-buyer .syb-buyer-panel{min-width:0;max-width:100%}
-#page-buyer .syb-buyer-panel-head h2{min-width:0;overflow-wrap:anywhere}
-#page-buyer button[data-syb-retry-market],#home-products button[data-syb-retry-market],#all-products button[data-syb-retry-market]{border:0;background:none;color:#c81032;font-weight:700;padding:4px 7px;cursor:pointer}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.page *,.sy-new-header *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-</style>
-<style id="syb-hidpi-media">
-/* Preserve native image and vector sharpness; avoid forced GPU scaling and filters. */
-img.sample-image,#sy-pdp-photo,.syb-buyer-rec-item img,.syb-sp-product img,.sy-pdp-thumbs img{image-rendering:auto!important;filter:none!important}
-#sy-pdp-photo{object-fit:contain!important}
-#page-home .trade-product img.sample-image,#page-products .trade-product img.sample-image{max-width:100%;object-fit:contain}
-@media(min-width:1200px){#page-home .syb-search-hero{background-image:linear-gradient(110deg,rgba(37,16,24,.86),rgba(79,25,38,.68) 58%,rgba(50,15,26,.71)),image-set(url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1600&q=82") 1x,url("https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=3200&q=82") 2x)!important}}
-</style>
-<style>.syb-original-image-link{display:inline-flex;align-items:center;color:#b91030;font-size:12px;font-weight:650;padding:6px 0;text-decoration:none}.syb-original-image-link[hidden]{display:none!important}</style>
-<style id="syb-clean-single-header">
-/* One calm masthead; search belongs to the marketplace content, not a duplicate header. */
-.sy-clean-public-nav{display:none}
-.sy-clean-rfq-search{margin:10px 0 12px;max-width:100%}
-.sy-clean-rfq-search .sy-site-search{display:flex!important;max-width:100%!important;width:100%!important;height:43px!important;box-shadow:none!important}
-.sy-clean-more{position:relative;flex:none}
-.sy-clean-more summary{display:flex;align-items:center;gap:4px;list-style:none;cursor:pointer;font-size:13px;white-space:nowrap;color:#344054;padding:8px 3px}
-.sy-clean-more summary::-webkit-details-marker{display:none}
-.sy-clean-more-panel{position:absolute;top:calc(100% + 8px);right:0;min-width:190px;background:white;border:1px solid #e5e7eb;border-radius:7px;box-shadow:0 8px 22px #11182714;padding:5px;z-index:180}
-.sy-clean-more-panel button{display:block!important;width:100%;text-align:left;padding:8px!important;border-radius:4px!important}
-@media(min-width:801px){
-html body .sy-new-header{background:#fff!important;border-bottom:1px solid #e7e9ed!important;box-shadow:none!important;overflow:visible!important}
-html body .sy-new-header .sy-topbar{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:16px!important;min-height:58px!important;height:auto!important;padding:7px clamp(12px,2vw,32px)!important;max-width:none!important;flex-wrap:nowrap!important;overflow:visible!important}
-html body .sy-new-header .sy-top-logo{display:grid!important;grid-template-columns:31px auto;gap:0 6px!important;align-items:center!important;flex:0 0 auto!important;border-right:1px solid #e8eaed;padding-right:14px!important}
-html body .sy-new-header .sy-top-logo .sy-symbol{grid-row:1/3;width:31px!important;height:31px!important;font-size:20px!important}
-html body .sy-new-header .sy-top-logo strong{font-size:21px!important;line-height:1.05!important;font-weight:850!important;letter-spacing:-.65px!important}
-html body .sy-new-header .sy-top-logo small{display:block!important;font-size:8px!important;padding:0!important;border:0!important;line-height:1.2!important;font-weight:500!important}
-html body .sy-new-header .sy-subnav,html body .sy-new-header .sy-workspace-shortcuts,html body .sy-new-header .sy-top-links>button[data-modal="rfq"]{display:none!important}
-html body:has(.page.active:is(#page-home,#page-rfqs,#page-products,#page-suppliers,#page-product)) .sy-clean-public-nav{display:flex!important;align-items:center;gap:clamp(8px,1.3vw,20px);min-width:0;flex:0 1 auto}
-html body .sy-clean-public-nav button{background:transparent!important;border:0!important;color:#20242c!important;font-size:13px!important;font-weight:550!important;white-space:nowrap;padding:7px 0!important;line-height:1.3!important}
-html body .sy-clean-public-nav button:hover,html body .sy-clean-public-nav button.active{color:#EA0934!important;background:transparent!important}
-html body .sy-clean-more-panel button{padding:9px 10px!important}
-html body .sy-clean-more-panel button:hover{background:#fff1f3!important}
-html body .sy-new-header .sy-top-links{display:flex!important;align-items:center!important;margin-left:auto!important;gap:11px!important;flex:0 0 auto!important}
-html body .sy-new-header .sy-top-links .sy-workspace-language{display:inline-flex!important}
-html body .sy-new-header .sy-header-language-button{background:#fff!important;padding:3px 4px!important;border:0!important;min-height:31px!important;gap:5px!important}
-html body .sy-new-header #sy-desktop-profile{border:0!important;border-radius:6px!important;background:transparent!important;padding:3px!important;gap:8px!important;max-width:215px!important}
-html body .sy-new-header #sy-desktop-profile:hover,html body .sy-new-header #sy-desktop-profile[aria-expanded="true"]{background:#f7f8fa!important}
-html body .sy-new-header .sy-header-avatar{height:35px!important;width:35px!important;flex:0 0 35px!important;border:1px solid #edf0f2!important}
-html body .sy-new-header .sy-header-person strong{font-size:13px!important;font-weight:600!important;max-width:165px!important}
-html body.syb-session-active .sy-new-header #sy-desktop-status{display:none!important}
-html body.syb-session-active .sy-new-header .sy-workspace-account-plan{display:block!important;color:#c4790b!important;font-size:11px!important;font-weight:600!important}
-html body:not(.syb-session-active) .sy-new-header #sy-desktop-profile{display:none!important}
-html body:not(.syb-session-active) .sy-new-header #syb-top-account,html body:not(.syb-session-active) .sy-new-header #syb-top-register{display:flex!important}
-html body .sy-new-header #sy-desktop-profile .sy-header-chevron{display:none!important}
-html body:has(.page.active:is(#page-home,#page-rfqs,#page-products,#page-suppliers,#page-product)) .sy-new-header .sy-workspace-context,html body:has(.page.active:is(#page-home,#page-rfqs,#page-products,#page-suppliers,#page-product)) .sy-new-header .sy-workspace-membership{display:none!important}
-html body .sy-new-header #sy-workspace-title{font-size:17px!important;font-weight:550!important}
-html body .sy-new-header .sy-workspace-plan{font-size:11px!important;padding:4px 9px!important}
-html body .sy-new-header .sy-workspace-membership{font-size:13px!important;font-weight:650!important}
-html body #sy-account-dropdown{top:60px!important;right:22px!important}
-html body #syb-global-profile-reminder{top:58px!important;box-shadow:none!important}
-html body .syb-global-reminder-body{min-height:48px!important;padding:6px 12px!important}
-html body #page-home .syb-notice{min-height:49px!important;padding-block:7px!important}
-}
-@media(min-width:801px) and (max-width:1150px){
-html body .sy-new-header .sy-topbar{gap:11px!important;padding-inline:12px!important}
-html body .sy-clean-public-nav{gap:9px!important}
-html body .sy-clean-public-nav button{font-size:12px!important}
-html body .sy-clean-public-nav>button[data-upgrade-preview]{display:none!important}
-html body .sy-new-header .sy-header-person strong{max-width:105px!important}
-}
-@media(min-width:801px) and (max-width:950px){
-html body .sy-clean-public-nav>button[data-go="seller"]{display:none!important}
-html body .sy-new-header .sy-workspace-context{gap:6px!important}
-html body .sy-new-header .sy-workspace-upgrade{display:none!important}
-html body .sy-new-header .sy-workspace-membership span{display:none!important}
-}
-@media(max-width:800px){
-html body .sy-mobile-brandbar{height:54px!important;min-height:54px!important;max-height:54px!important;box-shadow:none!important}
-html body .sy-clean-rfq-search .sy-site-search{height:39px!important}
-html body .sy-clean-rfq-search .sy-site-search button{padding-inline:12px!important}
-}
-</style>
+
+
+
+
 <script>
 (()=>{const menu=document.querySelector('.sy-clean-more');if(!menu)return;document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('.sy-clean-more-panel button'))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false})})();
 </script>
-<style>
-@media(max-width:800px){html body.syb-auth-error .sy-mobile-actions .syb-auth-retry{display:inline-flex!important;color:#b91030;background:white;border:1px solid #e5e7eb;border-radius:5px;padding:5px;font-size:10px}html body.syb-auth-error #sy-account-avatar-button{display:none!important}}
-</style><style id="syb-refresh-final-override">
-html body:is(.syb-auth-boot,.syb-auth-error) .sy-new-header :is(#sy-desktop-profile,#syb-top-account,#syb-top-register){display:none!important}
-html body.syb-auth-boot #syb-global-profile-reminder{display:none!important}
-html body.syb-auth-boot #syb-profile-prompt{display:none!important}
-html body.syb-auth-boot #syb-buyer-banner{display:none!important}
-html body.syb-auth-boot .sy-mobile-actions #sy-account-avatar-button{visibility:hidden!important}
-html body.syb-auth-boot .sy-mobile-actions::after{content:"";width:30px;height:30px;border-radius:50%;background:#e9edf0;flex:none}
-</style>
-<style id="syb-compact-listings-mobile">
-html body{font-family:Inter,Arial,system-ui,sans-serif!important}html body :is(button,input,select,textarea){font-family:inherit!important}
-html body #syb-global-profile-reminder .syb-global-reminder-body{min-height:42px!important;padding:5px 12px!important;gap:8px!important;flex-wrap:nowrap!important}
-html body #syb-global-profile-reminder .not-icon{width:27px!important;height:27px!important;border-radius:5px!important}
-html body #syb-global-profile-reminder .not-icon svg{width:16px!important;height:16px!important}
-html body #syb-global-profile-reminder .syb-global-reminder-content{flex:1 1 0!important;min-width:0!important}
-html body #syb-global-profile-reminder #syb-global-reminder-title{font:650 13px/1.25 Arial,sans-serif!important;overflow-wrap:anywhere}
-html body #syb-global-profile-reminder #syb-global-reminder-detail{font:400 11px/1.25 Arial,sans-serif!important;margin:1px 0 0!important}
-html body #syb-global-profile-reminder #syb-global-reminder-action{order:0!important;margin:0!important;font:650 11px/1.2 Arial,sans-serif!important;min-height:27px!important;padding:5px 9px!important;flex:none;border-radius:5px!important}
-html body #syb-global-profile-reminder #syb-global-dismiss{font-size:17px!important;width:22px!important;height:28px!important;align-self:center!important;flex:none}
-.sy-listing-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.sy-listing-head h3{margin:0!important;font-size:15px!important}.sy-listing-head button{border:0;background:none;color:#c81032;font-size:11px;padding:4px;font-weight:650}
-.sy-listing-panel>p{font-size:11px!important;color:#667085!important;margin:4px 0 9px!important}
-.sy-listing-tabs{display:flex;gap:4px;margin:6px 0 10px;overflow-x:auto}.sy-listing-tabs button{background:#f5f6f8;border:1px solid #e7e9ed;border-radius:5px;font-size:11px;font-weight:550;color:#344054;white-space:nowrap;padding:6px 9px}.sy-listing-tabs button[aria-pressed=true]{color:#b91030;background:#fff0f3;border-color:#f7c4cf}
-.sy-lc-list{display:grid;gap:7px;min-width:0}.sy-lc-empty{padding:18px 8px;color:#667085;font-size:12px;text-align:center}
-.sy-listing-card{padding:9px;border:1px solid #e6e9ed;border-radius:8px;background:#fff;min-width:0}
-.sy-lc-main{display:flex;align-items:flex-start;gap:8px;min-width:0}.sy-lc-main>img,.sy-lc-placeholder{width:46px!important;height:46px!important;flex:0 0 46px;object-fit:contain;border:1px solid #edf0f2;border-radius:5px;background:#f7f8fa}.sy-lc-placeholder{display:grid;place-items:center;color:#8a96a3}
-.sy-lc-copy{display:grid;gap:2px;flex:1;min-width:0}.sy-lc-copy strong{font-size:12px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}.sy-lc-copy small{font-size:10px;color:#667085;line-height:1.35;overflow-wrap:anywhere}.sy-lc-price{font-size:12px;font-weight:650;color:#222}
-.sy-lc-state{font-size:9px;font-weight:650;line-height:1.2;background:#eef0f3;color:#475467;border-radius:10px;padding:4px 7px;flex:none;text-transform:capitalize}.sy-lc-state[data-state=published]{background:#eaf7ef;color:#087740}.sy-lc-state:is([data-state=submitted],[data-state=pending],[data-state=pending_review]){background:#fff4e3;color:#97550a}.sy-lc-state[data-state=rejected]{background:#ffe8ec;color:#b91030}
-.sy-lc-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid #f0f1f3}
-html body .sy-lc-actions button{background:white!important;color:#344054!important;border:1px solid #e0e4e9!important;border-radius:5px!important;padding:5px 9px!important;font-size:11px!important;font-weight:550!important;min-height:27px!important;line-height:1.3!important;box-shadow:none!important}
-html body .sy-lc-actions .sy-lc-primary{background:#EA0934!important;color:#fff!important;border-color:#EA0934!important}
-#sy-mobile-listings{display:none}
-#page-product.sy-private-preview :is(.sy-social-share,[data-pdp-share],[data-pdp-inquiry],[data-pdp-save]){display:none!important}
-#page-product #sy-pdp-photo[hidden]{display:none!important}.sy-no-product-photo{min-height:160px;display:grid;place-items:center;background:#f4f5f7!important}.sy-no-product-photo::before{content:"No product image";font-size:12px;color:#667085}
-@media(max-width:800px){
-html body #syb-global-profile-reminder .syb-global-reminder-body{min-height:40px!important;padding:5px 7px!important;gap:5px!important}
-html body #syb-global-profile-reminder #syb-global-reminder-title{font-size:11px!important;line-height:1.25!important}
-html body #syb-global-profile-reminder #syb-global-reminder-detail{display:none!important}
-html body #syb-global-profile-reminder #syb-global-reminder-action{font-size:10px!important;padding:5px 7px!important}
-html body #syb-global-profile-reminder .not-icon{width:24px!important;height:24px!important}
-#page-seller .sy-listing-panel{padding:10px!important;min-width:0}
-#page-seller-products .syb-sp-table-wrap{display:none!important}#page-seller-products #sy-mobile-listings{display:grid!important;padding:8px!important}
-#page-seller-products #sy-mobile-listings:empty{display:none!important}
-#page-product .sy-pdp-primary,#page-product .sy-pdp-details,#page-product .sy-pdp-gallery{min-width:0;max-width:100%}
-#page-product #sy-pdp-title{font-size:17px!important;line-height:1.35!important;overflow-wrap:anywhere}
-#page-product .sy-pdp-hero-photo{max-width:100%;overflow:hidden}
-#page-product #sy-pdp-photo{width:100%!important;height:auto!important;max-height:330px;object-fit:contain!important}
-}
-</style>
+
+
 </body></html>
