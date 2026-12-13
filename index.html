@@ -4897,7 +4897,7 @@ html:root body.hub-online #page-product .sy-pdp-aside-leads{display:none!importa
    <section class="syb-buyer-panel syb-buyer-performance"><div class="syb-buyer-panel-head"><h2>Sourcing performance</h2><span class="syb-buyer-period" title="Time filter for connected analytics; data not yet available">Last 30 days <span aria-hidden="true">⌄</span></span></div>
     <div class="syb-buyer-kpis">
      <div><span>Buying requests <span title="Local browser-only draft requests" aria-label="Local draft requests">ⓘ</span></span><strong id="buyer-rfq-count">0</strong><small>Saved draft requests</small></div>
-     <div><span>Saved products</span><strong id="buyer-fav-count">0</strong><small>Favorites saved here</small></div>
+     <div><span>Saved products</span><strong id="buyer-fav-count">0</strong><small>Saved to your account</small></div>
      <div><span>Supplier quotations</span><strong>—</strong><small>Not connected yet</small></div>
      <div><span>Unread messages</span><strong>—</strong><small>Not connected yet</small></div>
     </div>
@@ -5786,7 +5786,7 @@ function sybAuthRefresh(){
 async function sybLoadListings(reuseCompany=false){
  if(!sybClient||!sybUser)return;
  const owner=sybUser.id;
- if(!reuseCompany){const company=await sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').eq('owner_id',sybUser.id).limit(1).maybeSingle();
+ if(!reuseCompany){const company=await sybClient.rpc('syb_company_self').maybeSingle();
  if(sybUser?.id!==owner)return;
  if(company.error){sybStatus('Could not load seller company: '+company.error.message);return}
  sybCompany=company.data;sybRenderAccount();}
@@ -6247,7 +6247,7 @@ async function sybLoadAccount(confirmSection=''){
  const userId=sybUser.id;sybAccountLoadFor=userId;
  const [person,company]=await Promise.all([
  sybClient.from('sybano_profiles').select('id,display_name,country,account_type,phone_country,phone_national,avatar_path,sourcing_preferences,contact_sharing').eq('id',userId).maybeSingle(),
- sybClient.from('sybano_companies').select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').eq('owner_id',userId).limit(1).maybeSingle()
+ sybClient.rpc('syb_company_self').maybeSingle()
  ]);
  if(sybUser?.id!==userId)return;
  if(document.body.classList.contains('syb-auth-boot')&&(person.error||company.error))throw Error('Account details could not be loaded.');
@@ -6345,7 +6345,7 @@ document.addEventListener('submit',async e=>{
    if(sybVerificationRequest?.status==='pending')throw Error('Company changes are paused while verification is pending.');
    if(payload.website&&!/^https?:\/\//i.test(payload.website))throw Error('Company website must begin with https:// or http://');
    const query=sybCompany?.id?sybClient.from('sybano_companies').update(payload).eq('id',sybCompany.id).eq('owner_id',sybUser.id):sybClient.from('sybano_companies').insert(payload);
-   const result=await query.select('id,owner_id,name,country,business_type,address,phone,website,registration_number,description,logo_path,verification_status,year_established,employee_range,annual_revenue_range,categories,city,postal_code,import_countries,selling_platforms').single();
+   const written=await query.select('id').single();if(written.error)throw written.error;const result=await sybClient.rpc('syb_company_self').single();
    if(result.error)throw result.error;sybCompany=result.data;
    const logo=form.elements.namedItem('company_logo')?.files?.[0];
    if(logo){
@@ -6846,7 +6846,7 @@ document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderPro
    el.addEventListener("click",event=>{
     event.stopPropagation();selected=item.code;try{localStorage.setItem(key,selected)}catch{}
     refresh();close();
-    const msg=selected==="en"?"English selected":"Language preference saved. Full page translation is not yet available.";
+    const msg=selected==="ha"?"An kunna Hausa a manyan maɓallan shafi":selected==="en"?"English selected":"Language preference saved. Full page translation is not yet available.";
     const notice=document.getElementById("toast");if(typeof toast==="function"&&notice)toast(msg);
    });
    menu.appendChild(el);
@@ -7059,7 +7059,7 @@ const inbox=$('#page-messages .card'), board=document.createElement('div')
 board.className='hub'
 $('#page-rfqs').prepend(board)
 inbox.classList.add('hub')
-let ready=false,user='',events=[],rfqs=[],channel=null,revision=0,pending=false,unavailable=false
+let previousUser=null,ready=false,user='',events=[],rfqs=[],channel=null,revision=0,pending=false,unavailable=false
 const table=()=>sybClient.from('syb_events')
 function render(){
  if(!ready)return
@@ -7075,6 +7075,7 @@ function render(){
  const content=e=>'<small>'+esc(date(e))+'</small><p>'+esc(e.body)+'</p>'
  let previous=inbox.querySelector('input')?.value||''
  inbox.innerHTML=!user?btn('login','Sign in for messages'):'<h2>Inbox · '+notices.length+' unread</h2>'+ (notices.length?btn('read','Mark all shown as read'):'')+messages.map(e=>box(label(e),'<b>'+(mine(e)?'Sent to '+e.recipient.slice(0,8):(!e.seen?'New · ':'')+'From '+e.actor.slice(0,8))+'</b> · '+content(e)+btn('chat','Reply',e.id)+btn('quote','Send quote',e.id)+(!mine(e)?btn('block','Block',e.id)+btn('report','Report',e.id):''))).join('')+(messages.length?'':'<p>No messages yet. Contact a supplier from a product page.</p>')+events.filter(e=>e.kind==='block').map(e=>box('Blocked · '+e.recipient.slice(0,8),btn('unblock','Unblock',e.id))).join('')
+ if(user&&window.Notification)inbox.insertAdjacentHTML('beforeend',btn('alerts',getSaved('alerts-'+user,false)?'Disable alerts':'Enable alerts'))
  if(user&&messages.length){
  const input=document.createElement('input')
  input.type='search';input.placeholder='Search conversations';input.value=previous
@@ -7107,7 +7108,7 @@ const stats=$('#hub-stats')||document.createElement('div');stats.id='hub-stats';
  $('#page-buyer-report').prepend(stats)
 }
 async function sync(){
- if(unavailable||!sybClient||pending||document.hidden)return
+ if(unavailable||!sybClient||pending||(document.hidden&&!getSaved('alerts-'+user,false)))return
  const uid=sybUser?.id||''
  if(user!==uid){user=uid;events=[];render();dialog.close();if(channel){sybClient.removeChannel(channel);channel=null}}
  pending=true
@@ -7115,8 +7116,12 @@ async function sync(){
  const [a,b]=await Promise.all([table().select('*').eq('kind','rfq').eq('closed',false).order('created_at',{ascending:false}).limit(100),uid?table().select('*').or('actor.eq.'+uid+',recipient.eq.'+uid).order('created_at',{ascending:false}).limit(250):{data:[]}])
  if(a.error?.code==="PGRST205"||a.error?.code==="42P01")unavailable=true; if(a.error||b.error||uid!==(sybUser?.id||''))return
  const old=events[0]?.id
- if(ready&&JSON.stringify(events)===JSON.stringify(b.data)&&JSON.stringify(rfqs)===JSON.stringify(a.data))return;ready=true;events=b.data;rfqs=a.data
- if(old&&events[0]?.id!==old&&events[0]?.recipient===user)toast('New message in your inbox')
+ if(ready&&previousUser===user&&JSON.stringify(events)===JSON.stringify(b.data)&&JSON.stringify(rfqs)===JSON.stringify(a.data))return;ready=true;events=b.data;rfqs=a.data
+ if(previousUser===user&&user&&events[0]?.id!==old&&events[0]?.recipient===user){
+ toast('New message in your inbox')
+ if(window.Notification&&Notification.permission==='granted'&&getSaved('alerts-'+user,false)){try{new Notification('SYBANO',{body:'New message in your inbox',tag:'sybano-inbox'})}catch{}}
+ }
+ previousUser=user
  render()
  if(uid&&!channel)channel=sybClient.channel('trade-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'syb_events',filter:'recipient=eq.'+uid},()=>sync()).subscribe()
  }finally{pending=false}
@@ -7191,6 +7196,34 @@ function convert(){
  const f=dialog.querySelector('form')
  f.elements.rate.min='0.00000001';f.elements.rate.step='any'
  f.onsubmit=e=>{e.preventDefault();f.querySelector('[role=status]').textContent=(p.unit_price*f.elements.rate.value).toLocaleString(undefined,{maximumFractionDigits:6})+' '+f.elements.currency.value.toUpperCase()+' / '+p.unit+' · Estimate only'}
+ const info=document.createElement('p')
+ info.innerHTML='<a href="https://www.exchangerate-api.com" rel="noopener noreferrer" target="_blank">Rates by ExchangeRate-API</a> · <span>Loading daily rate…</span>'
+ f.append(info)
+ const note=info.querySelector('span')
+ let edited=false
+ f.elements.rate.addEventListener('input',()=>{edited=true;note.textContent='Manual rate'})
+ f.elements.currency.value=p.currency==='NGN'?'USD':'NGN'
+ async function lookup(){
+ const currency=f.elements.currency.value.trim().toUpperCase()
+ if(!/^[A-Z]{3}$/.test(currency))return
+ try{
+ let data=getSaved('exchange-v1',null)
+ if(!data||Date.now()-data.saved>86400000){
+ const response=await fetch('https://open.er-api.com/v6/latest/USD',{referrerPolicy:'no-referrer',credentials:'omit',signal:AbortSignal.timeout(8000)})
+ data=await response.json()
+ if(data.result!=='success')throw Error()
+ data.saved=Date.now();save('exchange-v1',data)
+ }
+ if(edited||currency!==f.elements.currency.value.trim().toUpperCase())return
+ const rate=data.rates[currency]/data.rates[p.currency]
+ if(!Number.isFinite(rate)||rate<=0)throw Error()
+ f.elements.rate.value=rate.toFixed(8)
+ note.textContent='Daily estimate · '+new Date(data.time_last_update_unix*1000).toLocaleDateString()
+ f.requestSubmit()
+ }catch{if(!edited)note.textContent='Rate unavailable. Enter your own rate.'}
+ }
+ f.elements.currency.oninput=()=>{edited=false;f.elements.rate.value='';f.querySelector('[role=status]').textContent='';lookup()}
+ lookup()
 }
 document.addEventListener('click',async e=>{
  const el=e.target.closest('[data-hub],[data-help-preview],.syb-floating button[data-go=buyer],[data-pdp-chat],[data-pdp-inquiry],[data-modal="rfq"]')
@@ -7207,7 +7240,7 @@ document.addEventListener('click',async e=>{
  if(k==='close')return dialog.close()
  if(k==='login')return sybOpenAuth('login','messages')
  if(k==='help')return help()
- if(k==='queue')return moderation()
+ if(k==='open-item'){dialog.close();syShowProduct(id);return}if(k==='queue'){operations();return moderation()}
  if(['published','rejected'].includes(k)&&staff()){
  if(!confirm('Change this submission to '+k+'?'))return
  el.disabled=true
@@ -7221,6 +7254,11 @@ document.addEventListener('click',async e=>{
  if(k==='copy'){try{await navigator.clipboard.writeText(storeURL(id));toast('Store link copied')}catch{panel('Store link',esc(storeURL(id)))}return}
  if(k==='store'||k==='directory'){
  history.pushState(null,'',k==='store'?storeURL(id):location.pathname+'#suppliers');go('suppliers');stores();return
+ }
+ if(k==='alerts'&&user){
+ const who=user,enabled=getSaved('alerts-'+who,false)
+ const allow=!enabled&&await Notification.requestPermission()==='granted'
+ save('alerts-'+who,allow);render();return toast(allow?'Alerts enabled while SYBANO is open':'Browser alerts off')
  }
  if(k==='refresh')return sync()
  if(!ready||!user||user!==sybUser?.id)return sybOpenAuth('login','messages')
@@ -7241,13 +7279,99 @@ $('#sy-all-rfq-grid').before(board)
 const draw=renderSuppliers
 renderSuppliers=()=>sybPublicLoaded?stores():draw()
 window.addEventListener('popstate',()=>setTimeout(stores,0))
-const refresh=()=>{
+const desk=document.createElement('section')
+desk.className='hub'
+queue.after(desk)
+async function operations(){
+ desk.replaceChildren()
+ if(!staff())return
+ const uid=sybUser.id
+ const [requests,reports,audit]=await Promise.all([
+ sybClient.from('sybano_business_verification_requests').select('id,company_id,document_path,tax_document_path,import_document_path,created_at').eq('status','pending').order('created_at').limit(50),
+ table().select('id,subject,body,created_at').eq('kind','report').order('created_at',{ascending:false}).limit(50),
+ sybClient.from('syb_audit').select('*').order('at_time',{ascending:false}).limit(50)])
+ if(!staff()||uid!==sybUser.id)return
+ const section=(label,r,fn)=>'<details><summary>'+label+' · '+(r.data?.length??'Unavailable')+'</summary>'+(r.data||[]).map(fn).join('')+'</details>'
+ desk.innerHTML=box('Staff dashboard',section('Verification queue',requests,r=>box(r.company_id,'<p>'+esc(date(r))+'</p>'+[r.document_path,r.tax_document_path,r.import_document_path].map((path,i)=>path?btn('document',['Business','Tax','Import'][i],path):'').join('')+'<p>'+btn('approve','Approve',r.id)+btn('reject','Reject',r.id)+'</p>'))+section('Reports',reports,r=>box(r.subject,esc(date(r))+'<p>'+esc(r.body)+'</p>'))+section('Recent decisions',audit,r=>box(r.entity,esc(r.ref)+'<p>'+esc(r.before_state)+' → '+esc(r.after_state)+' · '+esc(new Date(r.at_time).toLocaleString())+'</p>')))
+}
+let libraryUser=null,historyKey='',recording=false
+function paintFav(){
+ all('[data-pdp-save]').forEach(b=>{const active=favorites.includes(product()?.id);b.classList.toggle('is-saved',active);b.setAttribute('aria-pressed',String(active));if(b.classList.contains('sx-round'))b.textContent=active?'♥':'♡'})
+ $('#buyer-fav-count').textContent=favorites.length
+}
+async function library(){
  const uid=sybUser?.id||''
+ if(uid!==libraryUser){
+ libraryUser=uid;historyKey='';favorites=uid?[]:getSaved('guest-favorites',[]);paintFav()
+ if(uid){
+ const result=await sybClient.from('sybano_saved_products').select('product_id').eq('user_id',uid)
+ if(sybUser?.id!==uid)return
+ if(!result.error&&result.data)favorites=result.data.map(x=>x.product_id)
+ paintFav()
+ }
+ }
+ const p=product()
+ if(!p||!$('#page-product.active')){historyKey='';return}
+ if(historyKey===p.id)return
+ historyKey=p.id;paintFav()
+ if(uid)await sybClient.from('syb_recent').upsert({user_id:uid,product_id:p.id,visited:new Date().toISOString()})
+ else save('guest-history',[p.id,...getSaved('guest-history',[]).filter(x=>x!==p.id)].slice(0,50))
+}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-pdp-save],.syb-buyer-quick-pair button,[data-hub="document"],[data-hub="approve"],[data-hub="reject"],[data-hub="clear-history"]')
+ if(!el)return
+ e.preventDefault();e.stopImmediatePropagation()
+ const k=el.dataset.hub,key=el.dataset.key,uid=sybUser?.id
+ if(['document','approve','reject'].includes(k)){
+ if(!staff())return
+ if(k==='document'){
+ const res=await sybClient.storage.from('sybano-verification-docs').createSignedUrl(key,60)
+ if(res.error||!staff())return toast('Document access unavailable')
+ panel('Private document','<a target="_blank" rel="noopener noreferrer" href="'+esc(res.data.signedUrl)+'">Open document · 60 second link</a>');return
+ }
+ if(!confirm('Confirm decision on this verification request?'))return
+ const res=await sybClient.rpc('syb_review_company',{request_id:key,approve:k==='approve'})
+ toast(res.error?'Unable to record decision':'Decision recorded');operations();return
+ }
+ if(k==='clear-history'){
+ if(!confirm('Clear your recently viewed products?'))return
+ if(uid){const r=await sybClient.from('syb_recent').delete().eq('user_id',uid);if(r.error)return toast('Could not clear history')}
+ else save('guest-history',[])
+ dialog.close();toast('History cleared');return
+ }
+ if(el.hasAttribute('data-pdp-save')){
+ const p=product();if(!p||recording)return
+ const id=p.id,active=favorites.includes(id)
+ if(uid){
+ recording=true
+ const t=sybClient.from('sybano_saved_products')
+ const res=await(active?t.delete().eq('user_id',uid).eq('product_id',id):t.insert({user_id:uid,product_id:id}))
+ recording=false
+ if(res.error||sybUser?.id!==uid)return toast('Cannot update favorites. Please refresh.')
+ }
+ favorites=active?favorites.filter(x=>x!==id):[id,...favorites]
+ if(!uid)save('guest-favorites',favorites)
+ paintFav();toast(active?'Removed from favorites':'Saved to favorites');return
+ }
+ const history=el===all('.syb-buyer-quick-pair button')[1]
+ let ids=favorites
+ if(history&&uid){
+ const r=await sybClient.from('syb_recent').select('product_id').eq('user_id',uid).order('visited',{ascending:false}).limit(50)
+ if(r.error||sybUser?.id!==uid)return toast('History unavailable')
+ ids=r.data.map(x=>x.product_id)
+ }else if(history)ids=getSaved('guest-history',[])
+ const products=ids.map(id=>sybPublicProducts.find(p=>p.id===id)).filter(Boolean)
+ panel(history?'Recently viewed':'Favorites',products.map(p=>box(p.title,btn('open-item','View product',p.id))).join('')||'<p>No public products here yet.</p>')
+ if(history&&ids.length)dialog.insertAdjacentHTML('beforeend',btn('clear-history','Clear history'))
+},true)
+
+const refresh=()=>{
+ library();const uid=sybUser?.id||''
  if(user!==uid){user=uid;events=[];render();dialog.close();if(channel){sybClient.removeChannel(channel);channel=null}sync()}
  if(revision!==sybPublicRevision){revision=sybPublicRevision;stores()}
- if(storeId()&&location.hash!=='#suppliers')history.replaceState(null,'',location.pathname+location.hash);const key=[location.hash,product()?.id,ready,uid,revision].join('/')
+ if(storeId()&&location.hash!=='#suppliers')history.replaceState(null,'',location.pathname+location.hash);const key=[location.hash,product()?.id,ready,uid,revision,staff()].join('/')
  if(key!==last){
- last=key;if(location.hash==="#suppliers")stores();if(staff()&&$("#page-seller.active"))moderation();else queue.replaceChildren()
+ last=key;if(location.hash==="#suppliers")stores();if(staff()&&$("#page-seller.active")){moderation();operations()}else{queue.replaceChildren();desk.replaceChildren()}
  document.body.classList.toggle('hub-online',ready)
  if(ready)$('#sy-rfq-heading').textContent='Buying requests'
  details()
@@ -7258,4 +7382,30 @@ setInterval(sync,15000)
 document.addEventListener('visibilitychange',sync)
 setTimeout(sync,1200)
 refresh()
-})()</script></body></html>
+})()</script><script>
+(()=>{
+const labels={"Browse":"Kasuwar kaya","Requests":"Buƙatu","Messages":"Saƙonni","Account":"Asusu","Find suppliers for your business":"Nemo masu kaya","Supplier Center":"Cibiyar masu kaya","Post Product":"Ɗora kaya","My Products":"Kayana","Profile Score":"Cikar bayanai","Complete":"An kammala","Company information":"Bayanan kamfani","Sourcing preferences":"Zaɓin sayayya","Account settings":"Saitunan asusu","Verified supplier":"An tantance mai kaya","Send inquiry":"Nemi farashi","Chat":"Yi hira","Write review":"Yi sharhi","Buyer Reviews":"Ra’ayoyin masu siya","Convert price":"Canja kuɗi","Visit store":"Duba shago","Share supplier":"Raba shago","Report product":"Kai ƙara","Copy store link":"Kwafi hanyar shago","All suppliers":"Masu kaya","Post buying request":"Nemi kaya","Open requests":"Buƙatun sayayya","Refresh":"Sabunta","Send quote":"Tura farashi","Reply":"Amsa","Report":"Kai ƙara","Block":"Toshe","Unblock":"Buɗe","Save changes":"Ajiye","Cancel":"Soke","History":"Tarihi","Favorites":"Abin da na ajiye","Recently viewed":"Abin da na duba","Clear history":"Goge tarihi","View product":"Duba kaya","View Product Details":"Duba bayanan kaya","Sign In":"Shiga","Join Free":"Yi rajista","Sign in for messages":"Shiga don ganin saƙonni","Top Products":"Fitattun kaya","Search":"Nema","Buying requests":"Buƙatun sayayya","Search products or suppliers":"Nemo kaya ko masu kaya","Search conversations":"Nemo saƙonni","Search buying leads and buyers":"Nemo buƙatu","Help":"Taimako","Help Center":"Cibiyar taimako","No matching requests.":"Babu buƙatun da suka dace.","No reviews yet":"Babu sharhi tukuna","No public products here yet.":"Babu kayan da za a nuna tukuna.","Price calculator":"Kalkuletar farashi","Convert":"Lissafa","View more":"Duba ƙari","View All":"Duba duka","Upgrade Membership":"Ɗaga matsayin asusu","Request quotation":"Nemi tayin farashi","Business Verification":"Tantance kamfani","Email support":"Tuntuɓi masu taimako","View Profile":"Duba bayanai","Enable alerts":"Kunna sanarwa","Disable alerts":"Dakatar da sanarwa"}
+const original=new WeakMap()
+function translate(){
+ let ha=false;try{ha=localStorage.getItem('sybano_ui_language')==='ha'}catch{}
+ if(!ha&&!document.documentElement.hasAttribute('data-ha'))return
+ document.documentElement.toggleAttribute('data-ha',ha)
+ for(const el of document.querySelectorAll('.bottom-nav span,.page.active button,header button,.page.active h1,.page.active h2,.hub button,.hub h2,.hub>p,.syb-buyer-quick-pair button span,#syb-profile-score-grade,.syb-progress-label strong,#syb-profile-status,.page.active input[placeholder]')){
+ if(el.matches('input')){
+ const str=original.get(el)||el.placeholder
+ if(Object.hasOwn(labels,str)){original.set(el,str);const next=ha?labels[str]:str;if(el.placeholder!==next)el.placeholder=next}
+ }else for(const n of el.childNodes)if(n.nodeType===3){
+ const str=original.get(n)||n.data
+ if(!Object.hasOwn(labels,str.trim()))continue
+ original.set(n,str);const next=ha?str.replace(str.trim(),labels[str.trim()]):str
+ if(next!==n.data)n.data=next
+ }
+ }
+ if(!ha)document.documentElement.removeAttribute('data-ha')
+}
+let pending=false
+new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;translate()})}}).observe(document.body,{childList:true,subtree:true,characterData:true})
+document.addEventListener('click',e=>{if(e.target.closest('[data-syb-lang]'))setTimeout(translate,0)},true)
+translate()
+})()
+</script></body></html>
