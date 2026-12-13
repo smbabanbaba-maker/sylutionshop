@@ -3889,14 +3889,14 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
 #page-profile #sp-panel-settings .syb-profile-form.hidden{display:none!important}
 
 </style><script>
-(()=>{const hash=location.hash.slice(1);if(/^(buyer|buyer-report|seller|seller-products|profile|verification|messages|add-product|products|suppliers|rfqs|product(?:-[a-z0-9-]+)?)$/.test(hash))document.documentElement.classList.add('syb-route-boot');
+(()=>{const hash=location.hash.slice(1);if(/^(buyer|buyer-report|seller|seller-products|profile|verification|messages|add-product|products|suppliers|rfqs|product-(?:\d+|[0-9a-f-]{36}))$/.test(hash))document.documentElement.classList.add('syb-route-boot');
 const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="#f1f3f5"/><g fill="none" stroke="#a5aeb8" stroke-width="2"><rect x="96" y="53" width="48" height="36" rx="5"/><circle cx="109" cy="64" r="4"/><path d="m98 84 13-13 8 7 10-13 13 15"/></g><text x="120" y="110" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#667085">Image unavailable</text></svg>');
 document.addEventListener('error',e=>{const img=e.target;if(img?.tagName!=='IMG'||img.dataset.sybOriginal||img.dataset.sybMediaFailed)return;const url=img.currentSrc||img.getAttribute('src')||'';if(!/https:\/\/(?:images\.unsplash\.com\/|[^/]+\/storage\/v1\/object\/public\/sybano-product-media\/)/i.test(url))return;img.dataset.sybMediaFailed='1';img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=fallback},true);
 })();
 </script>
 <style id="syb-stable-refresh">
 html.syb-route-boot #page-home{display:none!important}
-body.syb-auth-boot .sy-new-header #sy-desktop-profile,body.syb-auth-boot .sy-new-header #syb-top-account,body.syb-auth-boot .sy-new-header #syb-top-register,body.syb-auth-error .sy-new-header #sy-desktop-profile,body.syb-auth-error .sy-new-header #syb-top-account,body.syb-auth-error .sy-new-header #syb-top-register{display:none!important}
+html body.syb-auth-boot.syb-auth-boot .sy-new-header #sy-desktop-profile,html body.syb-auth-boot.syb-auth-boot .sy-new-header #syb-top-account,html body.syb-auth-boot.syb-auth-boot .sy-new-header #syb-top-register,html body.syb-auth-error.syb-auth-error .sy-new-header #sy-desktop-profile,html body.syb-auth-error.syb-auth-error .sy-new-header #syb-top-account,html body.syb-auth-error.syb-auth-error .sy-new-header #syb-top-register{display:none!important}
 .syb-auth-placeholder,.syb-auth-retry,.syb-account-boot-panel{display:none!important}
 @media(min-width:801px){
 html body.syb-auth-boot .syb-auth-placeholder{display:flex!important;width:150px;min-height:35px;align-items:center;gap:8px}
@@ -3944,7 +3944,7 @@ body.syb-auth-error .syb-boot-error-copy{display:block!important}
   </div>
  </div>
 </header>
-<div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small class="sy-mobile-market-label">Global B2B Marketplace</small><small class="sy-mobile-workspace-label">Supplier Workspace</small></span></a><div class="sy-mobile-actions"><button type="button" class="sy-mobile-workspace-upgrade" data-upgrade-preview aria-label="Upgrade membership"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 4.5 4 4.5-7 4.5 7L21 7l-2 12H5L3 7Z"/><path d="M5 16h14"/></svg></button><div class="sy-header-language-wrap sy-header-language-wrap--mobile"><button type="button" class="sy-header-language-button" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false"><span class="sy-header-language-flag" aria-hidden="true">🇬🇧</span><span aria-hidden="true">⌄</span></button><div class="sy-header-language-menu" role="listbox" aria-label="Choose site language" hidden></div></div><button type="button" id="sy-account-avatar-button" class="sy-account-avatar-button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span id="sy-account-avatar-letter">S</span></button></div></div><div id="sy-account-dropdown" class="sy-account-dropdown hidden" role="menu" aria-label="Account menu">
+<div class="sy-mobile-brandbar"><button class="sy-mobile-menu" id="sy-mobile-menu-btn" type="button" aria-label="Open marketplace menu" aria-expanded="false"><span data-icon="menu"></span></button><a href="#home" class="sy-mobile-brand" data-go="home"><span class="sy-symbol">S</span><span><strong>SYBANO</strong><small class="sy-mobile-market-label">Global B2B Marketplace</small><small class="sy-mobile-workspace-label">Supplier Workspace</small></span></a><div class="sy-mobile-actions"><button type="button" class="syb-auth-retry" data-syb-boot-retry aria-label="Retry account loading">Retry</button><button type="button" class="sy-mobile-workspace-upgrade" data-upgrade-preview aria-label="Upgrade membership"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 4.5 4 4.5-7 4.5 7L21 7l-2 12H5L3 7Z"/><path d="M5 16h14"/></svg></button><div class="sy-header-language-wrap sy-header-language-wrap--mobile"><button type="button" class="sy-header-language-button" aria-label="Select language" aria-haspopup="listbox" aria-expanded="false"><span class="sy-header-language-flag" aria-hidden="true">🇬🇧</span><span aria-hidden="true">⌄</span></button><div class="sy-header-language-menu" role="listbox" aria-label="Choose site language" hidden></div></div><button type="button" id="sy-account-avatar-button" class="sy-account-avatar-button" aria-label="Open account menu" aria-haspopup="true" aria-expanded="false" aria-controls="sy-account-dropdown"><span id="sy-account-avatar-letter">S</span></button></div></div><div id="sy-account-dropdown" class="sy-account-dropdown hidden" role="menu" aria-label="Account menu">
 <div class="sy-account-menu-person"><span class="sy-account-menu-avatar" aria-hidden="true">S</span><div><strong id="sy-account-menu-name">SYBANO Member</strong><small id="sy-account-menu-email">Sign in to access your account</small><div class="lv-account-meta"><span id="sy-account-menu-status">Not verified</span><button type="button" id="lv-menu" hidden>Level</button><span class="lv-free" data-account-only>Free</span></div></div></div>
 <section id="lv-box" aria-labelledby="lv-title" hidden>
  <div class="lv-head"><h2 id="lv-title">Verification Details</h2><button id="lv-close" type="button" aria-label="Close verification details">×</button></div>
@@ -4589,7 +4589,7 @@ async function sybLoadPublicProducts(){
  if(!sybClient)return;
  if(sybPublicPending)return sybPublicPending;
  sybPublicLoadError=false;if(!sybPublicLoaded){renderProducts();sybRenderBuyerRecommendations()}
- sybPublicPending=sybFetchPublicProducts().catch(err=>{sybPublicLoadError=true;console.warn('Marketplace load failed',err.message);renderProducts();sybRenderBuyerRecommendations()}).finally(()=>{sybPublicPending=null});
+ sybPublicPending=sybFetchPublicProducts().catch(err=>{sybPublicLoadError=true;console.warn('Marketplace load failed',err.message);if(document.documentElement.classList.contains('syb-route-boot')&&location.hash.startsWith('#product-'))go('products');renderProducts();sybRenderBuyerRecommendations()}).finally(()=>{sybPublicPending=null});
  return sybPublicPending;
 }
 async function sybFetchPublicProducts(){
@@ -4602,7 +4602,7 @@ async function sybFetchPublicProducts(){
  }
  sybVerifiedCompanies=verifiedCompanies;sybPublicProducts=rows.filter(p=>Boolean(verifiedCompanies[p.company_id]));
  sybPublicLoaded=true;sybPublicRevision++;renderProducts();sybRenderBuyerRecommendations();
- const active=location.hash.replace('#','');if(/^product-[0-9a-f-]{36}$/.test(active)){const id=active.slice(8);if(sybPublicProducts.some(p=>p.id===id))syShowProduct(id)}
+ const active=location.hash.replace('#','');if(/^product-[0-9a-f-]{36}$/.test(active)){const id=active.slice(8);if(sybPublicProducts.some(p=>p.id===id))syShowProduct(id);else{go('products');toast('This listing is unavailable or not approved')}}
 }
 const catSelect=document.getElementById('product-category');categories.forEach(([name])=>catSelect.insertAdjacentHTML('beforeend',`<option>${escapeHtml(name)}</option>`));
 const supplierCountryPicker=document.getElementById('supplier-country');
@@ -4662,7 +4662,7 @@ function syShowProduct(id){
  const published=sybPublicProducts.find(x=>x.id===id);
  const real=own||published;
  const product=real?{id:real.id,title:real.title,category:real.category,country:real.country_of_origin,unit:real.unit,moq:real.min_order_quantity,samplePrice:real.currency+' '+real.unit_price,image:(real.image_paths?.length?sybClient.storage.from('sybano-product-media').getPublicUrl(real.image_paths[0]).data.publicUrl:''),description:real.description,status:real.status,company_id:real.company_id,live:true}:demos.find(x=>Number(x.id)===Number(id));
- if(!product){toast('Product not found');return}
+ if(!product){if(document.documentElement.classList.contains('syb-route-boot'))go('products');toast('Product not found');return}
  syCurrentProduct=product;
  const setText=(node,value)=>{document.getElementById(node).textContent=value};
  const where=flagForCountry(product.country);
@@ -4715,7 +4715,7 @@ function syShowProduct(id){
  go('product');
  if(!product.live||product.status==='published'){try{history.replaceState(null,'','#product-'+encodeURIComponent(product.id))}catch{}}
 }
-function sybOpenProductFromHash(id){if(/^\d+$/.test(id)){syShowProduct(Number(id));return}if(sybPublicProducts.find(p=>p.id===id))syShowProduct(id);else if(!sybPublicLoaded)return;else toast('This listing is unavailable or not approved')}
+function sybOpenProductFromHash(id){if(/^\d+$/.test(id)){syShowProduct(Number(id));return}if(sybPublicProducts.find(p=>p.id===id))syShowProduct(id);else if(!sybPublicLoaded)return;else{go('products');toast('This listing is unavailable or not approved')}}
 function syOpenProductInquiry(){
  if(!syCurrentProduct)return;
  document.getElementById('modal-title').textContent='Request a Wholesale Quotation';
@@ -6432,4 +6432,6 @@ html body .sy-clean-rfq-search .sy-site-search button{padding-inline:12px!import
 <script>
 (()=>{const menu=document.querySelector('.sy-clean-more');if(!menu)return;document.addEventListener('click',e=>{if(!menu.contains(e.target)||e.target.closest('.sy-clean-more-panel button'))menu.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false})})();
 </script>
-</body></html>
+<style>
+@media(max-width:800px){html body.syb-auth-error .sy-mobile-actions .syb-auth-retry{display:inline-flex!important;color:#b91030;background:white;border:1px solid #e5e7eb;border-radius:5px;padding:5px;font-size:10px}html body.syb-auth-error #sy-account-avatar-button{display:none!important}}
+</style></body></html>
