@@ -4517,6 +4517,66 @@ body:has(#page-product.active.sx-scrolled:not(.sy-private-preview)) .sy-new-head
 #page-product .sy-pdp-details{padding:10px}
 #page-product .sy-pdp-hero-photo{display:grid;place-items:center;aspect-ratio:1.1!important}
 }
+</style><style>
+#page-product .sm-head,#page-product .sm-tools,#page-product .sm-summary,#page-product .sy-pdp-keyfacts,#page-product .sy-pdp-country-preview,#page-product .sy-pdp-price[hidden]{display:none!important}
+#page-product .sm-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid #e5e8ec;background:white;border-radius:4px;padding:3px 5px;margin:2px;font-size:12px;color:#233147;line-height:1.4}
+#page-product .sm-chip img{width:19px!important;height:13px!important;object-fit:cover}
+#page-product .sm-logo{width:44px;height:44px;flex:none;position:relative;display:grid;place-items:center;border-radius:9px;background:#202a3c;color:white!important;font-weight:700;overflow:hidden}
+#page-product .sm-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:white}
+#page-product .sm-prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:14px 9px;margin:9px 0}
+#page-product .sm-prices span{display:block;font-size:14px;margin-bottom:5px}
+#page-product .sm-prices b{font-size:clamp(23px,6.7vw,31px);letter-spacing:-.035em;font-weight:600}
+#page-product .sm-prices small{color:#596477;font-size:13px}
+#page-product .sm-facts>div,#page-product .sy-pdp-supplier-rows>div,#page-product #sy-pdp-specs>div{display:grid;grid-template-columns:33% minmax(0,1fr);gap:6px;padding:10px 2px;border-bottom:1px solid #ebedf0;font-size:13px;line-height:1.55;align-items:center}
+#page-product .sm-facts>div:only-child{display:block}
+#page-product .sm-facts>div:not(:has(strong)){display:block;background:#f7f9fb;padding:10px}
+#page-product :is(.sm-facts,.sy-pdp-supplier-rows,#sy-pdp-specs)>div>strong{font-weight:500;text-align:left;max-width:none;width:auto;color:#475569!important;white-space:normal}
+#page-product #sy-pdp-specs.sm-short>div:nth-child(n+8){display:none}
+#page-product .sm-show{display:block;margin:12px auto 0;padding:6px 16px;border-radius:8px;border:1px solid #dae0e7;background:white;font-size:13px}
+#page-product .sm-stock{display:inline-block;padding:4px 8px;background:#fff4dd;color:#875200!important;border-radius:5px;font-size:12px}
+#page-product .sm-stock[data-stock=true]{background:#e3faef;color:#007846!important}
+#page-product .sy-pdp-awaiting{display:flex;flex-wrap:wrap;gap:3px;background:white;padding:5px 0}
+#page-product .sy-pdp-signal-grid>div{background:#f3f5f8;border-radius:8px;display:grid;place-content:center;text-align:center;padding:12px 5px;gap:6px}
+#page-product .sy-pdp-signal-grid strong{font-size:15px}
+#page-product .sy-pdp-company{background:linear-gradient(140deg,#dce8ff,#f5f8ff);border:0}
+@media(max-width:960px){
+#page-product .sy-pdp-layout{gap:6px}
+#page-product .sy-pdp-layout>* ,#page-product .sy-pdp-main>*,#page-product .sy-pdp-aside>*{min-width:0;max-width:100%}
+#page-product .sy-pdp-primary,#page-product .sy-pdp-panel,#page-product .sy-pdp-supplier{padding:11px;border:0;border-radius:7px;background:white;box-shadow:none}
+#page-product .sy-pdp-crumb{flex-wrap:nowrap;overflow:hidden;white-space:nowrap;font-size:11px;gap:6px;margin:6px 0}
+#page-product .sy-pdp-crumb>*{min-width:0;text-overflow:ellipsis;overflow:hidden}
+#page-product .sy-pdp-crumb span:last-child{flex:1}
+#page-product .sy-pdp-demo-disclosure{padding:4px 7px;font-size:10px;margin:0 0 5px}
+#page-product .sy-pdp-details{border:0;padding:0;gap:7px}
+#page-product .sy-pdp-hero-photo{aspect-ratio:1.5!important;background:#f7f8fa;border-radius:6px}
+#page-product #sy-pdp-photo{height:100%!important;max-height:none!important;position:absolute;inset:0}
+#page-product .sy-pdp-thumbs:not(:has(button:nth-child(2))),#page-product .syb-original-image-link,#page-product .sy-pdp-overline,#page-product .sy-pdp-actions,#page-product .sy-pdp-takeaway{display:none!important}
+#page-product .sy-social-share{display:flex!important;justify-content:flex-start;gap:9px;padding:6px 0;margin:0;flex-wrap:wrap}
+#page-product.sy-private-preview .sy-social-share{display:none!important}
+#page-product #sy-pdp-title{font-size:18px!important;font-weight:650;line-height:1.46!important;white-space:normal;display:block;max-height:none}
+#page-product .sy-pdp-pricebox{padding:6px 0}
+#page-product .sm-summary{display:flex!important;background:#f0f2f6;border:0;align-items:center;text-align:left;gap:10px;padding:12px;border-radius:8px;font-size:11px}
+#page-product .sm-summary b{display:block;font-size:15px;margin-bottom:4px}
+#page-product .sy-pdp-company-cols,#page-product #sy-pdp-specs{grid-template-columns:minmax(0,1fr)}
+#page-product .sy-pdp-signal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#page-product h2{font-size:17px!important;line-height:1.35}
+#page-product h3{font-size:15px}
+#page-product .sy-pdp-company-body{padding:10px;background:white;border-radius:8px}
+#page-product .sy-pdp-supplier-name strong,#page-product .sy-pdp-company-identity strong{font-size:16px}
+#page-product.active.sx-scrolled:not(.sy-private-preview) .sm-head{display:flex!important;position:fixed;inset:0 0 auto;align-items:center;gap:7px;background:white;box-shadow:0 2px 9px #11223318;padding:8px;z-index:1101}
+body:has(#page-product.active.sx-scrolled:not(.sy-private-preview)) .sy-new-header{visibility:hidden}
+#page-product .sm-head img{width:36px;height:36px;object-fit:contain}
+#page-product .sm-head div{flex:1;min-width:0;font-size:13px}
+#page-product .sm-head :is(b,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-product .sm-head button{flex:none;width:32px;height:32px;font-size:19px}
+#page-product.active.sx-scrolled .sm-tools{display:grid!important;position:fixed;right:0;bottom:18%;background:white;box-shadow:0 2px 12px #24364b20;z-index:90;border-radius:8px 0 0 8px}
+#page-product .sm-tools button{font-size:10px;background:none;border:0;border-bottom:1px solid #eee;padding:7px 3px;color:#465569}
+#page-product .sm-tools span{display:block;font-size:16px}
+#page-product.active .sx-strip{justify-content:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom))}
+#page-product .sx-strip .sy-pdp-cta{order:-1;max-width:180px;flex:auto}
+#page-product .sx-strip .sy-pdp-alt{max-width:105px;flex:auto}
+#page-product .sy-pdp-similar>*{width:100%;min-width:0}
+}
 </style></head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
@@ -4617,16 +4677,16 @@ body:has(#page-product.active.sx-scrolled:not(.sy-private-preview)) .sy-new-head
 </section>
 <section id="page-product" class="page sy-pdp" aria-label="Wholesale product details">
  <dialog class="sx-view" aria-label="Enlarged product photo"><img alt="Enlarged product"><button class="sx-round" aria-label="Close">×</button></dialog>
-<div class="sx-strip"><img alt=""><div class="sx-label"><b></b><small></small></div><button class="sy-pdp-alt" data-pdp-chat>Chat info</button><button class="sy-pdp-cta" data-pdp-inquiry>Draft Inquiry</button><button class="sx-round" data-pdp-save aria-label="Save product">♡</button><button class="sx-round" data-pdp-share aria-label="Copy product link">↗</button></div>
+<div class="sm-head"><img alt=""><div><b></b><small></small></div><button class="sx-round" data-pdp-save aria-label="Save product">♡</button><button class="sx-round" data-pdp-share aria-label="Share product">↗</button></div><div class="sm-tools"><button class="sm-spec"><span>▤</span>Specs</button><button data-go="rfqs"><span>◎</span>RFQ</button><button class="sm-top"><span>↑</span>Top</button></div><div class="sx-strip"><img alt=""><div class="sx-label"><b></b><small></small></div><button class="sy-pdp-alt" data-pdp-chat>Chat info</button><button class="sy-pdp-cta" data-pdp-inquiry>Draft Inquiry</button><button class="sx-round" data-pdp-save aria-label="Save product">♡</button><button class="sx-round" data-pdp-share aria-label="Copy product link">↗</button></div>
 <nav class="sy-pdp-crumb" aria-label="Breadcrumb"><button data-go="home">Home</button><span>/</span><button data-go="products">Wholesale Products</button><span>/</span><span id="sy-pdp-crumb-title">Product details</span></nav>
  <p class="sy-pdp-demo-disclosure"><span data-icon="info"></span> Product detail preview — prices, photos and supplier information are illustrative. No real offers, verified sellers, certificates or reviews are connected.</p>
  <div class="sy-pdp-layout">
   <div class="sy-pdp-main">
    <div class="sy-pdp-primary">
     <div class="sy-pdp-gallery"><div class="sy-pdp-hero-photo"><img id="sy-pdp-photo" alt="Sample product photograph" src="" width="760" height="760"><span class="sy-pdp-demo-tag">Sample product</span><button class="sx-round" data-sx-step="-1" aria-label="Previous photo">‹</button><button class="sx-round sx-next" data-sx-step="1" aria-label="Next photo">›</button><button class="sx-round" data-pdp-save aria-label="Save product">♡</button></div><div class="sy-pdp-thumbs"><button class="active" type="button" data-pdp-photo="0" aria-label="View product sample image"><img id="sy-pdp-thumb" alt="Product image thumbnail" src="" width="72" height="72"></button><div class="sy-pdp-gallery-note">Illustrative photo · More images require a real supplier listing.</div></div><a id="syb-original-image-link" class="syb-original-image-link" href="#" target="_blank" rel="noopener noreferrer" hidden>View original image ↗</a><div class="sy-social-share" aria-label="Share this wholesale product"><span class="sy-social-label">Share on</span><button class="sy-social-btn sy-facebook" type="button" data-social-share="facebook" title="Share on Facebook" aria-label="Share product on Facebook"><img src="https://cdn.simpleicons.org/facebook/1877F2" width="21" height="21" loading="lazy" alt="Facebook" decoding="async"></button><button class="sy-social-btn sy-x" type="button" data-social-share="x" title="Share on X" aria-label="Share product on X"><img src="https://cdn.simpleicons.org/x/111111" width="21" height="21" loading="lazy" alt="X" decoding="async"></button><button class="sy-social-btn sy-linkedin" type="button" data-social-share="linkedin" title="Share on LinkedIn" aria-label="Share product on LinkedIn"><svg class="sy-linkedin-mark" viewBox="0 0 24 24" width="21" height="21" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.35V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></button><button class="sy-social-btn sy-whatsapp" type="button" data-social-share="whatsapp" title="Share on WhatsApp" aria-label="Share product on WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" width="21" height="21" loading="lazy" alt="WhatsApp" decoding="async"></button><button class="sy-social-btn sy-copylink" type="button" data-social-share="copy" title="Copy product link" aria-label="Copy product link"><span data-icon="copy"></span></button></div><div class="sx-store"><b></b><button class="sx-link">Supplier details ↓</button></div></div>
-    <div class="sy-pdp-details"><div class="sy-pdp-overline"><span id="sy-pdp-category">Product category</span><span class="sy-pdp-soft-pill">DEMO LISTING</span></div><h1 id="sy-pdp-title">Product details</h1><div class="sy-pdp-rating"><span class="sy-pdp-statusdot"></span> Supplier not verified <span>·</span> Reviews not available</div><div class="sy-pdp-pricebox"><span class="sy-pdp-smallcap">Illustrative wholesale price</span><div class="sy-pdp-price"><strong id="sy-pdp-price">Quote required</strong><small id="sy-pdp-unit"></small></div><div class="sy-pdp-pricehint">Final quotation, quantity discounts and availability must be confirmed by the supplier.</div></div><div class="sy-pdp-keyfacts"><div><span data-icon="package"></span><small>Minimum order</small><strong id="sy-pdp-moq">—</strong></div><div><span data-icon="globe"></span><small>Sample country</small><strong id="sy-pdp-country">—</strong></div><div><span data-icon="credit"></span><small>Payment terms</small><strong>Not provided</strong></div><div><span data-icon="send"></span><small>Trade terms</small><strong>Not provided</strong></div></div><div class="sy-pdp-takeaway"><h3>Buying information</h3><p>Confirm specifications, target quantity, packaging, shipping destination and payment terms before negotiating a B2B purchase.</p></div><div class="sy-pdp-actions"><button class="sy-pdp-cta" type="button" data-pdp-inquiry><span data-icon="mail"></span> Draft Inquiry</button><button class="sy-pdp-alt" type="button" data-pdp-save><span data-icon="heart"></span> Save Product</button><button class="sy-pdp-alt" type="button" data-pdp-share><span data-icon="share"></span> Share</button></div></div>
+    <div class="sy-pdp-details"><div class="sy-pdp-overline"><span id="sy-pdp-category">Product category</span><span class="sy-pdp-soft-pill">DEMO LISTING</span></div><h1 id="sy-pdp-title">Product details</h1><div class="sy-pdp-rating"><span class="sy-pdp-statusdot"></span> Supplier not verified <span>·</span> Reviews not available</div><div class="sy-pdp-pricebox"><span class="sy-pdp-smallcap">Illustrative wholesale price</span><div class="sy-pdp-price"><strong id="sy-pdp-price">Quote required</strong><small id="sy-pdp-unit"></small></div><div class="sm-prices"></div><div class="sy-pdp-pricehint">Final quotation, quantity discounts and availability must be confirmed by the supplier.</div></div><div class="sm-facts"></div><button class="sm-summary"></button><div class="sy-pdp-keyfacts"><div><span data-icon="package"></span><small>Minimum order</small><strong id="sy-pdp-moq">—</strong></div><div><span data-icon="globe"></span><small>Sample country</small><strong id="sy-pdp-country">—</strong></div><div><span data-icon="credit"></span><small>Payment terms</small><strong>Not provided</strong></div><div><span data-icon="send"></span><small>Trade terms</small><strong>Not provided</strong></div></div><div class="sy-pdp-takeaway"><h3>Buying information</h3><p>Confirm specifications, target quantity, packaging, shipping destination and payment terms before negotiating a B2B purchase.</p></div><div class="sy-pdp-actions"><button class="sy-pdp-cta" type="button" data-pdp-inquiry><span data-icon="mail"></span> Draft Inquiry</button><button class="sy-pdp-alt" type="button" data-pdp-save><span data-icon="heart"></span> Save Product</button><button class="sy-pdp-alt" type="button" data-pdp-share><span data-icon="share"></span> Share</button></div></div>
    </div>
-   <section class="sy-pdp-panel"><h2>Product Specifications</h2><div class="sy-pdp-specs" id="sy-pdp-specs"></div></section>
+   <section class="sy-pdp-panel"><h2>Product Specifications</h2><div class="sy-pdp-specs" id="sy-pdp-specs"></div><button class="sm-show">Show more</button></section>
    <section class="sy-pdp-panel"><h2>Product description</h2><div class="sx-copy sx-fold"><p id="sy-pdp-description"></p><img loading="lazy" class="sx-desc" alt="Product detail"></div><button class="sx-link sx-expand">Show more ⌄</button><div class="sy-pdp-notice">This is an illustrative catalogue listing. Technical claims, certifications, origin and quality must be supported by the real supplier before publication.</div></section>
    <section class="sy-pdp-panel"><h2>Product Certificates</h2><div class="sy-pdp-empty"><span data-icon="file"></span><strong>No certificates available</strong><p>Real suppliers will be able to submit documents for review. Verification is not active for these samples.</p></div></section>
    <section class="sy-pdp-panel"><h2>Buyer Reviews</h2><div class="sy-pdp-empty"><span data-icon="star"></span><strong>No verified reviews yet</strong><p>Ratings will appear only after genuine reviews are supported.</p></div></section>
@@ -4640,7 +4700,7 @@ body:has(#page-product.active.sx-scrolled:not(.sy-private-preview)) .sy-new-head
    <section class="sy-pdp-panel sx-catalog" hidden><div class="sy-pdp-heading"><h2>Products from this supplier</h2><button>View all</button></div><div class="sy-pdp-similar"></div></section>
    <section class="sy-pdp-panel"><div class="sy-pdp-heading"><h2>Similar Products</h2><button data-go="products">Explore all <span data-icon="arrow"></span></button></div><div class="sy-pdp-similar" id="sy-pdp-similar"></div></section>
   </div>
-  <aside class="sy-pdp-aside"><div class="sy-pdp-supplier"><div class="sy-pdp-supplier-head"><h2>Supplier Information</h2><span>DEMO</span></div><div class="sy-pdp-supplier-name"><div class="sy-pdp-avatar"><span data-icon="building"></span></div><div><strong>Sample supplier profile</strong><small>Not registered · Not verified</small></div></div><div class="sy-pdp-supplier-country"><span id="sy-pdp-side-country"></span></div><button class="sx-visit sx-link" hidden>Visit store ↓</button><div class="sy-pdp-supplier-rows"><div><span>Business type</span><strong>Not provided</strong></div><div><span>Response rate</span><strong>Not available</strong></div><div><span>Company documents</span><strong>Not submitted</strong></div><div><span>Export markets</span><strong>Not provided</strong></div></div><button class="sy-pdp-cta" type="button" data-pdp-inquiry><span data-icon="mail"></span> Draft Inquiry</button><button class="sy-pdp-alt" type="button" data-pdp-chat>Chat unavailable</button><p class="sy-pdp-aside-note">Chat is unavailable. Inquiries are saved on this device only.</p></div><section class="sy-pdp-aside-leads"><div class="sy-pdp-aside-lead-title"><span>Top Buying Leads</span><small>DEMO</small></div><p>Explore sample sourcing requests relevant to this marketplace.</p><div id="sy-pdp-leads"></div><button class="sy-pdp-all-leads" data-go="rfqs">Explore All Buying Leads <span data-icon="arrow"></span></button></section></aside>
+  <aside class="sy-pdp-aside"><div class="sy-pdp-supplier"><div class="sy-pdp-supplier-head"><h2>Contact this supplier</h2><span>DEMO</span></div><div class="sy-pdp-supplier-name"><div class="sy-pdp-avatar"><span data-icon="building"></span></div><div><strong>Sample supplier profile</strong><small>Not registered · Not verified</small></div></div><div class="sy-pdp-supplier-country"><span id="sy-pdp-side-country"></span></div><button class="sx-visit sx-link" hidden>Visit store ↓</button><div class="sy-pdp-supplier-rows"><div><span>Business type</span><strong>Not provided</strong></div><div><span>Response rate</span><strong>Not available</strong></div><div><span>Company documents</span><strong>Not submitted</strong></div><div><span>Export markets</span><strong>Not provided</strong></div></div><button class="sy-pdp-cta" type="button" data-pdp-inquiry><span data-icon="mail"></span> Draft Inquiry</button><button class="sy-pdp-alt" type="button" data-pdp-chat>Chat unavailable</button><p class="sy-pdp-aside-note">Chat is unavailable. Inquiries are saved on this device only.</p></div><section class="sy-pdp-aside-leads"><div class="sy-pdp-aside-lead-title"><span>Top Buying Leads</span><small>DEMO</small></div><p>Explore sample sourcing requests relevant to this marketplace.</p><div id="sy-pdp-leads"></div><button class="sy-pdp-all-leads" data-go="rfqs">Explore All Buying Leads <span data-icon="arrow"></span></button></section></aside>
  </div>
 </section>
 <section id="page-products" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Products</span><h1 class="section-title" style="margin-top:6px">Explore wholesale products</h1><p class="section-sub">Browse wholesale products from approved suppliers.</p></div></div><div class="notice">Only approved supplier listings appear here. Seller quotations and messaging are not yet live.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="product-search" placeholder="Search products..." aria-label="Search products"/></div><select id="product-category" class="select" aria-label="Filter category"><option value="all">All categories</option></select><select id="product-sort" class="select" aria-label="Sort products"><option value="default">Best matches</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select><span id="product-count" class="view-note"></span></div><div id="all-products" class="products"><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div></div></section>
@@ -4748,7 +4808,7 @@ body:has(#page-product.active.sx-scrolled:not(.sy-private-preview)) .sy-new-head
     <label class="ap-field"><span class="ap-label-title">Brand / model</span><input name="brand" maxlength="180" placeholder="e.g. Jinko / Tiger Neo"></label>
     <label class="ap-field"><span class="ap-label-title">Availability</span><select name="availability"><option value="">Not specified</option><option>In Stock</option><option>Made to Order</option><option>Out of Stock</option></select></label>
     <label class="ap-field"><span class="ap-label-title">Delivery time</span><input name="leadTime" maxlength="150" placeholder="e.g. Within 7 days"></label>
-    <label class="ap-field ap-wide"><span class="ap-label-title">Technical specifications</span><textarea name="specifications" rows="3" maxlength="3500" placeholder="e.g. Power: 550W; Dimensions: 2278 × 1134 mm"></textarea></label>
+    <label class="ap-field"><span class="ap-label-title">Packaging</span><input name="packaging" maxlength="300" placeholder="25 kg sacks"></label><label class="ap-field"><span class="ap-label-title">Weight (kg)</span><input name="weight" maxlength="300" placeholder="25"></label><label class="ap-field"><span class="ap-label-title">Payment terms</span><input name="paymentTerms" maxlength="300" placeholder="T/T, L/C"></label><label class="ap-field"><span class="ap-label-title">Trade terms</span><input name="tradeTerms" maxlength="300" placeholder="FOB, CIF"></label><label class="ap-field"><span class="ap-label-title">Port of loading</span><input name="port" maxlength="300" placeholder="Lagos, Nigeria"></label><label class="ap-field"><span class="ap-label-title">Export markets</span><input name="markets" maxlength="300" placeholder="Nigeria, Ghana, United States"></label><label class="ap-field"><span class="ap-label-title">Bulk pricing</span><input name="tiers" maxlength="300" placeholder="100:25, 200:20"><small>Quantity:unit price in listing currency. Use increasing quantities above MOQ.</small></label><label class="ap-field"><span class="ap-label-title">Price negotiation</span><input name="negotiation" maxlength="300" placeholder="Open to negotiation"></label><label class="ap-field ap-wide"><span class="ap-label-title">Technical specifications</span><textarea name="specifications" rows="3" maxlength="3500" placeholder="e.g. Power: 550W; Dimensions: 2278 × 1134 mm"></textarea></label>
    </div>
   </details>
   <label class="ap-check"><input name="accuracy" required type="checkbox"><span>I confirm that the product details are accurate.</span></label>
@@ -5204,7 +5264,8 @@ async function sybFetchPublicProducts(){
  if(products.error)throw Error(products.error.message);
  const rows=products.data||[],companyIds=[...new Set(rows.map(p=>p.company_id))],verifiedCompanies={};
  if(companyIds.length){
-  const companies=await sybClient.from('sybano_companies').select('id,name,country,verification_status').in('id',companyIds).eq('verification_status','verified');
+  let companies=await sybClient.from('sybano_companies').select('id,name,country,verification_status,business_type,year_established,employee_range,annual_revenue_range,logo_path').in('id',companyIds).eq('verification_status','verified');
+  if(companies.error)companies=await sybClient.from('sybano_companies').select('id,name,country,verification_status').in('id',companyIds).eq('verification_status','verified');
   if(companies.error)throw Error(companies.error.message);for(const c of companies.data||[])verifiedCompanies[c.id]=c;
  }
  sybVerifiedCompanies=verifiedCompanies;sybPublicProducts=rows.filter(p=>Boolean(verifiedCompanies[p.company_id]));
@@ -5265,6 +5326,59 @@ document.addEventListener('click',e=>{
  if(button&&syCurrentProduct){e.preventDefault();syShareProduct(syCurrentProduct,button.dataset.socialShare)}
 });
 let syCurrentProduct=null;
+function syTradeDetail(p,c,raw,x,origin){
+ const root=document.getElementById('page-product'),q=k=>root.querySelector(k),esc=t=>escapeHtml(String(t??'')),demo=!p.live&&p.id===102;
+ const f=demo?{availability:'In Stock',packaging:'25 kg sacks',weight:'25 per sack',tradeTerms:'FOB, CIF',paymentTerms:'T/T',port:'Laem Chabang, Thailand',markets:'Nigeria, United States, United Kingdom, Ghana, United Arab Emirates',tiers:'1000:1720, 2500:1650',negotiation:'Open to negotiation',leadTime:'10–15 days',specifications:'Processing: Washed; Roast: Unroasted; Form: Whole beans'}:x;
+ const chip=v=>'<span class="sm-chip">'+countryFlagMarkup(v)+' '+esc(v)+'</span>';
+ const markets=String(f.markets||'').split(/[,;\n]/).map(t=>t.trim()).filter(Boolean);
+ const flags=markets.map(chip).join('')||'Not specified';
+ const country=c?.country||(demo?origin:''),company=c?.name||(demo?'Sample Coffee Exporter':p.live?'Supplier profile':'Sample supplier');
+ const verified=c?.verification_status==='verified',status=verified?'Verified supplier':p.live?'Not verified':'Demo supplier';
+ const avatar=()=>{const el=document.createElement('span');el.className='sm-logo';el.textContent=company.slice(0,2).toUpperCase();if(c?.logo_path){const img=new Image();img.alt='';img.onerror=()=>img.remove();img.src=sybClient.storage.from('sybano-company-media').getPublicUrl(c.logo_path).data.publicUrl;el.append(img)}return el};
+ for(const k of ['.sy-pdp-company-icon','.sy-pdp-avatar'])q(k).replaceChildren(avatar());
+ for(const k of ['.sy-pdp-supplier-name strong','.sy-pdp-company-identity strong'])q(k).textContent=company;
+ const unit=p.unit||'unit',moq=raw?.min_order_quantity||(demo?500:null),base=raw?.unit_price||(demo?1800:null);
+ const price=n=>{try{return new Intl.NumberFormat('en-US',{style:'currency',currency:raw?.currency||'USD',minimumFractionDigits:0,maximumFractionDigits:6}).format(n)}catch{return String(n)}};
+ const tiers=base?[[moq,base],...syTradeTiers(f.tiers,moq)||[]]:[];
+ q('.sm-prices').innerHTML=tiers.map(([qty,n])=>'<div><span>≥ '+esc(Number(qty).toLocaleString())+' '+esc(unit)+'</span><b>'+esc(price(n))+'</b><small> / '+esc(unit)+'</small></div>').join('');
+ q('.sy-pdp-price').hidden=!!tiers.length;
+ q('.sy-pdp-takeaway p').textContent=[p.category,origin,f.availability,f.leadTime].filter(Boolean).join(' · ');
+ q('.sy-pdp-crumb button[data-go="products"]').textContent=p.category||'Products';
+ q('.sy-pdp-pricehint').textContent=demo?'Example prices and terms only.':p.live?'Confirm the final quote with the supplier.':'Illustrative price only.';
+ const row=(a,b)=>'<div><span>'+esc(a)+'</span><strong>'+b+'</strong></div>';
+ q('.sm-facts').innerHTML=(f.availability?'<b class="sm-stock" data-stock="'+(f.availability==='In Stock')+'">'+esc(f.availability)+'</b>':'')+
+ (f.negotiation?'<div>⇄ '+esc(f.negotiation)+'</div>':'')+row('Origin',chip(origin))+(country?row('Supplier country',chip(country)):'')+(markets.length?row('Export markets',flags):'')+
+ ['packaging','paymentTerms','tradeTerms','port','leadTime'].filter(k=>f[k]).map(k=>row(sybFieldLabels[k],esc(f[k]))).join('');
+ const summary=q('.sm-summary');summary.innerHTML='<div><b>'+esc(company)+'</b><div>'+(country?chip(country):'')+' '+esc(status)+'</div></div>';summary.prepend(avatar());
+ summary.onclick=()=>q('.sx-store button').click();
+ const spec=q('#sy-pdp-specs');
+ const fields=[['Product',p.title],['Category',p.category],['Minimum order',moq?moq+' '+unit:p.moq],['Country of origin',origin],...Object.entries(f).filter(([k])=>!['tiers','markets','specifications'].includes(k)).map(([k,v])=>[sybFieldLabels[k]||k,v])];
+ if(f.specifications)String(f.specifications).split(/[;\n]/).filter(t=>t.trim()).forEach(t=>{const i=t.indexOf(':');fields.push(i>0&&i<45?[t.slice(0,i).trim(),t.slice(i+1).trim()]:['Specification',t])});
+ spec.innerHTML=fields.filter(([,v])=>v).map(([a,b])=>row(a,esc(b))).join('')+(markets.length?row('Export markets',flags):'');
+ const show=q('.sm-show');show.hidden=spec.children.length<=7;
+ function expand(on){spec.classList.toggle('sm-short',!on);show.textContent=on?'Show less ⌃':'Show more ⌄';show.setAttribute('aria-expanded',String(on))}
+ expand(false);show.onclick=()=>expand(spec.classList.contains('sm-short'));
+ if(demo)q('#sy-pdp-description').textContent='Sample listing · Washed green coffee beans from Thailand, supplied unroasted for commercial roasting. A 500 kg minimum order contains 20 sacks of 25 kg each. Compare the price breaks above for larger orders.\n\nBefore placing an order, request a sample, crop date, moisture report and shipping quote for your destination.';
+ q('.sy-pdp-supplier-rows').innerHTML=row('Business type',esc(c?.business_type||(demo?'Exporter · Demo':'Not specified')))+row('Main export markets',flags);
+ q('.sy-pdp-signals h3').textContent='Company overview';
+ q('.sy-pdp-signal-grid').innerHTML=[['Year established',c?.year_established],['Employees',c?.employee_range],['Annual revenue',c?.annual_revenue_range],['Public products',p.company_id?sybPublicProducts.filter(a=>a.company_id===p.company_id).length:null],['Business type',c?.business_type],['Export markets',markets.length||null],['Minimum order',moq?moq+' '+unit:p.moq],['Lead time',f.leadTime]].filter(([,v])=>v).map(([a,b])=>row(a,esc(b))).join('');
+ q('.sy-pdp-company-cols p').textContent=demo?'Illustrative destinations for this sample listing.':'Destinations listed by the supplier.';
+ q('.sy-pdp-awaiting').setAttribute('aria-label','Export destinations');
+ q('.sy-pdp-country-preview').innerHTML='<span id="sy-pdp-export-origin">'+chip(origin)+'</span>';
+ q('.sy-pdp-awaiting').innerHTML=flags;
+ q('.sy-pdp-verify-rows').innerHTML=row('Company profile',esc(status))+row('Verification level','Not published');
+ q('.sm-head b').textContent=p.title;q('.sm-head small').textContent=[base?price(base)+' / '+unit:p.samplePrice,moq?'Min. '+moq+' '+unit:p.moq,f.tradeTerms].filter(Boolean).join(' · ');
+ const thumb=q('.sm-head img');thumb.hidden=!p.image;if(p.image)thumb.src=p.image;
+ q('.sm-top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+ q('.sm-spec').onclick=()=>{window.scrollTo({top:spec.getBoundingClientRect().top+scrollY-100,behavior:'smooth'})};
+}
+function syTradeTiers(value,min){
+ if(!String(value||'').trim())return [];
+ let last=Number(min);const out=[];
+ for(const part of value.split(',')){if(!/^\s*\d+(?:\.\d+)?\s*:\s*\d+(?:\.\d+)?\s*$/.test(part))return null;
+ const [n,v]=part.split(':').map(Number);if(!(n>last&&v>0&&Number.isFinite(n)&&Number.isFinite(v)))return null;out.push([n,v]);last=n}
+ return out;
+}
 function sxProduct(product,company,pics,parsed,where){
  const root=document.getElementById('page-product'),q=s=>root.querySelector(s),all=s=>Array.from(root.querySelectorAll(s));
  const verified=company?.verification_status==='verified',name=company?.name||(product.live?'Supplier profile':'Sample supplier'),status=verified?'Verified':'Not verified';
@@ -5349,7 +5463,7 @@ function syShowProduct(id){
  if(thumbHolder){thumbHolder.innerHTML=pics.map((url,i)=>'<button type="button" data-syb-gallery="'+i+'" class="'+(i===0?'active':'')+'"><img '+sybImageAttrs(url,'thumb')+' loading="lazy" alt="Product photo '+(i+1)+'" width="72" height="72"></button>').join('')+(product.live?'':'<div class="sy-pdp-gallery-note">Illustrative sample photograph</div>');
  thumbHolder.querySelectorAll('[data-syb-gallery]').forEach(btn=>btn.addEventListener('click',()=>{sybSetResponsiveImage(img,pics[Number(btn.dataset.sybGallery)],'detail');if(originalLink)originalLink.href=pics[Number(btn.dataset.sybGallery)]||'#';thumbHolder.querySelectorAll('button').forEach(t=>t.classList.toggle('active',t===btn))}));
  }
- const demoNote=document.querySelector('.sy-pdp-demo-disclosure');if(demoNote)demoNote.textContent=product.live?(published?'Published wholesale product listing':'Seller listing preview · Status: '+product.status+'. Not visible to public buyers.'):'Sample product preview — prices, photos and supplier details are illustrative.';
+ const demoNote=document.querySelector('.sy-pdp-demo-disclosure');if(demoNote)demoNote.textContent=product.live?(published?'Published wholesale product listing':'Seller listing preview · Status: '+product.status+'. Not visible to public buyers.'):'Demo · Sample prices, supplier and trade details.';
  const fakeTag=document.querySelector('.sy-pdp-demo-tag');if(fakeTag)fakeTag.textContent=product.live?(published?'Wholesale product':'Seller preview · '+product.status):'Sample product';
  const fakePill=document.querySelector('.sy-pdp-soft-pill');if(fakePill)fakePill.textContent=product.live?product.status.toUpperCase():'DEMO LISTING';
  if(product.live){
@@ -5376,6 +5490,7 @@ function syShowProduct(id){
  const terms=String(product.title||'').toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>3);const matches=(typeof syRfqRecords!=='undefined'?syRfqRecords:[]).filter(l=>{const name=String(l.title||'').toLowerCase();return terms.some(w=>name.includes(w))});const leads=matches.slice(0,3);
  document.getElementById('sy-pdp-leads').innerHTML=leads.length?leads.map(l=>'<div class="sy-pdp-mini-lead"><span>Sample RFQ</span><strong>'+escapeHtml(l.title)+'</strong><small>'+escapeHtml(l.qty)+' · '+escapeHtml(l.terms)+' · '+escapeHtml(l.location)+'</small><p>'+escapeHtml(l.desc)+'</p></div>').join(''):'<p class="sy-pdp-mini-empty">No matching sample buying leads for this product.</p>';
  const isPrivate=product.live&&!published;document.getElementById('page-product').classList.toggle('sy-private-preview',!!isPrivate);img.hidden=!product.image;document.querySelector('.sy-pdp-hero-photo').classList.toggle('sy-no-product-photo',!product.image);sxProduct(product,product.live?(own?sybCompany:sybVerifiedCompanies[product.company_id]):null,pics,parsed,where);
+ syTradeDetail(product,product.live?(own?sybCompany:sybVerifiedCompanies[product.company_id]):null,real,parsed?.extras||{},where.country);
  const fav=favorites.includes(product.id);
  document.querySelectorAll('[data-pdp-save]').forEach(x=>x.classList.toggle('is-saved',fav));
  go('product');
@@ -5466,8 +5581,8 @@ sybCategorySearch.addEventListener('keydown',e=>{if(e.key==='Escape')sybCategory
 document.addEventListener('click',e=>{if(!e.target.closest('.ap-category-field'))sybCategoryClose()});
 function sybCategorySet(name,sub=''){if(sybCategoryTaxonomy[name])sybCategoryPick(name,sub);else{sybCategoryValue.value='';sybCategorySearch.value=name||'';sybSubcategory.disabled=true;sybSubcategory.innerHTML='<option value="">Select a category first</option>'}}
 
-const sybDetailsKeys=['subcategory','brand','specifications','availability','leadTime'];
-const sybFieldLabels={subcategory:'Subcategory',brand:'Brand / Model',specifications:'Key Specifications',availability:'Availability',leadTime:'Delivery / Lead Time'};
+const sybDetailsKeys=['subcategory','brand','specifications','availability','leadTime',...["packaging","weight","paymentTerms","tradeTerms","port","markets","tiers","negotiation"]];
+const sybFieldLabels={subcategory:'Subcategory',brand:'Brand / Model',specifications:'Key Specifications',availability:'Availability',leadTime:'Delivery / Lead Time',...{"packaging":"Packaging","weight":"Weight (kg)","paymentTerms":"Payment terms","tradeTerms":"Trade terms","port":"Port of loading","markets":"Export markets","tiers":"Bulk pricing","negotiation":"Price negotiation"}};
 function sybSplitDescription(text){const [body,...rest]=String(text||'').split('\n\nProduct specifications:\n');const extras={};rest.join('\n').split('\n').forEach(line=>{const i=line.indexOf(': ');if(i<0)return;const label=line.slice(0,i),value=line.slice(i+2);const key=Object.keys(sybFieldLabels).find(k=>sybFieldLabels[k]===label);if(key)extras[key]=value});return {body,extras}}
 const sybStatus=m=>{document.getElementById('ap-auth-status').textContent=m};
 function sybPhotoClear(){sybFiles=[];sybCover=0;document.getElementById('ap-photos').value='';sybPhotoRender()}
@@ -5538,7 +5653,7 @@ document.addEventListener('click',async e=>{
  if(preview){syShowProduct(preview.dataset.sybPreview);return}
  if(edit){
  const p=sybListings.find(x=>x.id===edit.dataset.sybEdit);if(!p)return;
- const form=document.getElementById('ap-form'),fields={title:p.title,category:p.category,details:sybSplitDescription(p.description).body,brand:sybSplitDescription(p.description).extras.brand||'',specifications:sybSplitDescription(p.description).extras.specifications||'',availability:sybSplitDescription(p.description).extras.availability||'',leadTime:sybSplitDescription(p.description).extras.leadTime||'',price:p.unit_price,currency:p.currency,unit:p.unit,moq:p.min_order_quantity,country:p.country_of_origin};
+ const form=document.getElementById('ap-form'),fields={...sybSplitDescription(p.description).extras,title:p.title,category:p.category,details:sybSplitDescription(p.description).body,brand:sybSplitDescription(p.description).extras.brand||'',specifications:sybSplitDescription(p.description).extras.specifications||'',availability:sybSplitDescription(p.description).extras.availability||'',leadTime:sybSplitDescription(p.description).extras.leadTime||'',price:p.unit_price,currency:p.currency,unit:p.unit,moq:p.min_order_quantity,country:p.country_of_origin};
  for(const [k,v] of Object.entries(fields)){const input=form.elements.namedItem(k);if(input)input.value=v??''}
  sybCategorySet(p.category,sybSplitDescription(p.description).extras.subcategory||'');apSetCountry(p.country_of_origin);sybEditing=p.id;sybPhotoClear();go('add-product');toast('Editing listing. Existing photos will remain unless replaced.');
  }
@@ -5560,7 +5675,8 @@ async function sybSaveProduct(submit){
  const d=Object.fromEntries(new FormData(form).entries());
  if(!(Number(d.price)>0&&Number(d.moq)>0)){toast('Price and MOQ must be greater than zero');return}
  if(submit&&!sybFiles.length&&!sybEditing){toast('Add at least one product photo for review');return}
- const details=sybDetailsKeys.filter(k=>String(d[k]||'').trim()).map(k=>sybFieldLabels[k]+': '+String(d[k]).trim()).join('\n');
+ if(!syTradeTiers(d.tiers,d.moq)){toast('Enter increasing quantities above MOQ as quantity:price, e.g. 100:25, 200:20');return}
+ const details=sybDetailsKeys.filter(k=>String(d[k]||'').trim()).map(k=>sybFieldLabels[k]+': '+String(d[k]).trim().replace(/\r?\n/g,'; ')).join('\n');
  const description=d.details.trim()+(details?'\n\nProduct specifications:\n'+details:'');
  const payload={company_id:sybCompany.id,owner_id:sybUser.id,title:d.title.trim(),description,category:d.category,country_of_origin:d.country.trim(),currency:d.currency,unit:d.unit.toLowerCase(),unit_price:Number(d.price),min_order_quantity:Number(d.moq),status:'draft'};
  sybSaving=true;const saveButton=document.getElementById('ap-save-draft'),reviewButton=document.getElementById('ap-submit-review');saveButton.disabled=reviewButton.disabled=true;sybButtonBusy(submit?reviewButton:saveButton,true);
