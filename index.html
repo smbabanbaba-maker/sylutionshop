@@ -4151,6 +4151,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
  <aside class="sp-score-column">
   <section class="sp-score-card"><div class="sp-score-heading"><h2>Profile Score</h2><span id="sp-score-mobile-label">Incomplete</span><button type="button" id="sp-score-expand" aria-expanded="false" aria-controls="sp-score-breakdown" aria-label="Show profile score breakdown"><span aria-hidden="true">›</span></button></div><p>Calculated from your completed account details.</p>
    <div class="sp-score-wheel" id="sp-score-wheel" style="--sp-score:0"><strong id="syb-profile-complete-value">0%</strong></div>
+   <div id="score-caption"></div>
    <div id="sp-score-breakdown" class="sp-score-breakdown"><div class="sp-score-summary" id="syb-profile-complete-note">Fill in the sections below</div>
    <div class="sp-score-items">
     <button type="button" data-sp-jump="personal"><span id="sp-personal-dot" class="sp-score-dot"></span><span>Account information</span><small id="sp-personal-count">0 missing</small></button>
@@ -4916,6 +4917,15 @@ document.getElementById('syb-global-reminder-action')?.addEventListener('click',
  go(dest);
 });
 
+function renderScoreTone(score){
+ const [label,ring,ink]=score===100?['Complete','#219653','#137441']:score>=80?['Excellent','#65A30D','#46700A']:score>=60?['Good','#EAAA08','#885900']:score>=40?['In progress','#F97316','#B54708']:score>=20?['Fair','#EF4438','#C42A1D']:['Incomplete','#D92D20','#BD241A'];
+ for(const id of ['score-caption','syb-profile-score-grade','sp-score-mobile-label'])sybText(id,label);
+ for(const id of ['sp-score-wheel','score-caption','syb-progress-profile','syb-buyer-progress-ring','syb-profile-score-fill']){
+  const el=document.getElementById(id);if(!el)continue;
+  el.style.setProperty('--score-ring',ring);el.style.setProperty('--score-ink',ink);
+  el.style.setProperty('--filled',score+'%');
+ }
+}
 function sybRenderAccount(){
  const logged=!!sybUser,person=logged?sybAccountProfile:null,company=logged?sybCompany:null,source=person?.sourcing_preferences||{};
  const pref=source.settings||{};
@@ -5003,18 +5013,13 @@ function sybRenderAccount(){
  for(const id of ['syb-profile-level','syb-buyer-aside-level'])sybText(id,'Level '+profileLevel);
  sybText('syb-profile-level-pill','L'+profileLevel);
  sybText('syb-profile-score-label',score+'%');
- sybText('syb-profile-score-grade',score>=80?'Excellent':score>=60?'Good':score>=30?'Fair':'Incomplete');
- // Progress color reflects completion only, not business verification.
- const scoreTone=score>=80?'success':score>=60?'good':score>=30?'fair':'low';
- for(const id of ['syb-progress-profile','syb-profile-score-grade','syb-profile-score-label','syb-buyer-progress']){
-  const el=document.getElementById(id);if(el)el.dataset.progressTone=scoreTone;
- }
+ renderScoreTone(score);
  sybText('syb-buyer-level','Profile Level '+profileLevel+' · '+score+'% complete');
  sybText('syb-buyer-progress-ring',score+'%');
  for(const id of ['syb-profile-score-fill','syb-buyer-progress-ring','syb-progress-profile'])document.getElementById(id)?.style.setProperty('--syb-score',String(score));
  const buyerProgress=document.getElementById('syb-buyer-progress');
  if(buyerProgress)buyerProgress.title='Profile level is based on completed account and company details; it does not mean business verification.';
- sybText('sp-score-mobile-label',score===100?'Complete':score>=75?'Good':score>=40?'In progress':'Incomplete');
+
  sybText('syb-profile-complete-note',done+' of '+total+' core profile details completed · optional fields excluded');
  svRender();
  document.getElementById('sp-score-wheel')?.style.setProperty('--sp-score',String(score));
@@ -5984,4 +5989,15 @@ html body main.wrap #page-profile.profile-workspace.active{width:100%!important;
  };
 })();
 </script>
+<style>
+@property --filled {syntax:"<percentage>";initial-value:0%;inherits:true}
+#page-profile.profile-workspace #sp-score-wheel,#page-profile.profile-workspace #syb-progress-profile #syb-profile-score-label,#page-buyer #syb-buyer-progress #syb-buyer-progress-ring{
+ background:radial-gradient(closest-side,#fff 80%,transparent 83%),conic-gradient(var(--score-ring,#D92D20) var(--filled),#edf0f4 0)!important;color:#000!important;
+}
+#page-profile.profile-workspace #sp-score-wheel{margin:15px auto 8px!important}
+#page-profile.profile-workspace #score-caption,#page-profile.profile-workspace #syb-progress-profile #syb-profile-score-grade{color:var(--score-ink)!important;font-weight:700!important;text-align:center}
+#score-caption{font-size:16px;margin-bottom:8px}
+#page-profile #syb-progress-profile #syb-profile-score-fill{background:var(--score-ring)!important}
+@media(prefers-reduced-motion:no-preference){#sp-score-wheel,#syb-progress-profile,#syb-buyer-progress-ring{transition:--filled .55s ease-out!important}}
+</style>
 </body></html>
