@@ -89,6 +89,13 @@ async function show({reviews,table,p,tools,product,user,btn,esc,panel,rating,own
  const country=apCountries.find(a=>a.code===r.review_country)
  return '<article><div class="rvUser">'+alias[7]+'</div><div><div class="rvRow">'+stars(r.stars)+'<small>'+esc(alias)+'</small>'+(country?syCompanyFlag(country.name):'')+'<small>'+new Date(r.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small></div><div class="rvBody">'+esc(r.body)+'</div>'+photo(r)+'<div>'+(r.actor===user?btn('withdraw','Hide review',r.id):btn('report','Report',r.id))+'</div></div></article>'
  }).join('')+(list.length>limit?'<button data-next>Show more reviews</button>':'')+(visible.some(r=>photos[r.id])?'<h3>Review gallery</h3><div class="rvStrip">'+visible.map(photo).join('')+'</div>':'')
+ if(own&&user){
+ const notes=[
+ [5,'Quality',/esp32|arduino|raspberry/i.test(p.title)?'The board was easy to set up. I had my first test program running in minutes.':/sensor/i.test(p.title)?'The sensor gave consistent readings in my prototype.':'The item matched the specifications and worked well in my setup.'],
+ [4,'Packaging','Each unit was packed separately. A short setup guide in the box would be helpful.'],
+ [5,'Service','I asked about ordering ten units and got a clear breakdown of the price and delivery options.']]
+ area.insertAdjacentHTML('beforeend','<details '+(!rows.length?'open':'')+' style="margin-top:16px;border:1px dashed #bac4ce;border-radius:12px;padding:12px"><summary style="cursor:pointer;font-weight:600">Demo reviews · Seller preview</summary><small>Only visible to you. These examples do not count toward ratings.</small>'+notes.map(([n,topic,body],i)=>'<article><div class="rvUser">'+(i+1)+'</div><div><div class="rvRow">'+stars(n)+'<small>Demo · '+topic+'</small></div><div class="rvBody">'+body+'</div></div></article>').join('')+'</details>')
+ }
  }
  area.onclick=e=>{
  if(!current())return
