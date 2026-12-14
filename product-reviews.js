@@ -25,6 +25,22 @@ dialog.hub .rvPick input{position:absolute;opacity:0;width:100%;height:100%;inse
 .rvPick label:has(~ label input:checked) span,.rvPick label:has(input:checked) span{color:#f6b000}
 .rvPick input:focus-visible+span{outline:2px solid #333}
 `
+style.textContent+=`
+#product-feedback .rv article{background:white;box-shadow:none;border:0;border-top:1px solid #edf0f3;border-radius:0;padding:16px 0;gap:9px;grid-template-columns:30px minmax(0,1fr)}
+#product-feedback .rv .rvUser{overflow:hidden}
+.rv .rvMeta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;line-height:1.3}
+.rv .rvMeta .rvStars{font-size:15px;letter-spacing:.3px;white-space:nowrap}
+.rv .rvIdentity{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#484e58;white-space:nowrap}
+.rv .rvNation{display:inline-flex;align-items:center;font-size:15px}
+.rv .rvNation img{width:18px;height:13px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px #0001}
+.rv .rvMeta time,.rv .rvTopic{font-size:11.5px;color:#646b75;white-space:nowrap}
+.rv .rvTopic{display:block;margin-top:4px}
+.rv .rvDemo{padding:14px 0 0;margin-top:14px;border-top:1px solid #e2e6eb}
+.rv .rvDemo summary{cursor:pointer;font-size:14px;font-weight:600;margin-bottom:4px}
+.rv .rvDemo>small{display:block;margin-bottom:12px}
+.rv .rvBody{font-size:14px;line-height:1.55;color:#16181d}
+@media(max-width:380px){.rv .rvMeta{gap:4px 6px}.rv .rvMeta .rvStars{font-size:14px}.rv .rvMeta time{font-size:11px}}
+`
 document.head.append(style)
 const topics=['Quality','Packaging','Value','Delivery','Service']
 const options=list=>list.map(t=>'<option>'+t+'</option>').join('')
@@ -67,6 +83,17 @@ async function show({reviews,table,p,tools,product,user,btn,esc,panel,rating,own
  }
  const avg=rows.length?(rows.reduce((s,r)=>s+r.stars,0)/rows.length).toFixed(1):''
  const stars=n=>'<span class="rvStars" aria-label="'+n+' out of 5">'+'★'.repeat(Math.round(n))+'<i>'+'★'.repeat(5-Math.round(n))+'</i></span>'
+ function reviewer(r,demo=false){
+ const hash=Array.from(String(r.actor)).reduce((n,c)=>(Math.imul(n,31)+c.charCodeAt(0))>>>0,7)
+ const alias=demo?r.alias:String.fromCharCode(65+hash%26)+'***'+String.fromCharCode(97+(hash>>>8)%26)
+ const variant=demo?r.variant:hash%4
+ const [bg,shirt,hair,skin]=[['#dfeee9','#16645b','#241d23','#9b6040'],['#eeeaff','#5657a1','#26243d','#f1bf96'],['#ffebe1','#984426','#4a2d25','#c98058'],['#e2efff','#2b5689','#201c25','#78482d']][variant]
+ const avatar='<div class="rvUser" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="'+bg+'"/><path fill="'+shirt+'" d="M3 33Q5 22 16 22T29 33Z"/><path fill="'+skin+'" d="M13 19h6v5q-3 4-6 0Z"/><ellipse cx="16" cy="14" rx="7" ry="8" fill="'+skin+'"/><path fill="'+hair+'" d="'+(variant%2?'M8 16Q5 3 16 4Q26 3 24 17L21 11Q14 14 12 9Z':'M8 15Q5 10 9 7Q9 3 14 4Q19 1 22 6Q27 7 24 16L21 10Q17 12 11 10Z')+'"/><path d="M13 15v.6m6-.6v.6M14.5 18.4q1.5 1.3 3 0" stroke="#302321" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg></div>'
+ const country=apCountries.find(a=>a.code===r.review_country)
+ const flag=country?'<span class="rvNation" role="img" title="'+esc(country.name)+'" aria-label="'+esc(country.name)+'"><img alt="" loading="lazy" src="https://flagcdn.com/'+country.code.toLowerCase()+'.svg" onerror="this.replaceWith(document.createTextNode(\''+Array.from(country.code,c=>String.fromCodePoint(127397+c.charCodeAt(0))).join('')+'\'))"></span>':''
+ const date=new Date(r.created_at)
+ return avatar+'<div><div class="rvMeta">'+stars(r.stars)+'<span class="rvIdentity" title="Reviewer alias">'+esc(alias)+flag+'</span><time datetime="'+date.toISOString()+'">'+date.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</time></div>'+(r.review_topic?'<span class="rvTopic">'+(demo?'Demo · ':'')+esc(r.review_topic)+'</span>':'')
+ }
  const total=rows.length+' rating'+(rows.length===1?'':'s')
  rating.textContent='Verified supplier · '+(avg?avg+' / 5 · '+total:'No reviews yet')
  const write=own||rows.some(r=>r.actor===user)?'':btn('review','Write review','')
@@ -85,16 +112,14 @@ async function show({reviews,table,p,tools,product,user,btn,esc,panel,rating,own
  area.innerHTML='<div class="rvRow">'+(avg?'<strong>'+avg+'</strong>'+stars(+avg)+'<small>'+total+'</small>':'<span>No reviews yet</span>')+write+'</div><small>Community reviews · Purchases are not verified</small>'+
  (filters.length>1?'<div class="rvFilter">'+filters.map(t=>'<button data-topic="'+t+'" aria-pressed="'+(selected===t)+'">'+t+' ('+get(t).length+')</button>').join('')+'</div>':'')+
  visible.map(r=>{
- const alias='Member '+r.actor.slice(0,1).toUpperCase()+'***'+r.actor.slice(-1)
- const country=apCountries.find(a=>a.code===r.review_country)
- return '<article><div class="rvUser">'+alias[7]+'</div><div><div class="rvRow">'+stars(r.stars)+'<small>'+esc(alias)+'</small>'+(country?syCompanyFlag(country.name):'')+'<small>'+new Date(r.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small></div><div class="rvBody">'+esc(r.body)+'</div>'+photo(r)+'<div>'+(r.actor===user?btn('withdraw','Hide review',r.id):btn('report','Report',r.id))+'</div></div></article>'
+ return '<article>'+reviewer(r)+'<div class="rvBody">'+esc(r.body)+'</div>'+photo(r)+'<div>'+(r.actor===user?btn('withdraw','Hide review',r.id):btn('report','Report',r.id))+'</div></div></article>'
  }).join('')+(list.length>limit?'<button data-next>Show more reviews</button>':'')+(visible.some(r=>photos[r.id])?'<h3>Review gallery</h3><div class="rvStrip">'+visible.map(photo).join('')+'</div>':'')
  if(own&&user){
  const notes=[
  [5,'Quality',/esp32|arduino|raspberry/i.test(p.title)?'The board was easy to set up. I had my first test program running in minutes.':/sensor/i.test(p.title)?'The sensor gave consistent readings in my prototype.':'The item matched the specifications and worked well in my setup.'],
  [4,'Packaging','Each unit was packed separately. A short setup guide in the box would be helpful.'],
  [5,'Service','I asked about ordering ten units and got a clear breakdown of the price and delivery options.']]
- area.insertAdjacentHTML('beforeend','<details '+(!rows.length?'open':'')+' style="margin-top:16px;border:1px dashed #bac4ce;border-radius:12px;padding:12px"><summary style="cursor:pointer;font-weight:600">Demo reviews · Seller preview</summary><small>Only visible to you. These examples do not count toward ratings.</small>'+notes.map(([n,topic,body],i)=>'<article><div class="rvUser">'+(i+1)+'</div><div><div class="rvRow">'+stars(n)+'<small>Demo · '+topic+'</small></div><div class="rvBody">'+body+'</div></div></article>').join('')+'</details>')
+ area.insertAdjacentHTML('beforeend','<details class="rvDemo" '+(!rows.length?'open':'')+'><summary>Demo reviews · Seller preview</summary><small>Example profiles, flags and dates. Excluded from public ratings.</small>'+notes.map(([n,topic,body],i)=>'<article>'+reviewer({variant:i,alias:['A***u','K***a','M***s'][i],stars:n,review_country:['NG','GH','GB'][i],review_topic:topic,created_at:['2026-12-12T12:00Z','2026-12-08T12:00Z','2026-11-28T12:00Z'][i]},true)+'<div class="rvBody">'+esc(body)+'</div></div></article>').join('')+'</details>')
  }
  }
  area.onclick=e=>{
