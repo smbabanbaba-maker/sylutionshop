@@ -5305,7 +5305,14 @@ body.s26 .marketTile .mtHeart{display:none}
 }
 </style><link rel="stylesheet" href="/supplier-view.css?v=1">
 <style>html:root body.s26 #page-product.market-view :is(.sy-pdp-identity-state,.sy-pdp-supplier-head>span):has(.trustLine):before{display:none!important}
-#page-product .trustLine{vertical-align:middle}
+#page-product .trustLine,.mtTrust .trustLine{vertical-align:middle;display:inline-flex;align-items:center;gap:2px}
+html body.s26 .trustLine>svg{width:16px!important;height:18px!important;flex:none}
+html:root body #sy-account-dropdown #lv-menu,html:root body #syb-buyer-aside-level,html:root body #page-profile.profile-workspace #syb-profile-level-pill,html:root body #page-profile.profile-workspace #syb-progress-profile #syb-profile-level{font-size:9px!important;line-height:13px!important;min-height:16px!important;padding:1px 4px!important;gap:2px!important;box-shadow:none!important}
+html:root body #page-profile.profile-workspace #syb-progress-profile #syb-profile-level:before{width:10px;height:9px}
+html body .trade-tier{gap:2px;padding:1px 3px}
+html body .trade-tier strong{font-size:9px!important}
+html body .trade-tier .trade-shield svg{width:12px;height:12px}
+html body #syb-buyer-level{font-size:10px!important}
 html body.s26 #page-product .sy-pdp-supplier-head>span:has(.trustLine){background:none!important;padding:0!important}
 html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:none!important}
 </style></head>
@@ -6188,7 +6195,7 @@ function syTrustBadge(company){
  const filled=[name=== 'Supplier'?null:name,country,company?.business_type,company?.year_established,company?.employee_range,company?.logo_path].filter(v=>v&&String(v).trim()).length
  const level=filled>=5?3:filled>=3?2:1
 
- return '<span class="trustLine">'+'<span>Verified</span><svg role="img" aria-label="Public company profile level '+level+'" viewBox="0 0 24 26" width="21" height="23"><title>Company profile completeness · L'+level+'</title><path d="M12 1.5Q16 4 22 4.7V13Q22 20 12 24.5Q2 20 2 13V4.7Q8 4 12 1.5Z" fill="#f5fff9" stroke="#099057" stroke-width="1.35"/><text x="12" y="16.5" text-anchor="middle" fill="#067444" font-family="Inter26,Arial,sans-serif" font-size="11.8" font-weight="600">L'+level+'</text></svg>'+'</span>'
+ return '<span class="trustLine">'+'<span>Verified</span><svg role="img" aria-label="Public company profile level '+level+'" viewBox="0 0 24 26" width="16" height="18"><title>Company profile completeness · L'+level+'</title><path d="M12 1.5Q16 4 22 4.7V13Q22 20 12 24.5Q2 20 2 13V4.7Q8 4 12 1.5Z" fill="#f5fff9" stroke="#099057" stroke-width="1.35"/><text x="12" y="16.5" text-anchor="middle" fill="#067444" font-family="Inter26,Arial,sans-serif" font-size="11.8" font-weight="600">L'+level+'</text></svg>'+'</span>'
 }
 function sybPublicCard(p){
  const img=p.image_paths?.[0]?sybClient?.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:'';
