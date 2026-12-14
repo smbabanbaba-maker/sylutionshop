@@ -5303,6 +5303,11 @@ html body.s26 .marketTile .mtPrice{font-size:clamp(14px,4vw,17px)}
 body.s26 .marketTile .mtPrice small,body.s26 .marketTile .mtMoq{font-size:11.5px}
 body.s26 .marketTile .mtHeart{display:none}
 }
+</style><link rel="stylesheet" href="/supplier-view.css?v=1">
+<style>html:root body.s26 #page-product.market-view :is(.sy-pdp-identity-state,.sy-pdp-supplier-head>span):has(.trustLine):before{display:none!important}
+#page-product .trustLine{vertical-align:middle}
+html body.s26 #page-product .sy-pdp-supplier-head>span:has(.trustLine){background:none!important;padding:0!important}
+html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:none!important}
 </style></head>
 <body class="syb-auth-boot s26">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
@@ -6178,22 +6183,27 @@ async function sybUploadProductImage(file,owner,productId){
  return path;
 }
 
+function syTrustBadge(company){
+ const name=company.name,country=company.country
+ const filled=[name=== 'Supplier'?null:name,country,company?.business_type,company?.year_established,company?.employee_range,company?.logo_path].filter(v=>v&&String(v).trim()).length
+ const level=filled>=5?3:filled>=3?2:1
+
+ return '<span class="trustLine">'+'<span>Verified</span><svg role="img" aria-label="Public company profile level '+level+'" viewBox="0 0 24 26" width="21" height="23"><title>Company profile completeness · L'+level+'</title><path d="M12 1.5Q16 4 22 4.7V13Q22 20 12 24.5Q2 20 2 13V4.7Q8 4 12 1.5Z" fill="#f5fff9" stroke="#099057" stroke-width="1.35"/><text x="12" y="16.5" text-anchor="middle" fill="#067444" font-family="Inter26,Arial,sans-serif" font-size="11.8" font-weight="600">L'+level+'</text></svg>'+'</span>'
+}
 function sybPublicCard(p){
  const img=p.image_paths?.[0]?sybClient?.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:'';
  const company=sybVerifiedCompanies[p.company_id],name=company?.name||'Supplier';
  const country=company?.country||'';
  const id=escapeHtml(p.id),title=escapeHtml(p.title),unit=escapeHtml(p.unit||''),verified=company?.verification_status==='verified'
  const price=p.unit_price==null?'Get quote':escapeHtml(p.currency)+' '+Number(p.unit_price).toLocaleString('en-US',{maximumFractionDigits:8})
- const filled=[name=== 'Supplier'?null:name,country,company?.business_type,company?.year_established,company?.employee_range,company?.logo_path].filter(v=>v&&String(v).trim()).length
- const level=filled>=5?3:filled>=3?2:1
- const icon=d=>'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="'+d+'"/></svg>'
+  const icon=d=>'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="'+d+'"/></svg>'
  return `<article class="marketTile">
  <div class="mtPic"><button data-product-open="${id}" aria-label="View ${title}">${img?'<img '+sybImageAttrs(img,'card')+' loading="lazy" alt="'+title+'">':'Photo unavailable'}</button>
  <button class="mtHeart" data-mt-save="${id}" aria-pressed="false" aria-label="Save ${title}">${icon('M12 21 3 12C-3 5 6-1 12 6c6-7 15-1 9 6Z')}</button></div>
  <button class="mtTitle" title="${title}" data-product-open="${id}">${title}</button>
  <div class="mtPrice">${price}${unit&&p.unit_price!=null?' <small>/ '+unit+'</small>':''}</div>
  <div class="mtMoq">Min. order: ${escapeHtml(p.min_order_quantity)} ${unit}</div>
- <div class="mtTrust" title="${escapeHtml(name)}">${syCompanyFlag(country)}${verified?'<span>Verified</span><svg role="img" aria-label="Public company profile level '+level+'" viewBox="0 0 24 26" width="21" height="23"><title>Company profile completeness · L'+level+'</title><path d="M12 1.5Q16 4 22 4.7V13Q22 20 12 24.5Q2 20 2 13V4.7Q8 4 12 1.5Z" fill="#f5fff9" stroke="#099057" stroke-width="1.35"/><text x="12" y="16.5" text-anchor="middle" fill="#067444" font-family="Inter26,Arial,sans-serif" font-size="11.8" font-weight="600">L'+level+'</text></svg>':''}</div></article>`;
+ <div class="mtTrust" title="${escapeHtml(name)}">${syCompanyFlag(country)}${verified?syTrustBadge(company):''}</div></article>`;
 }
 
 function sybProductSkeletons(n=4){return Array.from({length:n},()=>'<div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div>').join('')}
@@ -6318,6 +6328,18 @@ document.addEventListener('click',e=>{
  if(button&&syCurrentProduct){e.preventDefault();syShareProduct(syCurrentProduct,button.dataset.socialShare)}
 });
 let syCurrentProduct=null;
+function syRegionShares(codes){
+ const regions={'West Africa':'BJ BF CV CI GM GH GN GW LR ML MR NE NG SN SL TG','North Africa':'DZ EG LY MA SD TN EH','Southern Africa':'BW LS NA ZA SZ','East Africa':'BI KM DJ ER ET KE MG MW MU YT MZ RE RW SC SO SS UG TZ ZM ZW','Central Africa':'AO CM CF TD CG CD GQ GA ST','North America':'CA US GL BM PM','Latin America & Caribbean':'MX AR BR BZ BO CL CO CR CU DO EC GT HN JM NI PA PE PR PY SV TT UY VE','Europe':'AL AD AT BE BA BG BY CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MC MD ME MK MT NL NO PL PT RO RS RU SE SI SK SM UA VA','Asia':'AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TM TR TW UZ VN YE','Oceania':'AU NZ FJ GU PG WS TO VU NC PF'}
+ const totals=new Map()
+ for(const code of codes){
+ const region=Object.keys(regions).find(k=>regions[k].split(' ').includes(code))||'Other destinations'
+ totals.set(region,(totals.get(region)||0)+1)
+ }
+ return '<small>Share of listed destinations</small>'+[...totals].sort((a,b)=>b[1]-a[1]).map(([name,n])=>{
+ const pct=Math.round(100*n/codes.length)
+ return '<div class="regionShare">'+name+'<i><em style="width:'+pct+'%"></em></i><small>'+pct+'%</small></div>'
+ }).join('')
+}
 function syTradeDetail(p,c,raw,x,origin){
  const root=document.getElementById('page-product'),q=k=>root.querySelector(k),esc=t=>escapeHtml(String(t??'')),demo=!p.live&&p.id===102;
  const f=demo?{availability:'In Stock',packaging:'25 kg sacks',weight:'25 per sack',tradeTerms:'FOB, CIF',paymentTerms:'T/T',port:'Laem Chabang, Thailand',markets:'Nigeria, United States, United Kingdom, Ghana, United Arab Emirates',tiers:'1000:1720, 2500:1650',negotiation:'Open to negotiation',leadTime:'10–15 days',specifications:'Processing: Washed; Roast: Unroasted; Form: Whole beans'}:x;
@@ -6352,7 +6374,15 @@ function syTradeDetail(p,c,raw,x,origin){
  q('.sm-facts').innerHTML=(f.availability?'<b class="sm-stock" data-stock="'+(f.availability==='In Stock')+'">'+esc(f.availability)+'</b>':'')+
  (moq?row('Minimum order',esc(moq+' '+unit)):'')+(f.negotiation?row('Negotiation',esc(f.negotiation)):'')+(hasOrigin?row('Origin',chip(origin)):'')+(country?row('Supplier country',chip(country)):'')+(markets.length?row('Export markets',flags):'')+
  ['packaging','paymentTerms','tradeTerms','port','leadTime'].filter(k=>f[k]).map(k=>row(sybFieldLabels[k],esc(f[k]))).join('');
- const summary=q('.sm-summary');summary.innerHTML='<div><b>'+syCompanyFlag(c?.country)+esc(company)+'</b><div>'+esc(country)+' '+esc(status)+'</div></div>';summary.prepend(avatar());
+ const trust=verified?syTrustBadge(c):esc(status)
+ const summary=q('.sm-summary')
+ summary.innerHTML='<div><b>'+esc(company)+'</b><div class="companyMeta">'+syCompanyFlag(country)+esc(country)+trust+'</div></div>';summary.prepend(avatar())
+ identity.textContent=company
+ const line=q('.sy-pdp-supplier-name .country-line')
+ if(line)line.innerHTML=syCompanyFlag(country)+' '+esc(country)
+ if(verified)for(const sel of ['.sy-pdp-supplier-head>span','.sy-pdp-identity-state'])q(sel).innerHTML=trust
+ q('#sy-pdp-company-country').innerHTML=syCompanyFlag(country)+' '+esc(country)
+ q('.sx-visit').textContent='Visit store'
  summary.onclick=()=>q('.sx-store button').click();
  const spec=q('#sy-pdp-specs');
  const fields=[['Product',p.title],['Category',p.category],['Minimum order',moq?moq+' '+unit:p.moq],['Country of origin',hasOrigin?origin:null],...Object.entries(f).filter(([k])=>!['tiers','markets','specifications'].includes(k)).map(([k,v])=>[sybFieldLabels[k]||k,v])];
@@ -6375,7 +6405,7 @@ function syTradeDetail(p,c,raw,x,origin){
  const section=q('.sy-pdp-company-cols')
  const destinations=[...new Set(markets.map(v=>isoCodeForCountry(v)||v))]
  const listed=destinations.length>0
- const options=listed?destinations:['US','UM','GB','AE','TN']
+ const options=destinations
  const label=v=>apCountries.find(a=>a.code===v)?.name||v
  const supplierCountry=c?.country||country
  section.querySelector('p').textContent=demo?'Illustrative destinations for this sample listing.':listed?'Based on destinations listed by the supplier.':'Select a country to ask about shipping. Delivery is not confirmed.'
@@ -6384,10 +6414,11 @@ function syTradeDetail(p,c,raw,x,origin){
  area.setAttribute('aria-label',listed?'Supplier export markets':'Suggested shipping destinations')
  const badge=v=>'<button type="button" class="sy-destination" data-destination="'+esc(label(v))+'" aria-pressed="false">'+countryFlagMarkup(v==='UM'?'US':v)+'<span>'+esc(label(v))+'</span></button>'
  area.innerHTML='<div class="sy-tags">'+options.map(badge).join('')+'</div>'
+ if(listed)area.insertAdjacentHTML('beforeend',syRegionShares(destinations))
  if(!demo&&p.live){
  const select=document.createElement('select')
  select.setAttribute('aria-label','Choose a shipping destination')
- select.add(new Option('Choose another country',''))
+ select.add(new Option(listed?'Choose another country':'Choose a country',''))
  apCountries.forEach(a=>select.add(new Option(a.name,a.name)))
  const action=document.createElement('div')
  action.className='sy-ship'
@@ -6468,6 +6499,14 @@ function sxProduct(product,company,pics,parsed,where){
  const measure=()=>toggle.hidden=fold.classList.contains('sx-fold')&&fold.scrollHeight<=267;
  q('.sx-desc').onload=measure;requestAnimationFrame(measure);
  const thumbs=all('[data-syb-gallery]');
+ box.querySelector('.photoIndex')?.remove()
+ if(thumbs.length&&product.image){
+ const meter=document.createElement('span');meter.className='photoIndex';meter.setAttribute('aria-live','polite')
+ meter.innerHTML='<svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3"/><circle cx="7" cy="7" r="1.6"/><path d="M3 16l8-7 6 5"/></svg><span></span>'
+ box.append(meter)
+ const count=i=>meter.lastChild.textContent=(i+1)+'/'+thumbs.length
+ count(0);thumbs.forEach((t,i)=>t.addEventListener('click',()=>count(i)))
+ }
  function step(n){if(thumbs.length<2)return;const i=thumbs.findIndex(t=>t.classList.contains('active'));const next=thumbs[(i+n+thumbs.length)%thumbs.length];next.click();next.scrollIntoView({block:'nearest',inline:'nearest'})}
  for(const b of all('[data-sx-step]')){b.hidden=thumbs.length<2;b.onclick=()=>step(Number(b.dataset.sxStep))}
  let start,swipe=false;
@@ -6941,6 +6980,15 @@ function sybRenderAccount(){paintBuyerSeal();
  sybText('sy-desktop-name',person?.display_name||'',logged?'SYBANO Member':'Guest');
  document.getElementById('sy-desktop-status')?.classList.toggle('hasSeal',company?.verification_status==='verified');sybText('sy-desktop-status',company?.verification_status==='verified'?'Verified supplier':logged?'My account':'Sign in');
  const menuAvatar=document.querySelector('.sy-account-menu-avatar');
+ const topAccount=document.getElementById('sy-account-avatar-button')
+ if(topAccount){
+ topAccount.classList.toggle('confirmed',!!logged&&company?.verification_status==='verified')
+ topAccount.querySelector('.myMark')?.remove()
+ if(logged&&sybClient&&(company?.logo_path||person?.avatar_path)){
+ const mark=new Image();mark.className='myMark';mark.alt='';mark.onerror=()=>mark.remove()
+ mark.src=sybClient.storage.from(company?.logo_path?'sybano-company-media':'sybano-avatars').getPublicUrl(company?.logo_path||person.avatar_path).data.publicUrl
+ topAccount.append(mark)
+ }}
  const avatarUrl=logged&&person?.avatar_path&&sybClient?sybClient.storage.from('sybano-avatars').getPublicUrl(person.avatar_path).data.publicUrl:null;
  for(const target of [document.querySelector('#page-profile .sp-avatar'),menuAvatar,document.getElementById('sy-desktop-avatar'),document.querySelector('.syb-buyer-avatar'),document.querySelector('.sy-mobile-profile-avatar')]){
   if(!target)continue;
