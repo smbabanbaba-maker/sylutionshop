@@ -4895,6 +4895,65 @@ html:root body #page-product.market-view .sm-facts>div{display:flex!important;fl
 .pc button[type=submit]{background:#df0736;color:white}
 .pc h2{font-size:19px}
 .sy-lc-actions{flex-wrap:wrap}
+</style><style>html body :is(#home-products,#all-products,#mtSupplierGrid,.mtGrid):has(.marketTile){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:10px!important;padding:0!important;background:transparent!important}
+.marketTile{min-width:0;background:white;border:1px solid #e7eaee;border-radius:12px;padding:9px;display:flex;flex-direction:column;gap:7px;color:#182133;font:14px/1.35 Arial,sans-serif;transition:box-shadow .18s}
+.marketTile:hover{box-shadow:0 6px 20px #20335016}
+.marketTile button{border:0;background:none;color:inherit;cursor:pointer;padding:0;font:inherit}
+.mtPic{position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:#f5f7fa}
+.mtPic button:first-child,.mtPic img{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.marketTile .mtHeart{position:absolute;right:7px;top:7px;border-radius:50%;background:#fffffff5;width:32px;height:32px;color:#536073;box-shadow:0 1px 6px #19273b22;display:grid;place-items:center}
+.mtHeart[aria-pressed=true] svg{color:#e70636;fill:currentColor}
+.marketTile .mtTitle,.mtPrice,.mtMoq,.mtSeller span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;min-width:0}
+.marketTile .mtTitle{font-weight:600;margin-top:3px}
+.mtPrice{font-size:clamp(16px,1.2vw,22px);font-weight:700;letter-spacing:-.4px}
+.mtPrice small,.mtMoq{font:13px Arial;color:#566373;letter-spacing:0}
+.mtSeller,.mtActions,.mtActions button{display:flex;align-items:center;gap:5px}
+.mtSeller{font-size:12px;margin-top:auto;padding-top:5px}
+.mtSeller img{width:19px;height:14px}
+.mtSeller b{flex:none;font-size:11px;color:#00744b;background:#e6f8f0;border-radius:5px;padding:3px 5px}
+.mtActions button{justify-content:center;border:1px solid #bfc8d3;border-radius:9px;font-size:13px;height:36px;flex:1;font-weight:600}
+.mtActions button+button{border-radius:50%;flex:0 0 36px}
+.mtActions button:hover,.mtTitle:hover{color:#da0331;border-color:#da0331}
+#mtSupplierGrid{margin-top:12px}
+@media(max-width:1399px){html body :is(#home-products,#all-products,#mtSupplierGrid,.mtGrid):has(.marketTile){grid-template-columns:repeat(5,minmax(0,1fr))!important}}
+@media(max-width:1150px){html body :is(#home-products,#all-products,#mtSupplierGrid,.mtGrid):has(.marketTile){grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:870px){html body :is(#home-products,#all-products,#mtSupplierGrid,.mtGrid):has(.marketTile){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:630px){html body :is(#home-products,#all-products,#mtSupplierGrid,.mtGrid):has(.marketTile){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+.marketTile{font-size:13px;padding:6px;gap:6px}.mtMoq,.mtPrice small{font-size:11px}.mtActions button{font-size:12px}.mtActions button+button{flex-basis:32px;height:32px}.mtSeller{font-size:11px}.mtSeller b{font-size:10px;padding:2px}.mtPrice{font-size:15px}}
+@media(max-width:380px){.mtActions button:first-child svg{display:none}}
+
+html:root body #page-home.page.active .syb-search-hero{background:white!important;min-height:0!important;height:auto!important;margin:0 auto!important;padding:12px 3%!important;width:100%!important;max-width:100%!important;overflow:visible!important;border-radius:0!important;box-shadow:0 3px 14px #172d4b09}
+html:root body #page-home.page.active .syb-search-hero :is(.sy-mobile-hero-title,.sy-home-stats,.syb-popular),html:root body #page-home.page.active .syb-search-hero:before,html:root body #page-home.page.active .syb-search-hero:after{display:none!important}
+html:root body #page-home.page.active .syb-search-stack{display:flex!important;align-items:center;gap:12px;width:100%!important;max-width:1560px!important;margin:auto!important}
+html:root body #page-home.page.active .syb-search-box{flex:1;min-width:0;padding:0!important;box-shadow:none!important;border:none!important}
+html:root body #page-home.page.active .syb-search-tabs button{background:#f4f6f9!important;border:0!important;font-size:14px!important;padding:0 16px!important;height:44px!important;border-radius:8px!important}
+html:root body #page-home.page.active .syb-search-tabs button.active{background:#fff0f3!important;color:#dc0a36!important}
+html:root body #page-home.page.active .syb-home-content{max-width:1660px!important}
+html:root body #page-home.page.active #hub-filter{display:flex!important;justify-content:flex-end;margin:6px 0!important;padding:0!important}
+#page-home #hub-filter label{display:flex!important;align-items:center;gap:10px;font-size:0!important}
+#page-home #hub-filter select{width:185px!important;min-height:34px!important;padding:5px 8px!important;font-size:13px!important;background:white!important}
+html:root body #page-home.page.active #trade-catalog{background:transparent!important;border:0!important;padding:4px 0!important;margin:12px 0 0!important}
+#page-home .trade-why{margin-top:20px!important}
+@media(max-width:760px){
+html:root body #page-home.page.active .syb-search-hero{padding:8px!important}
+html:root body #page-home.page.active .syb-search-stack{display:block!important}
+html:root body #page-home.page.active .syb-welcome>span{display:none!important}
+html:root body #page-home.page.active .syb-welcome{padding:0!important;margin:5px 0!important}
+html:root body #page-home.page.active #trade-catalog{margin:4px 0!important}
+#page-home #hub-filter select{height:32px!important;width:145px!important}
+}
+
+html:root body #page-home.page.active #trade-catalog{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px;min-height:0!important}
+html:root body #page-home.page.active #trade-catalog #hub-filter{margin:0 0 0 auto!important;min-height:0!important}
+#page-home #hub-filter label{margin:0!important}
+@media(max-width:630px){
+#page-home #trade-catalog>div:first-child>span,#page-home #trade-catalog button span{display:none!important}
+#page-home #trade-catalog button{font-size:11px!important;padding:0!important;white-space:nowrap}
+#page-home #trade-catalog strong{font-size:14px!important;white-space:nowrap}
+#page-home #trade-catalog #hub-filter select{width:clamp(102px,33vw,144px)!important;font-size:11px!important}
+html:root body #page-home .syb-shortcuts{display:flex!important;width:100%!important;justify-content:space-between!important;gap:4px!important}
+html:root body #page-home .syb-shortcuts button{padding:0!important;font-size:10px!important}}
+@media(max-width:360px){html:root body #page-home .syb-shortcuts button span{display:none!important}}
 </style></head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
@@ -4970,10 +5029,10 @@ html:root body #page-product.market-view .sm-facts>div{display:flex!important;fl
 <article class="sy-mobile-freq-card"><button class="sy-freq-head" data-query="sugar"><span><strong>Frequently searched</strong><small>Refined Sugar</small></span><span data-icon="arrow"></span></button><button class="sy-freq-photo" data-query="sugar"><img loading="lazy" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=650&q=82" alt="Illustrative refined sugar wholesale" srcset="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=240&amp;q=82 240w, https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=480&amp;q=82 480w, https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 30vw, 240px" decoding="async"><span class="sy-freq-arrow">›</span><span class="sy-freq-price">Sample listing</span></button></article>
 <article class="sy-mobile-freq-card"><button class="sy-freq-head" data-query="chicken"><span><strong>Frequently searched</strong><small>Frozen Chicken</small></span><span data-icon="arrow"></span></button><button class="sy-freq-photo" data-query="chicken"><img loading="lazy" src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=650&q=82" alt="Illustrative frozen whole chicken wholesale" srcset="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&amp;fit=crop&amp;w=240&amp;q=82 240w, https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&amp;fit=crop&amp;w=480&amp;q=82 480w, https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 30vw, 240px" decoding="async"><span class="sy-freq-arrow">›</span><span class="sy-freq-price">Sample listing</span></button></article>
 </div>
-<div class="trade-why"><div class="trade-why-body"><h2>Why Choose <span>SYBANO</span></h2><div class="trade-why-values"><span><i data-icon="user"></i><b>Explore for free</b></span><span><i data-icon="message"></i><b>Buyer & supplier discovery</b></span><span><i data-icon="shield"></i><b>Business verification</b></span><span><i data-icon="globe"></i><b>Global sourcing platform</b></span></div></div><div class="trade-why-photo"></div><button data-go="buyer">Explore more <span data-icon="arrow"></span></button></div>
+
 <div class="trade-catalog-title" id="trade-catalog"><div><strong>Top Products</strong><span>Wholesale sourcing</span></div><button data-go="products">View more <span data-icon="arrow"></span></button></div><div class="syb-feed-panel"><div class="syb-feed-tabs"><button class="active" id="syb-suggested"><span data-icon="sparkles"></span> Suggested Products</button><button id="syb-all-products">Products (12 demo)</button><button id="syb-tools-products">Electronics & Components</button></div><div class="syb-filter-bar"><button data-demo-filter="all"><span data-icon="filter"></span> All filters</button><button data-demo-filter="country">Country <span data-icon="chevron"></span></button><button data-demo-filter="market">Main markets <span data-icon="chevron"></span></button><button data-demo-filter="reviews">Reviews <span data-icon="chevron"></span></button><button data-demo-filter="trade">Trade term <span data-icon="chevron"></span></button><button class="syb-filter-sort" id="syb-sort"><span data-icon="sort"></span> Sort: Latest</button></div></div>
 
-<div class="products home-feed" id="home-products" aria-label="Wholesale products"><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div></div><div class="syb-demo-strip"><span class="demo-info-mark" data-icon="info"></span><span><strong>Demo Listings</strong> — All products, suppliers and buying requests are sample content for demonstration only. No real company or verified seller is represented.</span></div>
+<div class="products home-feed" id="home-products" aria-label="Wholesale products"><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div></div><div class="syb-demo-strip"><span class="demo-info-mark" data-icon="info"></span><span><strong>Demo Listings</strong> — All products, suppliers and buying requests are sample content for demonstration only. No real company or verified seller is represented.</span></div><div class="trade-why"><div class="trade-why-body"><h2>Why Choose <span>SYBANO</span></h2><div class="trade-why-values"><span><i data-icon="user"></i><b>Explore for free</b></span><span><i data-icon="message"></i><b>Buyer & supplier discovery</b></span><span><i data-icon="shield"></i><b>Business verification</b></span><span><i data-icon="globe"></i><b>Global sourcing platform</b></span></div></div><div class="trade-why-photo"></div><button data-go="buyer">Explore more <span data-icon="arrow"></span></button></div>
 <section class="sy-region-section" aria-labelledby="sy-region-heading"><div class="sy-section-heading"><div><h2 id="sy-region-heading">Source by Region</h2><p>Find products and suppliers by country or region.</p></div><button data-go="suppliers">View all regions <span data-icon="arrow"></span></button></div><div class="sy-region-grid"><article class="sy-region-card" style="--region-tint:#154d8e"><div class="sy-region-title"><strong><img class="sy-country-flag" src="https://flagcdn.com/tz.svg" width="30" height="20" alt="Tanzania flag" loading="lazy"> Tanzania</strong><p>Explore sample suppliers and sourcing from Tanzania.</p></div><div class="sy-region-tiles"><button class="sy-region-tile" data-source-country="Tanzania" aria-label="Explore Tanzania Dried Spices"><img loading="lazy" alt="Illustrative Dried Spices product for Tanzania" src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=550&q=82" srcset="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&amp;fit=crop&amp;w=240&amp;q=82 240w, https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&amp;fit=crop&amp;w=480&amp;q=82 480w, https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 30vw, 240px" decoding="async"><span class="sy-region-price">$800 <small>DEMO</small></span></button><button class="sy-region-tile" data-source-country="Tanzania" aria-label="Explore Tanzania Copper Supply"><img loading="lazy" alt="Illustrative Copper Supply product for Tanzania" src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=550&q=82" srcset="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=240&amp;q=82 240w, https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=480&amp;q=82 480w, https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 30vw, 240px" decoding="async"><span class="sy-region-price">$5,300 <small>DEMO</small></span></button></div></article><article class="sy-region-card" style="--region-tint:#48378a"><div class="sy-region-title"><strong><img class="sy-country-flag" src="https://flagcdn.com/de.svg" width="30" height="20" alt="Germany flag" loading="lazy"> Germany</strong><p>Explore sample industrial sourcing from Germany.</p></div><div class="sy-region-tiles"><button class="sy-region-tile" data-source-country="Germany" aria-label="Explore Germany Industrial Equipment"><img loading="lazy" alt="Illustrative Industrial Equipment product for Germany" src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=550&q=82" srcset="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&amp;fit=crop&amp;w=240&amp;q=82 240w, https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&amp;fit=crop&amp;w=480&amp;q=82 480w, https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 30vw, 240px" decoding="async"><span class="sy-region-price">$1,200 <small>DEMO</small></span></button><button class="sy-region-tile" data-source-country="Germany" aria-label="Explore Germany Factory Materials"><img loading="lazy" alt="Illustrative Factory Materials product for Germany" src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=550&q=82" srcset="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=240&amp;q=82 240w, https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=480&amp;q=82 480w, https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 30vw, 240px" decoding="async"><span class="sy-region-price">$180 <small>DEMO</small></span></button></div></article><article class="sy-region-card" style="--region-tint:#23804a"><div class="sy-region-title"><strong><img class="sy-country-flag" src="https://flagcdn.com/in.svg" width="30" height="20" alt="India flag" loading="lazy"> India</strong><p>Explore sample agricultural products from India.</p></div><div class="sy-region-tiles"><button class="sy-region-tile" data-source-country="India" aria-label="Explore India Agricultural Spices"><img loading="lazy" alt="Illustrative Agricultural Spices product for India" src="https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=550&q=82" srcset="https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&amp;fit=crop&amp;w=240&amp;q=82 240w, https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&amp;fit=crop&amp;w=480&amp;q=82 480w, https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 30vw, 240px" decoding="async"><span class="sy-region-price">$22 <small>DEMO</small></span></button><button class="sy-region-tile" data-source-country="India" aria-label="Explore India Basmati Rice"><img loading="lazy" alt="Illustrative Basmati Rice product for India" src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=550&q=82" srcset="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=240&amp;q=82 240w, https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=480&amp;q=82 480w, https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=800&amp;q=82 800w, https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&amp;fit=crop&amp;w=1200&amp;q=82 1200w" sizes="(max-width: 600px) 45vw, (max-width: 1100px) 30vw, 240px" decoding="async"><span class="sy-region-price">$3.50 <small>DEMO</small></span></button></div></article></div></section><div class="syb-more-heading"><h2>Buying Requests <span class="syb-sample-note hub-rfq-note">TEST RFQs</span></h2><button data-modal="rfq">Post Buying Request <span data-icon="arrow"></span></button></div>
 <div id="sy-home-rfq-grid" class="sy-rfq-grid sy-rfq-preview"></div>
 <div class="syb-more-heading"><h2>Explore Suppliers <span class="syb-sample-note hub-store-note">DEMO</span></h2><button data-go="suppliers">View All <span data-icon="arrow"></span></button></div><div class="supplier-grid" id="home-suppliers"></div><section class="sy-upgrade" aria-label="Membership feature preview"><div class="sy-upgrade-head"><small>OPTIONAL MEMBERSHIP CONCEPT</small><h2>Upgrade to <span>Premium Supplier</span></h2></div><div class="sy-upgrade-benefit"><span data-icon="user"></span><strong>Reach business buyers</strong></div><div class="sy-upgrade-benefit"><span data-icon="globe"></span><strong>Explore global opportunities</strong></div><div class="sy-upgrade-benefit"><span data-icon="message"></span><strong>Organize business enquiries</strong></div><button data-upgrade-preview>Explore Membership <span data-icon="arrow"></span></button></section><p class="sy-upgrade-note">Concept preview only: no paid membership, subscription or verified matching is currently offered.</p>
@@ -5022,7 +5081,7 @@ html:root body #page-product.market-view .sm-facts>div{display:flex!important;fl
  </div>
 </section>
 <section id="page-products" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Products</span><h1 class="section-title" style="margin-top:6px">Explore wholesale products</h1><p class="section-sub">Browse wholesale products from approved suppliers.</p></div></div><div class="notice">Only approved supplier listings appear here. Seller quotations and messaging are not yet live.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="product-search" placeholder="Search products..." aria-label="Search products"/></div><select id="product-category" class="select" aria-label="Filter category"><option value="all">All categories</option></select><select id="product-sort" class="select" aria-label="Sort products"><option value="default">Best matches</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select><span id="product-count" class="view-note"></span></div><div id="all-products" class="products"><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div><div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div></div></section>
-<section id="page-suppliers" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Suppliers</span><h1 class="section-title" style="margin-top:6px">Find suppliers for your business</h1><p class="section-sub">Search by supplier name, business type or country.</p></div><button class="btn btn-outline" data-modal="rfq">Post a buying request →</button></div><div class="notice">Supplier identities shown here are UI examples, not registered or verified companies.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="supplier-search" placeholder="Search supplier category or country..."/></div><select class="select" id="supplier-country"><option value="all">All countries</option><option>Nigeria</option><option>China</option><option>India</option></select><span id="supplier-count" class="view-note"></span></div><div id="all-suppliers" class="supplier-grid"></div></section>
+<section id="page-suppliers" class="page"><div class="section-head" style="margin-top:0"><div><span class="eyebrow">Marketplace / Suppliers</span><h1 class="section-title" style="margin-top:6px">Find suppliers for your business</h1><p class="section-sub">Search by supplier name, business type or country.</p></div><button class="btn btn-outline" data-modal="rfq">Post a buying request →</button></div><div class="notice">Supplier identities shown here are UI examples, not registered or verified companies.</div><div class="toolbar"><div class="search-small"><span data-icon="search"></span><input id="supplier-search" placeholder="Search supplier category or country..."/></div><select class="select" id="supplier-country"><option value="all">All countries</option><option>Nigeria</option><option>China</option><option>India</option></select><span id="supplier-count" class="view-note"></span></div><div id="all-suppliers" class="supplier-grid"></div><div id="mtSupplierGrid"></div></section>
 <section id="page-buyer" class="page syb-buyer-page" aria-label="Buyer workspace dashboard">
  <div class="syb-buyer-topbar"><div class="syb-buyer-brand"><span class="syb-buyer-symbol">S</span><strong>SYBANO</strong><span class="syb-buyer-title">Buyer Workspace</span></div><button class="syb-buyer-top-account" data-go="profile"><span data-icon="user"></span><span id="buyer-header-name">My Account</span><span aria-hidden="true">⌄</span></button></div>
  <div class="syb-buyer-banner" id="syb-buyer-banner"><span class="syb-buyer-banner-icon" data-icon="shield"></span><div><strong>Your account is ready to explore SYBANO</strong><p>Browse wholesale products now. Add business details whenever you are ready.</p></div><button type="button" data-go="profile">Edit Profile <span aria-hidden="true">→</span></button><button class="syb-buyer-close" type="button" aria-label="Dismiss profile reminder" id="syb-buyer-dismiss">×</button></div>
@@ -5775,7 +5834,17 @@ function sybPublicCard(p){
  const img=p.image_paths?.[0]?sybClient?.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:'';
  const company=sybVerifiedCompanies[p.company_id],name=company?.name||'Supplier';
  const country=company?.country||'';
- return '<article class="prod trade-product"><div class="prod-visual" style="background:#f4f8f5"><button type="button" class="sy-product-open" data-product-open="'+escapeHtml(p.id)+'" aria-label="View '+escapeHtml(p.title)+'"></button><span class="trade-new">Wholesale listing</span>'+(img?'<img class="sample-image" '+sybImageAttrs(img,'card')+' alt="'+escapeHtml(p.title)+'" loading="lazy" width="480" height="480">':'<div class="illustration" style="display:block">📦</div>')+'</div><div class="trade-prod-body"><button type="button" class="trade-prod-name sy-product-title-open" data-product-open="'+escapeHtml(p.id)+'">'+escapeHtml(p.title)+'</button><div class="trade-prod-price"><strong>'+escapeHtml(p.currency)+' '+escapeHtml(p.unit_price??'Quote required')+'</strong><small>/ '+escapeHtml(p.unit)+'</small></div><div class="trade-prod-moq">Minimum order: '+escapeHtml(p.min_order_quantity)+' '+escapeHtml(p.unit)+'</div><div class="trade-supplier-meta"><div class="trade-country"><span>'+escapeHtml(country||'Country unavailable')+'</span></div></div><div class="trade-demo-label">'+syCompanyFlag(country)+escapeHtml(name)+' · Verified company</div><button type="button" class="trade-contact" data-product-open="'+escapeHtml(p.id)+'">View Product Details</button></div></article>';
+ const id=escapeHtml(p.id),title=escapeHtml(p.title),unit=escapeHtml(p.unit||''),verified=company?.verification_status==='verified'
+ const price=p.unit_price==null?'Get quote':escapeHtml(p.currency)+' '+Number(p.unit_price).toLocaleString('en-US',{maximumFractionDigits:8})
+ const icon=d=>'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="'+d+'"/></svg>'
+ return `<article class="marketTile">
+ <div class="mtPic"><button data-product-open="${id}" aria-label="View ${title}">${img?'<img '+sybImageAttrs(img,'card')+' loading="lazy" alt="'+title+'">':'Photo unavailable'}</button>
+ <button class="mtHeart" data-mt-save="${id}" aria-pressed="false" aria-label="Save ${title}">${icon('M12 21 3 12C-3 5 6-1 12 6c6-7 15-1 9 6Z')}</button></div>
+ <button class="mtTitle" title="${title}" data-product-open="${id}">${title}</button>
+ <div class="mtPrice">${price} <small>/ ${unit}</small></div>
+ <div class="mtMoq">Min. order: ${escapeHtml(p.min_order_quantity)} ${unit}</div>
+ <div class="mtSeller">${syCompanyFlag(country)}<span title="${escapeHtml(name)}">${escapeHtml(name)}</span>${verified?'<b>✓ Verified</b>':''}</div>
+ <div class="mtActions"><button data-hub="inquiry" data-item="${id}">${icon('M2 4h20v16H2z M2 5l10 8L22 5')} Inquiry now</button><button data-hub="chat" data-item="${id}" aria-label="Chat with ${escapeHtml(name)}">${icon('M3 3h18v15H9l-6 4Z')}</button></div></article>`;
 }
 
 function sybProductSkeletons(n=4){return Array.from({length:n},()=>'<div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div>').join('')}
@@ -5784,12 +5853,12 @@ function sybButtonBusy(button,busy,dark=false){if(!button)return;if(busy){if(!bu
 
 function renderProducts(){
  const q=document.getElementById('product-search').value.trim().toLowerCase(),cat=document.getElementById('product-category').value,order=document.getElementById('product-sort').value;
- const all=sybPublicProducts.slice(),list=all.filter(p=>(cat==='all'||p.category===cat)&&(p.title+' '+p.category+' '+(p.description||'')).toLowerCase().includes(q));
+ const all=sybPublicProducts.slice(),list=all.filter(p=>(cat==='all'||p.category===cat)&&(p.title+' '+p.category+' '+(sybVerifiedCompanies[p.company_id]?.name||'')+' '+(p.description||'')).toLowerCase().includes(q));
  if(order==='az')list.sort((a,b)=>a.title.localeCompare(b.title));if(order==='za')list.sort((a,b)=>b.title.localeCompare(a.title));
  const empty='<div class="card" style="padding:18px;grid-column:1/-1">'+(sybPublicLoadError?'Marketplace products could not be loaded. <button type="button" data-syb-retry-market>Try again</button>':!sybPublicLoaded?'Loading marketplace products…':'No approved wholesale products available'+(q?' for this search':'')+' yet. Sellers can submit listings for review.')+'</div>';
  const loading=!sybPublicLoaded&&!sybPublicLoadError;
  const version=sybPublicRevision+':'+sybPublicLoaded+':'+sybPublicLoadError;
- if(sybHomeRenderedRevision!==version){document.getElementById('home-products').innerHTML=all.length?all.slice(0,12).map(sybPublicCard).join(''):loading?sybProductSkeletons(6):empty;sybHomeRenderedRevision=version;}
+ if(sybHomeRenderedRevision!==version){document.getElementById('home-products').innerHTML=all.length?all.map(sybPublicCard).join(''):loading?sybProductSkeletons(6):empty;sybHomeRenderedRevision=version;}
  const key=JSON.stringify([version,q,cat,order]);if(sybMarketplaceRenderKey!==key){document.getElementById('all-products').innerHTML=list.length?list.map(sybPublicCard).join(''):loading?sybProductSkeletons(8):empty;sybMarketplaceRenderKey=key;}
  document.getElementById('product-count').textContent=sybPublicLoadError?'Unable to load listings':!sybPublicLoaded?'':list.length+' approved listings';
  document.getElementById('buyer-fav-count').textContent=favorites.length;
@@ -7449,7 +7518,7 @@ function stores(){
  const filter=$('#hub-filter')||document.createElement('div')
  filter.className='hub';filter.id='hub-filter'
  if(!filter.isConnected){
- $('#home-products').before(filter)
+ $('#trade-catalog').insertBefore(filter,$('#trade-catalog button'))
  filter.innerHTML='<label>Filter by category<select aria-label="Filter by category"><option value="">All categories</option></select></label>'
  const select=filter.querySelector('select')
  select.onchange=()=>{$('#home-products').innerHTML=sybPublicProducts.filter(p=>!select.value||p.category===select.value).map(sybPublicCard).join('')||'<p>No listings yet.</p>'}
@@ -7461,8 +7530,9 @@ function stores(){
  for(const c of rows)if(c.country&&![...sel.options].some(o=>o.value===c.country))sel.add(new Option(c.country,c.country))
  const list=c=>sybPublicProducts.filter(p=>p.company_id===c.id)
  const card=c=>'<article class="supplier hub"><b>'+syCompanyFlag(c.country)+esc(c.name)+'</b><p>✓ Verified supplier · '+esc(c.country)+'</p><p>'+esc(c.business_type)+' · '+list(c).length+' listings</p>'+btn('store','Visit store',c.id)+'</article>'
- const found=rows.filter(c=>(sel.value==='all'||sel.value===c.country)&&[c.name,c.country,c.business_type,...list(c).map(p=>p.category)].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
+ const found=rows.filter(c=>(sel.value==='all'||sel.value===c.country)&&[c.name,c.country,c.business_type,...list(c).map(p=>p.category+' '+p.title)].join(' ').toLowerCase().includes(search.value.trim().toLowerCase()))
  $('#all-suppliers').innerHTML=found.map(card).join('')||'<p>No matching suppliers with public products.</p>'
+ $('#mtSupplierGrid').innerHTML=sybPublicProducts.filter(p=>found.some(c=>c.id===p.company_id)).map(sybPublicCard).join('')
  $('#supplier-count').textContent=found.length+(found.length===1?' supplier':' suppliers')
  const region=$('.sy-region-grid')
  if(region){
@@ -7476,7 +7546,7 @@ function stores(){
  const c=rows.find(c=>c.id===storeId())
  let view=$('#hub-store')
  if(!view){view=document.createElement('div');view.id='hub-store';$('#page-suppliers').prepend(view)}
- view.innerHTML=c?'<div class="hub">'+box(c.name,esc(c.country)+' · '+esc(c.business_type)+'<p>'+btn('copy','Copy store link',c.id)+btn('directory','All suppliers')+'</p>')+'</div><div class="products">'+list(c).map(sybPublicCard).join('')+'</div>':''
+ view.innerHTML=c?'<div class="hub">'+box(c.name,esc(c.country)+' · '+esc(c.business_type)+'<p>'+btn('copy','Copy store link',c.id)+btn('directory','All suppliers')+'</p>')+'</div><div class="products mtGrid">'+list(c).map(sybPublicCard).join('')+'</div>':''
  if(c&&view.querySelector('article>b'))view.querySelector('article>b').insertAdjacentHTML('afterbegin',syCompanyFlag(c.country))
  for(const el of $('#page-suppliers').children)if(el!==view)el.classList.toggle('hub-off',!!c)
 }
@@ -7572,10 +7642,10 @@ async function sync(){
  }finally{pending=false}
 }
 const field=(label,name,type='text')=>'<label>'+label+'<input type="'+type+'" name="'+name+'" maxlength="160" required></label>'
-function compose(kind,key){
+function compose(kind,key,item){
  if(!sybUser){dialog.close();sybOpenAuth('login','messages');return}
  const names={chat:'Send message',inquiry:'Request quotation',quote:'Send quotation',rfq:'Publish buying request',review:'Publish review',report:'Report to moderators',block:'Block sender'}
- const p=key?null:product()
+ const p=item?sybPublicProducts.find(x=>x.id===item):key?null:product();if(item&&!p)return toast("Listing unavailable")
  const entry={kind}
  if(key)entry.parent=key
  else if(p&&kind!=='rfq')entry.product=p.id
@@ -7586,7 +7656,7 @@ function compose(kind,key){
  (['rfq','review'].includes(kind)?'<p>Public post. Do not include private contact details.</p>':'')+
  (kind==='block'?'<p>Stop future messages between these accounts?</p>':'<label>Details<textarea name="body" maxlength="1200" required></textarea></label>')+
  '<p role="alert"></p><button>'+names[kind]+'</button></form>')
- if(kind==='inquiry'&&dialog.querySelector('[name=destination]'))dialog.querySelector('[name=destination]').value=$('.sy-pdp-awaiting')?.dataset.selected||''
+ if(!item&&kind==='inquiry'&&dialog.querySelector('[name=destination]'))dialog.querySelector('[name=destination]').value=$('.sy-pdp-awaiting')?.dataset.selected||''
  dialog.querySelector('form').onsubmit=async e=>{
  e.preventDefault()
  const form=e.target,f=Object.fromEntries(new FormData(form))
@@ -7715,7 +7785,7 @@ document.addEventListener('click',async e=>{
  if(result.error)toast('Unable to update. Try again.')
  await sync();details();return
  }
- compose(k,id)
+ compose(k,id,el.dataset.item)
 },true)
 $('#syb-report-period').addEventListener('change',render)
 $('#syb-report-refresh').addEventListener('click',()=>{render();sync()})
@@ -7744,10 +7814,11 @@ async function operations(){
 }
 let libraryUser=null,historyKey='',recording=false
 function paintFav(){
+ all('[data-mt-save]').forEach(b=>{b.dataset.painted='1';b.setAttribute('aria-pressed',String(favorites.includes(b.dataset.mtSave)))})
  all('[data-pdp-save]').forEach(b=>{const active=favorites.includes(product()?.id);b.classList.toggle('is-saved',active);b.setAttribute('aria-pressed',String(active));if(b.classList.contains('sx-round'))b.textContent=active?'♥':'♡'})
  $('#buyer-fav-count').textContent=favorites.length
 }
-async function library(){
+async function library(){if(document.querySelector('[data-mt-save]:not([data-painted])'))paintFav();
  const uid=sybUser?.id||''
  if(uid!==libraryUser){
  libraryUser=uid;historyKey='';favorites=uid?[]:getSaved('guest-favorites',[]);paintFav()
@@ -7766,7 +7837,7 @@ async function library(){
  else save('guest-history',[p.id,...getSaved('guest-history',[]).filter(x=>x!==p.id)].slice(0,50))
 }
 document.addEventListener('click',async e=>{
- const el=e.target.closest('[data-pdp-save],.syb-buyer-quick-pair button,[data-hub="document"],[data-hub="approve"],[data-hub="reject"],[data-hub="clear-history"]')
+ const el=e.target.closest('[data-mt-save],[data-pdp-save],.syb-buyer-quick-pair button,[data-hub="document"],[data-hub="approve"],[data-hub="reject"],[data-hub="clear-history"]')
  if(!el)return
  e.preventDefault();e.stopImmediatePropagation()
  const k=el.dataset.hub,key=el.dataset.key,uid=sybUser?.id
@@ -7787,8 +7858,8 @@ document.addEventListener('click',async e=>{
  else save('guest-history',[])
  dialog.close();toast('History cleared');return
  }
- if(el.hasAttribute('data-pdp-save')){
- const p=product();if(!p||recording)return
+ if(el.matches('[data-pdp-save],[data-mt-save]')){
+ const p=el.dataset.mtSave?sybPublicProducts.find(x=>x.id===el.dataset.mtSave):product();if(!p||recording)return
  const id=p.id,active=favorites.includes(id)
  if(uid){
  recording=true
