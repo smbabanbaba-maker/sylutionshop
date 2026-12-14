@@ -4853,7 +4853,36 @@ html:root body #page-product.market-view .sm-facts>div{display:flex!important;fl
 #page-product.market-view.listed #hub-tools summary{display:flex;gap:10px;width:auto;padding:0 12px}
 #page-product.market-view.listed #hub-tools summary:before{content:"More options";letter-spacing:0;font-size:13px}
 #page-product.market-view.listed .sy-pdp-actions{justify-content:flex-end}
-}</style></head>
+}</style><style>#page-product.market-view .trade-profile{padding:16px;display:grid;gap:16px;background:linear-gradient(130deg,#dfeaff,#eef4ff 60%,#e0f5ef)!important;scroll-margin-top:90px}
+#page-product.market-view .trade-profile .sy-pdp-company-eyebrow,.trade-profile .sy-pdp-country-preview,.trade-profile .sy-pdp-company-action{display:none!important}
+#page-product.market-view .trade-profile .sy-pdp-company-identity{display:flex;align-items:center;gap:14px}
+#page-product.market-view .trade-profile .sy-pdp-company-identity strong{font-size:clamp(18px,2vw,24px)!important;letter-spacing:-.4px;overflow-wrap:anywhere}
+#page-product.market-view .trade-profile :is(.sy-pdp-company-icon,.sm-logo){display:grid!important;place-items:center;width:66px!important;height:66px!important;flex:none;border-radius:14px;background:white;color:#193057;position:relative;overflow:hidden}
+#page-product.market-view .trade-profile .sm-logo img{position:absolute;inset:0;object-fit:contain;width:100%;height:100%;background:white;padding:4px}
+#page-product.market-view .trade-profile .sy-pdp-company-sub{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:13px}
+#page-product.market-view .trade-profile .sy-pdp-company-body{padding:16px!important;border-radius:13px!important}
+#page-product.market-view .trade-profile .sy-pdp-signal-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr))!important;gap:9px}
+#page-product.market-view .trade-profile .sy-pdp-signal-grid>div{display:grid!important;justify-items:center;align-content:center;gap:5px;border:0!important;background:#f3f6fa!important;padding:14px 5px!important;border-radius:10px;text-align:center}
+#page-product.market-view .trade-profile .sy-pdp-signal-grid span{color:#50617a;font-size:13px}
+#page-product.market-view .trade-profile .sy-pdp-signal-grid strong{font-size:17px!important;color:#142541;overflow-wrap:anywhere}
+#page-product.market-view .trade-profile .sy-pdp-company-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:22px}
+#page-product.market-view .trade-profile .sy-pdp-verify-rows{display:grid;gap:0}
+#page-product.market-view .trade-profile .trade-check{display:grid!important;grid-template-columns:21px 1fr auto!important;align-items:center;gap:8px;font-size:13px;padding:8px 0;border-bottom:1px solid #edf1f6}
+.trade-check span{background:#edf1f5;border-radius:50%;text-align:center;color:#637189}
+.trade-check small{font-size:12px;color:#566680}
+#page-product.market-view .trade-profile h4{font-size:14px;margin:14px 0 4px}
+@media(max-width:1150px){.trade-profile .sy-pdp-company-cols{grid-template-columns:1fr!important}}
+@media(max-width:690px){#page-product.market-view .trade-profile,.trade-profile .sy-pdp-company-body{padding:10px!important}
+#page-product.market-view .trade-profile .sy-pdp-signal-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#page-product.market-view .trade-profile .trade-check{grid-template-columns:21px 1fr!important;gap:2px 8px}
+.trade-check small{grid-column:2}
+#page-product.market-view .trade-profile .sy-pdp-company-identity{align-items:flex-start}
+#page-product.market-view .trade-profile .sy-pdp-company-sub{gap:4px}}
+
+#page-product.market-view .trade-profile .sm-logo{color:#193057!important;font-size:21px!important}
+#page-product.market-view .trade-profile .trade-check>span{width:21px;height:21px;line-height:21px}
+@media(max-width:600px){#page-product.market-view .trade-profile .sy-ship{padding-right:16px}#page-product.market-view .trade-profile .trade-check{padding-right:18px}}
+</style></head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -5652,8 +5681,15 @@ function syTradeDetail(p,c,raw,x,origin){
  expand(false);show.onclick=()=>expand(spec.classList.contains('sm-short'));
  if(demo)q('#sy-pdp-description').textContent='Sample listing · Washed green coffee beans from Thailand, supplied unroasted for commercial roasting. A 500 kg minimum order contains 20 sacks of 25 kg each. Compare the price breaks above for larger orders.\n\nBefore placing an order, request a sample, crop date, moisture report and shipping quote for your destination.';
  q('.sy-pdp-supplier-rows').innerHTML=(c?.business_type?row('Business type',esc(c.business_type)):'')+(c?.year_established?row('Established',esc(c.year_established)):'')+(markets.length?row('Main export markets',flags):'');
- q('.sy-pdp-signals h3').textContent='Company overview';
- q('.sy-pdp-signal-grid').innerHTML=[['Year established',c?.year_established],['Employees',c?.employee_range],['Annual revenue',c?.annual_revenue_range],['Public products',p.company_id?sybPublicProducts.filter(a=>a.company_id===p.company_id).length:null],['Business type',c?.business_type],['Export markets',markets.length||null],['Minimum order',moq?moq+' '+unit:p.moq],['Lead time',f.leadTime]].filter(([,v])=>v).map(([a,b])=>row(a,esc(b))).join('');
+ const profile=q('.sy-pdp-company')
+ profile.classList.add('trade-profile')
+ profile.querySelector('.sy-pdp-company-identity strong').textContent=company
+ profile.querySelector('.sy-pdp-company-sub').querySelectorAll('.trade-type').forEach(el=>el.remove())
+ if(c?.business_type)profile.querySelector('.sy-pdp-company-sub').insertAdjacentHTML('beforeend','<span class="trade-type">'+esc(c.business_type)+'</span>')
+ q('.sy-pdp-signals h3').textContent='Activity signals'
+ const stats=[['Public products',p.company_id?sybPublicProducts.filter(a=>a.company_id===p.company_id&&a.status==='published').length:null],['Year established',c?.year_established],['Employees',c?.employee_range],['Annual sales',c?.annual_revenue_range],['Export markets',markets.length||null],['Lead time',f.leadTime]].filter(([,v])=>v).slice(0,4)
+ q('.sy-pdp-signals').hidden=!stats.length
+ q('.sy-pdp-signal-grid').innerHTML=stats.map(([a,b])=>'<div><span>'+a+'</span><strong>'+esc(String(b))+'</strong></div>').join('')
  const section=q('.sy-pdp-company-cols')
  const destinations=[...new Set(markets.map(v=>isoCodeForCountry(v)||v))]
  const listed=destinations.length>0
@@ -5687,8 +5723,12 @@ function syTradeDetail(p,c,raw,x,origin){
  area.querySelectorAll('[data-destination]').forEach(el=>el.onclick=()=>{select.value=el.dataset.destination;update(el.dataset.destination)})
  select.onchange=()=>{const name=select.value;if(name&&![...area.querySelectorAll('[data-destination]')].some(b=>b.dataset.destination===name)){const list=area.querySelector('.sy-tags');list.insertAdjacentHTML('beforeend',badge(name));list.lastElementChild.onclick=()=>{select.value=name;update(name)}}update(name)}
  }else{area.dataset.selected='';area.querySelectorAll('button').forEach(el=>el.disabled=true)}
- const check=(name,yes,ok,unknown)=>'<div class="sy-check"><i aria-hidden="true" class="'+(yes?'confirmed':'pending')+'">'+(yes?'✓':'–')+'</i><b>'+esc(name)+'</b><span>'+esc(yes?ok:unknown)+'</span></div>'
- q('.sy-pdp-verify-rows').innerHTML=check('Business verification',verified,'Verified by SYBANO','Not verified')+check('Phone number',false,'','Not published')+check('Account email',false,'','Not published')+check('Work email',false,'','Not published')
+ section.querySelector('h3').textContent=listed?'Export markets':'Shipping destinations'
+ const checks=q('.sy-pdp-verify-rows')
+ checks.previousElementSibling.textContent='Public verification records on SYBANO'
+ const seal=yes=>'<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><path fill="'+(yes?'#00875c':'#df473f')+'" d="M12 0l3 2.5 4-.2.9 3.9L23.5 8l-1.4 4 1.4 4-3.6 1.8-.9 3.9-4-.2-3 2.5-3-2.5-4 .2-.9-3.9L.5 16l1.4-4L.5 8l3.6-1.8L5 2.3l4 .2Z"/><path stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" d="'+(yes?'M7 12l3.3 3.4L17 8.6':'M9 9l6 6m0-6-6 6')+'"/></svg>'
+ checks.innerHTML=[['Business verification',verified],['Work email',null],['Phone number',null],['Account email',null]].map(([key,value])=>'<div class="trade-check">'+(value===null?'<span aria-hidden="true">–</span>':seal(value))+'<b>'+key+'</b><small>'+(value===null?'Not disclosed':value?'Verified by SYBANO':'Not verified')+'</small></div>').join('')
+ checks.insertAdjacentHTML('beforeend','<h4>External validation</h4><p>No public checks for website, address or registration ID.</p>')
  q('.sm-head b').textContent=p.title;q('.sm-head small').textContent=[base?price(base)+' / '+unit:p.samplePrice,moq?'Min. '+moq+' '+unit:p.moq,f.tradeTerms].filter(Boolean).join(' · ');
  const thumb=q('.sm-head img');thumb.hidden=!p.image;if(p.image)thumb.src=p.image;
  q('.sm-top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
