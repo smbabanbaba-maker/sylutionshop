@@ -1,0 +1,39 @@
+/* SYBANO product and supplier presentation */
+html:root body.s26{--ink26:#101113;--muted26:#505660}
+html:root body.s26 .sy-mobile-brandbar .sy-header-language-button{display:inline-flex!important;align-items:center!important;justify-content:center;gap:5px!important;flex-wrap:nowrap!important;width:auto!important;color:#30343a!important;padding:0 3px!important}
+.sy-mobile-brandbar .sy-header-language-button>span:last-child{font:0/0 sans-serif!important;width:8px;height:8px;border:solid #525861;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin-bottom:4px}
+html body.s26 #sy-account-avatar-button{position:relative;overflow:visible!important;background:#f1f3f5!important;color:#17191c!important;border-radius:50%!important}
+#sy-account-avatar-button .myMark{position:absolute;inset:0;border-radius:50%;object-fit:cover;width:100%;height:100%;background:white}
+#sy-account-avatar-button.confirmed:after{content:"";position:absolute;right:-3px;top:-3px;width:14px;height:14px;border-radius:50%;border:1.5px solid white;background:var(--sySeal) center/contain no-repeat #00863d}
+html:root body.s26 #page-product.market-view{color:#141518}
+html:root body.s26 #page-product.market-view :is(h1,h2,h3,h4,strong,.sm-prices b,.sx-link,.sy-pdp-company-action,.sy-pdp-category,.sy-pdp-overline,.sy-pdp-alt){color:#101113!important;letter-spacing:-.018em!important}
+html:root body.s26 #page-product.market-view :is(.sy-pdp-cta,.sy-ship button){background:#151719!important;color:white!important;border:1px solid #151719!important;box-shadow:none!important}
+html:root body.s26 #page-product.market-view .sy-pdp-alt{background:white!important;border:1px solid #d4d8dc!important}
+html body.s26 #page-product.market-view .sy-pdp-hero-photo{position:relative}
+#page-product .photoIndex{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 11px;border-radius:22px;color:#141619;background:#fffffff2;box-shadow:0 2px 9px #10182717;font:550 12px Inter26,system-ui;pointer-events:none;z-index:3}
+html body.s26 #page-product.market-view .sy-pdp-gallery .sy-pdp-hero-photo .sx-round:not([hidden]){display:grid!important;place-items:center;background:#fffffff5!important;color:#26292d!important;border:0!important;border-radius:50%!important;box-shadow:0 2px 10px #18203718;width:36px;height:36px}
+html body.s26 #page-product.market-view .sy-pdp-gallery .sy-pdp-hero-photo [data-pdp-save]{top:12px!important;right:12px!important;left:auto!important;transform:none!important;font-size:0!important}
+#page-product .sy-pdp-hero-photo [data-pdp-save]:after{content:"";width:20px;height:20px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21 3.5 12.4C-2 6.2 6 0 12 6.5 18 0 26 6.2 20.5 12.4Z' fill='none' stroke='%23373b43' stroke-width='1.65'/%3E%3C/svg%3E")}
+#page-product .sy-pdp-hero-photo [data-pdp-save].is-saved:after{background:none;content:"♥";font:21px/20px system-ui;color:#c8173c}
+html:root body.s26 #page-product.market-view .trade-profile{background:linear-gradient(120deg,#e4eeff,#f2f6fc)!important;border-radius:13px!important;padding:12px}
+html body.s26 #page-product.market-view .sy-pdp-signal-grid>div{background:#f5f6f8!important;border:0!important;border-radius:9px!important;padding:12px 6px;overflow-wrap:anywhere}
+html body.s26 #page-product.market-view .sy-pdp-signal-grid strong{font-size:16px!important;font-weight:590!important}
+html body.s26 #page-product.market-view .sy-pdp-signal-grid span{color:#525860!important;font-size:12px!important}
+#page-product .trustLine{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;color:#16181b;font:530 12px Inter26,system-ui}
+#page-product .companyMeta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#494f57;font-size:12px}
+#page-product .sm-logo img{object-fit:contain!important;background:white}
+html body.s26 #page-product.market-view .sy-destination{background:white!important;color:#14171a!important;border:1px solid #e4e8ec!important;border-radius:5px!important}
+html body.s26 #page-product.market-view .sy-destination[aria-pressed=true]{border-color:#008452!important;background:#effbf5!important}
+#page-product .regionShare{display:grid;grid-template-columns:minmax(0,1fr) 32% 38px;align-items:center;gap:8px;margin:9px 0;font-size:12px}
+.regionShare i{background:#edf2ef;border-radius:8px;height:6px;overflow:hidden}
+.regionShare em{display:block;background:#078758;height:100%;border-radius:inherit}
+#page-product .regionShare small{text-align:right;font-size:12px}
+@media(max-width:760px){
+html body.s26 #page-product.market-view .sy-pdp-gallery .sy-pdp-hero-photo{aspect-ratio:1.52!important;background:#f4f5f6!important}
+html body.s26 #page-product.market-view #sy-pdp-photo{object-fit:contain!important}
+html body.s26 #page-product.market-view.listed .sy-pdp-details .sm-summary{display:flex!important;align-items:center;gap:12px;width:100%;padding:12px;background:#f1f3f6;border:0;border-radius:10px;color:#111;text-align:left;overflow-wrap:anywhere}
+html body.s26 #page-product.market-view .sm-summary .sm-logo{width:50px;height:50px;flex:none}
+html body.s26 #page-product.market-view .sy-pdp-signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px}
+html body.s26 #page-product.market-view .sy-pdp-details h1{font-size:19px!important;line-height:1.4!important;font-weight:590!important}
+html body.s26 #page-product.market-view .sy-pdp-supplier .sx-visit:not([hidden]){width:100%;min-height:40px;border:1px solid #d8dce1!important;border-radius:9px;background:white!important}
+}
