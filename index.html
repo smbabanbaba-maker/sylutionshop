@@ -4768,7 +4768,92 @@ html:root body.hub-online #page-product .sy-pdp-aside-leads{display:none!importa
 </style><style>
 html body .page .sy-company-flag{display:inline-flex!important;vertical-align:middle!important;align-items:center;justify-content:center;width:1.35em!important;min-width:18px!important;max-width:25px!important;height:1em!important;min-height:12px;max-height:17px;margin:0 6px 2px 0!important;padding:0!important;border:0!important;background:transparent!important;flex:none}
 html body .page .sy-company-flag img.country-flag-img{width:100%!important;height:100%!important;object-fit:cover!important;border-radius:2px!important;box-shadow:0 0 0 1px #15203618!important;margin:0!important}
-</style></head>
+</style><style id="market-view">#page-product{--mail-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205H21V19H3ZM3%206L12%2013L21%206%22%2F%3E%3C%2Fsvg%3E");--chat-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%204H21V18H8L3%2022Z%22%2F%3E%3C%2Fsvg%3E")}/* Product page · compact buyer view */
+#page-product.market-view{--muted:#58667b;--hair:#e6ebf2;--accent:#d70937;max-width:1560px;margin-inline:auto}
+#page-product.market-view .sy-pdp-layout{gap:14px}
+#page-product.market-view .sy-pdp-primary{padding:18px!important;gap:clamp(16px,2vw,32px)!important;align-items:start}
+#page-product.market-view .sy-pdp-details{padding:5px 4px!important;border:none!important;gap:0!important;display:flex;flex-direction:column;justify-content:flex-start!important;align-self:start;width:100%;min-height:0}
+#page-product.market-view .sy-pdp-overline{display:flex!important;font-size:12px;letter-spacing:.025em;text-transform:none;color:var(--accent);font-weight:650;margin-bottom:6px}
+#page-product.market-view.listed :is(.sy-pdp-soft-pill,.sy-pdp-demo-tag,.sy-pdp-demo-disclosure),#page-product.market-view :is(.sx-store,.sm-summary,.sy-pdp-supplier-name small,.sy-pdp-supplier-country,.sy-pdp-actions [data-pdp-save],.sy-pdp-actions [data-pdp-share],.sy-pdp-smallcap){display:none!important}
+#page-product.market-view #sy-pdp-title{font-size:clamp(22px,1.7vw,28px)!important;line-height:1.22!important;letter-spacing:-.035em!important;font-weight:720!important;margin:0 0 8px}
+#page-product.market-view .sy-pdp-rating{font-size:13px!important;color:var(--muted)!important;margin-bottom:15px}
+html:root body #page-product.market-view .sy-pdp-pricebox{padding:15px 0!important;border:0!important;border-block:1px solid var(--hair)!important;background:white!important;box-shadow:none!important;border-radius:0!important;margin:0!important}
+#page-product.market-view .sm-prices{margin:0;gap:12px}
+#page-product.market-view .sm-prices:empty{display:none}
+#page-product.market-view .sm-prices span{color:var(--muted);font-size:13px}
+#page-product.market-view .sm-prices>div:only-child span{display:none}
+#page-product.market-view .sm-prices b,#page-product.market-view #sy-pdp-price{font-size:clamp(24px,2.2vw,34px);color:#112038;font-weight:700;letter-spacing:-.04em;line-height:1.16}
+#page-product.market-view .sm-prices>div:not(:only-child) b{font-size:22px}
+#page-product.market-view .sm-prices small{margin-left:5px;font-size:14px}
+#page-product.market-view .sy-pdp-pricehint{margin-top:6px;color:var(--muted)!important}
+#page-product.market-view .sm-facts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+html:root body #page-product.market-view .sm-facts>div{display:flex!important;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px!important;padding:11px 13px!important;border:0!important;border-radius:10px!important;background:#f5f7fb!important;min-width:0}
+#page-product.market-view .sm-facts>div>span{font-size:12px;color:var(--muted)}
+#page-product.market-view .sm-facts>div>strong{font-size:14px!important;color:#17263c!important;font-weight:620!important;line-height:1.45;overflow-wrap:anywhere}
+#page-product.market-view .sm-chip{border:0;background:none;margin:0;padding:0;font-size:inherit;gap:6px}
+#page-product.market-view .sm-chip img{width:20px!important;height:14px!important}
+#page-product.market-view .sm-facts>div:last-child:nth-child(odd),#page-product.market-view .sm-stock{grid-column:1/-1}
+#page-product.market-view .sy-pdp-takeaway{display:block!important;padding:0!important;border:0!important;background:none!important;margin:0 0 16px}
+#page-product.market-view .sy-pdp-takeaway:has(p:empty){display:none!important}
+#page-product.market-view .sy-pdp-takeaway h3{font-size:15px!important;margin:0 0 6px}
+#page-product.market-view .sy-pdp-takeaway p{font-size:14px!important;line-height:1.6;color:#46566d;margin:0;white-space:normal}
+#page-product.market-view .sy-pdp-actions{margin:0!important;display:flex;gap:8px;align-items:center}
+#page-product.market-view :is(.sy-pdp-cta,.sy-pdp-alt){height:43px!important;min-height:42px!important;border-radius:9px!important;font-size:14px!important;font-weight:620!important;display:flex;gap:8px;justify-content:center;align-items:center}
+#page-product.market-view .sy-pdp-actions>.sy-pdp-cta{flex:1}
+#page-product.market-view :is(.sy-pdp-actions,.sy-pdp-supplier) [data-pdp-inquiry]:before,#page-product.market-view .sy-pdp-supplier [data-pdp-chat]:before{content:"";width:18px;height:18px;background:currentColor;mask:var(--mail-icon) center/contain no-repeat}
+#page-product.market-view .sy-pdp-supplier [data-pdp-chat]:before{mask-image:var(--chat-icon)}
+#page-product.market-view .sy-pdp-actions svg{display:none}
+#page-product.market-view #hub-tools{position:relative;margin:0;flex:none}
+#page-product.market-view #hub-tools summary{cursor:pointer;list-style:none;border:1px solid #d8e0ea;border-radius:9px;width:44px;height:43px;display:grid;place-items:center;margin:0;letter-spacing:2px;color:#354760}
+#hub-tools summary::-webkit-details-marker{display:none}
+#page-product #hub-tools .tool-pop{position:absolute;right:0;bottom:48px;z-index:20;display:grid;min-width:172px;background:white;border:1px solid #e1e7ef;box-shadow:0 9px 30px #1b365328;border-radius:12px;padding:5px}
+#page-product #hub-tools .tool-pop button{background:white!important;color:#283b55!important;text-align:left;box-shadow:none!important;border:0;margin:0;font-size:13px}
+#page-product #hub-tools .tool-pop button:hover{background:#eef4ff!important}
+#page-product.market-view .sy-pdp-gallery{display:flex!important;flex-direction:column;gap:10px;width:100%;min-width:0;position:relative}
+#page-product.market-view .sy-pdp-gallery .sy-pdp-hero-photo{width:100%;height:auto!important;aspect-ratio:1.08!important;max-height:510px;overflow:hidden;background:#f5f7fa!important}
+#page-product.market-view #sy-pdp-photo{object-fit:contain!important;width:100%;height:100%;position:absolute;inset:0}
+#page-product.market-view .sy-pdp-thumbs{flex-direction:row;max-height:none;margin:0;overflow-x:auto}
+#page-product.market-view .sy-pdp-thumbs:not(:has(button:nth-of-type(2))){display:none!important}
+#page-product.market-view .sy-social-share{padding:0!important;border:none!important;gap:10px!important;margin:0!important;min-height:36px}
+#page-product.market-view .sy-social-btn{width:31px!important;height:31px!important;background:white!important;border:1px solid var(--hair)!important;box-shadow:none!important}
+#page-product.market-view .sy-social-btn :is(img,svg){width:16px;height:16px}
+#page-product.market-view .sy-social-label{font-size:13px;color:#54647c;font-weight:500}
+#page-product.market-view #syb-original-image-link:not([hidden]){display:inline-flex!important;font-size:12px;color:#465e80;margin-left:auto;align-items:center;white-space:nowrap}
+#page-product.market-view .sy-pdp-supplier{padding:17px!important;display:flex;flex-direction:column;gap:9px!important}
+#page-product.market-view .sy-pdp-supplier-head h2{font-size:17px!important}
+#page-product.market-view .sy-pdp-supplier-head{border-bottom:1px solid var(--hair);padding-bottom:12px}
+#page-product.market-view .sy-pdp-supplier-name{align-items:center;margin:4px 0}
+#page-product.market-view .sy-pdp-supplier-name strong{font-size:15px!important}
+#page-product.market-view .sy-pdp-supplier-name .country-line{display:block;font-size:13px;color:#53637a;margin-top:3px}
+#page-product.market-view .sy-pdp-supplier .sx-visit:not([hidden]){align-self:end;font-size:13px!important;padding:0!important;margin:0!important;min-height:24px}
+#page-product.market-view .sy-pdp-supplier-rows>div{grid-template-columns:1fr 1.2fr!important;font-size:13px!important;gap:7px;padding:10px 0}
+#page-product.market-view .sy-pdp-supplier-rows strong{text-align:right!important;font-size:13px!important}
+#page-product.market-view .sy-pdp-aside-note{font-size:12px!important;line-height:1.4;text-align:center;color:#61718a}
+#page-product.market-view .sy-pdp-panel h2{font-size:18px!important}
+#page-product.market-view .sy-pdp-panel{padding:18px!important}
+#page-product.market-view .sy-pdp-crumb{font-size:13px;margin:12px 0}
+@media(min-width:981px){#page-product.market-view .sy-pdp-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,23vw,350px)}
+#page-product.market-view .sy-pdp-primary{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}}
+@media(max-width:980px){#page-product.market-view .sy-pdp-primary{padding:13px!important;gap:12px!important}
+#page-product.market-view .sy-pdp-details{padding:0!important}
+#page-product.market-view .sy-pdp-supplier{padding:14px!important}
+#page-product.market-view .sy-pdp-layout{gap:10px}
+#page-product.market-view .sy-pdp-actions{display:flex!important}
+#page-product.market-view .sy-pdp-gallery .sy-pdp-hero-photo{aspect-ratio:1.25!important}}
+@media(max-width:520px){#page-product.market-view .sy-social-share{gap:6px!important}
+#page-product.market-view .sy-social-label{display:none}
+#page-product.market-view #sy-pdp-title{font-size:21px!important}
+#page-product.market-view .sy-pdp-gallery .sy-pdp-hero-photo{aspect-ratio:1.12!important}
+#page-product.market-view .sy-pdp-supplier [data-pdp-inquiry]{display:none!important}
+#page-product.market-view .sy-pdp-pricebox{margin-bottom:4px}
+#page-product.market-view .sy-pdp-panel{padding:13px!important}}
+
+@media(max-width:520px){
+#page-product.market-view.listed .sy-pdp-actions [data-pdp-inquiry]{display:none!important}
+#page-product.market-view.listed #hub-tools summary{display:flex;gap:10px;width:auto;padding:0 12px}
+#page-product.market-view.listed #hub-tools summary:before{content:"More options";letter-spacing:0;font-size:13px}
+#page-product.market-view.listed .sy-pdp-actions{justify-content:flex-end}
+}</style></head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -4866,7 +4951,7 @@ html body .page .sy-company-flag img.country-flag-img{width:100%!important;heigh
  <p class="sy-rfq-disclosure"><span data-icon="info"></span> Design preview: these are example RFQs, buyer identities, locations and quotation terms. No live requests, reviews or verification levels are connected.</p>
  <div class="sy-rfq-grid" id="sy-all-rfq-grid" aria-live="polite"></div>
 </section>
-<section id="page-product" class="page sy-pdp" aria-label="Wholesale product details">
+<section id="page-product" class="page sy-pdp market-view" aria-label="Wholesale product details">
  <dialog class="sx-view" aria-label="Enlarged product photo"><img alt="Enlarged product"><button class="sx-round" aria-label="Close">×</button></dialog>
 <div class="sm-head"><img alt=""><div><b></b><small></small></div><button class="sx-round" data-pdp-save aria-label="Save product">♡</button><button class="sx-round" data-pdp-share aria-label="Share product">↗</button></div><div class="sm-tools"><button class="sm-spec"><span>▤</span>Specs</button><button data-go="rfqs"><span>◎</span>RFQ</button><button class="sm-top"><span>↑</span>Top</button></div><div class="sx-strip"><img alt=""><div class="sx-label"><b></b><small></small></div><button class="sy-pdp-alt" data-pdp-chat>Chat info</button><button class="sy-pdp-cta" data-pdp-inquiry>Draft Inquiry</button><button class="sx-round" data-pdp-save aria-label="Save product">♡</button><button class="sx-round" data-pdp-share aria-label="Copy product link">↗</button></div>
 <nav class="sy-pdp-crumb" aria-label="Breadcrumb"><button data-go="home">Home</button><span>/</span><button data-go="products">Wholesale Products</button><span>/</span><span id="sy-pdp-crumb-title">Product details</span></nav>
@@ -5538,24 +5623,35 @@ function syTradeDetail(p,c,raw,x,origin){
  const tiers=base?[[moq,base],...syTradeTiers(f.tiers,moq)||[]]:[];
  q('.sm-prices').innerHTML=tiers.map(([qty,n])=>'<div><span>≥ '+esc(Number(qty).toLocaleString())+' '+esc(unit)+'</span><b>'+esc(price(n))+'</b><small> / '+esc(unit)+'</small></div>').join('');
  q('.sy-pdp-price').hidden=!!tiers.length;
- q('.sy-pdp-takeaway p').textContent=[p.category,origin,f.availability,f.leadTime].filter(Boolean).join(' · ');
+ root.classList.toggle('listed',!!p.live&&p.status==='published')
+ const intro=q('#sy-pdp-description').textContent.trim().replace(/^Estimated price only — confirm before ordering. Pricing basis: /i,'').replace('Stock, packaging, shipping cost, delivery time and payment terms require seller confirmation.','').trim()
+ q('.sy-pdp-takeaway h3').textContent='Product overview'
+ q('.sy-pdp-takeaway p').textContent=intro.length>235?intro.slice(0,235).replace(/\s+\S*$/,'')+'…':intro
+ const full=q('#syb-original-image-link')
+ full.textContent='Full image ↗'
+ q('.sy-social-share').append(full)
+ const identity=q('.sy-pdp-supplier-name strong')
+ identity.parentElement.querySelector('.country-line')?.remove()
+ if(country)identity.insertAdjacentHTML('afterend','<span class="country-line">'+esc(country)+'</span>')
+ const hasOrigin=!!(raw?.country_of_origin||demo)
+ 
  q('.sy-pdp-crumb button[data-go="products"]').textContent=p.category||'Products';
- q('.sy-pdp-pricehint').textContent=demo?'Example prices and terms only.':p.live?'Confirm the final quote with the supplier.':'Illustrative price only.';
+ q('.sy-pdp-pricehint').textContent=demo?'Example prices and terms only.':p.live?(String(p.description).startsWith('Estimated price')?'Estimated price · Confirm with the supplier':'Confirm the final quote with the supplier.'):'Illustrative price only.';
  const row=(a,b)=>'<div><span>'+esc(a)+'</span><strong>'+b+'</strong></div>';
  q('.sm-facts').innerHTML=(f.availability?'<b class="sm-stock" data-stock="'+(f.availability==='In Stock')+'">'+esc(f.availability)+'</b>':'')+
- (f.negotiation?'<div>⇄ '+esc(f.negotiation)+'</div>':'')+row('Origin',chip(origin))+(country?row('Supplier country',chip(country)):'')+(markets.length?row('Export markets',flags):'')+
+ (moq?row('Minimum order',esc(moq+' '+unit)):'')+(f.negotiation?row('Negotiation',esc(f.negotiation)):'')+(hasOrigin?row('Origin',chip(origin)):'')+(country?row('Supplier country',chip(country)):'')+(markets.length?row('Export markets',flags):'')+
  ['packaging','paymentTerms','tradeTerms','port','leadTime'].filter(k=>f[k]).map(k=>row(sybFieldLabels[k],esc(f[k]))).join('');
  const summary=q('.sm-summary');summary.innerHTML='<div><b>'+syCompanyFlag(c?.country)+esc(company)+'</b><div>'+esc(country)+' '+esc(status)+'</div></div>';summary.prepend(avatar());
  summary.onclick=()=>q('.sx-store button').click();
  const spec=q('#sy-pdp-specs');
- const fields=[['Product',p.title],['Category',p.category],['Minimum order',moq?moq+' '+unit:p.moq],['Country of origin',origin],...Object.entries(f).filter(([k])=>!['tiers','markets','specifications'].includes(k)).map(([k,v])=>[sybFieldLabels[k]||k,v])];
+ const fields=[['Product',p.title],['Category',p.category],['Minimum order',moq?moq+' '+unit:p.moq],['Country of origin',hasOrigin?origin:null],...Object.entries(f).filter(([k])=>!['tiers','markets','specifications'].includes(k)).map(([k,v])=>[sybFieldLabels[k]||k,v])];
  if(f.specifications)String(f.specifications).split(/[;\n]/).filter(t=>t.trim()).forEach(t=>{const i=t.indexOf(':');fields.push(i>0&&i<45?[t.slice(0,i).trim(),t.slice(i+1).trim()]:['Specification',t])});
  spec.innerHTML=fields.filter(([,v])=>v).map(([a,b])=>row(a,esc(b))).join('')+(markets.length?row('Export markets',flags):'');
  const show=q('.sm-show');show.hidden=spec.children.length<=7;
  function expand(on){spec.classList.toggle('sm-short',!on);show.textContent=on?'Show less ⌃':'Show more ⌄';show.setAttribute('aria-expanded',String(on))}
  expand(false);show.onclick=()=>expand(spec.classList.contains('sm-short'));
  if(demo)q('#sy-pdp-description').textContent='Sample listing · Washed green coffee beans from Thailand, supplied unroasted for commercial roasting. A 500 kg minimum order contains 20 sacks of 25 kg each. Compare the price breaks above for larger orders.\n\nBefore placing an order, request a sample, crop date, moisture report and shipping quote for your destination.';
- q('.sy-pdp-supplier-rows').innerHTML=row('Business type',esc(c?.business_type||(demo?'Exporter · Demo':'Not specified')))+row('Main export markets',flags);
+ q('.sy-pdp-supplier-rows').innerHTML=(c?.business_type?row('Business type',esc(c.business_type)):'')+(c?.year_established?row('Established',esc(c.year_established)):'')+(markets.length?row('Main export markets',flags):'');
  q('.sy-pdp-signals h3').textContent='Company overview';
  q('.sy-pdp-signal-grid').innerHTML=[['Year established',c?.year_established],['Employees',c?.employee_range],['Annual revenue',c?.annual_revenue_range],['Public products',p.company_id?sybPublicProducts.filter(a=>a.company_id===p.company_id).length:null],['Business type',c?.business_type],['Export markets',markets.length||null],['Minimum order',moq?moq+' '+unit:p.moq],['Lead time',f.leadTime]].filter(([,v])=>v).map(([a,b])=>row(a,esc(b))).join('');
  const section=q('.sy-pdp-company-cols')
@@ -7111,7 +7207,9 @@ async function moderation(){
  return '<details><summary>'+esc(item.title)+'</summary>'+box(item.currency+' '+item.unit_price+' / '+item.unit,'Minimum order '+esc(item.min_order_quantity)+' · Supplier '+esc(item.company_id)+'<p>'+esc(item.description)+'</p>'+(photo?'<img alt="Submission" width="130" src="'+esc(photo)+'">':'No photo')+'<p>'+btn('published','Approve publication',item.id)+btn('rejected','Reject',item.id)+'</p>')+'</details>'
  }).join('')
 }
-const storeURL=id=>location.origin+location.pathname+'?store='+encodeURIComponent(id)+'#suppliers'
+document.addEventListener('click',e=>{const menu=$('#hub-tools details');if(menu&&!menu.contains(e.target))menu.open=false})
+ document.addEventListener('keydown',e=>{const menu=$('#hub-tools details');if(menu&&e.key==='Escape')menu.open=false})
+ const storeURL=id=>location.origin+location.pathname+'?store='+encodeURIComponent(id)+'#suppliers'
 const inbox=$('#page-messages .card'), board=document.createElement('div')
 board.className='hub'
 $('#page-rfqs').prepend(board)
@@ -7231,11 +7329,13 @@ async function details(){
  const tools=document.createElement('div')
  tools.className='hub';tools.id='hub-tools'
  tools.innerHTML=btn('store','Visit store',p.company_id)+btn('copy','Share supplier',p.company_id)+(Number(p.unit_price)>0?btn('convert','Convert price'):'')+(ready?btn('report','Report product'):'')
- $('.sy-pdp-details').append(tools)
+ tools.innerHTML='<details><summary aria-label="More product options" title="More product options">•••</summary><div class="tool-pop">'+tools.innerHTML+'</div></details>'
+ tools.addEventListener('click',event=>{if(event.target.closest('button'))tools.firstElementChild.open=false})
+ $('.sy-pdp-actions').append(tools)
  if(!ready)return
- for(const el of all('[data-pdp-chat]'))el.textContent='Chat'
+ for(const el of all('[data-pdp-chat]'))el.textContent=el.closest('.sy-pdp-supplier')?'Chat with supplier':'Chat'
  for(const el of all('[data-pdp-inquiry]:not(.sy-ship button)'))el.textContent='Send inquiry'
- $('.sy-pdp-aside-note').textContent='Sign in to send a private message or request a quotation.'
+ $('.sy-pdp-aside-note').textContent=sybUser?'':'Sign in to contact this supplier.'
  const reviews=all('.sy-pdp-panel').find(x=>/Buyer Reviews/.test(x.textContent))
  if(!reviews)return
  const res=await table().select('*').eq('kind','review').eq('closed',false).eq('product',p.id).order('created_at',{ascending:false}).limit(50)
