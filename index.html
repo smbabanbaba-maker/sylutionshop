@@ -5286,6 +5286,23 @@ html body.s26 #page-product .trade-profile .trade-check b{font-weight:550!import
 html body.s26 .page :is(.trade-profile,.sy-pdp-panel) p{line-height:1.5}
 html body.s26 :is(button,a,input,select,textarea):focus-visible{outline:2px solid #b30c38!important;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){body.s26 .marketTile:hover .mtPic img{transform:none!important}body.s26 .marketTile *{transition:none!important}}
+</style><style id="sy-compact-trust">
+html:root body.s26 .marketTile{padding:8px;gap:5px;box-shadow:none;border:1px solid #e9ebef;border-radius:11px}
+body.s26 .marketTile .mtPic{border-radius:8px}
+html body.s26 .marketTile .mtTitle{display:block;height:auto;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;letter-spacing:-.01em;font-weight:520;line-height:1.45;margin:3px 0 0}
+html body.s26 .marketTile .mtPrice{letter-spacing:-.025em;font-weight:600;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+body.s26 .marketTile .mtPrice small{font-weight:400;font-size:12px}
+body.s26 .marketTile .mtMoq{font-size:12px;color:#526071}
+.marketTile .mtTrust{display:flex;align-items:center;gap:3px;min-height:23px;margin-top:auto;font-size:12px;font-weight:500;color:#19232f}
+.marketTile .mtTrust .sy-company-flag{display:inline-flex;align-items:center;margin-right:6px;flex:none}
+.marketTile .mtTrust .country-flag-img{width:18px!important;height:13px!important;object-fit:fill;border-radius:2px;box-shadow:0 0 0 .5px #17263a18}
+@media(max-width:630px){
+html:root body.s26 .marketTile{padding:7px;gap:4px;border-radius:9px}
+html body.s26 .marketTile .mtTitle{font-size:12.5px}
+html body.s26 .marketTile .mtPrice{font-size:clamp(14px,4vw,17px)}
+body.s26 .marketTile .mtPrice small,body.s26 .marketTile .mtMoq{font-size:11.5px}
+body.s26 .marketTile .mtHeart{display:none}
+}
 </style></head>
 <body class="syb-auth-boot s26">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
@@ -6167,15 +6184,16 @@ function sybPublicCard(p){
  const country=company?.country||'';
  const id=escapeHtml(p.id),title=escapeHtml(p.title),unit=escapeHtml(p.unit||''),verified=company?.verification_status==='verified'
  const price=p.unit_price==null?'Get quote':escapeHtml(p.currency)+' '+Number(p.unit_price).toLocaleString('en-US',{maximumFractionDigits:8})
+ const filled=[name=== 'Supplier'?null:name,country,company?.business_type,company?.year_established,company?.employee_range,company?.logo_path].filter(v=>v&&String(v).trim()).length
+ const level=filled>=5?3:filled>=3?2:1
  const icon=d=>'<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" aria-hidden="true"><path d="'+d+'"/></svg>'
  return `<article class="marketTile">
  <div class="mtPic"><button data-product-open="${id}" aria-label="View ${title}">${img?'<img '+sybImageAttrs(img,'card')+' loading="lazy" alt="'+title+'">':'Photo unavailable'}</button>
  <button class="mtHeart" data-mt-save="${id}" aria-pressed="false" aria-label="Save ${title}">${icon('M12 21 3 12C-3 5 6-1 12 6c6-7 15-1 9 6Z')}</button></div>
  <button class="mtTitle" title="${title}" data-product-open="${id}">${title}</button>
- <div class="mtPrice">${price} <small>/ ${unit}</small></div>
+ <div class="mtPrice">${price}${unit&&p.unit_price!=null?' <small>/ '+unit+'</small>':''}</div>
  <div class="mtMoq">Min. order: ${escapeHtml(p.min_order_quantity)} ${unit}</div>
- <div class="mtSeller">${syCompanyFlag(country)}<span title="${escapeHtml(name)}">${escapeHtml(name)}</span>${verified?'<b title="Verified supplier">Verified</b>':''}</div>
- <div class="mtActions"><button data-hub="inquiry" data-item="${id}">${icon('M2 4h20v16H2z M2 5l10 8L22 5')} Inquiry now</button><button data-hub="chat" data-item="${id}" aria-label="Chat with ${escapeHtml(name)}">${icon('M3 3h18v15H9l-6 4Z')}</button></div></article>`;
+ <div class="mtTrust" title="${escapeHtml(name)}">${syCompanyFlag(country)}${verified?'<span>Verified</span><svg role="img" aria-label="Public company profile level '+level+'" viewBox="0 0 24 26" width="21" height="23"><title>Company profile completeness · L'+level+'</title><path d="M12 1.5Q16 4 22 4.7V13Q22 20 12 24.5Q2 20 2 13V4.7Q8 4 12 1.5Z" fill="#f5fff9" stroke="#099057" stroke-width="1.35"/><text x="12" y="16.5" text-anchor="middle" fill="#067444" font-family="Inter26,Arial,sans-serif" font-size="11.8" font-weight="600">L'+level+'</text></svg>':''}</div></article>`;
 }
 
 function sybProductSkeletons(n=4){return Array.from({length:n},()=>'<div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div>').join('')}
