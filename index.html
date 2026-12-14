@@ -4882,6 +4882,19 @@ html:root body #page-product.market-view .sm-facts>div{display:flex!important;fl
 #page-product.market-view .trade-profile .sm-logo{color:#193057!important;font-size:21px!important}
 #page-product.market-view .trade-profile .trade-check>span{width:21px;height:21px;line-height:21px}
 @media(max-width:600px){#page-product.market-view .trade-profile .sy-ship{padding-right:16px}#page-product.market-view .trade-profile .trade-check{padding-right:18px}}
+</style><style>
+#pc-public[hidden]{display:none!important}
+#pc-dialog{position:fixed;inset:0;margin:auto;width:min(540px,94vw);max-height:88dvh;overflow:auto;padding:20px;border:0;border-radius:18px;color:#18263a;background:white}
+#pc-dialog::backdrop{background:#14243888}
+.pc p,.pc small{font-size:13px;line-height:1.5;color:#52647a;margin:6px 0}
+.pc article,.pc fieldset{min-width:0;padding:13px;margin:12px 0;background:#f7f9fc;border:1px solid #dde6ef;border-radius:12px;overflow-wrap:anywhere}
+.pc article[data-state=approved] small{color:#007c53;font-weight:700}
+.pc fieldset label{display:grid;gap:4px;font-size:13px;font-weight:600;margin-bottom:10px}
+.pc fieldset input{min-width:0;width:100%;box-sizing:border-box;padding:9px;border-radius:8px;border:1px solid #ccd6e2;background:white;font-size:16px}
+.pc button,[data-pc-id]{cursor:pointer;background:white;border:1px solid #d7dfe8;border-radius:9px;padding:10px;color:#233754;font-weight:600;margin:4px 4px 4px 0}
+.pc button[type=submit]{background:#df0736;color:white}
+.pc h2{font-size:19px}
+.sy-lc-actions{flex-wrap:wrap}
 </style></head>
 <body class="syb-auth-boot">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
@@ -4993,7 +5006,7 @@ html:root body #page-product.market-view .sm-facts>div{display:flex!important;fl
    </div>
    <section class="sy-pdp-panel"><h2>Product Specifications</h2><div class="sy-pdp-specs" id="sy-pdp-specs"></div><button class="sm-show">Show more</button></section>
    <section class="sy-pdp-panel"><h2>Product description</h2><div class="sx-copy sx-fold"><p id="sy-pdp-description"></p><img loading="lazy" class="sx-desc" alt="Product detail"></div><button class="sx-link sx-expand">Show more ⌄</button><div class="sy-pdp-notice">This is an illustrative catalogue listing. Technical claims, certifications, origin and quality must be supported by the real supplier before publication.</div></section>
-   <section class="sy-pdp-panel"><h2>Product Certificates</h2><div class="sy-pdp-empty"><span data-icon="file"></span><strong>No certificates available</strong><p>Ask the supplier for any product-specific certificates before ordering.</p></div></section>
+<section hidden class="sy-pdp-panel pc" id="pc-public"></section>
    <section class="sy-pdp-panel"><h2>Buyer Reviews</h2><div class="sy-pdp-empty"><span data-icon="star"></span><strong>No verified reviews yet</strong><p>Ratings will appear only after genuine reviews are supported.</p></div></section>
 
    <section class="sy-pdp-company" aria-labelledby="sy-pdp-company-title">
@@ -5069,11 +5082,11 @@ html:root body #page-product.market-view .sm-facts>div{display:flex!important;fl
  <div class="ap-heading"><div><span class="ap-overline">SYBANO SELLER CENTER</span><h1>Add a product</h1><p>Add your product photos and details to reach wholesale buyers.</p></div><button data-go="seller" type="button" class="ap-back-link">← My Products</button></div>
  <form id="ap-form" class="ap-layout"><div class="ap-fields">
   <section class="ap-photo-panel" aria-labelledby="ap-photo-heading">
-   <div class="ap-section-heading"><span class="ap-step">01</span><div><h2 id="ap-photo-heading">Product photos <span class="ap-required">*</span></h2><p>Clear photos help buyers understand your product.</p></div></div>
+   <div class="ap-section-heading"><span class="ap-step">01</span><div><h2 id="ap-photo-heading">Photos &amp; Documents <span class="ap-required">*</span></h2><p>Clear photos help buyers understand your product.</p></div></div>
    <label for="ap-photos" class="ap-photo-drop"><span class="ap-photo-symbol" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/><path d="M17 17v-6m-3 3h6"/></svg></span><span class="ap-photo-copy"><strong>Upload photos</strong><span>Tap to select product images</span></span><span class="ap-photo-arrow" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></label>
    <input id="ap-photos" name="productPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-label="Product photos">
    <div class="ap-photo-info"><span id="ap-photo-status" class="ap-status">No photos yet</span><span>Up to 8 · JPG/PNG/WebP · Max 5 MB each · Original quality retained</span></div>
-   <div id="ap-photo-previews" class="ap-photo-previews" aria-live="polite"></div>
+   <div id="ap-photo-previews" class="ap-photo-previews" aria-live="polite"></div><h3 style="margin-top:20px">Product Certificates</h3><div class="pc" id="pc-edit"></div>
   </section>
  <div class="ap-notice ap-login-status" id="ap-live-status" role="status">Sign in to save and submit your product.</div>
  <div class="ap-auth-box" id="ap-auth-box">
@@ -5365,7 +5378,133 @@ html:root body #page-product.market-view .sm-facts>div{display:flex!important;fl
 <div id="toast" class="toast hidden" role="status"></div>
 <div id="modal-container" class="modal-shade hidden" role="dialog" aria-modal="true"><div class="modal"><div class="modal-top"><h2 id="modal-title">Edit</h2><button class="modal-close" data-close aria-label="Close"><span data-icon="close"></span></button></div><div id="modal-content"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.3/dist/umd/supabase.min.js"></script>
+<dialog id="pc-dialog" class="pc"><form><button type="button" data-close style="float:right">Close</button><h2></h2><div class="pc-list"></div><section></section><p role="status"></p></form></dialog>
 <script>
+const productDocs=(()=>{
+const table='sybano_product_certificates',bucket='sybano-certificates',dialog=document.getElementById('pc-dialog'),form=dialog.querySelector('form'),editor=document.getElementById('pc-edit'),today=()=>new Date().toISOString().slice(0,10)
+const controls='<p>Optional · PDF, JPG or PNG up to 5 MB each. Only upload documents suitable for public viewing after approval.</p><div class="pc-fields"></div><button type="button" data-add>+ Add certificate</button>'
+editor.innerHTML=controls
+function add(root){
+ const box=document.createElement('fieldset')
+ box.innerHTML='<label>Certificate name<input required maxlength="120" placeholder="e.g. Test report"></label><label>Certificate number<input required maxlength="100"></label><label>Issuing authority<input required maxlength="160"></label><label>Expiry date (optional)<input type="date" min="'+today()+'"></label><label>Certificate file<input type="file" required accept="application/pdf,image/jpeg,image/png"></label><button type="button">Remove</button>'
+ box.querySelector('button').onclick=()=>box.remove()
+ root.querySelector('.pc-fields').append(box)
+ root.querySelector('[data-add]').textContent='+ Add another certificate'
+ box.querySelector('input').focus()
+}
+function setup(root){
+ root.innerHTML=controls
+ root.querySelector('[data-add]').onclick=()=>add(root)
+}
+setup(editor)
+editor.closest('form').addEventListener('reset',()=>setup(editor))
+function read(root=editor){
+ return [...root.querySelectorAll('fieldset')].map(box=>{
+ const [n,no,i,e,f]=box.querySelectorAll('input'),file=f.files[0],ext=({'application/pdf':'pdf','image/jpeg':'jpg','image/png':'png'})[file?.type]
+ if(!n.value.trim()||!no.value.trim()||!i.value.trim())throw Error('Enter the certificate name, number and issuing authority.')
+ if(!ext||!file.size||file.size>5242880)throw Error('Choose a PDF, JPG or PNG up to 5 MB.')
+ if(e.value&&e.value<today())throw Error('This certificate has expired.')
+ return {box,file,ext,name:n.value.trim(),number:no.value.trim(),issuer:i.value.trim(),expires:e.value||null}
+ })
+}
+async function upload(id,docs){
+ for(const {box,file,ext,...meta} of docs){
+ const path=id+'/'+crypto.randomUUID()+'.'+ext
+ const result=await sybClient.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false})
+ if(result.error)throw result.error
+ const {error}=await sybClient.from(table).insert({...meta,product_id:id,path})
+ if(error)throw error
+ box.remove()
+ }
+}
+function button(parent,title,fn){
+ const b=document.createElement('button');b.type='button';b.textContent=title
+ b.onclick=async()=>{b.disabled=true;try{await fn(b)}catch(e){alert(e.message||'Please try again')}finally{b.disabled=false}}
+ parent.append(b)
+}
+function card(parent,r,mode){
+ const el=document.createElement('article'),expired=r.expires&&r.expires<today()
+ el.innerHTML='<strong></strong><p></p><small></small><div></div>'
+ el.querySelector('strong').textContent=r.name
+ el.querySelector('p').textContent=r.issuer+' · '+r.number+(r.expires?' · Expires '+r.expires:'')
+ el.querySelector('small').textContent=expired?'Expired':r.status==='approved'?'✓ Approved':r.status==='rejected'?'Rejected':'Pending review'
+ el.dataset.state=expired?'expired':r.status
+ const actions=el.lastElementChild
+ button(actions,'View certificate',async()=>{
+ const {data,error}=await sybClient.storage.from(bucket).createSignedUrl(r.path,90)
+ if(error)throw error
+ const a=document.createElement('a');a.href=data.signedUrl;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open document ↗'
+ actions.querySelector('a')?.remove();actions.append(a);a.click()
+ })
+ if(mode==='review'){
+ const p=r.sybano_products
+ el.querySelector('p').prepend((p?.title||'Product')+' · ')
+ if(p?.owner_id===sybUser.id)el.querySelector('small').textContent='Needs another reviewer'
+ else for(const status of ['approved','rejected']){
+ if(expired&&status==='approved')continue
+ button(actions,status==='approved'?'Approve':'Reject',async()=>{
+ if(!confirm('Mark this certificate as '+status+'?'))return
+ const res=await sybClient.from(table).update({status}).eq('id',r.id).eq('status','pending').select('id').single()
+ if(res.error)throw res.error
+ el.remove();form.querySelector('[role=status]').textContent='Decision saved.'
+ })
+ }
+ }
+ parent.append(el)
+}
+let revision=0
+async function show(id){
+ const root=document.getElementById('pc-public'),key=++revision
+ root.hidden=true;root.replaceChildren()
+ if(!id||!sybClient)return
+ try{
+ const {data,error}=await sybClient.from(table).select('*').eq('product_id',id).eq('status','approved').order('created_at',{ascending:false})
+ if(error||revision!==key)return
+ const rows=data.filter(r=>r.status==='approved'&&(!r.expires||r.expires>=today()))
+ if(!rows.length)return
+ root.innerHTML='<h2>Product Certificates</h2>'
+ rows.forEach(r=>card(root,r,'public'));root.hidden=false
+ }catch{}
+}
+let token=0,busy=false
+async function open(id){
+ if(busy||!sybUser)return
+ const review=!id,key=++token,uid=sybUser.id,list=form.querySelector('.pc-list'),area=form.querySelector('section'),msg=form.querySelector('[role=status]')
+ form.querySelector('h2').textContent=review?'Certificate review':'Product certificates'
+ list.replaceChildren();area.replaceChildren();msg.textContent='Loading…'
+ if(!dialog.open)dialog.showModal()
+ if(!review){
+ setup(area);add(area)
+ const send=document.createElement('button');send.textContent='Submit for review';send.type='submit';area.append(send)
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ if(busy||uid!==sybUser?.id)return
+ try{
+ const docs=read(area);if(!docs.length)throw Error('Add a certificate first.')
+ busy=true;area.inert=true;msg.textContent='Uploading…'
+ await upload(id,docs);busy=false;area.inert=false;await open(id)
+ msg.textContent='Submitted for review.'
+ }catch(e){msg.textContent=e.message}finally{busy=false;area.inert=false}
+ }
+ }
+ try{
+ let q=sybClient.from(table).select(review?'*,sybano_products(title,owner_id)':'*')
+ const {data,error}=await (review?q.eq('status','pending'):q.eq('product_id',id)).order('created_at')
+ if(key!==token||uid!==sybUser?.id||busy)return
+ if(error)throw error
+ msg.textContent=data.length?'':review?'No pending certificates.':''
+ data.forEach(r=>card(list,r,review?'review':'owner'))
+ }catch(e){if(key===token)msg.textContent=e.message}
+}
+dialog.oncancel=e=>{if(busy)e.preventDefault()}
+form.querySelector('[data-close]').onclick=()=>{if(!busy)dialog.close()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-pc-id]')
+ if(b)open(b.dataset.pcId)
+})
+return {read,upload,show}
+})()
+</script><script>
 const icons={eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>', 'bar-chart':'<path d="M4 20V10m5 10V5m5 15v-8m5 8V3"/>', 'clipboard-list':'<rect x="4" y="4" width="16" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="M8 11h1m3 0h5M8 16h1m3 0h5"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.2M8.7 13.3l6.6 4.2"/>',pin:'<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',cart:'<path d="M3 4h2l2.5 12h12l2-9H6"/><circle cx="10" cy="20" r="1"/><circle cx="19" cy="20" r="1"/>',send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',credit:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20"/>',menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',chevron:'<path d="m6 9 6 6 6-6"/>',filter:'<path d="M4 7h16M7 12h10M10 17h4"/>',sort:'<path d="M4 7h16M4 12h10M4 17h6"/>',sparkles:'<path d="m12 3 1.9 6.1L20 11l-6.1 1.9L12 19l-1.9-6.1L4 11l6.1-1.9L12 3Z"/>',tag:'<path d="M20 13 12 21 3 12V4h8l9 9Z"/><circle cx="8" cy="8" r="1"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/>',headset:'<path d="M3 14v-3a9 9 0 0 1 18 0v3M3 14h3a2 2 0 0 1 2 2v3H5a2 2 0 0 1-2-2Zm18 0h-3a2 2 0 0 0-2 2v3h3a2 2 0 0 0 2-2Z"/>',mail:'<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',edit:'<path d="M12 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 4 4 4-9.5 9.5-4 1 1-4L16 4Z"/>',close:'<path d="M18 6 6 18M6 6l12 12"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 11v5M12 7h.01"/>',bell:'<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/>',chat:'<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4.2-1L3 21l1.8-5.3A8.5 8.5 0 1 1 21 11.5Z"/><circle cx="8" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="16" cy="12" r=".8"/>',leaf:'<path d="M20 4c-9 0-16 4-16 12a5 5 0 0 0 5 5c8 0 12-7 11-17ZM5 20c3-6 8-9 13-11"/>',shirt:'<path d="m8 3 4 3 4-3 5 4-3 5-2-1v10H8V11l-2 1-3-5Z"/>',sofa:'<path d="M4 13V9a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4M4 16h16M6 20v-4m12 4v-4M2 13h3v5H2Zm17 0h3v5h-3Z"/>',cpu:'<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4m6-4v4M9 19v4m6 0v-4M1 9h4m-4 6h4m14-6h4m-4 6h4"/>',home:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',package:'<path d="m12 2 9 5-9 5-9-5 9-5Zm-9 5v10l9 5 9-5V7m-9 5v10"/>',message:'<path d="M21 11a8 8 0 0 1-8 8 9 9 0 0 1-4-.8L3 21l1.9-5A8 8 0 1 1 21 11Z"/>',store:'<path d="M4 10v11h16V10M3 10l2-7h14l2 7H3Zm7 11v-7h4v7"/>',building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2m3 0h2M9 12h2m3 0h2M9 17h2m3 0h2"/>',plus:'<path d="M12 5v14M5 12h14"/>',dashboard:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-2-2-4-3 1a7 7 0 0 0-2-1l-1-3H9L8 5a7 7 0 0 0-2 1L3 5 1 9l2 2a7 7 0 0 0 0 2l-2 2 2 4 3-1a7 7 0 0 0 2 1l1 3h4l1-3a7 7 0 0 0 2-1l3 1 2-4-2-2Z"/>',heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>'};
 const icon=(name,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.package}</svg>`;
 const hydrateIcons=(root=document)=>root.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));hydrateIcons();
@@ -5853,6 +5992,7 @@ function syShowProduct(id){
  document.getElementById('sy-pdp-leads').innerHTML=leads.length?leads.map(l=>'<div class="sy-pdp-mini-lead"><span>Sample RFQ</span><strong>'+escapeHtml(l.title)+'</strong><small>'+escapeHtml(l.qty)+' · '+escapeHtml(l.terms)+' · '+escapeHtml(l.location)+'</small><p>'+escapeHtml(l.desc)+'</p></div>').join(''):'<p class="sy-pdp-mini-empty">No matching sample buying leads for this product.</p>';
  const isPrivate=product.live&&!published;document.getElementById('page-product').classList.toggle('sy-private-preview',!!isPrivate);img.hidden=!product.image;document.querySelector('.sy-pdp-hero-photo').classList.toggle('sy-no-product-photo',!product.image);sxProduct(product,product.live?(own?sybCompany:sybVerifiedCompanies[product.company_id]):null,pics,parsed,where);
  syTradeDetail(product,product.live?(own?sybCompany:sybVerifiedCompanies[product.company_id]):null,real,parsed?.extras||{},where.country);
+ productDocs.show(product.live?product.id:null);
  const fav=favorites.includes(product.id);
  document.querySelectorAll('[data-pdp-save]').forEach(x=>x.classList.toggle('is-saved',fav));
  go('product');
@@ -5996,7 +6136,7 @@ function syListingCard(p){
  const label=isPublic?'Public':state==='published'?'Published':state==='draft'?'Draft':['submitted','pending','pending_review'].includes(state)?'Submitted':state.replaceAll('_',' ');
  const img=p.image_paths?.[0]&&sybClient?sybClient.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:'';
  const photo=img?'<img '+sybImageAttrs(img,'thumb')+' alt="" loading="lazy" width="48" height="48">':'<span class="sy-lc-placeholder" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg></span>';
- return '<article class="sy-listing-card"><div class="sy-lc-main">'+photo+'<div class="sy-lc-copy"><strong>'+title+'</strong><small>'+escapeHtml(p.category||'Uncategorized')+' · MOQ '+escapeHtml(String(p.min_order_quantity??'—'))+' '+escapeHtml(p.unit||'')+'</small><span class="sy-lc-price">'+escapeHtml(p.currency||'')+' '+escapeHtml(String(p.unit_price??'Quote required'))+'</span></div><span class="sy-lc-state" data-state="'+status+'">'+escapeHtml(label)+'</span></div><div class="sy-lc-actions"><button type="button" data-syb-preview="'+id+'">'+(isPublic?'View public listing':'Preview listing')+'</button>'+(editing?'<button type="button" data-syb-edit="'+id+'">Edit</button><button class="sy-lc-primary" type="button" data-syb-submit="'+id+'">Submit</button>':'')+(isPublic?'<button type="button" data-sy-list-share="'+id+'">Share</button>':'')+'</div></article>';
+ return '<article class="sy-listing-card"><div class="sy-lc-main">'+photo+'<div class="sy-lc-copy"><strong>'+title+'</strong><small>'+escapeHtml(p.category||'Uncategorized')+' · MOQ '+escapeHtml(String(p.min_order_quantity??'—'))+' '+escapeHtml(p.unit||'')+'</small><span class="sy-lc-price">'+escapeHtml(p.currency||'')+' '+escapeHtml(String(p.unit_price??'Quote required'))+'</span></div><span class="sy-lc-state" data-state="'+status+'">'+escapeHtml(label)+'</span></div><div class="sy-lc-actions"><button type="button" data-pc-id="'+id+'">Certificates</button><button type="button" data-syb-preview="'+id+'">'+(isPublic?'View public listing':'Preview listing')+'</button>'+(editing?'<button type="button" data-syb-edit="'+id+'">Edit</button><button class="sy-lc-primary" type="button" data-syb-submit="'+id+'">Submit</button>':'')+(isPublic?'<button type="button" data-sy-list-share="'+id+'">Share</button>':'')+'</div></article>';
 }
 function sybRenderListings(){
  const all=sybUser?sybListings:[];
@@ -6030,6 +6170,7 @@ document.addEventListener('click',async e=>{
 async function sybSaveProduct(submit){
  if(sybSaving)return;const form=document.getElementById('ap-form');
  if(!form.reportValidity())return;
+ let docs;try{docs=productDocs.read()}catch(e){sybStatus(e.message);toast(e.message);return}
  if(!sybCategoryValue.value){sybCategorySearch.setCustomValidity('Select a category from the list');sybCategorySearch.reportValidity();return}
  if(!apCountryValue.value){apCountryInput.setCustomValidity("Select a country from the list");apCountryInput.reportValidity();return}
  if(!sybClient||!sybUser){toast('Please sign in with your seller email first');return}
@@ -6061,6 +6202,10 @@ async function sybSaveProduct(submit){
   }
   const up=await sybClient.from('sybano_products').update({image_paths:imagePaths}).eq('id',row.id).eq('owner_id',sybUser.id);
   if(up.error)throw up.error;}
+  if(docs.length){
+   try{await productDocs.upload(row.id,docs)}
+   catch(error){sybEditing=row.id;sybPhotoClear();await sybLoadListings();throw Error('Draft saved. Certificate upload incomplete. '+error.message)}
+  }
   if(submit){
     if(!imagePaths.length)throw Error('Product draft saved. At least one photo is required for submission.');
     const up=await sybClient.from('sybano_products').update({status:'submitted'}).eq('id',row.id).eq('owner_id',sybUser.id);
@@ -7238,11 +7383,11 @@ async function moderation(){
  queue.replaceChildren()
  if(!staff())return
  const reviewer=sybUser.id
- queue.innerHTML=btn('queue','Review submitted products')
+ queue.innerHTML='<button type="button" data-pc-id="">Review certificates</button>'+btn('queue','Review submitted products')
  const result=await sybClient.from('sybano_products').select('id,title,description,currency,unit_price,unit,min_order_quantity,image_paths,company_id').eq('status','submitted').limit(50)
  if(!staff()||reviewer!==sybUser.id)return
  if(result.error){queue.append('Could not load submissions.');return}
- queue.innerHTML=btn('queue','Refresh submissions')+'<h2>Pending products · '+result.data.length+'</h2>'+result.data.map(item=>{
+ queue.innerHTML='<button type="button" data-pc-id="">Review certificates</button>'+btn('queue','Refresh submissions')+'<h2>Pending products · '+result.data.length+'</h2>'+result.data.map(item=>{
  const photo=item.image_paths?.[0]?sybClient.storage.from('sybano-product-media').getPublicUrl(item.image_paths[0]).data.publicUrl:''
  return '<details><summary>'+esc(item.title)+'</summary>'+box(item.currency+' '+item.unit_price+' / '+item.unit,'Minimum order '+esc(item.min_order_quantity)+' · Supplier '+esc(item.company_id)+'<p>'+esc(item.description)+'</p>'+(photo?'<img alt="Submission" width="130" src="'+esc(photo)+'">':'No photo')+'<p>'+btn('published','Approve publication',item.id)+btn('rejected','Reject',item.id)+'</p>')+'</details>'
  }).join('')
