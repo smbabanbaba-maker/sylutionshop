@@ -66,3 +66,15 @@ html body.s26 .msIdentity{gap:10px}
 html body.s26 .msPlace{gap:5px;line-height:18px}
 html body.s26 .msPlace .sy-company-flag{display:inline-flex;align-items:center}
 html body.s26 .liveLead .sy-hot{flex:none;white-space:nowrap;font-size:10px!important;background:#ffbd0a!important;color:#382900!important}
+
+html:root body.s26 .page[id] article.liveLead{gap:7px!important;height:auto!important;min-height:0!important;align-self:start}
+html:root body.s26 .page[id] article.liveLead details>summary.sy-rfq-excerpt{background:#f5f8fa!important;margin:0!important;padding:7px 9px!important;gap:9px!important;border-radius:10px;cursor:pointer;color:#18212a!important}
+.liveLead summary::-webkit-details-marker{display:none}
+.liveLead summary:after{flex:none}
+.liveLead .leadText{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 13px/1.4 system-ui}
+.liveLead details[open] .leadText{display:block}
+html:root body.s26 .page[id] article.liveLead .sy-rfq-card-footer{margin:0!important;padding:6px 0 0!important;min-height:0!important}
+html:root body.s26 #page-home #sy-home-rfq-grid{margin:0!important;padding:0!important;gap:8px!important}
+html:root body.s26 #page-home #sy-home-rfq-grid article.liveLead{margin:0!important;padding:11px 12px!important}
+html:root body.s26 #page-home :is(.sy-region-section + .syb-more-heading,#sy-home-rfq-grid + .syb-more-heading){margin:10px 0 6px!important;padding:0!important;min-height:0!important}
+html:root body.s26 #page-home .sy-region-section:has(+.syb-more-heading){margin-bottom:0!important}

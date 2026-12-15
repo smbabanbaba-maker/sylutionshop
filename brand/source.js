@@ -25,8 +25,7 @@ const request=(e,own,actions,sample=false)=>{
  return `<article class="sy-rfq-card liveLead" data-lead="${id}">
  <div class="sy-rfq-card-title"><span class="sy-hot">${hot?'Hot RFQ':'RFQ'}</span><h3>${s(e.subject)}</h3>${btn('data-leadshare','Share request','share')}${btn('data-ms-save="'+id+'"','Save request','heart')}</div>
  <div class="sy-rfq-card-meta">${meta}</div>
- <div class="sy-rfq-excerpt">${image}<p>${s(description||'Request for '+qty+' · '+dest)}</p></div>
- <details><summary>Request details</summary><p class="sqBody">${s(e.body)}</p>${window.SybRFQ?SybRFQ.info(e):''}${own||sample?'':'<button data-hub="report" data-key="'+id+'">Report</button>'}</details>
+ <details><summary class="sy-rfq-excerpt" aria-label="Request details">${image}<span class="leadText">${s(description||'Request for '+qty+' · '+dest)}</span></summary><p class="sqBody">${s(e.body)}</p>${window.SybRFQ?SybRFQ.info(e):''}${own||sample?'':'<button data-hub="report" data-key="'+id+'">Report</button>'}</details>
  <div class="sy-rfq-card-footer"><div class="sy-rfq-avatar">${logo?'<img alt="" src="'+s(logo)+'">':s(name[0])}</div>
  <div class="sy-rfq-buyer"><div><strong>${s(name)}</strong>${sample?'<span class="sy-rfq-level">DEMO</span>':c?syTrustBadge(c):''}</div><small>${country?'Buyer from '+syCompanyFlag(country,'Buyer')+' '+s(country):s(new Date(e.created_at).toLocaleDateString('en-GB'))}</small></div>
  <div class="sy-rfq-actions">${own?actions:((sp?.allow_chat===true||sample)?btn(sample?'data-trial-chat':'data-hub="chat" data-key="'+id+'"','Chat with buyer','message'):'')+btn('data-leadmail','Share by email','mail')+btn(sample?'data-ms-demo':'data-hub="quote" data-key="'+id+'"','Send quote','send')}</div></div></article>`
