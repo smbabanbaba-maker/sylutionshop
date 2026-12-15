@@ -31,6 +31,8 @@ ${input('docs','Required documents','placeholder="e.g. Test report, certificate 
 ${input('until','Accept quotes through (UTC) *','type="date" required min="'+today()+'" max="'+today(180)+'" value="'+today(14)+'"')}
 <label class="sqTick"><input type="checkbox" name="verified" checked> Only verified suppliers can quote</label>
 <button id="sqMatch" type="button">Find matching listings →</button><div id="sqResults" aria-live="polite"></div>
+<label class="sqTick"><input type="checkbox" name="show_company"> Show my verified company profile on this request, including logo, country, business type, founding year and team size.</label>
+<label class="sqTick"><input type="checkbox" name="allow_chat"> Allow eligible suppliers to message me about this request.</label>
 <label class="sqTick"><input type="checkbox" required> I agree to publish this request. I have removed private contact details from the text and file.</label>
 </main><footer><div role="alert"></div><button type="submit">Post buying request</button></footer></form>`
 const $=q=>d.querySelector(q),f=$('form'),warn=$('[role=alert]'),send=$('[type=submit]'),picked=new Set()
@@ -91,7 +93,7 @@ f.onsubmit=async e=>{
  const body=['Quantity: '+v.qty+' '+v.unit,'Destination: '+[v.port,v.destination].filter(Boolean).join(', '),v.notes.trim(),...[...f.querySelectorAll('.sqRow')].map(r=>r.children[0].value.trim()+': '+r.children[1].value.trim()),v.price&&'Target per unit: '+v.currency+' '+v.price,v.trade&&'Trade: '+v.trade,v.payment&&'Payment: '+v.payment,v.shipping&&'Shipping: '+v.shipping,v.days&&'Lead time: '+v.days+' days',picked.size?'Preferred suppliers: '+[...picked].join(', '):'',v.docs&&'Documents: '+v.docs].filter(Boolean).join('\n')
  if(!checkName()){subject.focus();subject.scrollIntoView({block:'center'});return}
  if(body.length>2000){warn.textContent='Shorten the request by at least '+(body.length-2000)+' characters.';return}
- const spec={until:v.until,verified:!!v.verified}
+ const spec={until:v.until,verified:!!v.verified,show_company:!!v.show_company,allow_chat:!!v.allow_chat,trade:v.trade,pay:v.payment}
  let uploaded=false
  busy=true;send.disabled=true;send.textContent='Posting…'
  try{

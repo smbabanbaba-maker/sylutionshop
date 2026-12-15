@@ -10,20 +10,45 @@ return `<article class="msStore"><div class="msIdentity"><div class="msLogo">${s
 }
 const valid=e=>e.subject?.trim().length>=2&&!/^(subject|test|demo|product name|asdf|xxx+)$/i.test(e.subject.trim())&&(!e.rfq_spec||(/^Quantity: [1-9.0]/.test(e.body)&&/\nDestination: \S/.test(e.body)))
 const request=(e,own,actions,sample=false)=>{
- const lines=e.body.split('\n'),structured=!!e.rfq_spec
- const qty=structured?lines[0].slice(10):lines[0],dest=structured?lines[1]?.slice(13):lines[1]
- const price=structured&&lines.find(l=>l.startsWith('Target per unit: '))
- const extra=lines.slice(2).filter(l=>l!==price).join('\n')
- const country=dest?.split(', ').pop()
- const time=new Date(e.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
- return `<article class="msRequest"><div class="msTop"><small>${sample?'DEMO · SAMPLE REQUEST':own?'MY REQUEST':'BUYING REQUEST'}</small><span>${sample?'Preview':'Open'}</span></div><strong>${s(e.subject)}</strong><div class="msPlace">${country?syCompanyFlag(country):''}${s(dest)} · ${s(time)}</div><div class="msFacts"><div>Quantity<b>${s(qty||'—')}</b></div>${price?'<div>Target per unit<b>'+s(price.slice(17))+'</b></div>':''}</div>${extra?'<details><summary>Specifications</summary><p class="sqBody">'+s(extra)+'</p></details>':''}${window.SybRFQ?SybRFQ.info(e):''}<div class="msActions">${actions}${own?'':'<button data-ms-save="'+s(e.id)+'" aria-pressed="false">♡ Save</button>'}</div></article>`
+ const a=e.body.split('\n'),sp=e.rfq_spec,c=sp?.buyer
+ const qty=sp?a[0].slice(10):a[0],dest=sp?a[1]?.slice(13):a[1]
+ const description=a.slice(2).filter(x=>!x.startsWith('Trade: ')&&!x.startsWith('Payment: ')).join(' · ')
+ const id=s(e.id),name=sample?'Sample Electronics Buyer':c?.name|| (own?'My request':'SYBANO Buyer')
+ const country=sample?'Nigeria':c?.country
+ const logo=c?.logo_path?sybClient.storage.from('sybano-company-media').getPublicUrl(c.logo_path).data.publicUrl:''
+ const hot=Date.now()-Date.parse(e.created_at)<86400000
+ const meta=[['cart',qty],['credit',sp?.pay],['package',sp?.trade],['pin',dest]].filter(x=>x[1]).map(([key,v])=>'<span>'+icon(key,15)+'<b>'+s(v)+'</b></span>').join('<i></i>')
+ const btn=(attr,label,k)=>'<button type="button" '+attr+' aria-label="'+label+'" title="'+label+'">'+icon(k,17)+'</button>'
+ const pic=sample?sybPublicProducts.find(p=>/esp32/i.test(p.title)&&p.image_paths?.length):null
+ const image=pic?'<img alt="ESP32 example" src="'+s(sybClient.storage.from('sybano-product-media').getPublicUrl(pic.image_paths[0]).data.publicUrl)+'">':sybUser&&/\.(jpg|png)$/.test(sp?.file)?'<img hidden alt="Reference" data-refpic="'+s(sp.file)+'">':''
+ return `<article class="sy-rfq-card liveLead" data-lead="${id}">
+ <div class="sy-rfq-card-title"><span class="sy-hot">${hot?'Hot RFQ':'RFQ'}</span><h3>${s(e.subject)}</h3>${btn('data-leadshare','Share request','share')}${btn('data-ms-save="'+id+'"','Save request','heart')}</div>
+ <div class="sy-rfq-card-meta">${meta}</div>
+ <div class="sy-rfq-excerpt">${image}<p>${s(description||'Request for '+qty+' · '+dest)}</p></div>
+ <details><summary>Request details</summary><p class="sqBody">${s(e.body)}</p>${window.SybRFQ?SybRFQ.info(e):''}${own||sample?'':'<button data-hub="report" data-key="'+id+'">Report</button>'}</details>
+ <div class="sy-rfq-card-footer"><div class="sy-rfq-avatar">${logo?'<img alt="" src="'+s(logo)+'">':s(name[0])}</div>
+ <div class="sy-rfq-buyer"><div><strong>${s(name)}</strong>${sample?'<span class="sy-rfq-level">DEMO</span>':c?syTrustBadge(c):''}</div><small>${country?'Buyer from '+syCompanyFlag(country)+' '+s(country):s(new Date(e.created_at).toLocaleDateString('en-GB'))}</small></div>
+ <div class="sy-rfq-actions">${own?actions:((sp?.allow_chat===true||sample)?btn(sample?'data-trial-chat':'data-hub="chat" data-key="'+id+'"','Chat with buyer','message'):'')+btn('data-leadmail','Share by email','mail')+btn(sample?'data-ms-demo':'data-hub="quote" data-key="'+id+'"','Send quote','send')}</div></div></article>`
 }
-const preview=()=>request({subject:'ESP32 Development Board',id:'preview',created_at:Date.now(),body:'Quantity: 500 Pieces\nDestination: Kano, Nigeria\nTarget per unit: USD 3.50\nModel: ESP32-WROOM-32\nShipping: Air freight\nLead time: 15 days',rfq_spec:{verified:true,until:new Date(Date.now()+14*86400000).toISOString().slice(0,10)}},false,'<button data-ms-demo>Send quote</button>',true)
+document.addEventListener('click',async ev=>{
+ if(ev.target.closest('[data-trial-chat]'))return toast('Demo only. No message will be sent.')
+ const b=ev.target.closest('[data-leadshare],[data-leadmail]')
+ if(!b)return
+ const card=b.closest('[data-lead]'),title=card.querySelector('h3').textContent
+ const text=(card.dataset.lead==='preview'?'DEMO · ':'')+title+'\n'+card.querySelector('.sqBody').textContent+'\n'+location.origin+(card.dataset.lead==='preview'?'/?preview=sourcing':'/#rfqs')
+ if(b.hasAttribute('data-leadmail')){location.href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(text);return}
+ try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);toast('Request copied')}}catch(err){if(err.name!=='AbortError')toast('Could not share request')}
+})
+const preview=()=>request({subject:'ESP32 Development Board',id:'preview',created_at:Date.now(),body:'Quantity: 500 Pieces\nDestination: Kano, Nigeria\nTarget per unit: USD 3.50\nModel: ESP32-WROOM-32\nShipping: Air freight\nLead time: 15 days',rfq_spec:{trade:'FOB',pay:'T/T',verified:true,until:new Date(Date.now()+14*86400000).toISOString().slice(0,10)}},false,'<button data-ms-demo>Send quote</button>',true)
 const saved=id=>'syb:rfq:'+(sybUser?.id||'guest')+':'+id
 function refresh(){
+ document.querySelectorAll('[data-refpic]').forEach(async img=>{
+ try{const {data}=await sybClient.storage.from('syb-rfq-files').createSignedUrl(img.dataset.refpic,300)
+ if(data?.signedUrl&&img.isConnected){img.onload=()=>img.hidden=false;img.src=data.signedUrl}}catch{}
+ })
  document.querySelectorAll('[data-ms-save]').forEach(b=>{
  let on=false;try{on=localStorage.getItem(saved(b.dataset.msSave))==='1'}catch{}
- b.textContent=on?'♥ Saved':'♡ Save';b.setAttribute('aria-pressed',on)
+ b.setAttribute('aria-label',on?'Unsave request':'Save request');b.setAttribute('aria-pressed',on)
  })
 }
 window.addEventListener('click',e=>{const d=e.target.closest('.msDialog [data-item]');if(d)d.closest('dialog').close()},true)
