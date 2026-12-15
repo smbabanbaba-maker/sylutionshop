@@ -71,6 +71,7 @@ f.onsubmit=async e=>{
  if(busy)return
  const v=Object.fromEntries(new FormData(f)),file=v.file
  const body=['Quantity: '+v.qty+' '+v.unit,'Destination: '+[v.port,v.destination].filter(Boolean).join(', '),v.notes.trim(),...[...f.querySelectorAll('.sqRow')].map(r=>r.children[0].value.trim()+': '+r.children[1].value.trim()),v.price&&'Target per unit: '+v.currency+' '+v.price,v.trade&&'Trade: '+v.trade,v.payment&&'Payment: '+v.payment,v.shipping&&'Shipping: '+v.shipping,v.days&&'Lead time: '+v.days+' days',picked.size?'Preferred suppliers: '+[...picked].join(', '):'',v.docs&&'Documents: '+v.docs].filter(Boolean).join('\n')
+ if(/^(subject|test|demo|product name|asdf|xxx+)$/i.test(v.subject.trim())){warn.textContent='Enter a specific product name, such as ESP32 development board.';return}
  if(body.length>2000||v.subject.trim().length<2){warn.textContent='Check the product name and keep request details under 2,000 characters.';return}
  const spec={until:v.until,verified:!!v.verified}
  let uploaded=false

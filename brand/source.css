@@ -1,0 +1,32 @@
+html body.s26 :is(#home-suppliers,#all-suppliers,#sy-home-rfq-grid,.sy-region-grid):has(:is(.msStore,.msRequest,.msCountry,.msEmpty)){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))!important;gap:12px!important}
+html body.s26 :is(.msStore,.msRequest,.msEmpty){box-sizing:border-box;min-width:0;margin:0;padding:16px;border:1px solid #e4e9ed;background:white;border-radius:15px;color:#151d26;overflow-wrap:anywhere;font:14px/1.5 system-ui;text-align:left}
+.msIdentity,.msPlace,.msActions,.msTop,.msFacts{display:flex;gap:9px;align-items:center}
+.msTop{justify-content:space-between;margin-bottom:9px}
+.msTop small{letter-spacing:1px;font:600 10px system-ui;color:#667080}
+.msTop span{background:#e9f9f1;color:#086843;border-radius:6px;padding:3px 8px;font-size:12px}
+.msLogo{display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #e4e9ed;border-radius:12px;flex:none;width:50px;height:50px}
+.msLogo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:white}
+.msStore strong,.msRequest strong,.msCountry strong{font:620 17px/1.35 system-ui;color:#131921}
+.msPlace{flex-wrap:wrap;font-size:13px;color:#495769;margin-top:5px;gap:6px}
+.msPlace .trustLine svg{width:15px!important;height:17px!important}
+.msFacts{background:#f5f8fa;border-radius:10px;padding:11px;margin:12px 0;color:#53616d;font-size:12px}
+.msFacts div{flex:1}.msFacts b,.msCountry small{display:block;margin-top:4px}
+.msFacts b{font:600 15px system-ui;color:#141c29}
+.msRequest summary{cursor:pointer;font-size:13px}
+.msStore p{margin:11px 0;color:#586473;font-size:13px}
+.msPics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html body.s26 .msPics button{border:1px solid #edf0f2;border-radius:10px;padding:0;overflow:hidden;background:white;cursor:pointer;aspect-ratio:1}
+.msPics img{display:block;width:100%;height:100%;object-fit:contain}
+.msActions{margin-top:13px;flex-wrap:wrap;gap:6px}
+html body.s26 :is(.msActions button,.msDialog button,.msEmpty button){margin:0!important;border-radius:9px!important;padding:9px!important;min-height:40px;background:white!important;border:1px solid #dce2e6!important;color:#202c37!important;font:550 13px system-ui!important;cursor:pointer}
+.msActions button{flex:auto}
+html body.s26 .msActions :is([data-hub=quote],[data-ms-contact],[data-ms-demo]){background:#142333!important;color:white!important}
+html body.s26 .msActions [data-hub=report]{order:3;font-size:11px!important;border:none!important}
+html body.s26 .sy-region-grid button.msCountry{display:flex;align-items:center;gap:12px;padding:13px!important;border:1px solid #dfece8;border-radius:12px;background:linear-gradient(110deg,#f0faf6,#f7fafc);color:#145d49;text-align:left;margin:0;width:100%}
+.msCountry small{font:400 13px system-ui;color:#455662}
+.msCountry>span:last-child{margin-left:auto;font-size:21px}
+.msDialog{margin:auto;width:min(90vw,420px);max-height:80dvh;border:none;border-radius:16px;padding:20px}
+.msDialog::backdrop{background:#10203988}
+.msDialog form{float:right}.msDialog>button{display:block;width:100%;text-align:left}
+html body.s26 .sy-region-section{scroll-margin-top:100px}
+@media(min-width:760px){.msPics{max-width:480px}.msPics button{max-height:140px}}
