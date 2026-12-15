@@ -48,3 +48,21 @@ html body.s26 .liveLead .sy-rfq-actions button[data-hub=withdraw]{width:auto;hei
 .liveLead .sy-rfq-actions{margin-left:auto}
 .liveLead .sy-rfq-card-title h3{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:480px){html body.s26 .hub article.liveLead{padding:12px}.liveLead .sy-rfq-card-footer{gap:6px}}
+
+html:root body.s26 #page-home .syb-chat.msCovered{visibility:hidden!important;pointer-events:none!important}
+html:root body.s26 .page[id] .liveLead .sy-rfq-excerpt{min-height:0!important;padding:8px!important;margin:9px 0 0!important;gap:10px}
+html:root body.s26 .page[id] .liveLead .sy-rfq-excerpt p{font-size:13px!important;line-height:1.45!important;margin:0!important}
+html:root body.s26 .page[id] .liveLead .sy-rfq-excerpt img{width:62px!important;height:62px!important;flex:none;background:white;border-radius:8px}
+html:root body.s26 .page[id] .liveLead details,html:root body.s26 .page[id] .liveLead summary{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;border:0!important;background:none!important}
+html:root body.s26 .page[id] .liveLead summary{display:flex!important;align-items:center;justify-content:space-between;padding:8px 0!important;font:500 12px/1.35 system-ui!important;color:#465465!important}
+.liveLead summary:after{content:"";border:solid currentColor;border-width:0 1.5px 1.5px 0;width:6px;height:6px;transform:rotate(45deg);margin-right:4px}
+.liveLead details[open] summary:after{transform:rotate(225deg)}
+html body.s26 .liveLead .sy-rfq-card-footer{margin-top:0!important;padding-top:8px!important}
+html:root body.s26 .page[id] :is(.msPlace,.sy-rfq-buyer) .trustLine{display:inline-flex!important;align-items:center!important;flex-flow:row nowrap!important;width:max-content!important;gap:3px!important;white-space:nowrap!important;font-size:12px!important}
+html:root body.s26 .page[id] :is(.msPlace,.sy-rfq-buyer) .trustLine svg{display:inline-block!important;width:15px!important;height:17px!important;margin:0!important}
+html body.s26 .msLogo{width:46px;height:46px;border-radius:11px;background:white}
+html body.s26 .msLogo img{padding:3px;box-sizing:border-box}
+html body.s26 .msIdentity{gap:10px}
+html body.s26 .msPlace{gap:5px;line-height:18px}
+html body.s26 .msPlace .sy-company-flag{display:inline-flex;align-items:center}
+html body.s26 .liveLead .sy-hot{flex:none;white-space:nowrap;font-size:10px!important;background:#ffbd0a!important;color:#382900!important}

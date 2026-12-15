@@ -1970,7 +1970,7 @@ html body .trade-tier .trade-shield svg{width:12px;height:12px}
 html body #syb-buyer-level{font-size:10px!important}
 html body.s26 #page-product .sy-pdp-supplier-head>span:has(.trustLine){background:none!important;padding:0!important}
 html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:none!important}
-</style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"><link rel="stylesheet" href="/brand/source.css?v=4"><script src="/brand/source.js?v=4"></script></head>
+</style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"><link rel="stylesheet" href="/brand/source.css?v=5"><script src="/brand/source.js?v=5"></script></head>
 <body class="syb-auth-boot s26">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -2723,18 +2723,21 @@ const countryAliases={
 };
 const countryFlagFallbacks={Nigeria:'NG',China:'CN',India:'IN',Ghana:'GH',France:'FR',Thailand:'TH',Egypt:'EG',Belgium:'BE',Germany:'DE',Vietnam:'VN',Iran:'IR'};
 const regionDisplay=(typeof Intl!=='undefined'&&Intl.DisplayNames)?new Intl.DisplayNames(['en'],{type:'region',fallback:'none'}):null;
+const apCountryCodes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW XK".split(" ");
 const isoCountryLookup=new Map();
 if(regionDisplay){
  for(let a=65;a<=90;a++)for(let b=65;b<=90;b++){
   const code=String.fromCharCode(a,b),name=regionDisplay.of(code);
-  if(name&&name!==code&&name!=='Unknown Region')isoCountryLookup.set(name.toLocaleLowerCase('en'),code);
+  if(apCountryCodes.includes(code)&&name&&name!==code&&name!=='Unknown Region')isoCountryLookup.set(name.toLocaleLowerCase('en'),code);
  }
 }
 const isoCodeForCountry=(value)=>{
- const name=String(value||'').replace(/^Sample\s*·\s*/i,'').replace(/^[^A-Za-z]+/,'').trim();
- const normalized=name.toLocaleLowerCase('en').replace(/[.,]/g,'').replace(/\s+/g,' ');
- if(/^[A-Za-z]{2}$/.test(name))return name.toUpperCase();
- return countryAliases[normalized]||isoCountryLookup.get(normalized)||countryFlagFallbacks[name]||null;
+ const name=String(value||'').replace(/^Sample\s*·\s*/i,'').replace(/^[^\p{L}]+/u,'').trim()
+ const lower=name.toLocaleLowerCase('en')
+ const key=lower.replace(/[.,]/g,'').replace(/\s+/g,' ')
+ const exact=lower==='kosovo'?'XK':isoCountryLookup.get(lower)||isoCountryLookup.get(key)
+ const code=countryAliases[key]||exact||countryFlagFallbacks[name]||(/^[a-z]{2}$/.test(lower)?lower.toUpperCase():null)
+ return apCountryCodes.includes(code)?code:null
 };
 const flagEmojiForCode=code=>code&&/^[A-Z]{2}$/.test(code)?String.fromCodePoint(...code.split('').map(c=>127397+c.charCodeAt(0))):'🌐';
 function flagForCountry(value){
@@ -2742,9 +2745,9 @@ function flagForCountry(value){
  const code=isoCodeForCountry(country);
  return {country:country||'Country not specified',code,flag:flagEmojiForCode(code)};
 }
-function syCompanyFlag(country){
+function syCompanyFlag(country,role="Supplier"){
  if(!country||!isoCodeForCountry(country))return '';
- return '<span class="sy-company-flag" role="img" aria-label="'+escapeHtml('Supplier country: '+country)+'" title="'+escapeHtml(country)+'">'+countryFlagMarkup(country)+'</span>';
+ return '<span class="sy-company-flag" role="img" aria-label="'+escapeHtml(role+' country: '+country)+'" title="'+escapeHtml(country)+'">'+countryFlagMarkup(country)+'</span>';
 }
 function countryFlagMarkup(value){
  const d=flagForCountry(value);
@@ -3260,7 +3263,6 @@ const sybSupabaseKey='sb_publishable_bQvzHHy0O5pBwZ0OP0DCbQ_kW-mxMux';
 let sybClient=null,sybUser=null,sybCompany=null,sybListings=[],sybFiles=[],sybCover=0,sybEditing=null,sybSaving=false;
 let sybAccountProfile=null,sybAccountLoadFor=null,sybProfileSaving=false,sybVerificationRequest=null;
 
-const apCountryCodes="AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW XK".split(" ");
 const apCountryNames=new Intl.DisplayNames(["en"],{type:"region"});
 const apCountries=apCountryCodes.map(code=>({code,name:code==="XK"?"Kosovo":apCountryNames.of(code)})).sort((a,b)=>a.name.localeCompare(b.name));
 const apCountryInput=document.getElementById("ap-country-search"),apCountryValue=document.getElementById("ap-country-value"),apCountryList=document.getElementById("ap-country-list"),apCountryFlag=document.getElementById("ap-country-flag");
@@ -4625,6 +4627,7 @@ function stores(){
  region.parentElement.classList.toggle('hub-off',!region.children.length)
  }
  $('#home-suppliers').innerHTML=rows.slice(0,3).map(card).join('')||'<p>No public suppliers yet.</p>'
+ if(msSource.demo&&document.querySelector('[data-lead="preview"]')){$('#sy-home-rfq-grid').innerHTML=msSource.preview();msSource.refresh()}
  const note=$('#page-suppliers .notice')
  if(note)note.textContent='Verified suppliers with published products'
  const c=rows.find(c=>c.id===storeId())

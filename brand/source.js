@@ -14,9 +14,10 @@ const request=(e,own,actions,sample=false)=>{
  const qty=sp?a[0].slice(10):a[0],dest=sp?a[1]?.slice(13):a[1]
  const description=a.slice(2).filter(x=>!x.startsWith('Trade: ')&&!x.startsWith('Payment: ')).join(' · ')
  const id=s(e.id),name=sample?'Sample Electronics Buyer':c?.name|| (own?'My request':'SYBANO Buyer')
- const country=sample?'Nigeria':c?.country
+ const raw=sample?'Nigeria':c?.country
+ const country=apCountries.find(x=>x.code===isoCodeForCountry(raw))?.name||''
  const logo=c?.logo_path?sybClient.storage.from('sybano-company-media').getPublicUrl(c.logo_path).data.publicUrl:''
- const hot=Date.now()-Date.parse(e.created_at)<86400000
+ const hot=sample||Date.now()-Date.parse(e.created_at)<86400000
  const meta=[['cart',qty],['credit',sp?.pay],['package',sp?.trade],['pin',dest]].filter(x=>x[1]).map(([key,v])=>'<span>'+icon(key,15)+'<b>'+s(v)+'</b></span>').join('<i></i>')
  const btn=(attr,label,k)=>'<button type="button" '+attr+' aria-label="'+label+'" title="'+label+'">'+icon(k,17)+'</button>'
  const pic=sample?sybPublicProducts.find(p=>/esp32/i.test(p.title)&&p.image_paths?.length):null
@@ -27,7 +28,7 @@ const request=(e,own,actions,sample=false)=>{
  <div class="sy-rfq-excerpt">${image}<p>${s(description||'Request for '+qty+' · '+dest)}</p></div>
  <details><summary>Request details</summary><p class="sqBody">${s(e.body)}</p>${window.SybRFQ?SybRFQ.info(e):''}${own||sample?'':'<button data-hub="report" data-key="'+id+'">Report</button>'}</details>
  <div class="sy-rfq-card-footer"><div class="sy-rfq-avatar">${logo?'<img alt="" src="'+s(logo)+'">':s(name[0])}</div>
- <div class="sy-rfq-buyer"><div><strong>${s(name)}</strong>${sample?'<span class="sy-rfq-level">DEMO</span>':c?syTrustBadge(c):''}</div><small>${country?'Buyer from '+syCompanyFlag(country)+' '+s(country):s(new Date(e.created_at).toLocaleDateString('en-GB'))}</small></div>
+ <div class="sy-rfq-buyer"><div><strong>${s(name)}</strong>${sample?'<span class="sy-rfq-level">DEMO</span>':c?syTrustBadge(c):''}</div><small>${country?'Buyer from '+syCompanyFlag(country,'Buyer')+' '+s(country):s(new Date(e.created_at).toLocaleDateString('en-GB'))}</small></div>
  <div class="sy-rfq-actions">${own?actions:((sp?.allow_chat===true||sample)?btn(sample?'data-trial-chat':'data-hub="chat" data-key="'+id+'"','Chat with buyer','message'):'')+btn('data-leadmail','Share by email','mail')+btn(sample?'data-ms-demo':'data-hub="quote" data-key="'+id+'"','Send quote','send')}</div></div></article>`
 }
 document.addEventListener('click',async ev=>{
@@ -42,6 +43,7 @@ document.addEventListener('click',async ev=>{
 const preview=()=>request({subject:'ESP32 Development Board',id:'preview',created_at:Date.now(),body:'Quantity: 500 Pieces\nDestination: Kano, Nigeria\nTarget per unit: USD 3.50\nModel: ESP32-WROOM-32\nShipping: Air freight\nLead time: 15 days',rfq_spec:{trade:'FOB',pay:'T/T',verified:true,until:new Date(Date.now()+14*86400000).toISOString().slice(0,10)}},false,'<button data-ms-demo>Send quote</button>',true)
 const saved=id=>'syb:rfq:'+(sybUser?.id||'guest')+':'+id
 function refresh(){
+ protectActions()
  document.querySelectorAll('[data-refpic]').forEach(async img=>{
  try{const {data}=await sybClient.storage.from('syb-rfq-files').createSignedUrl(img.dataset.refpic,300)
  if(data?.signedUrl&&img.isConnected){img.onload=()=>img.hidden=false;img.src=data.signedUrl}}catch{}
@@ -65,5 +67,23 @@ document.addEventListener('click',e=>{
  d.showModal()
 })
 if(demo)window.addEventListener('load',()=>{let n=0;const timer=setInterval(()=>{const section=document.querySelector('.sy-region-section');if(++n>50)clearInterval(timer);if(section?.querySelector('.msCountry')&&document.querySelector('.msRequest')){clearInterval(timer);section.scrollIntoView()}},200)})
+let frame=0
+function protectActions(){
+ if(frame)return
+ frame=requestAnimationFrame(()=>{
+ frame=0
+ const chat=document.querySelector('#page-home.active .syb-chat')
+ if(!chat)return
+ const a=chat.getBoundingClientRect()
+ chat.classList.toggle('msCovered',[...document.querySelectorAll('#page-home :is(.msActions,.liveLead button,.msCountry)')].some(el=>{
+ const b=el.getBoundingClientRect()
+ return b.left<a.right&&b.right>a.left&&b.top<a.bottom+4&&b.bottom>a.top-4
+ }))
+ })
+}
+window.addEventListener('scroll',protectActions,{passive:true})
+window.addEventListener('resize',protectActions)
+window.addEventListener('load',protectActions)
+document.addEventListener('toggle',protectActions,true)
 window.msSource={region,supplier,valid,request,preview,demo,refresh}
 })()
