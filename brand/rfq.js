@@ -65,14 +65,32 @@ $('#sqMatch').onclick=()=>{
  })
  $('#sqResults').innerHTML=matches.slice(0,5).map(p=>'<p><strong>'+safe(p.title)+'</strong> · '+safe(sybVerifiedCompanies[p.company_id].name)+'</p>').join('')||(terms.length?'No matching listings in the current catalog.':'Enter a product name first.')
 }
+const subject=f.elements.subject
+const hint=document.createElement('div')
+hint.id='sqNameHint'
+hint.setAttribute('aria-live','polite')
+hint.style.cssText='color:#ae1942;font-size:13px;margin-top:4px'
+subject.parentElement.after(hint)
+subject.setAttribute('aria-describedby',hint.id)
+function checkName(){
+ const value=subject.value.trim()
+ const bad=value.length<2||/^(subject|test|demo|product name|asdf|xxx+)$/i.test(value)
+ hint.textContent=bad?'Enter the item you want to buy, e.g. a 250 W solar panel.':''
+ subject.setAttribute('aria-invalid',String(bad))
+ subject.style.borderColor=bad?'#ae1942':''
+ return !bad
+}
+subject.onblur=checkName
+subject.oninput=()=>{if(hint.textContent)checkName()}
+subject.oninvalid=()=>{checkName();subject.scrollIntoView({block:'center'})}
 f.oninput=()=>{$('#sqResults').textContent='';warn.textContent=''}
 f.onsubmit=async e=>{
  e.preventDefault()
  if(busy)return
  const v=Object.fromEntries(new FormData(f)),file=v.file
  const body=['Quantity: '+v.qty+' '+v.unit,'Destination: '+[v.port,v.destination].filter(Boolean).join(', '),v.notes.trim(),...[...f.querySelectorAll('.sqRow')].map(r=>r.children[0].value.trim()+': '+r.children[1].value.trim()),v.price&&'Target per unit: '+v.currency+' '+v.price,v.trade&&'Trade: '+v.trade,v.payment&&'Payment: '+v.payment,v.shipping&&'Shipping: '+v.shipping,v.days&&'Lead time: '+v.days+' days',picked.size?'Preferred suppliers: '+[...picked].join(', '):'',v.docs&&'Documents: '+v.docs].filter(Boolean).join('\n')
- if(/^(subject|test|demo|product name|asdf|xxx+)$/i.test(v.subject.trim())){warn.textContent='Enter a specific product name, such as ESP32 development board.';return}
- if(body.length>2000||v.subject.trim().length<2){warn.textContent='Check the product name and keep request details under 2,000 characters.';return}
+ if(!checkName()){subject.focus();subject.scrollIntoView({block:'center'});return}
+ if(body.length>2000){warn.textContent='Shorten the request by at least '+(body.length-2000)+' characters.';return}
  const spec={until:v.until,verified:!!v.verified}
  let uploaded=false
  busy=true;send.disabled=true;send.textContent='Posting…'
