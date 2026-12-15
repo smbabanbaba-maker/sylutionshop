@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+<head><script src="/brand/routes.js?v=1"></script><style>
+html:root body.s26.syDeep nav.bottom-nav,html:root body.s26:has(dialog[open],#modal-container:not(.hidden)) nav.bottom-nav,html:root body.s26 #syReturn[hidden]{display:none!important}
+html:root body.s26 #syReturn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;padding:0 8px;min-height:40px;font:500 14px system-ui;color:#192636;cursor:pointer}
+</style>
 <link rel="preconnect" href="https://czfbijtpwfypilrofssz.supabase.co" crossorigin>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.3/dist/umd/supabase.min.js">
 <link rel="preload" as="script" href="/brand/source.js?v=9">
@@ -709,7 +712,7 @@ color:#087B36!important;background:#E9F7ED!important;border-color:#BDE6CA!import
 #page-profile #sp-panel-settings .syb-profile-form.hidden{display:none!important}
 
 </style><script>
-(()=>{document.documentElement.classList.add('syb-initial-loading');const hash=location.hash.slice(1);if(/^(buyer|buyer-report|seller|seller-products|profile|verification|messages|add-product|products|suppliers|rfqs|product-(?:\d+|[0-9a-f-]{36}))$/.test(hash))document.documentElement.classList.add('syb-route-boot');
+(()=>{document.documentElement.classList.add('syb-initial-loading');const hash=syRoutes.hash().slice(1);if(/^(buyer|buyer-report|seller|seller-products|profile|verification|messages|add-product|products|suppliers|rfqs|product-(?:\d+|[0-9a-f-]{36}))$/.test(hash))document.documentElement.classList.add('syb-route-boot');
 const fallback='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180"><rect width="240" height="180" fill="#f1f3f5"/><g fill="none" stroke="#a5aeb8" stroke-width="2"><rect x="96" y="53" width="48" height="36" rx="5"/><circle cx="109" cy="64" r="4"/><path d="m98 84 13-13 8 7 10-13 13 15"/></g><text x="120" y="110" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#667085">Image unavailable</text></svg>');
 document.addEventListener('error',e=>{const img=e.target;if(img?.tagName!=='IMG'||img.dataset.sybOriginal||img.dataset.sybMediaFailed)return;const url=img.currentSrc||img.getAttribute('src')||'';if(!/https:\/\/(?:images\.unsplash\.com\/|[^/]+\/storage\/v1\/object\/public\/sybano-product-media\/)/i.test(url))return;img.dataset.sybMediaFailed='1';img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=fallback},true);
 })();
@@ -2958,7 +2961,7 @@ async function sybLoadPublicProducts(){
  if(!sybClient)return;
  if(sybPublicPending)return sybPublicPending;
  sybPublicLoadError=false;if(!sybPublicLoaded){renderProducts();sybRenderBuyerRecommendations()}
- sybPublicPending=sybFetchPublicProducts().catch(err=>{sybPublicLoadError=true;console.warn('Marketplace load failed',err.message);if(document.documentElement.classList.contains('syb-route-boot')&&location.hash.startsWith('#product-'))go('products');renderProducts();sybRenderBuyerRecommendations()}).finally(()=>{sybPublicPending=null});
+ sybPublicPending=sybFetchPublicProducts().catch(err=>{sybPublicLoadError=true;console.warn('Marketplace load failed',err.message);if(document.documentElement.classList.contains('syb-route-boot')&&syRoutes.hash().startsWith('#product-'))go('products');renderProducts();sybRenderBuyerRecommendations()}).finally(()=>{sybPublicPending=null});
  return sybPublicPending;
 }
 async function sybFetchPublicProducts(){
@@ -2972,7 +2975,7 @@ async function sybFetchPublicProducts(){
  }
  sybVerifiedCompanies=verifiedCompanies;sybPublicProducts=rows.filter(p=>Boolean(verifiedCompanies[p.company_id]));
  sybPublicLoaded=true;sybPublicRevision++;renderProducts();sybRenderBuyerRecommendations();if(sybUser)sybRenderListings();
- const active=location.hash.replace('#','');if(/^product-[0-9a-f-]{36}$/.test(active)){const id=active.slice(8);if(sybPublicProducts.some(p=>p.id===id))syShowProduct(id);else{go('products');toast('This listing is unavailable or not approved')}}
+ const active=syRoutes.hash().replace('#','');if(/^product-[0-9a-f-]{36}$/.test(active)){const id=active.slice(8);if(sybPublicProducts.some(p=>p.id===id))syShowProduct(id);else{go('products');toast('This listing is unavailable or not approved')}}
 }
 const catSelect=document.getElementById('product-category');categories.forEach(([name])=>catSelect.insertAdjacentHTML('beforeend',`<option>${escapeHtml(name)}</option>`));
 const supplierCountryPicker=document.getElementById('supplier-country');
@@ -2994,7 +2997,7 @@ sidebar(sellerNav,'seller-menu');
 function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.remove('hidden');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>el.classList.add('hidden'),3200)}
 
 
-const syProductShareUrl=(product)=>product.live&&sybPublicProducts.some(p=>p.id===product.id)?location.origin+"/api/catalog?id="+encodeURIComponent(product.id):location.origin+location.pathname+'#product-'+encodeURIComponent(product.id);
+const syProductShareUrl=(product)=>product.live&&sybPublicProducts.some(p=>p.id===product.id)?location.origin+"/api/catalog?id="+encodeURIComponent(product.id):location.origin+'/product/'+encodeURIComponent(product.id);
 function syCopyProductUrl(product){
  const value=syProductShareUrl(product);
  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(value).then(()=>toast('Product link copied')).catch(()=>syCopyFallback(value));
@@ -3280,7 +3283,7 @@ function syShowProduct(id){
  const fav=favorites.includes(product.id);
  document.querySelectorAll('[data-pdp-save]').forEach(x=>x.classList.toggle('is-saved',fav));
  go('product');
- if(!product.live||published){try{history.replaceState(null,'','#product-'+encodeURIComponent(product.id))}catch{}}
+ 
 }
 function sybOpenProductFromHash(id){if(/^\d+$/.test(id)){syShowProduct(Number(id));return}if(sybPublicProducts.find(p=>p.id===id))syShowProduct(id);else if(!sybPublicLoaded)return;else{go('products');toast('This listing is unavailable or not approved')}}
 function syOpenProductInquiry(){
@@ -4034,7 +4037,7 @@ document.getElementById('syb-buyer-dismiss').addEventListener('click',()=>docume
 const sybOriginalWorkspaceRenderer=renderWorkspaces;
 renderWorkspaces=function(){sybOriginalWorkspaceRenderer();if(sybUser)sybRenderListings();sybRenderAccount()};
 
-function go(id){if(!document.getElementById('page-'+id))return;document.body.classList.toggle('sy-show-public-footer',id==='home');document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+id));document.body.classList.toggle('sy-rfq-view',id==='rfqs');document.querySelectorAll('.nav-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.querySelectorAll('.bottom-nav button').forEach(el=>{const active=(el.dataset.go===id)||(el.dataset.tab==='browse'&&['products','suppliers','product'].includes(id))||(el.dataset.tab==='account'&&['seller','buyer','add-product','profile','verification'].includes(id));el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.side-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.documentElement.classList.remove('syb-route-boot');window.scrollTo({top:0,behavior:'instant'});try{history.replaceState(null,'','#'+id)}catch{}}
+function go(id){if(!document.getElementById('page-'+id))return;syRoutes.visit(id==='product'&&syCurrentProduct?'product-'+syCurrentProduct.id:id);document.body.classList.toggle('sy-show-public-footer',id==='home');document.querySelectorAll('.page').forEach(el=>el.classList.toggle('active',el.id==='page-'+id));document.body.classList.toggle('sy-rfq-view',id==='rfqs');document.querySelectorAll('.nav-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.querySelectorAll('.bottom-nav button').forEach(el=>{const active=(el.dataset.go===id)||(el.dataset.tab==='browse'&&['products','suppliers','product'].includes(id))||(el.dataset.tab==='account'&&['seller','buyer','add-product','profile','verification'].includes(id));el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});document.querySelectorAll('.side-link').forEach(el=>el.classList.toggle('active',el.dataset.go===id));document.documentElement.classList.remove('syb-route-boot');window.scrollTo({top:0,behavior:'instant'});}
 function field(label,id,value='',required=false,type='text'){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" name="${id}" type="${type}" value="${escapeHtml(value)}" ${required?'required':''} /></div>`}
 function openModal(type){const root=document.getElementById('modal-container'),title=document.getElementById('modal-title'),body=document.getElementById('modal-content');const footer='<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" type="submit">Save Demo Draft</button></div>';let html='';if(type==='rfq'){title.textContent='Post Buying Request';html=`<div class="notice">Saved in this browser only. No seller will receive this request.</div><form id="modal-form" data-type="rfq">${field('What product are you sourcing?','title','',true)}<div class="form-grid">${field('Quantity / MOQ','quantity','',true)}${field('Destination Country','country','',true)}</div><div class="field"><label for="details">Specifications (optional)</label><textarea id="details" name="details"></textarea></div>${footer}</form>`}else if(type==='product'){title.textContent='Add Product Draft';html=`<div class="notice">Local demo only. Product is not published or available for buyers.</div><form id="modal-form" data-type="product">${field('Product title','title','',true)}<div class="form-grid"><div class="field"><label for="category">Category</label><select name="category" id="category">${categories.map(x=>`<option>${escapeHtml(x[0])}</option>`).join('')}</select></div>${field('Minimum order quantity','moq','1',true,'number')}</div><div class="field"><label for="details">Product Description</label><textarea name="details" id="details" required></textarea></div>${footer}</form>`}else if(type==='profile'){closeModal();go('profile');sybProfileToggle('personal',true);return;title.textContent='Edit Personal Information';html=`<div class="notice">Information is stored locally on this device; it does not create an authenticated account.</div><form id="modal-form" data-type="profile">${field('Full name','name',profile.name,true)}${field('Email','email',profile.email,false,'email')}<div class="form-grid">${field('Phone number','phone',profile.phone)}${field('Country','country',profile.country)}</div>${footer.replace('Save Demo Draft','Save Profile')}</form>`}else if(type==='company'){closeModal();go('profile');sybProfileToggle('company',true);return;title.textContent='Edit Company Information';html=`<div class="notice">Company details are local demo fields. Business verification is not active.</div><form id="modal-form" data-type="company">${field('Company name','company',profile.company,true)}${footer.replace('Save Demo Draft','Save Company')}</form>`}body.innerHTML=html;root.classList.remove('hidden');document.body.style.overflow='hidden';body.querySelector('input')?.focus()}
 function closeModal(){document.getElementById('modal-container').classList.add('hidden');document.body.style.overflow=''}
@@ -4131,8 +4134,7 @@ const syMobileMenuPanel=document.getElementById('sy-mobile-menu-panel');
 syMobileMenuBtn.addEventListener('click',()=>{const open=syMobileMenuPanel.classList.toggle('hidden')===false;syMobileMenuBtn.setAttribute('aria-expanded',String(open));});
 syMobileMenuPanel.addEventListener('click',e=>{if(e.target.closest('[data-go]')){syMobileMenuPanel.classList.add('hidden');syMobileMenuBtn.setAttribute('aria-expanded','false')}});
 document.addEventListener('click',e=>{if(!syMobileMenuPanel.classList.contains('hidden')&&!e.target.closest('#sy-mobile-menu-btn,#sy-mobile-menu-panel')){syMobileMenuPanel.classList.add('hidden');syMobileMenuBtn.setAttribute('aria-expanded','false')}});
-renderProducts();renderSuppliers();renderWorkspaces();window.addEventListener('hashchange',()=>{const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash)){const id=hash.slice(8);if(!syCurrentProduct||String(syCurrentProduct.id)!==id)sybOpenProductFromHash(id)}else if(['home','products','suppliers','buyer','buyer-report','seller','seller-products','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash)});
-const hash=location.hash.replace('#','');if(/^product-(?:\d+|[0-9a-f-]{36})$/.test(hash))sybOpenProductFromHash(hash.slice(8));else if(['home','products','suppliers','buyer','buyer-report','seller','seller-products','profile','verification','messages','rfqs','add-product'].includes(hash))go(hash);
+renderProducts();renderSuppliers();renderWorkspaces();syRoutes.start();
 </script>
 
 <script>
@@ -4726,7 +4728,7 @@ async function moderation(){
 }
 document.addEventListener('click',e=>{const menu=$('#hub-tools details');if(menu&&!menu.contains(e.target))menu.open=false})
  document.addEventListener('keydown',e=>{const menu=$('#hub-tools details');if(menu&&e.key==='Escape')menu.open=false})
- const storeURL=id=>location.origin+location.pathname+'?store='+encodeURIComponent(id)+'#suppliers'
+ const storeURL=id=>location.origin+'/suppliers?store='+encodeURIComponent(id)
 const inbox=$('#page-messages .card'), board=document.createElement('div')
 board.className='hub'
 setTimeout(()=>{if(!document.body.classList.contains('hub-online'))document.querySelector('.sy-rfq-disclosure').innerHTML='Requests are taking longer than expected. <button type="button" data-hub="refresh">Retry</button>'},12000)
@@ -4954,7 +4956,7 @@ document.addEventListener('click',async e=>{
  if(k==='region'){$('#supplier-country').value=id;$('#supplier-search').value='';go('suppliers');stores();return}
  if(k==='copy'){try{await navigator.clipboard.writeText(storeURL(id));toast('Store link copied')}catch{panel('Store link',esc(storeURL(id)))}return}
  if(k==='store'||k==='directory'){
- history.pushState(null,'',k==='store'?storeURL(id):location.pathname+'#suppliers');go('suppliers');stores();return
+ syRoutes.openStore(k==='store'?id:'');stores();return
  }
  if(k==='alerts'&&user){
  const who=user,enabled=getSaved('alerts-'+who,false)
@@ -5073,9 +5075,9 @@ const refresh=()=>{
  library();const uid=sybUser?.id||''
  if(user!==uid){user=uid;events=[];render();dialog.close();if(channel){sybClient.removeChannel(channel);channel=null}sync()}
  if(revision!==sybPublicRevision){revision=sybPublicRevision;stores()}
- if(storeId()&&location.hash!=='#suppliers')history.replaceState(null,'',location.pathname+location.hash);const key=[location.hash,product()?.id,ready,uid,revision,staff()].join('/')
+ const key=[syRoutes.hash(),product()?.id,ready,uid,revision,staff()].join('/')
  if(key!==last){
- last=key;if(location.hash==="#suppliers")stores();if(staff()&&$("#page-seller.active")){moderation();operations()}else{queue.replaceChildren();desk.replaceChildren()}
+ last=key;if(syRoutes.hash()==="#suppliers")stores();if(staff()&&$("#page-seller.active")){moderation();operations()}else{queue.replaceChildren();desk.replaceChildren()}
  document.body.classList.toggle('hub-online',ready)
  if(ready)$('#sy-rfq-heading').textContent='What Buying Leads (RFQs) are you looking for?'
  details()
@@ -5085,7 +5087,7 @@ setInterval(refresh,600)
 setInterval(sync,15000)
 document.addEventListener('visibilitychange',sync)
 sync()
-window.addEventListener('hashchange',()=>{if(location.hash==='#rfqs'&&!ready)sync()})
+window.addEventListener('hashchange',()=>{if(syRoutes.hash()==='#rfqs'&&!ready)sync()})
 refresh()
 })()</script><script>
 (()=>{
