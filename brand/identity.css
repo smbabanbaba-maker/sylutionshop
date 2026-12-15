@@ -27,3 +27,8 @@ html body.s26 #syb-refresh-progress>i{width:58px;height:58px;box-shadow:0 0 0 8p
 @keyframes syAppear{to{opacity:1}}
 @keyframes syGone{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){html body.s26 #syb-refresh-progress>i{animation:none}}
+
+html:root body.s26 .syb-buyer-brand .syWord{width:clamp(82px,24vw,110px)}
+html:root body.s26 #sy-mobile-menu-panel .syWord{width:108px;margin:6px auto 12px}
+html:root body.s26 .syWorkspaceSign{display:inline-flex!important;align-items:center;gap:6px;color:#474d55!important;font:550 10px/1.4 Inter26,system-ui!important;letter-spacing:.04em!important}
+.syWorkspaceSign::before{content:"";flex:none;width:18px;height:18px;background:white url(/brand/syb-48.png) center/contain no-repeat;border-radius:50%}
