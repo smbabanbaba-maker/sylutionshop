@@ -1,0 +1,56 @@
+{
+  "rewrites": [
+    {
+      "source": "/home",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/rfqs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/suppliers",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/buyer",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/buyer-report",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/seller",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/seller-products",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/profile",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/verification",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/messages",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/add-product",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/product/:id",
+      "destination": "/index.html"
+    }
+  ]
+}
