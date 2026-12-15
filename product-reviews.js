@@ -41,6 +41,22 @@ style.textContent+=`
 .rv .rvBody{font-size:14px;line-height:1.55;color:#16181d}
 @media(max-width:380px){.rv .rvMeta{gap:4px 6px}.rv .rvMeta .rvStars{font-size:14px}.rv .rvMeta time{font-size:11px}}
 `
+style.textContent+=`
+#product-feedback .rv .rvTools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:3px 0}
+#product-feedback .rv .rvTools button{display:inline-flex;align-items:center;gap:5px;font:500 12px Inter26,system-ui;background:white;color:#374151;border:1px solid #e3e6eb;border-radius:18px;padding:7px 11px;min-height:34px}
+#product-feedback .rv .rvTools button[aria-pressed=true]{background:#fff2f5;color:#ba153e;border-color:#ffd3dc}
+#product-feedback .rv .rvTools button:disabled{opacity:.5}
+#product-feedback .rv .rvThread{border-left:2px solid #e2e7ee;padding-left:10px;margin:9px 0}
+#product-feedback .rv .rvReply{padding:8px 0;overflow-wrap:anywhere}
+.rvReply+.rvReply{border-top:1px solid #eceff2}
+.rvReply .rvBody{font-size:13px;margin:4px 0}
+#product-feedback .rv .rvReply button{padding:0;background:transparent;font-size:11px;color:#626b74}
+#product-feedback .rv .rvForm textarea{box-sizing:border-box;width:100%;resize:vertical;padding:10px;border:1px solid #cfd5db;border-radius:9px;font:16px/1.4 Inter26,system-ui;background:white;color:#17191b}
+#product-feedback .rv .rvForm button[data-op=reply]{background:#17191b;color:white}
+.rvForm[hidden]{display:none!important}
+dialog.hub .rvPick label{min-width:38px;min-height:42px;text-align:center}
+dialog.hub .rvPick span{pointer-events:none}
+`
 document.head.append(style)
 const topics=['Quality','Packaging','Value','Delivery','Service']
 const options=list=>list.map(t=>'<option>'+t+'</option>').join('')
@@ -96,6 +112,24 @@ async function show({reviews,table,p,tools,product,user,btn,esc,panel,rating,own
  }
  const total=rows.length+' rating'+(rows.length===1?'':'s')
  rating.textContent='Verified supplier · '+(avg?avg+' / 5 · '+total:'No reviews yet')
+ const demoThreads={}
+ const heart='<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7"><path d="M12 21 3 12C-2 5 6 0 12 6 18 0 26 5 21 12Z"/></svg>'
+ function thread(id,data){
+ const demo=id.startsWith('demo-')
+ const replies=data.replies
+ return '<div class="rvActions" data-rid="'+esc(id)+'"><div class="rvTools"><button type="button" aria-pressed="'+data.liked+'" data-op="'+(data.liked?'unlike':'like')+'">'+heart.replace('<svg','<svg fill="'+(data.liked?'currentColor':'none')+'"')+(data.liked?'Liked':'Like')+' '+Number(data.likes)+'</button><button type="button" data-op="open" aria-expanded="false">Reply'+(replies.length?' ('+replies.length+')':'')+'</button></div>'+
+ '<div class="rvForm" hidden><textarea rows="2" maxlength="800" aria-label="Write a reply" placeholder="Write a reply…"></textarea><small>'+(demo?'Demo only · Not published':'Public reply · Keep contact details private')+'</small><div class="rvTools"><button type="button" data-op="reply">'+(demo?'Preview reply':'Post reply')+'</button><button type="button" data-op="cancel">Cancel</button></div></div><small role="status"></small>'+
+ (replies.length?'<div class="rvThread">'+replies.map((r,i)=>(i===2?'<details><summary>More replies ('+(replies.length-2)+')</summary>':'')+'<div class="rvReply"><div class="rvRow"><strong>'+esc(r.supplier?'Supplier':r.author?'Reviewer':'Member '+r.alias)+(r.mine?' · You':'')+'</strong><small>'+new Date(r.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</small></div><div class="rvBody">'+esc(r.body)+'</div>'+(r.mine?'<button type="button" data-op="remove" data-id="'+esc(r.id)+'">Delete reply</button>':'')+'</div>').join('')+(replies.length>2?'</details>':'')+'</div>':'')+'</div>'
+ }
+ async function fetchThreads(ids){
+ const map={}
+ for(let i=0;i<ids.length;i+=100){
+ const res=await sybClient.rpc('syb_feedback_read',{ids:ids.slice(i,i+100)})
+ if(res.error)return map
+ for(const r of res.data||[])map[r.review_id]=r
+ }
+ return map
+ }
  const write=own||rows.some(r=>r.actor===user)?'':btn('review','Write review','')
  const filters=['All',...topics.filter(t=>rows.some(r=>r.review_topic===t))]
  const get=t=>t==='All'?rows:rows.filter(r=>r.review_topic===t)
@@ -108,23 +142,62 @@ async function show({reviews,table,p,tools,product,user,btn,esc,panel,rating,own
  if(!current()||seq!==rev)return
  for(const r of res.data||[])photos[r.id]=r.review_photo
  }
+ const threads=await fetchThreads(visible.map(r=>r.id))
+ if(!current()||seq!==rev)return
  const photo=r=>photos[r.id]?'<button type="button" class="rvPhoto" data-image="'+esc(r.id)+'"><img loading="lazy" alt="Review photo" src="data:image/jpeg;base64,'+esc(photos[r.id])+'"></button>':''
  area.innerHTML='<div class="rvRow">'+(avg?'<strong>'+avg+'</strong>'+stars(+avg)+'<small>'+total+'</small>':'<span>No reviews yet</span>')+write+'</div><small>Community reviews · Purchases are not verified</small>'+
  (filters.length>1?'<div class="rvFilter">'+filters.map(t=>'<button data-topic="'+t+'" aria-pressed="'+(selected===t)+'">'+t+' ('+get(t).length+')</button>').join('')+'</div>':'')+
  visible.map(r=>{
- return '<article>'+reviewer(r)+'<div class="rvBody">'+esc(r.body)+'</div>'+photo(r)+'<div>'+(r.actor===user?btn('withdraw','Hide review',r.id):btn('report','Report',r.id))+'</div></div></article>'
+ return '<article>'+reviewer(r)+'<div class="rvBody">'+esc(r.body)+'</div>'+photo(r)+(threads[r.id]?thread(r.id,threads[r.id]):'<small>Replies unavailable</small>')+'<div>'+(r.actor===user?btn('withdraw','Hide review',r.id):btn('report','Report',r.id))+'</div></div></article>'
  }).join('')+(list.length>limit?'<button data-next>Show more reviews</button>':'')+(visible.some(r=>photos[r.id])?'<h3>Review gallery</h3><div class="rvStrip">'+visible.map(photo).join('')+'</div>':'')
  if(own&&user){
  const notes=[
  [5,'Quality',/esp32|arduino|raspberry/i.test(p.title)?'The board was easy to set up. I had my first test program running in minutes.':/sensor/i.test(p.title)?'The sensor gave consistent readings in my prototype.':'The item matched the specifications and worked well in my setup.'],
  [4,'Packaging','Each unit was packed separately. A short setup guide in the box would be helpful.'],
  [5,'Service','I asked about ordering ten units and got a clear breakdown of the price and delivery options.']]
- area.insertAdjacentHTML('beforeend','<details class="rvDemo" '+(!rows.length?'open':'')+'><summary>Demo reviews · Seller preview</summary><small>Example profiles, flags and dates. Excluded from public ratings.</small>'+notes.map(([n,topic,body],i)=>'<article>'+reviewer({variant:i,alias:['A***u','K***a','M***s'][i],stars:n,review_country:['NG','GH','GB'][i],review_topic:topic,created_at:['2026-12-12T12:00Z','2026-12-08T12:00Z','2026-11-28T12:00Z'][i]},true)+'<div class="rvBody">'+esc(body)+'</div></div></article>').join('')+'</details>')
+ area.insertAdjacentHTML('beforeend','<details class="rvDemo" '+(!rows.length?'open':'')+'><summary>Demo reviews · Seller preview</summary><small>Example profiles, flags and dates. Excluded from public ratings.</small>'+notes.map(([n,topic,body],i)=>'<article>'+reviewer({variant:i,alias:['A***u','K***a','M***s'][i],stars:n,review_country:['NG','GH','GB'][i],review_topic:topic,created_at:['2026-12-12T12:00Z','2026-12-08T12:00Z','2026-11-28T12:00Z'][i]},true)+'<div class="rvBody">'+esc(body)+'</div>'+thread('demo-'+i,demoThreads['demo-'+i]??={liked:false,likes:0,replies:[]})+'</div></article>').join('')+'</details>')
  }
  }
- area.onclick=e=>{
+ area.onclick=async e=>{
  if(!current())return
  const b=e.target.closest('button');if(!b)return
+ if(b.dataset.op){
+ const wrap=b.closest('.rvActions'),id=wrap.dataset.rid,op=b.dataset.op,form=wrap.querySelector('.rvForm'),input=form.querySelector('textarea'),status=wrap.querySelector('[role=status]'),demo=demoThreads[id]
+ if(!demo&&(!user||sybUser?.id!==user)){sybOpenAuth('login','messages');return}
+ if(op==='open'||op==='cancel'){
+ form.hidden=op==='cancel'||!form.hidden
+ wrap.querySelector('[data-op=open]').setAttribute('aria-expanded',String(!form.hidden))
+ if(!form.hidden)input.focus()
+ return
+ }
+ const body=input.value.trim()
+ if(op==='reply'&&!body){status.textContent='Write a reply first.';input.focus();return}
+ if(op==='remove'&&!confirm('Delete your reply?'))return
+ const buttons=wrap.querySelectorAll('button')
+ buttons.forEach(el=>el.disabled=true);status.textContent='Saving…'
+ try{
+ let data=demo
+ if(demo){
+ if(op==='reply')demo.replies.unshift({id:String(Date.now()),supplier:true,mine:true,body,date:new Date()})
+ else if(op==='remove')demo.replies=demo.replies.filter(x=>x.id!==b.dataset.id)
+ else{demo.liked=op==='like';demo.likes=Number(demo.liked)}
+ }else{
+ const res=await sybClient.rpc('syb_feedback_write',{rid:id,op,txt:op==='reply'?body:null,reply_id:b.dataset.id||null})
+ if(res.error){status.textContent=res.error.message==='Too many replies'?'Please wait a minute before replying.':'Could not save. Please try again.';return}
+ data=(await fetchThreads([id]))[id]
+ }
+ if(!current()||!wrap.isConnected)return
+ if(!data){status.textContent='Saved. Refresh to load replies.';return}
+ const tmp=document.createElement('div');tmp.innerHTML=thread(id,data)
+ const next=tmp.firstElementChild
+ if(op!=='reply')next.querySelector('.rvForm').replaceWith(form)
+ if(!form.hidden&&op!=='reply')next.querySelector('[data-op=open]').setAttribute('aria-expanded','true')
+ if(op==='reply'||wrap.querySelector('details[open]'))next.querySelector('details')?.setAttribute('open','')
+ wrap.replaceWith(next)
+ next.querySelectorAll('button').forEach(el=>el.disabled=false)
+ }catch{status.textContent='Check your connection and refresh.'}finally{buttons.forEach(el=>el.disabled=false)}
+ return
+ }
  if(b.dataset.topic){selected=b.dataset.topic;limit=5;draw()}
  if(b.hasAttribute('data-next')){limit+=5;draw()}
  if(b.dataset.image)panel('Review photo','<img style="width:100%;max-height:75vh;object-fit:contain" alt="Review photo" src="data:image/jpeg;base64,'+esc(photos[b.dataset.image])+'">')
