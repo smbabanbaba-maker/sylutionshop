@@ -3,6 +3,7 @@
 <head><meta name="description" content="Browse wholesale products, explore verified supplier stores and compare sourcing options on SYBANO.">
 <meta name="sybano-release" content="refresh-stability-20261213-v2">
 <style>
+html:root body .hub.rv:empty,
 html:root body #page-rfqs .sy-rfq-disclosure:empty,
 html:root body #page-rfqs :is(.sy-rfq-tabs,#sy-all-rfq-grid),
 html:root body:not(.hub-online) #page-rfqs .hub:not(.trialBoard) :is(.msEmpty,.leadBar){display:none!important}
@@ -4584,7 +4585,7 @@ document.getElementById('syb-sp-filter')?.addEventListener('change',sybRenderPro
 </script>
 
 
-<script src="/product-reviews.js?v=1"></script><script>(()=>{
+<script src="/product-reviews.js?v=2"></script><script>(()=>{
 'use strict'
 const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s)), esc=v=>escapeHtml(String(v??'')),btn=(kind,label,id='')=>'<button type="button" data-hub="'+kind+'" data-key="'+esc(id)+'">'+esc(label)+'</button>'
 const dialog=document.createElement('dialog')
