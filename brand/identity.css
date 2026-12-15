@@ -1,0 +1,29 @@
+
+html:root body.s26 .marketTile{padding:8px;gap:5px;box-shadow:none;border:1px solid #e9ebef;border-radius:11px}
+body.s26 .marketTile .mtPic{border-radius:8px}
+html body.s26 .marketTile .mtTitle{display:block;height:auto;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;letter-spacing:-.01em;font-weight:520;line-height:1.45;margin:3px 0 0}
+html body.s26 .marketTile .mtPrice{letter-spacing:-.025em;font-weight:600;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+body.s26 .marketTile .mtPrice small{font-weight:400;font-size:12px}
+body.s26 .marketTile .mtMoq{font-size:12px;color:#526071}
+.marketTile .mtTrust{display:flex;align-items:center;gap:3px;min-height:23px;margin-top:auto;font-size:12px;font-weight:500;color:#19232f}
+.marketTile .mtTrust .sy-company-flag{display:inline-flex;align-items:center;margin-right:6px;flex:none}
+.marketTile .mtTrust .country-flag-img{width:18px!important;height:13px!important;object-fit:fill;border-radius:2px;box-shadow:0 0 0 .5px #17263a18}
+@media(max-width:630px){
+html:root body.s26 .marketTile{padding:7px;gap:4px;border-radius:9px}
+html body.s26 .marketTile .mtTitle{font-size:12.5px}
+html body.s26 .marketTile .mtPrice{font-size:clamp(14px,4vw,17px)}
+body.s26 .marketTile .mtPrice small,body.s26 .marketTile .mtMoq{font-size:11.5px}
+body.s26 .marketTile .mtHeart{display:none}
+}
+
+html:root body.s26 .syWord{display:block!important;flex:none;width:126px;aspect-ratio:730/274;background:white url(/brand/wordmark.webp) 4.84% 42.23%/210.41% auto no-repeat;grid-column:1/-1;grid-row:1/-1}
+html:root body.s26 .sy-mobile-brandbar .sy-mobile-brand .syWord{width:clamp(88px,28vw,117px);height:auto!important}
+html:root body.s26 .sy-new-header .sy-top-logo{grid-template-columns:auto!important;grid-template-rows:auto!important}
+html:root body.s26 .syb-auth-brand .syWord{width:152px}
+html:root body.s26 .sy-footer-brand .syWord{width:142px;border-radius:5px}
+html body.s26 #syb-refresh-progress:not([hidden]){inset:0;display:grid;place-items:center;height:auto;background:transparent;opacity:0;animation:syAppear .18s ease .36s forwards,syGone .2s ease 6s forwards}
+html body.s26 #syb-refresh-progress>i{width:58px;height:58px;box-shadow:0 0 0 8px white,0 6px 28px #15254030;border-radius:50%;background:white url(/brand/syb-192.png) center/contain no-repeat;animation:syOrbit 5s linear infinite}
+@keyframes syOrbit{to{transform:rotate(360deg)}}
+@keyframes syAppear{to{opacity:1}}
+@keyframes syGone{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){html body.s26 #syb-refresh-progress>i{animation:none}}
