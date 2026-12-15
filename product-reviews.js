@@ -85,7 +85,7 @@ async function prepare(f,entry){
 async function show({reviews,table,p,tools,product,user,btn,esc,panel,rating,own}){
  let area=reviews.querySelector('.hub')
  if(!area){area=document.createElement('div');reviews.append(area)}
- area.className='hub rv';area.textContent='Loading reviews…'
+ area.className='hub rv';area.replaceChildren()
  reviews.querySelector('.sy-pdp-empty')?.classList.add('hub-off')
  const current=()=>product()?.id===p.id&&tools.isConnected
  const base=()=>table().select('id,actor,stars,body,created_at,review_country,review_topic').eq('kind','review').eq('closed',false).eq('product',p.id).order('created_at',{ascending:false}).order('id')
