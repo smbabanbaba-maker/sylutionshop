@@ -1970,7 +1970,7 @@ html body .trade-tier .trade-shield svg{width:12px;height:12px}
 html body #syb-buyer-level{font-size:10px!important}
 html body.s26 #page-product .sy-pdp-supplier-head>span:has(.trustLine){background:none!important;padding:0!important}
 html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:none!important}
-</style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"><link rel="stylesheet" href="/brand/source.css?v=7"><script src="/brand/source.js?v=7"></script></head>
+</style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"><link rel="stylesheet" href="/brand/source.css?v=8"><script src="/brand/source.js?v=8"></script></head>
 <body class="syb-auth-boot s26">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -2062,7 +2062,7 @@ html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:no
   <button type="button" data-rfq-category="Components" aria-pressed="false">Components</button>
  </div></div>
  <div class="sy-clean-rfq-search"><form class="sy-site-search" id="sy-site-search"><span data-icon="search"></span><input id="sy-site-query" type="search" aria-label="Search buying leads and buyers" placeholder="Search buying leads and buyers"><button type="submit">Search</button></form></div>
- <p class="sy-rfq-disclosure"><span data-icon="info"></span> Sample buying requests for preview only. No live requests, reviews or verification levels are connected.</p>
+ <p class="sy-rfq-disclosure"><span data-icon="info"></span> Loading buying requests…</p>
  <div class="sy-rfq-grid" id="sy-all-rfq-grid" aria-live="polite"></div>
 </section>
 <section id="page-product" class="page sy-pdp market-view" aria-label="Wholesale product details">
@@ -4659,6 +4659,7 @@ document.addEventListener('click',e=>{const menu=$('#hub-tools details');if(menu
  const storeURL=id=>location.origin+location.pathname+'?store='+encodeURIComponent(id)+'#suppliers'
 const inbox=$('#page-messages .card'), board=document.createElement('div')
 board.className='hub'
+setTimeout(()=>{if(!document.body.classList.contains('hub-online'))document.querySelector('.sy-rfq-disclosure').innerHTML='Requests are taking longer than expected. <button type="button" data-hub="refresh">Retry</button>'},12000)
 $('#page-rfqs').prepend(board)
 inbox.classList.add('hub')
 let previousUser=null,ready=false,user='',events=[],rfqs=[],channel=null,revision=0,pending=false,unavailable=false
@@ -4719,8 +4720,9 @@ async function sync(){
  try{
  const [a,b,totals]=await Promise.all([table().select('*').eq('kind','rfq').eq('closed',false).order('created_at',{ascending:false}).limit(100),uid?table().select('id,actor,recipient,kind,product,parent,subject,body,stars,created_at,seen,closed').or('actor.eq.'+uid+',recipient.eq.'+uid).order('created_at',{ascending:false}).limit(250):{data:[]},sybClient.rpc('syb_open_quote_counts')])
  if(a.error?.code==="PGRST205"||a.error?.code==="42P01")unavailable=true; if(a.error||b.error||uid!==(sybUser?.id||''))return
+ const nextRequests=a.data.map(r=>({...r,offers:totals.data?.find(x=>x.request_id===r.id)?.offers}))
  const old=events[0]?.id
- if(ready&&previousUser===user&&JSON.stringify(events)===JSON.stringify(b.data)&&JSON.stringify(rfqs)===JSON.stringify(a.data))return;ready=true;document.body.classList.add("hub-online");events=b.data;rfqs=a.data.map(r=>({...r,offers:totals.data?.find(x=>x.request_id===r.id)?.offers}))
+ if(ready&&previousUser===user&&JSON.stringify(events)===JSON.stringify(b.data)&&JSON.stringify(rfqs)===JSON.stringify(nextRequests))return;ready=true;document.body.classList.add("hub-online");events=b.data;rfqs=nextRequests
  if(previousUser===user&&user&&events[0]?.id!==old&&events[0]?.recipient===user){
  toast('New message in your inbox')
  if(window.Notification&&Notification.permission==='granted'&&getSaved('alerts-'+user,false)){try{new Notification('SYBANO',{body:'New message in your inbox',tag:'sybano-inbox'})}catch{}}
@@ -4992,7 +4994,7 @@ const refresh=()=>{
  if(key!==last){
  last=key;if(location.hash==="#suppliers")stores();if(staff()&&$("#page-seller.active")){moderation();operations()}else{queue.replaceChildren();desk.replaceChildren()}
  document.body.classList.toggle('hub-online',ready)
- if(ready)$('#sy-rfq-heading').textContent='Buying requests'
+ if(ready)$('#sy-rfq-heading').textContent='Which buying leads are you looking for?'
  details()
  }
 }

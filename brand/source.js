@@ -91,7 +91,7 @@ const trial=new URLSearchParams(location.search).get('preview')==='leads'
 const filter={tab:'All',country:'',verified:'',trade:'',order:''}
 const examples=()=>[['ESP32 Development Board','Nigeria','Kano, Nigeria','500 Pieces','FOB','T/T',3,1],['Solar panels 250 W','Ghana','Lagos, Nigeria','200 Units','CIF','L/C',4,8],['Long-grain rice','Benin','Cotonou, Benin','25 Tonnes','FOB','T/T',2,14],['Water pumps','India','Mumbai, India','80 Units','EXW','T/T',1,20],['Packaging boxes','France','Paris, France','500 Boxes','DAP','T/T',0,48]].map(([subject,country,dest,qty,trade,pay,offers,h],i)=>({
  subject,exampleCountry:country,exampleName:['Sample Electronics Buyer','Sample Energy Buyer','Sample Food Buyer','Sample Farm Buyer','Sample Retail Buyer'][i],id:'preview'+i,offers,created_at:Date.now()-h*3600000,
- body:'Quantity: '+qty+'\\nDestination: '+dest+'\\n'+['Please quote ESP32-WROOM-32 boards with USB cables and delivery to Kano.','Include panel specifications, warranty and shipping costs.','Please include packaging details and available delivery dates.','Include power ratings and a warranty.','Please quote printed cartons with reinforced corners.'][i],rfq_spec:{trade,pay,until:new Date(Date.now()+1209600000).toISOString().slice(0,10),verified:false}
+ body:'Quantity: '+qty+'\nDestination: '+dest+'\n'+['Please quote ESP32-WROOM-32 boards with USB cables and delivery to Kano.','Include panel specifications, warranty and shipping costs.','Please include packaging details and available delivery dates.','Include power ratings and a warranty.','Please quote printed cartons with reinforced corners.'][i],rfq_spec:{trade,pay,until:new Date(Date.now()+1209600000).toISOString().slice(0,10),verified:false}
 }))
 function leads(board,rows,draw){
  const page=document.querySelector('#page-rfqs'),search=document.querySelector('#sy-site-query')
@@ -117,6 +117,8 @@ function leads(board,rows,draw){
  const buyer=r=>r.exampleCountry||r.rfq_spec?.buyer?.country||''
  const unique=xs=>[...new Set(xs.filter(Boolean))]
  page.querySelector('.leadIdeas').innerHTML=rows.length?'Explore '+unique(rows.map(r=>r.subject)).slice(0,5).map(t=>'<button data-idea="'+s(t)+'">'+s(t)+'</button>').join(''):''
+ const expanded=new Set([...board.querySelectorAll('details[open]')].map(el=>el.closest('article').dataset.lead))
+ const positions=[...board.querySelectorAll('.leadBar>div,.hotRow>div')].map(el=>el.scrollLeft)
  const q=search.value.trim().toLowerCase()
  const pool=rows.filter(r=>[r.subject,r.body,buyer(r),r.exampleName,r.rfq_spec?.buyer?.name,r.rfq_spec?.trade,r.rfq_spec?.pay].join(' ').toLowerCase().includes(q)&&(!filter.country||buyer(r)===filter.country)&&(!filter.verified||r.rfq_spec?.buyer)&&(!filter.trade||filter.trade===r.rfq_spec?.trade))
  const hot=r=>Date.now()-new Date(r.created_at).getTime()<86400000
@@ -125,11 +127,13 @@ function leads(board,rows,draw){
  if(filter.order)result.sort((a,b)=>filter.order==='Most quotes'?(b.offers||0)-(a.offers||0):String(a.rfq_spec?.until||'9999').localeCompare(b.rfq_spec?.until||'9999'))
  const select=(key,label,opts)=>'<select aria-label="'+label+'" data-filter="'+key+'"><option value="">'+label+'</option>'+unique(opts).map(o=>'<option '+(filter[key]===o?'selected':'')+'>'+s(o)+'</option>').join('')+'</select>'
  const show=r=>trial?request(r,false,'',true):draw(r)
- const rail=filter.tab==='All'&&result.length>2&&result.slice(2).some(hot)
+ const rail=!filter.order&&filter.tab==='All'&&result.length>2&&result.slice(2).some(hot)
  const featured=rail?result.slice(2).filter(hot):[]
  const grid=rs=>'<div class="leadList">'+rs.map(show).join('')+'</div>'
  board.innerHTML=(trial?'<p class="demoNotice">DEMO · Sample buyers and quote counts</p>':'')+'<div class="leadBar"><div>'+Object.keys(tabs).map(t=>'<button data-leadtab="'+t+'" aria-pressed="'+(filter.tab===t)+'">'+t+' RFQs ('+tabs[t].length+')</button>').join('')+'</div><div>'+select('country','Buyer country',rows.map(buyer))+select('verified','Verification',['Verified buyers'])+select('trade','Trade term',rows.map(r=>r.rfq_spec?.trade))+select('order','Newest',['Most quotes','Closing soon'])+'<button data-reset>Reset</button></div></div><div class="leadControls"><button data-hub="rfq">＋ Post buying request</button><button data-hub="refresh">Refresh</button></div>'+
- (result.length?rail?grid(result.slice(0,2))+'<section class="hotRow"><h2>Hot Buying Leads <button data-leadtab="Hot">View all →</button></h2><div>'+featured.map(show).join('')+'</div></section>'+grid(result.slice(2).filter(r=>!hot(r))):grid(result):'<div class="msEmpty">No matching requests. <button data-reset>Clear filters</button></div>')
+ (result.length?rail?grid(result.slice(0,2))+'<section class="hotRow"><h2>Hot Buying Leads <button data-leadtab="Hot">View all →</button></h2><div>'+featured.map(show).join('')+'</div></section>'+grid(result.slice(2).filter(r=>!hot(r))):grid(result):(rows.length?'<div class="msEmpty">No matching requests. <button data-reset>Clear filters</button></div>':'<div class="msEmpty">No open buying requests yet. Post one to receive quotes.</div>'))
+ board.querySelectorAll('.leadBar>div,.hotRow>div').forEach((el,i)=>el.scrollLeft=positions[i]||0)
+ board.querySelectorAll('article[data-lead]').forEach(el=>{if(expanded.has(el.dataset.lead))el.querySelector('details').open=true})
 }
 window.msSource={leads,region,supplier,valid,request,preview,demo,refresh}
 })()
