@@ -6,7 +6,7 @@ html:root body.s26 #syReturn{display:inline-flex;align-items:center;gap:6px;back
 </style>
 <link rel="preconnect" href="https://czfbijtpwfypilrofssz.supabase.co" crossorigin>
 <link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.3/dist/umd/supabase.min.js">
-<link rel="preload" as="script" href="/brand/source.js?v=9">
+<link rel="preload" as="style" href="/brand/screens.css?v=1"><link rel="preload" as="script" href="/brand/source.js?v=9">
 <link rel="preload" as="style" href="/brand/source.css?v=9">
 <link rel="preload" as="script" href="/brand/rfq.js?v=5"><meta name="description" content="Browse wholesale products, explore verified supplier stores and compare sourcing options on SYBANO.">
 <meta name="sybano-release" content="refresh-stability-20261213-v2">
@@ -2025,7 +2025,7 @@ html:root body.s26 nav.bottom-nav{min-height:calc(53px + env(safe-area-inset-bot
 html:root body.s26 nav.bottom-nav button{min-height:46px!important;padding:2px!important;gap:3px!important}
 html:root body.s26 nav.bottom-nav button svg{width:20px!important;height:20px!important}
 html:root body.s26 nav.bottom-nav button span{font-size:10.5px!important;line-height:1.2!important;font-weight:550!important}
-</style></head>
+</style><link rel="stylesheet" href="/brand/screens.css?v=1"></head>
 <body class="syb-auth-boot s26">
 
 <header class="header sy-new-header">
@@ -2838,7 +2838,7 @@ function supplierCard(s){return `<article class="supplier card"><div class="supp
 let sybPublicProducts=[],sybVerifiedCompanies={},sybPublicLoaded=false,sybPublicPending=null,sybPublicLoadError=false,sybPublicRevision=0,sybHomeRenderedRevision=-1,sybMarketplaceRenderKey='';
 
 function sybImageSources(url,role='card'){
- const sizes={card:'(max-width: 600px) 46vw, (max-width: 1100px) 30vw, 240px',thumb:'72px',detail:'(max-width: 800px) 96vw, 620px',recommendation:'64px'};
+ const sizes={card:'(max-width: 569px) 46vw, (max-width: 799px) 32vw, (max-width: 1099px) 24vw, (max-width: 1399px) 19vw, 260px',thumb:'72px',detail:'(max-width: 800px) 96vw, 620px',recommendation:'64px'};
  const out={src:url||'',srcset:'',sizes:sizes[role]||sizes.card,original:url||''};
  if(!url)return out;
  try{
@@ -2936,7 +2936,7 @@ function marketSpotlight(){
  function draw(){
  host.innerHTML=Array.from({length:Math.min(pool.length,4)},(_,i)=>{
  const p=pool[(start+i)%pool.length],name=escapeHtml(p.title),src=sybClient.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl
- return '<article><button class="spotLink" data-product-open="'+escapeHtml(p.id)+'"><b>Featured pick <span>›</span></b><small>'+name+'</small><div><img alt="" '+sybImageAttrs(src,'card')+'><strong>'+(p.unit_price==null?'Request price':escapeHtml(p.currency)+' '+Number(p.unit_price).toLocaleString('en-US'))+'</strong></div></button>'+(pool.length>2?'<button class="spotStep" data-step="'+(i%2?1:-1)+'" aria-label="'+(i%2?'Next':'Previous')+' products">'+(i%2?'›':'‹')+'</button>':'')+'</article>'
+ return '<article><button class="spotLink" data-product-open="'+escapeHtml(p.id)+'"><b>Featured pick <span>›</span></b><small>'+name+'</small><div><img alt="" '+(i<2&&document.querySelector('#page-home.active')?'fetchpriority="high" ':'loading="lazy" ')+sybImageAttrs(src,'card')+'><strong>'+(p.unit_price==null?'Request price':escapeHtml(p.currency)+' '+Number(p.unit_price).toLocaleString('en-US'))+'</strong></div></button>'+(pool.length>2?'<button class="spotStep" data-step="'+(i%2?1:-1)+'" aria-label="'+(i%2?'Next':'Previous')+' products">'+(i%2?'›':'‹')+'</button>':'')+'</article>'
  }).join('')
  }
  host.onclick=e=>{const el=e.target.closest('[data-step]');if(el){const slot=Array.from(host.children).indexOf(el.parentElement);start=(start+Number(el.dataset.step)+pool.length)%pool.length;draw();host.children[slot].querySelector('[data-step]').focus({preventScroll:true})}}
