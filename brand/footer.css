@@ -61,3 +61,19 @@ html body.s26 .syPageEnd :is(button,a){
 .syPageEnd>:last-child{order:2}
 html body.s26 .syPageEnd :is(button,a):hover{background:#f3f6fa}
 .syPageEnd svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+
+html body.s26 .page button.syClearFilters{background:transparent;border:0;color:#155c78;font-size:13px;font-weight:500;padding:6px;min-height:38px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+html body.s26 .page button.syClearFilters[hidden],html body.s26 #page-buyer-report .syb-report-grid>article:nth-child(n+3):nth-child(-n+5){display:none!important}
+html body.s26 .page.active :is(a,button,summary,input,textarea,select):focus-visible{outline:2px solid #1768a1!important;outline-offset:2px}
+html body.s26 :is(#page-messages .hub,#page-rfqs .hub,#page-verification .sv-step-details,#page-profile .sp-section-card,#page-product .sx-summary,#page-buyer .syb-buyer-panel,#page-seller .panel){min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){
+html:root body.s26 main.wrap :is(#page-products,#page-suppliers) .toolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:center}
+html:root body.s26 main.wrap :is(#page-products,#page-suppliers) .toolbar :is(.search-small,#supplier-country){grid-column:1/-1}
+html:root body.s26 main.wrap :is(#page-products,#page-suppliers) .toolbar :is(.search-small,select,input){min-width:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box}
+html body.s26 .syClearFilters{justify-self:end}
+html body.s26 main.wrap :is(#page-seller-products .syb-sp-toolbar,#page-buyer-report .syb-report-controls,#page-suppliers .section-head,#page-verification .sv-head){flex-wrap:wrap!important;gap:8px}
+html body.s26 main.wrap :is(#page-seller-products .syb-sp-table-wrap){max-width:100%;overflow-x:auto}
+html body.s26 main.wrap :is(#page-add-product,#page-profile,#page-verification,#page-messages) :is(input:not([type=radio],[type=checkbox]),textarea,select){max-width:100%;box-sizing:border-box;min-width:0}
+html body.s26 #page-messages .card.hub{padding:12px!important}
+html body.s26 #page-buyer-report .syb-report-grid{grid-template-columns:minmax(0,1fr)!important}
+}

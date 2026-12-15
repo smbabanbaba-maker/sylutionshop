@@ -51,3 +51,35 @@
  window.addEventListener('resize',size)
  render()
 })()
+;(()=>{
+ const byId=id=>document.getElementById(id)
+ for(const [input,filters,count] of [
+ ['product-search',['product-category','product-sort'],'product-count'],
+ ['supplier-search',['supplier-country'],'supplier-count'],
+ ['syb-sp-search',['syb-sp-filter'],'syb-sp-count']
+ ]){
+ const search=byId(input),fields=filters.map(byId),total=byId(count)
+ if(!search||!total||fields.some(f=>!f))continue
+ total.setAttribute('role','status')
+ const reset=document.createElement('button')
+ reset.type='button'
+ reset.className='syClearFilters'
+ reset.textContent='Reset filters'
+ total.after(reset)
+ function update(){
+ reset.hidden=!search.value&&!fields.some(f=>f.value!=='all'&&f.value!=='default'&&f.value!=='')
+ }
+ search.addEventListener('input',update)
+ fields.forEach(f=>f.addEventListener('change',update))
+ reset.onclick=()=>{
+ search.value=''
+ fields.forEach(f=>f.value=f.id==='product-sort'?'default':'all')
+ fields[0].dispatchEvent(new Event('change',{bubbles:true}))
+ update()
+ search.focus()
+ }
+ new MutationObserver(update).observe(total,{childList:true,subtree:true,characterData:true})
+ window.addEventListener('pageshow',update)
+ update()
+ }
+})()
