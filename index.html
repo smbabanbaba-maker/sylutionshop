@@ -2,7 +2,12 @@
 <html lang="en">
 <head><meta name="description" content="Browse wholesale products, explore verified supplier stores and compare sourcing options on SYBANO.">
 <meta name="sybano-release" content="refresh-stability-20261213-v2">
-<style id="syb-critical-refresh">#syb-refresh-progress{position:fixed;top:0;left:0;right:0;height:3px;background:#fbe6ea;overflow:hidden;z-index:2147483647;pointer-events:none}#syb-refresh-progress>i{display:block;width:32%;height:100%;background:#EA0934;animation:sybEarlyProgress 1s ease-in-out infinite}#syb-refresh-progress[hidden]{display:none!important}@keyframes sybEarlyProgress{from{transform:translateX(-100%)}to{transform:translateX(315%)}}@media(prefers-reduced-motion:reduce){#syb-refresh-progress>i{animation:none}}</style>
+<style>
+html:root body #page-rfqs .sy-rfq-disclosure:empty,
+html:root body #page-rfqs :is(.sy-rfq-tabs,#sy-all-rfq-grid),
+html:root body:not(.hub-online) #page-rfqs .hub:not(.trialBoard) :is(.msEmpty,.leadBar){display:none!important}
+html:root body #page-rfqs:not(.leadReady) :is(.sy-rfq-heading,.sy-clean-rfq-search){visibility:hidden!important}
+</style>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" sizes="32x32" href="/brand/syb-32.png">
@@ -1972,7 +1977,7 @@ html body.s26 #page-product .sy-pdp-supplier-head>span:has(.trustLine){backgroun
 html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:none!important}
 </style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"><link rel="stylesheet" href="/brand/source.css?v=9"><script src="/brand/source.js?v=9"></script></head>
 <body class="syb-auth-boot s26">
-<div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
+
 <header class="header sy-new-header">
  <div class="sy-topbar">
   <a href="#home" class="sy-top-logo" data-go="home" aria-label="SYBANO Home"><span class="syWord" role="img" aria-label="SYBANO"></span></a>
@@ -2053,7 +2058,7 @@ html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:no
 </section>
 
 <section id="page-rfqs" class="page sy-rfq-page" aria-labelledby="sy-rfq-heading">
- <div class="sy-rfq-heading"><div class="sy-rfq-heading-main"><h1 id="sy-rfq-heading">Top Buying Leads</h1><p>Explore international business buying requests and wholesale sourcing opportunities.</p></div>
+ <div class="sy-rfq-heading"><div class="sy-rfq-heading-main"><h1 id="sy-rfq-heading">What Buying Leads (RFQs) are you looking for?</h1></div>
  <div class="sy-rfq-tabs" role="group" aria-label="Filter demo buying requests">
   <button class="active" type="button" data-rfq-category="All RFQs" aria-pressed="true">All RFQs</button>
   <button type="button" data-rfq-category="Industrial" aria-pressed="false">Industrial</button>
@@ -2062,7 +2067,7 @@ html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:no
   <button type="button" data-rfq-category="Components" aria-pressed="false">Components</button>
  </div></div>
  <div class="sy-clean-rfq-search"><form class="sy-site-search" id="sy-site-search"><span data-icon="search"></span><input id="sy-site-query" type="search" aria-label="Search buying leads and buyers" placeholder="Search buying leads and buyers"><button type="submit">Search</button></form></div>
- <p class="sy-rfq-disclosure"><span data-icon="info"></span> Loading buying requests…</p>
+ <p class="sy-rfq-disclosure"></p>
  <div class="sy-rfq-grid" id="sy-all-rfq-grid" aria-live="polite"></div>
 </section>
 <section id="page-product" class="page sy-pdp market-view" aria-label="Wholesale product details">
@@ -2537,7 +2542,7 @@ async function open(id){
  if(busy||!sybUser)return
  const review=!id,key=++token,uid=sybUser.id,list=form.querySelector('.pc-list'),area=form.querySelector('section'),msg=form.querySelector('[role=status]')
  form.querySelector('h2').textContent=review?'Certificate review':'Product certificates'
- list.replaceChildren();area.replaceChildren();msg.textContent='Loading…'
+ list.replaceChildren();area.replaceChildren();msg.textContent=''
  if(!dialog.open)dialog.showModal()
  if(!review){
  setup(area);add(area)
@@ -2893,7 +2898,7 @@ function renderProducts(){
  const q=document.getElementById('product-search').value.trim().toLowerCase(),cat=document.getElementById('product-category').value,order=document.getElementById('product-sort').value;
  const all=sybPublicProducts.slice(),list=all.filter(p=>(cat==='all'||p.category===cat)&&(p.title+' '+p.category+' '+(sybVerifiedCompanies[p.company_id]?.name||'')+' '+(p.description||'')).toLowerCase().includes(q));
  if(order==='az')list.sort((a,b)=>a.title.localeCompare(b.title));if(order==='za')list.sort((a,b)=>b.title.localeCompare(a.title));
- const empty='<div class="card" style="padding:18px;grid-column:1/-1">'+(sybPublicLoadError?'Marketplace products could not be loaded. <button type="button" data-syb-retry-market>Try again</button>':!sybPublicLoaded?'Loading marketplace products…':'No approved wholesale products available'+(q?' for this search':'')+' yet. Sellers can submit listings for review.')+'</div>';
+ const empty='<div class="card" style="padding:18px;grid-column:1/-1">'+(sybPublicLoadError?'Marketplace products could not be loaded. <button type="button" data-syb-retry-market>Try again</button>':'No approved wholesale products available'+(q?' for this search':'')+' yet. Sellers can submit listings for review.')+'</div>';
  const loading=!sybPublicLoaded&&!sybPublicLoadError;
  const version=sybPublicRevision+':'+sybPublicLoaded+':'+sybPublicLoadError;
  if(sybHomeRenderedRevision!==version){marketSpotlight();document.getElementById('home-products').innerHTML=all.length?all.map(sybPublicCard).join(''):loading?sybProductSkeletons(6):empty;sybHomeRenderedRevision=version;}
@@ -3983,7 +3988,7 @@ async function sybInit(){
   sybClient.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;if(user?.id!==sybUser?.id){sybUser=user;sybCompany=null;sybAccountProfile=null;sybVerificationRequest=null;sybListings=[];sybAuthRefresh();if(sybUser)setTimeout(async()=>{try{const owner=sybUser?.id;const loadedCompany=await sybLoadAccount();if(owner&&sybUser?.id===owner)await sybLoadListings(loadedCompany===true)}catch(e){console.warn('Account refresh failed',e.message)}},0);else{sybRenderAccount();renderWorkspaces()}setTimeout(sybLoadPublicProducts,0)}});
   await publicLoad;
  }catch(err){document.body.classList.remove('syb-auth-boot');document.body.classList.add('syb-auth-error');sybStatus('Account unavailable: '+err.message);if(!sybClient){sybPublicLoadError=true;renderProducts();sybRenderBuyerRecommendations()}}
- finally{document.documentElement.classList.remove('syb-initial-loading');document.getElementById('syb-refresh-progress').hidden=true}
+ finally{document.documentElement.classList.remove('syb-initial-loading')}
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-syb-boot-retry]'))location.reload()});
 sybInit();
@@ -4817,7 +4822,7 @@ function convert(){
  f.elements.rate.min='0.00000001';f.elements.rate.step='any'
  f.onsubmit=e=>{e.preventDefault();f.querySelector('[role=status]').textContent=(p.unit_price*f.elements.rate.value).toLocaleString(undefined,{maximumFractionDigits:6})+' '+f.elements.currency.value.toUpperCase()+' / '+p.unit+' · Estimate only'}
  const info=document.createElement('p')
- info.innerHTML='<a href="https://www.exchangerate-api.com" rel="noopener noreferrer" target="_blank">Rates by ExchangeRate-API</a> · <span>Loading daily rate…</span>'
+ info.innerHTML='<a href="https://www.exchangerate-api.com" rel="noopener noreferrer" target="_blank">Rates by ExchangeRate-API</a> <span></span>'
  f.append(info)
  const note=info.querySelector('span')
  let edited=false
@@ -4896,6 +4901,8 @@ $('#supplier-country').addEventListener('change',stores)
 $('#sy-site-query').addEventListener('input',render)
 $('#sy-site-search').addEventListener('submit',e=>{if(ready){e.preventDefault();e.stopImmediatePropagation();render()}},true)
 $('#sy-all-rfq-grid').before(board)
+if(new URLSearchParams(location.search).get('preview')==='leads')board.classList.add('trialBoard')
+msSource.leads(board,[],()=> '')
 const draw=renderSuppliers
 renderSuppliers=()=>sybPublicLoaded?stores():draw()
 window.addEventListener('popstate',()=>setTimeout(stores,0))
