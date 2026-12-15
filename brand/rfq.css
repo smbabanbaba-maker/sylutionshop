@@ -1,0 +1,33 @@
+html body dialog#sqForm{position:fixed;inset:0;margin:auto;padding:0;border:0;border-radius:20px;background:white;color:#141d29;width:min(640px,96vw);max-width:100%;height:auto;max-height:94dvh;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 80px #10203933;font:14px/1.45 system-ui;text-align:left}
+#sqForm::backdrop{background:#10203985;backdrop-filter:blur(4px)}
+#sqForm *{box-sizing:border-box;min-width:0}
+#sqForm header{position:static;background:linear-gradient(115deg,#edf7ff,#f6fbff 65%,#ecfbf4);padding:20px;border-bottom:1px solid #e7edf2;display:block}
+#sqForm small{font:650 10px system-ui;letter-spacing:1.3px;color:#226458}
+#sqForm h2{font:650 clamp(20px,4vw,25px)/1.2 system-ui;letter-spacing:-.6px;margin:7px 0}
+#sqForm p,#sqResults{margin:4px 0;font:13px/1.5 system-ui;color:#515f71}
+#sqForm main{display:block;padding:0 20px 18px;margin:0}
+#sqForm h3{font:630 17px system-ui;margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+#sqForm i{font:600 12px system-ui;color:#09674f;background:#e4f7ef;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+#sqForm label{font:550 13px system-ui;display:grid;gap:6px;margin:13px 0 0}
+#sqForm :is(input,textarea,select){width:100%;height:45px;padding:9px;border:1px solid #d6dde5;background:white;color:#192333;border-radius:9px;font:400 16px system-ui;margin:0}
+#sqForm input[type=file]{font-size:13px}
+#sqForm textarea{height:88px;resize:vertical}
+#sqForm :focus-visible{outline:2px solid #167360;outline-offset:1px}
+#sqForm :is(.sqPair,.sqRow){display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+#sqForm .sqRow{grid-template-columns:1fr 1fr 40px;margin-top:9px}
+#sqForm button,.sqMeta+button{background:#eff4f8;color:#164c67;border:0;padding:10px 12px;border-radius:10px;font:550 13px system-ui;cursor:pointer;margin:8px 4px 0 0;min-height:40px}
+#sqForm #sqClose{float:right;margin:0;background:#fff;font-size:21px;padding:4px;width:40px;border-radius:50%}
+#sqForm .sqTick{display:flex;align-items:flex-start;gap:9px;font:400 13px/1.55 system-ui}
+#sqForm input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:#087455}
+#sqForm footer{display:block;position:sticky;bottom:0;background:white;border-top:1px solid #e4eaf0;padding:12px 20px max(12px,env(safe-area-inset-bottom));margin:0}
+#sqForm button[type=submit]{background:#121e30;color:white;width:100%;height:48px;margin:0;font-size:15px}
+#sqForm [role=alert]:not(:empty){margin-bottom:8px;color:#a10d35}
+#sqForm button:hover{filter:brightness(.94)}
+#sqForm :is(input,textarea,select){scroll-margin-bottom:100px}
+.sqBody{white-space:pre-line;overflow-wrap:anywhere}
+.sqMeta{color:#12654f;font-size:13px}
+@media(max-width:540px){html body dialog#sqForm{width:100%;max-height:97dvh;border-radius:18px 18px 0 0;margin:auto 0 0}#sqForm main,#sqForm header,#sqForm footer{padding-inline:15px}}
+.sqCompare{padding:14px;background:#f3f7fb;margin:8px 0;border-radius:12px}
+.sqCompare summary{cursor:pointer;font-weight:600}
+.sqCompare>div{display:flex;gap:10px;overflow:auto;padding:10px 0}
+.sqCompare section{flex:0 0 min(240px,85%);padding:12px;background:white;border-radius:10px}

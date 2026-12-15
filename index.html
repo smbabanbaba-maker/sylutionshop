@@ -1970,7 +1970,7 @@ html body .trade-tier .trade-shield svg{width:12px;height:12px}
 html body #syb-buyer-level{font-size:10px!important}
 html body.s26 #page-product .sy-pdp-supplier-head>span:has(.trustLine){background:none!important;padding:0!important}
 html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:none!important}
-</style><link rel="stylesheet" href="/brand/footer.css?v=3"></head>
+</style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"></head>
 <body class="syb-auth-boot s26">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -4671,9 +4671,10 @@ function render(){
  const messages=events.filter(e=>['inquiry','chat','quote'].includes(e.kind))
  const mine=e=>e.actor===user
  const label=e=>e.kind.toUpperCase()+' · '+e.subject
- const content=e=>'<small>'+esc(date(e))+'</small><p>'+esc(e.body)+'</p>'
+ const content=e=>'<small>'+esc(date(e))+'</small><p class="sqBody">'+esc(e.body)+'</p>'
  let previous=inbox.querySelector('input')?.value||''
  inbox.innerHTML=!user?btn('login','Sign in for messages'):'<h2>Inbox · '+notices.length+' unread</h2>'+ (notices.length?btn('read','Mark all shown as read'):'')+messages.map(e=>box(label(e),'<b>'+(mine(e)?'Sent to '+e.recipient.slice(0,8):(!e.seen?'New · ':'')+'From '+e.actor.slice(0,8))+'</b> · '+content(e)+btn('chat','Reply',e.id)+btn('quote','Send quote',e.id)+(!mine(e)?btn('block','Block',e.id)+btn('report','Report',e.id):''))).join('')+(messages.length?'':'<p>No messages yet. Contact a supplier from a product page.</p>')+events.filter(e=>e.kind==='block').map(e=>box('Blocked · '+e.recipient.slice(0,8),btn('unblock','Unblock',e.id))).join('')
+ if(user&&window.SybRFQ)inbox.insertAdjacentHTML('afterbegin',SybRFQ.compare(messages,user))
  if(user&&window.Notification)inbox.insertAdjacentHTML('beforeend',btn('alerts',getSaved('alerts-'+user,false)?'Disable alerts':'Enable alerts'))
  if(user&&messages.length){
  const input=document.createElement('input')
@@ -4682,7 +4683,7 @@ function render(){
  input.oninput=filter;inbox.prepend(input);filter()
  }
  const query=($('#page-rfqs input')?.value||'').toLowerCase()
- const cards=rfqs.filter(e=>(e.subject+' '+e.body).toLowerCase().includes(query)).map(e=>box(e.subject,content(e)+(mine(e)?btn('withdraw','Close request',e.id):btn('quote','Send quote',e.id)+btn('report','Report',e.id))))
+ const cards=rfqs.filter(e=>!window.SybRFQ||SybRFQ.active(e)).filter(e=>(e.subject+' '+e.body).toLowerCase().includes(query)).map(e=>box(e.subject,content(e)+(window.SybRFQ?SybRFQ.info(e):'')+(mine(e)?btn('withdraw','Close request',e.id):btn('quote','Send quote',e.id)+btn('report','Report',e.id))))
  board.innerHTML=btn('rfq','Post buying request')+btn('refresh','Refresh')+'<h2>Open requests</h2>'+(cards.join('')||'<p>No matching requests.</p>')
  $('#sy-home-rfq-grid').innerHTML=cards.slice(0,3).join('')||'<p>No open requests.</p>'
  $('#sy-home-rfq-grid').classList.add('hub')
@@ -4728,6 +4729,12 @@ async function sync(){
 const field=(label,name,type='text')=>'<label>'+label+'<input type="'+type+'" name="'+name+'" maxlength="160" required></label>'
 function compose(kind,key,item){
  if(!sybUser){dialog.close();sybOpenAuth('login','messages');return}
+ if(kind==='rfq'&&window.SybRFQ){dialog.close();const uid=sybUser.id;return SybRFQ.open(uid,async entry=>{
+ if(sybUser?.id!==uid)return {error:true}
+ const res=await table().insert(entry)
+ if(!res.error){toast('Buying request posted');sync()}
+ return res
+ })}
  const names={chat:'Send message',inquiry:'Request quotation',quote:'Send quotation',rfq:'Publish buying request',review:'Publish review',report:'Report to moderators',block:'Block sender'}
  const p=item?sybPublicProducts.find(x=>x.id===item):key?null:product();if(item&&!p)return toast("Listing unavailable")
  const entry={kind}
@@ -4755,7 +4762,7 @@ function compose(kind,key,item){
  }
  const res=await table().insert(entry)
  form.querySelector('button').disabled=false
- if(res.error){form.querySelector('[role=alert]').textContent=res.error.code==='23505'?'Already submitted.':'Submission failed. Check the listing, account and message permissions, then retry.';return}
+ if(res.error){form.querySelector('[role=alert]').textContent=res.error.message==='Verified suppliers only'?'A verified supplier account is required.':res.error.message==='Request expired'?'This request has closed.':res.error.code==='23505'?'Already submitted.':'Submission failed. Check the listing, account and message permissions, then retry.';return}
  dialog.close();toast(kind==='report'?'Report recorded':'Saved successfully');sync();details()
  }
 }
@@ -5016,4 +5023,4 @@ new MutationObserver(()=>{if(!pending){pending=true;requestAnimationFrame(()=>{p
 document.addEventListener('click',e=>{if(e.target.closest('[data-syb-lang]'))setTimeout(translate,0)},true)
 translate()
 })()
-</script><script src="/brand/page-end.js?v=3"></script></body></html>
+</script><script src="/brand/rfq.js"></script><script src="/brand/page-end.js?v=3"></script></body></html>
