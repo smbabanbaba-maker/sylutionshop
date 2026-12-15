@@ -1970,7 +1970,7 @@ html body .trade-tier .trade-shield svg{width:12px;height:12px}
 html body #syb-buyer-level{font-size:10px!important}
 html body.s26 #page-product .sy-pdp-supplier-head>span:has(.trustLine){background:none!important;padding:0!important}
 html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:none!important}
-</style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"><link rel="stylesheet" href="/brand/source.css?v=6"><script src="/brand/source.js?v=6"></script></head>
+</style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"><link rel="stylesheet" href="/brand/source.css?v=7"><script src="/brand/source.js?v=7"></script></head>
 <body class="syb-auth-boot s26">
 <div id="syb-refresh-progress" role="progressbar" aria-label="Refreshing"><i aria-hidden="true"></i></div>
 <header class="header sy-new-header">
@@ -4685,11 +4685,9 @@ function render(){
  const filter=()=>{for(const a of inbox.querySelectorAll('article'))a.hidden=!a.textContent.toLowerCase().includes(input.value.toLowerCase())}
  input.oninput=filter;inbox.prepend(input);filter()
  }
- const query=($('#page-rfqs input')?.value||'').toLowerCase()
- const current=rfqs.filter(e=>!window.SybRFQ||SybRFQ.active(e)).filter(e=>(e.subject+' '+e.body).toLowerCase().includes(query))
+ const current=rfqs.filter(e=>!window.SybRFQ||SybRFQ.active(e))
  const draw=e=>msSource.request(e,mine(e),mine(e)?btn('withdraw','Close request',e.id):btn('quote','Send quote',e.id)+btn('report','Report',e.id))
- const cards=current.filter(e=>msSource.valid(e)||mine(e)).map(draw)
- board.innerHTML=btn('rfq','Post buying request')+btn('refresh','Refresh')+'<h2>Open requests</h2>'+(cards.join('')||'<p>No matching requests.</p>')
+ msSource.leads(board,current.filter(e=>msSource.valid(e)||mine(e)),draw)
  $('#sy-home-rfq-grid').innerHTML=msSource.demo?msSource.preview():current.filter(msSource.valid).slice(0,3).map(draw).join('')||'<div class="msEmpty">No open requests yet. <button data-modal="rfq">Request quotes →</button></div>'
  msSource.refresh()
  $('#sy-home-rfq-grid').classList.add('hub')
@@ -4719,10 +4717,10 @@ async function sync(){
  if(user!==uid){user=uid;events=[];render();dialog.close();if(channel){sybClient.removeChannel(channel);channel=null}}
  pending=true
  try{
- const [a,b]=await Promise.all([table().select('*').eq('kind','rfq').eq('closed',false).order('created_at',{ascending:false}).limit(100),uid?table().select('id,actor,recipient,kind,product,parent,subject,body,stars,created_at,seen,closed').or('actor.eq.'+uid+',recipient.eq.'+uid).order('created_at',{ascending:false}).limit(250):{data:[]}])
+ const [a,b,totals]=await Promise.all([table().select('*').eq('kind','rfq').eq('closed',false).order('created_at',{ascending:false}).limit(100),uid?table().select('id,actor,recipient,kind,product,parent,subject,body,stars,created_at,seen,closed').or('actor.eq.'+uid+',recipient.eq.'+uid).order('created_at',{ascending:false}).limit(250):{data:[]},sybClient.rpc('syb_open_quote_counts')])
  if(a.error?.code==="PGRST205"||a.error?.code==="42P01")unavailable=true; if(a.error||b.error||uid!==(sybUser?.id||''))return
  const old=events[0]?.id
- if(ready&&previousUser===user&&JSON.stringify(events)===JSON.stringify(b.data)&&JSON.stringify(rfqs)===JSON.stringify(a.data))return;ready=true;document.body.classList.add("hub-online");events=b.data;rfqs=a.data
+ if(ready&&previousUser===user&&JSON.stringify(events)===JSON.stringify(b.data)&&JSON.stringify(rfqs)===JSON.stringify(a.data))return;ready=true;document.body.classList.add("hub-online");events=b.data;rfqs=a.data.map(r=>({...r,offers:totals.data?.find(x=>x.request_id===r.id)?.offers}))
  if(previousUser===user&&user&&events[0]?.id!==old&&events[0]?.recipient===user){
  toast('New message in your inbox')
  if(window.Notification&&Notification.permission==='granted'&&getSaved('alerts-'+user,false)){try{new Notification('SYBANO',{body:'New message in your inbox',tag:'sybano-inbox'})}catch{}}
