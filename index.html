@@ -1,12 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta name="description" content="Browse wholesale products, explore verified supplier stores and compare sourcing options on SYBANO.">
+<head>
+<link rel="preconnect" href="https://czfbijtpwfypilrofssz.supabase.co" crossorigin>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.95.3/dist/umd/supabase.min.js">
+<link rel="preload" as="script" href="/brand/source.js?v=9">
+<link rel="preload" as="style" href="/brand/source.css?v=9">
+<link rel="preload" as="script" href="/brand/rfq.js?v=5"><meta name="description" content="Browse wholesale products, explore verified supplier stores and compare sourcing options on SYBANO.">
 <meta name="sybano-release" content="refresh-stability-20261213-v2">
 <style>
 html:root body .hub.rv:empty,
 html:root body #page-rfqs .sy-rfq-disclosure:empty,
 html:root body #page-rfqs :is(.sy-rfq-tabs,#sy-all-rfq-grid),
-html:root body:not(.hub-online) #page-rfqs .hub:not(.trialBoard) :is(.msEmpty,.leadBar){display:none!important}
+html:root body:not(.hub-online) #page-rfqs .hub:not(.trialBoard):not(.hasRequests) .msEmpty{display:none!important}
 html:root body #page-rfqs:not(.leadReady) :is(.sy-rfq-heading,.sy-clean-rfq-search){visibility:hidden!important}
 </style>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1976,7 +1981,12 @@ html body .trade-tier .trade-shield svg{width:12px;height:12px}
 html body #syb-buyer-level{font-size:10px!important}
 html body.s26 #page-product .sy-pdp-supplier-head>span:has(.trustLine){background:none!important;padding:0!important}
 html body.s26 #page-product .sy-pdp-hero-photo [data-sx-step][hidden]{display:none!important}
-</style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"><link rel="stylesheet" href="/brand/source.css?v=9"><script src="/brand/source.js?v=9"></script></head>
+</style><link rel="stylesheet" href="/brand/footer.css?v=3"><link rel="stylesheet" href="/brand/rfq.css"><link rel="stylesheet" href="/brand/source.css?v=9"><script src="/brand/source.js?v=9"></script><style>
+html:root body.s26 #page-rfqs.leadReady #sy-site-search{grid-column:2!important;grid-row:1!important;order:0!important;width:100%!important}
+#page-rfqs .lrMenu{grid-area:1/1!important}
+#page-rfqs .leadIdeas{grid-area:2/1/3/-1!important}
+#page-rfqs .sy-rfq-heading-main h1:before{display:none!important}
+</style></head>
 <body class="syb-auth-boot s26">
 
 <header class="header sy-new-header">
@@ -4670,8 +4680,18 @@ $('#page-rfqs').prepend(board)
 inbox.classList.add('hub')
 let previousUser=null,ready=false,user='',events=[],rfqs=[],channel=null,revision=0,pending=false,unavailable=false
 const table=()=>sybClient.from('syb_events')
+let leadDataReady=false
+function renderLeadList(){
+ const mine=e=>e.actor===user
+ const current=rfqs.filter(e=>!window.SybRFQ||SybRFQ.active(e))
+ const draw=e=>msSource.request(e,mine(e),mine(e)?btn('withdraw','Close request',e.id):btn('quote','Send quote',e.id)+btn('report','Report',e.id))
+ msSource.leads(board,current.filter(e=>msSource.valid(e)||mine(e)),draw)
+ $('#sy-home-rfq-grid').innerHTML=msSource.demo?msSource.preview():current.filter(msSource.valid).slice(0,3).map(draw).join('')||'<div class="msEmpty">No open requests yet. <button data-modal="rfq">Request quotes →</button></div>'
+ msSource.refresh()
+ $('#sy-home-rfq-grid').classList.add('hub')
+}
 function render(){
- if(!ready)return
+ if(!ready){if(leadDataReady||board.classList.contains('trialBoard'))renderLeadList();return}
  const notices=events.filter(e=>e.recipient===user&&!e.seen)
  for(const el of all('[data-go="messages"]')){
   let n=el.querySelector('.hub-count')
@@ -4692,12 +4712,7 @@ function render(){
  const filter=()=>{for(const a of inbox.querySelectorAll('article'))a.hidden=!a.textContent.toLowerCase().includes(input.value.toLowerCase())}
  input.oninput=filter;inbox.prepend(input);filter()
  }
- const current=rfqs.filter(e=>!window.SybRFQ||SybRFQ.active(e))
- const draw=e=>msSource.request(e,mine(e),mine(e)?btn('withdraw','Close request',e.id):btn('quote','Send quote',e.id)+btn('report','Report',e.id))
- msSource.leads(board,current.filter(e=>msSource.valid(e)||mine(e)),draw)
- $('#sy-home-rfq-grid').innerHTML=msSource.demo?msSource.preview():current.filter(msSource.valid).slice(0,3).map(draw).join('')||'<div class="msEmpty">No open requests yet. <button data-modal="rfq">Request quotes →</button></div>'
- msSource.refresh()
- $('#sy-home-rfq-grid').classList.add('hub')
+ renderLeadList()
  const count=(selector,n,hint)=>{
  const el=$(selector)
  if(!el)return
@@ -4724,7 +4739,13 @@ async function sync(){
  if(user!==uid){user=uid;events=[];render();dialog.close();if(channel){sybClient.removeChannel(channel);channel=null}}
  pending=true
  try{
- const [a,b,totals]=await Promise.all([table().select('*').eq('kind','rfq').eq('closed',false).order('created_at',{ascending:false}).limit(100),uid?table().select('id,actor,recipient,kind,product,parent,subject,body,stars,created_at,seen,closed').or('actor.eq.'+uid+',recipient.eq.'+uid).order('created_at',{ascending:false}).limit(250):{data:[]},sybClient.rpc('syb_open_quote_counts')])
+ const [a,b,totals]=await Promise.all([table().select('*').eq('kind','rfq').eq('closed',false).order('created_at',{ascending:false}).limit(100).then(result=>{
+ if(!ready&&!result.error&&uid===(sybUser?.id||'')&&user===uid){
+ rfqs=result.data;leadDataReady=true;board.classList.add('hasRequests')
+ renderLeadList()
+ }
+ return result
+ }),uid?table().select('id,actor,recipient,kind,product,parent,subject,body,stars,created_at,seen,closed').or('actor.eq.'+uid+',recipient.eq.'+uid).order('created_at',{ascending:false}).limit(250):{data:[]},sybClient.rpc('syb_open_quote_counts')])
  if(a.error?.code==="PGRST205"||a.error?.code==="42P01")unavailable=true; if(a.error||b.error||uid!==(sybUser?.id||''))return
  const nextRequests=a.data.map(r=>({...r,offers:totals.data?.find(x=>x.request_id===r.id)?.offers}))
  const old=events[0]?.id
@@ -4736,7 +4757,7 @@ async function sync(){
  previousUser=user
  render()
  if(uid&&!channel)channel=sybClient.channel('trade-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'syb_events',filter:'recipient=eq.'+uid},()=>sync()).subscribe()
- }finally{pending=false}
+ }finally{pending=false;if(uid!==(sybUser?.id||''))queueMicrotask(sync)}
 }
 const field=(label,name,type='text')=>'<label>'+label+'<input type="'+type+'" name="'+name+'" maxlength="160" required></label>'
 function compose(kind,key,item){
@@ -5009,7 +5030,8 @@ const refresh=()=>{
 setInterval(refresh,600)
 setInterval(sync,15000)
 document.addEventListener('visibilitychange',sync)
-setTimeout(sync,1200)
+sync()
+window.addEventListener('hashchange',()=>{if(location.hash==='#rfqs'&&!ready)sync()})
 refresh()
 })()</script><script>
 (()=>{
