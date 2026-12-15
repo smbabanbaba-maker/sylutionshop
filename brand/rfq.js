@@ -15,6 +15,7 @@ d.innerHTML=`<header><button type="button" aria-label="Close" id="sqClose">×</b
 <form><main>
 <h3><i>1</i> What do you need?</h3>
 ${input('subject','Product name *','required minlength="2" placeholder="e.g. ESP32 development board"')}
+${select('category','Product category',["","Tools & machinery","Electronics","Energy","Food & agriculture","Packaging","Other"])}
 <div class="sqPair">${input('qty','Quantity *','type="number" required min="0.001" step="0.001" placeholder="500"')}${select('unit','Unit',['Pieces','Sets','Cartons','Kilograms','Tonnes','Litres','Metres','Boxes','Units'])}</div>
 <label>Specifications<textarea name="notes" maxlength="750" placeholder="Model, materials, packaging or other requirements"></textarea></label>
 <div id="sqAttrs"></div><button type="button" id="sqAdd">＋ Add custom attribute</button>
@@ -93,7 +94,7 @@ f.onsubmit=async e=>{
  const body=['Quantity: '+v.qty+' '+v.unit,'Destination: '+[v.port,v.destination].filter(Boolean).join(', '),v.notes.trim(),...[...f.querySelectorAll('.sqRow')].map(r=>r.children[0].value.trim()+': '+r.children[1].value.trim()),v.price&&'Target per unit: '+v.currency+' '+v.price,v.trade&&'Trade: '+v.trade,v.payment&&'Payment: '+v.payment,v.shipping&&'Shipping: '+v.shipping,v.days&&'Lead time: '+v.days+' days',picked.size?'Preferred suppliers: '+[...picked].join(', '):'',v.docs&&'Documents: '+v.docs].filter(Boolean).join('\n')
  if(!checkName()){subject.focus();subject.scrollIntoView({block:'center'});return}
  if(body.length>2000){warn.textContent='Shorten the request by at least '+(body.length-2000)+' characters.';return}
- const spec={until:v.until,verified:!!v.verified,show_company:!!v.show_company,allow_chat:!!v.allow_chat,trade:v.trade,pay:v.payment}
+ const spec={category:v.category,until:v.until,verified:!!v.verified,show_company:!!v.show_company,allow_chat:!!v.allow_chat,trade:v.trade,pay:v.payment}
  let uploaded=false
  busy=true;send.disabled=true;send.textContent='Posting…'
  try{

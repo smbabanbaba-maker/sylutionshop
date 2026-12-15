@@ -30,7 +30,7 @@ const request=(e,own,actions,sample=false)=>{
  <div class="sy-rfq-card-meta">${meta}</div>
  <details><summary class="sy-rfq-excerpt" aria-label="Request details">${image}<span class="leadText">${s(description||'Request for '+qty+' · '+dest)}</span></summary><p class="sqBody">${s(e.body)}</p>${window.SybRFQ?SybRFQ.info(e):''}${own||sample?'':'<button data-hub="report" data-key="'+id+'">Report</button>'}</details>
  <div class="sy-rfq-card-footer"><div class="sy-rfq-avatar">${logo?'<img alt="" src="'+s(logo)+'">':s(name[0])}</div>
- <div class="sy-rfq-buyer"><div><strong>${s(name)}</strong>${sample?'<span class="sy-rfq-level">DEMO</span>':c?syTrustBadge(c):''}</div><small>${country?'Buyer from '+syCompanyFlag(country,'Buyer')+' '+s(country):s(new Date(e.created_at).toLocaleDateString('en-GB'))}</small></div>
+ <div class="sy-rfq-buyer"><div><strong>${s(name)}</strong>${sample&&rating(e)?'<small>★ '+rating(e)+'</small>':''}${sample?'<span class="sy-rfq-level">DEMO</span>':c?syTrustBadge(c):''}</div><small>${country?'Buyer from '+syCompanyFlag(country,'Buyer')+' '+s(country):s(new Date(e.created_at).toLocaleDateString('en-GB'))}</small></div>
  <div class="sy-rfq-actions">${own?actions:((sp?.allow_chat===true||sample)?btn(sample?'data-trial-chat':'data-hub="chat" data-key="'+id+'"','Chat with buyer','message'):'')+btn('data-leadmail','Share by email','mail')+btn(sample?'data-ms-demo':'data-hub="quote" data-key="'+id+'"','Send quote','send')}</div></div></article>`
 }
 document.addEventListener('click',async ev=>{
@@ -88,7 +88,11 @@ window.addEventListener('resize',protectActions)
 window.addEventListener('load',protectActions)
 document.addEventListener('toggle',protectActions,true)
 const trial=new URLSearchParams(location.search).get('preview')==='leads'
-const filter={tab:'All',country:'',verified:'',trade:'',order:''}
+const categories=["Tools & machinery","Electronics","Energy","Food & agriculture","Packaging","Other"]
+const category=r=>categories.includes(r.rfq_spec?.category)?r.rfq_spec.category:categories[[/pump|tool|engine|machin/i,/esp32|sensor|electronic/i,/solar|battery|power/i,/rice|grain|food|farm/i,/box|packag/i].findIndex(re=>re.test(r.subject))]||'Other'
+const rating=r=>trial?({preview0:4.8,preview1:4.5,preview3:3.8}[r.id]||0):0
+const glyph=d=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="'+d+'"/></svg>'
+const filter={reviews:'',tab:'All',country:'',verified:'',trade:'',order:''}
 const examples=()=>[['ESP32 Development Board','Nigeria','Kano, Nigeria','500 Pieces','FOB','T/T',3,1],['Solar panels 250 W','Ghana','Lagos, Nigeria','200 Units','CIF','L/C',4,8],['Long-grain rice','Benin','Cotonou, Benin','25 Tonnes','FOB','T/T',2,14],['Water pumps','India','Mumbai, India','80 Units','EXW','T/T',1,20],['Packaging boxes','France','Paris, France','500 Boxes','DAP','T/T',0,48]].map(([subject,country,dest,qty,trade,pay,offers,h],i)=>({
  subject,exampleCountry:country,exampleName:['Sample Electronics Buyer','Sample Energy Buyer','Sample Food Buyer','Sample Farm Buyer','Sample Retail Buyer'][i],id:'preview'+i,offers,created_at:Date.now()-h*3600000,
  body:'Quantity: '+qty+'\nDestination: '+dest+'\n'+['Please quote ESP32-WROOM-32 boards with USB cables and delivery to Kano.','Include panel specifications, warranty and shipping costs.','Please include packaging details and available delivery dates.','Include power ratings and a warranty.','Please quote printed cartons with reinforced corners.'][i],rfq_spec:{trade,pay,until:new Date(Date.now()+1209600000).toISOString().slice(0,10),verified:false}
@@ -99,13 +103,62 @@ function leads(board,rows,draw){
  page.classList.add('leadReady')
  const header=document.querySelector('header.header')
  if(header&&window.ResizeObserver)new ResizeObserver(()=>page.style.setProperty('--leadTop',header.offsetHeight+'px')).observe(header)
- page.querySelector('h1').textContent='Which buying leads are you looking for?'
+ page.querySelector('h1').textContent='What Buying Leads (RFQs) are you looking for?'
  const head=page.querySelector('.sy-clean-rfq-search')
+ const form=search.form
+ form.querySelector('button').innerHTML=icon('search',20)
+ form.querySelector('button').setAttribute('aria-label','Search')
+ form.insertAdjacentHTML('beforebegin','<button type="button" class="lrMenu" aria-label="Browse categories">'+glyph('M3 5h18M3 12h18M3 19h18')+'</button>')
+ const dialog=document.createElement('dialog')
+ dialog.className='lrDialog'
+ document.body.append(dialog)
+ function openPanel(menu){
+ const bar=board.querySelector('.leadBar')
+ dialog.innerHTML='<form method="dialog"><button aria-label="Close">×</button></form><h2>'+(menu?'Categories':'All filters')+'</h2>'
+ if(menu){
+ for(const btn of bar.querySelectorAll('[data-leadtab]')){
+ const copy=btn.cloneNode(true)
+ copy.onclick=()=>{dialog.close();btn.click()}
+ dialog.append(copy)
+ }
+ }else{
+ const f=document.createElement('form')
+ for(const el of bar.querySelectorAll('select')){
+ const label=document.createElement('label'),copy=el.cloneNode(true)
+ label.textContent=el.options[0].text
+ copy.value=el.value
+ label.append(copy);f.append(label)
+ }
+ if(!trial)f.insertAdjacentHTML('beforeend','<p>Buyer ratings are not yet available.</p>')
+ f.insertAdjacentHTML('beforeend','<button type="submit">Apply filters</button><button type="button">Reset all</button>')
+ f.onsubmit=e=>{e.preventDefault();for(const el of f.querySelectorAll('select'))filter[el.dataset.filter]=el.value;dialog.close();rerun()}
+ f.querySelector('[type=button]').onclick=()=>{dialog.close();bar.querySelector('[data-reset]').click()}
+ dialog.append(f)
+ }
+ dialog.showModal()
+ }
+ head.querySelector('.lrMenu').onclick=()=>openPanel(true)
  head.insertAdjacentHTML('beforeend','<div class="leadIdeas"></div>')
- head.addEventListener('click',ev=>{if(ev.target.dataset.idea){search.value=ev.target.dataset.idea;search.dispatchEvent(new Event('input'))}})
+ head.addEventListener('click',ev=>{if(ev.target.dataset.idea){filter.tab='All';search.value=ev.target.dataset.idea;search.dispatchEvent(new Event('input'))}})
+ window.addEventListener('submit',ev=>{if(ev.target!==form)return;
+ const term=search.value.trim()
+ if(!trial&&term)try{
+ const prev=JSON.parse(sessionStorage.getItem('syLeadTerms')||'[]')
+ const match=prev.find(x=>x.term===term)
+ if(match)match.n++
+ else prev.push({term:term.slice(0,80),n:1})
+ sessionStorage.setItem('syLeadTerms',JSON.stringify(prev.sort((a,b)=>b.n-a.n).slice(0,8)))
+ }catch{}
+ },true)
  const rerun=()=>search.dispatchEvent(new Event('input'))
  board.addEventListener('change',ev=>{const key=ev.target.dataset.filter;if(key){filter[key]=ev.target.value;rerun();board.querySelector('[data-filter="'+key+'"]')?.focus({preventScroll:true})}})
  board.addEventListener('click',ev=>{
+ if(ev.target.closest('[data-panel]'))return openPanel(false)
+ if(ev.target.closest('[data-next]')){
+ const strip=board.querySelector('.lrTabs')
+ strip.scrollTo({left:strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-3?0:strip.scrollLeft+strip.clientWidth*.72,behavior:'smooth'})
+ return
+ }
  const b=ev.target.closest('[data-leadtab],[data-reset]')
  if(!b)return
  if(b.dataset.leadtab)filter.tab=b.dataset.leadtab
@@ -116,13 +169,20 @@ function leads(board,rows,draw){
  if(trial)rows=examples()
  const buyer=r=>r.exampleCountry||r.rfq_spec?.buyer?.country||''
  const unique=xs=>[...new Set(xs.filter(Boolean))]
- page.querySelector('.leadIdeas').innerHTML=rows.length?'Explore '+unique(rows.map(r=>r.subject)).slice(0,5).map(t=>'<button data-idea="'+s(t)+'">'+s(t)+'</button>').join(''):''
+ page.querySelector('.leadIdeas').innerHTML=rows.length?'<span>Popular Searches:</span>'+unique([...rows].sort((a,b)=>(b.offers||0)-(a.offers||0)).map(r=>r.subject)).slice(0,5).map(t=>'<button data-idea="'+s(t)+'">'+s(t)+'</button>').join(''):''
+ if(!trial&&rows.length)page.querySelector('.leadIdeas span').textContent='Explore RFQs:'
+ if(!trial)try{
+ const top=JSON.parse(sessionStorage.getItem('syLeadTerms')||'[]')
+ if(top.length)page.querySelector('.leadIdeas').innerHTML='<span>Your popular searches:</span>'+top.map(x=>'<button data-idea="'+s(x.term)+'">'+s(x.term)+'</button>').join('')
+ else if(!rows.length)page.querySelector('.leadIdeas').innerHTML='<span>Explore:</span>'+categories.slice(0,4).map(x=>'<button data-idea="'+s(x)+'">'+s(x)+'</button>').join('')
+ }catch{}
  const expanded=new Set([...board.querySelectorAll('details[open]')].map(el=>el.closest('article').dataset.lead))
  const positions=[...board.querySelectorAll('.leadBar>div,.hotRow>div')].map(el=>el.scrollLeft)
  const q=search.value.trim().toLowerCase()
- const pool=rows.filter(r=>[r.subject,r.body,buyer(r),r.exampleName,r.rfq_spec?.buyer?.name,r.rfq_spec?.trade,r.rfq_spec?.pay].join(' ').toLowerCase().includes(q)&&(!filter.country||buyer(r)===filter.country)&&(!filter.verified||r.rfq_spec?.buyer)&&(!filter.trade||filter.trade===r.rfq_spec?.trade))
+ const pool=rows.filter(r=>[category(r),r.subject,r.body,buyer(r),r.exampleName,r.rfq_spec?.buyer?.name,r.rfq_spec?.trade,r.rfq_spec?.pay].join(' ').toLowerCase().includes(q)&&(!filter.country||buyer(r)===filter.country)&&(!filter.verified||r.rfq_spec?.buyer)&&(!filter.reviews||(filter.reviews==='Unrated'?!rating(r):rating(r)>=parseInt(filter.reviews)))&&(!filter.trade||filter.trade===r.rfq_spec?.trade))
  const hot=r=>Date.now()-new Date(r.created_at).getTime()<86400000
  const tabs={All:pool,Hot:pool.filter(hot),Saved:pool.filter(r=>{try{return localStorage.getItem(saved(r.id))==='1'}catch{return false}})}
+ for(const cat of categories)if(rows.some(r=>category(r)===cat)||filter.tab===cat||cat===categories[0])tabs[cat]=pool.filter(r=>category(r)===cat)
  const result=tabs[filter.tab].slice()
  if(filter.order)result.sort((a,b)=>filter.order==='Most quotes'?(b.offers||0)-(a.offers||0):String(a.rfq_spec?.until||'9999').localeCompare(b.rfq_spec?.until||'9999'))
  const select=(key,label,opts)=>'<select aria-label="'+label+'" data-filter="'+key+'"><option value="">'+label+'</option>'+unique(opts).map(o=>'<option '+(filter[key]===o?'selected':'')+'>'+s(o)+'</option>').join('')+'</select>'
@@ -130,7 +190,7 @@ function leads(board,rows,draw){
  const rail=!filter.order&&filter.tab==='All'&&result.length>2&&result.slice(2).some(hot)
  const featured=rail?result.slice(2).filter(hot):[]
  const grid=rs=>'<div class="leadList">'+rs.map(show).join('')+'</div>'
- board.innerHTML=(trial?'<p class="demoNotice">DEMO · Sample buyers and quote counts</p>':'')+'<div class="leadBar"><div>'+Object.keys(tabs).map(t=>'<button data-leadtab="'+t+'" aria-pressed="'+(filter.tab===t)+'">'+t+' RFQs ('+tabs[t].length+')</button>').join('')+'</div><div>'+select('country','Buyer country',rows.map(buyer))+select('verified','Verification',['Verified buyers'])+select('trade','Trade term',rows.map(r=>r.rfq_spec?.trade))+select('order','Newest',['Most quotes','Closing soon'])+'<button data-reset>Reset</button></div></div><div class="leadControls"><button data-hub="rfq">＋ Post buying request</button><button data-hub="refresh">Refresh</button></div>'+
+ board.innerHTML=(trial?'<p class="demoNotice">DEMO · Sample buyers, ratings and quotes</p>':'')+'<div class="leadBar"><div class="lrTabs">'+['All',...categories.filter(c=>tabs[c]),'Hot','Saved'].map(t=>'<button data-leadtab="'+t+'" aria-pressed="'+(filter.tab===t)+'">'+(t==='All'?'✦ Recommended RFQs':categories.includes(t)?t:t+' RFQs')+' ('+tabs[t].length+')</button>').join('')+'</div><button aria-label="More categories" data-next>›</button><div class="lrFilters"><button data-panel>'+glyph('M3 6h18M6 12h12M9 18h6')+'All filters</button>'+select('country','Country',rows.map(buyer))+select('verified','Verified',['Verified buyers'])+select('reviews','Reviews',trial?['4 stars & up','3 stars & up','Unrated']:['Unrated'])+select('trade','Trade term',rows.map(r=>r.rfq_spec?.trade))+select('order','Newest',['Most quotes','Closing soon'])+'<button data-reset>Reset</button></div></div><div class="leadControls"><button data-hub="rfq">＋ Post buying request</button><button data-hub="refresh">Refresh</button></div>'+
  (result.length?rail?grid(result.slice(0,2))+'<section class="hotRow"><h2>Hot Buying Leads <button data-leadtab="Hot">View all →</button></h2><div>'+featured.map(show).join('')+'</div></section>'+grid(result.slice(2).filter(r=>!hot(r))):grid(result):(rows.length?'<div class="msEmpty">No matching requests. <button data-reset>Clear filters</button></div>':'<div class="msEmpty">No open buying requests yet. Post one to receive quotes.</div>'))
  board.querySelectorAll('.leadBar>div,.hotRow>div').forEach((el,i)=>el.scrollLeft=positions[i]||0)
  board.querySelectorAll('article[data-lead]').forEach(el=>{if(expanded.has(el.dataset.lead))el.querySelector('details').open=true})
