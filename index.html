@@ -2064,7 +2064,7 @@ html:root body.s26 #page-home.page.active .syb-home-content{display:flex!importa
 @media(min-width:801px) and (max-width:1120px){html:root body.s26 .sy-new-header .sy-clean-public-nav .sy-trade-nav,html:root body.s26 .sy-new-header .sy-clean-public-nav>.sy-nav-help{display:none!important}html:root body.s26 .sy-new-header .sy-clean-public-nav button{font-size:12px!important}html:root body.s26 .sy-new-header .sy-clean-public-nav{gap:10px!important}}
 @media(min-width:801px) and (max-width:900px){html:root body.s26 .sy-new-header .sy-clean-public-nav>.sy-nav-essential[data-go="rfqs"]{display:none!important}}
 @media(max-width:800px){.sy-home-trade-points{margin-top:15px;gap:4px}.sy-home-trade-points small{font-size:10px}html:root body.s26 #page-home.page.active .syb-welcome{padding:8px 2px!important}.sy-trade-nav{display:none}}
-</style><style>html:root body.s26 #page-home.page.active .syb-search-hero{background:#fff!important;min-height:0!important;height:auto!important;padding:16px 12px!important;box-shadow:none!important}html:root body.s26 #page-home.page.active .syb-search-hero h1.sy-mobile-hero-title{color:#172235!important;font-size:clamp(17px,2vw,26px)!important;margin-bottom:12px!important}html:root body.s26 #page-home.page.active .syb-search-hero .sy-home-trade-points{display:none!important}</style><style id="syb-home-banner-layout-v12">
+</style><style>html:root body.s26 #page-home.page.active .syb-search-hero{background:#fff!important;min-height:0!important;height:auto!important;padding:16px 12px!important;box-shadow:none!important}html:root body.s26 #page-home.page.active .syb-search-hero h1.sy-mobile-hero-title{color:#172235!important;font-size:clamp(17px,2vw,26px)!important;margin-bottom:12px!important}html:root body.s26 #page-home.page.active .syb-search-hero .sy-home-trade-points{display:none!important}</style><style id="syb-home-banner-layout-v13">
 /* Independent, responsive search and promotional areas. */
 html:root body.s26 #page-home.page.active .syb-search-hero[aria-label]{
   box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
@@ -2172,6 +2172,45 @@ html:root body.s26 #page-home.page.active .syb-home-content>.sy-ad-carousel[data
 html:root body.s26 #page-home.page.active .syb-search-hero[aria-label],html:root body.s26 #page-home.page.active .syb-search-hero.sy-ad-search-clean[aria-label]:has(>.sy-search-ad-layer){min-height:230px!important;padding:18px 12px!important;}
 html:root body.s26 #page-home.page.active #spot26 .spotLink div{aspect-ratio:1.65!important;}
 html:root body.s26 #page-home.page.active #spot26 .spotLink img{object-fit:contain!important;}
+}
+/* Mobile viewport fit: full search artwork, consistent content gutters. */
+@media(max-width:800px){
+html:root body.s26 main.wrap:has(>#page-home.page.active),
+html:root body.s26 main.wrap>#page-home.page.active{
+box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;padding-inline:0!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active>.syb-home-content{
+box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;padding-left:max(12px,env(safe-area-inset-left))!important;padding-right:max(12px,env(safe-area-inset-right))!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active>.syb-home-content>*{
+box-sizing:border-box!important;min-width:0!important;max-width:100%!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active>.syb-home-content> :is(#spot26,#home-products,#trade-catalog,.sy-ad-carousel,.syb-feed-panel,.supplier-grid,.sy-rfq-grid,.sy-region-section){
+width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active :is(#spot26:not([hidden]),#home-products){
+display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active :is(#spot26,#home-products)>*{
+box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active>.syb-home-content>.sy-ad-carousel[data-ad-carousel="homepage_hero"]>.sy-ad-slot-v3{
+width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;height:auto!important;aspect-ratio:var(--ad-ratio)!important;border-radius:8px!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active>.syb-home-content [data-ad-slot="homepage_hero"] img{
+width:100%!important;height:100%!important;object-fit:contain!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active>.syb-search-hero[aria-label]{
+box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;padding-inline:12px!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active>.syb-search-hero[aria-label] .syb-search-stack{
+box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-art{
+background-size:100% 100%,contain!important;background-position:center center!important;background-repeat:no-repeat!important;background-color:#123752!important;
+}
+html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-art::before,
+html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-art::after{display:none!important;content:none!important;}
 }
 </style></head>
 <body class="syb-auth-boot s26">
