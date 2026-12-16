@@ -2,7 +2,7 @@
 'use strict';
 const slots=[
 ['homepage_search_background','Homepage Search Background',1920,300,'#page-home .syb-search-hero','append','','',''],
-['homepage_hero','Homepage Hero',1920,420,'#page-home .syb-search-hero','after','Global sourcing starts here','Find products and connect with suppliers.','/products'],
+['homepage_hero','Homepage Hero',1920,420,'#page-home #trade-catalog','before','Global sourcing starts here','Find products and connect with suppliers.','/products'],
 ['homepage_category','Homepage Category',1440,360,'#page-home #trade-catalog','before','Explore wholesale categories','Discover new opportunities across industries.','/products'],
 ['homepage_sidebar','Homepage Side Ad',600,600,'#page-home #trade-catalog','before','Grow your business','Explore the SYBANO seller workspace.','/seller'],
 ['homepage_products','Homepage Product Feed',1440,250,'#home-products','after','Discover wholesale products','Browse the marketplace.','/products'],
