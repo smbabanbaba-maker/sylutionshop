@@ -2281,22 +2281,21 @@ html:root body.s26 #page-home.page.active .sy-featured-row>.sy-ad-carousel[data-
 @media(max-width:800px){
 html:root body.s26 #page-home.page.active .sy-featured-row>.sy-ad-carousel[data-ad-carousel="homepage_sidebar"]{display:none!important;}
 }
-</style><style id="syb-marketplace-compact-banner-v1">
-/* Compact Marketplace Top only; preserve the uploaded artwork's aspect ratio. */
+</style><style id="syb-marketplace-compact-banner-v2">
+/* Marketplace Top: full content width with a slim responsive height. */
 html:root body #page-products.page .sy-ad-carousel[data-ad-carousel="marketplace"]{
-  box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin:8px auto 12px;
+  box-sizing:border-box;width:100%!important;max-width:100%!important;min-width:0;margin:8px 0 12px!important;
 }
 html:root body #page-products.page .sy-ad-carousel[data-ad-carousel="marketplace"]>.sy-ad-slot-v3{
-  --market-ad-height:230px;
-  box-sizing:border-box;width:100%!important;max-width:min(100%,calc(var(--market-ad-height) * (var(--ad-ratio, 4.8))))!important;
-  height:auto!important;max-height:var(--market-ad-height)!important;min-height:0!important;
-  aspect-ratio:var(--ad-ratio, 4.8)!important;margin:0 auto!important;border-radius:8px!important;
+  box-sizing:border-box;width:100%!important;max-width:100%!important;
+  height:auto!important;max-height:230px!important;min-height:0!important;
+  aspect-ratio:4.8/1!important;margin:0!important;border-radius:8px!important;
 }
 html:root body #page-products.page [data-ad-slot="marketplace"] img{
-  width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;
+  width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 45%!important;
 }
 @media(max-width:800px){
-html:root body #page-products.page .sy-ad-carousel[data-ad-carousel="marketplace"]>.sy-ad-slot-v3{--market-ad-height:125px;border-radius:7px!important;}
+html:root body #page-products.page .sy-ad-carousel[data-ad-carousel="marketplace"]>.sy-ad-slot-v3{max-height:125px!important;aspect-ratio:var(--ad-ratio, 3/1)!important;border-radius:7px!important;}
 }
 </style></head>
 <body class="syb-auth-boot s26">
