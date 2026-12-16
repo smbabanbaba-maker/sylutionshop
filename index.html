@@ -2064,7 +2064,7 @@ html:root body.s26 #page-home.page.active .syb-home-content{display:flex!importa
 @media(min-width:801px) and (max-width:1120px){html:root body.s26 .sy-new-header .sy-clean-public-nav .sy-trade-nav,html:root body.s26 .sy-new-header .sy-clean-public-nav>.sy-nav-help{display:none!important}html:root body.s26 .sy-new-header .sy-clean-public-nav button{font-size:12px!important}html:root body.s26 .sy-new-header .sy-clean-public-nav{gap:10px!important}}
 @media(min-width:801px) and (max-width:900px){html:root body.s26 .sy-new-header .sy-clean-public-nav>.sy-nav-essential[data-go="rfqs"]{display:none!important}}
 @media(max-width:800px){.sy-home-trade-points{margin-top:15px;gap:4px}.sy-home-trade-points small{font-size:10px}html:root body.s26 #page-home.page.active .syb-welcome{padding:8px 2px!important}.sy-trade-nav{display:none}}
-</style><style>html:root body.s26 #page-home.page.active .syb-search-hero{background:#fff!important;min-height:0!important;height:auto!important;padding:16px 12px!important;box-shadow:none!important}html:root body.s26 #page-home.page.active .syb-search-hero h1.sy-mobile-hero-title{color:#172235!important;font-size:clamp(17px,2vw,26px)!important;margin-bottom:12px!important}html:root body.s26 #page-home.page.active .syb-search-hero .sy-home-trade-points{display:none!important}</style><style id="syb-home-banner-layout-v15">
+</style><style>html:root body.s26 #page-home.page.active .syb-search-hero{background:#fff!important;min-height:0!important;height:auto!important;padding:16px 12px!important;box-shadow:none!important}html:root body.s26 #page-home.page.active .syb-search-hero h1.sy-mobile-hero-title{color:#172235!important;font-size:clamp(17px,2vw,26px)!important;margin-bottom:12px!important}html:root body.s26 #page-home.page.active .syb-search-hero .sy-home-trade-points{display:none!important}</style><style id="syb-home-banner-layout-v16">
 /* Independent, responsive search and promotional areas. */
 html:root body.s26 #page-home.page.active .syb-search-hero[aria-label]{
   box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
@@ -2268,6 +2268,19 @@ html:root body.s26 main.wrap>#page-home.page.active .syb-search-hero[aria-label]
 html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-layer{overflow:hidden!important;}
 
 }
+/* Desktop side promotion shares the featured products row. */
+html:root body.s26 #page-home.page.active .sy-featured-row{box-sizing:border-box;width:100%;min-width:0;max-width:100%;}
+@media(min-width:801px){
+html:root body.s26 #page-home.page.active .sy-featured-row:has(>.sy-ad-carousel[data-ad-carousel="homepage_sidebar"]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,23%);gap:12px;align-items:start;margin:12px 0;}
+html:root body.s26 #page-home.page.active .sy-featured-row:has(>.sy-ad-carousel[data-ad-carousel="homepage_sidebar"])>#spot26:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important;align-self:start;margin:0!important;min-width:0;}
+html:root body.s26 #page-home.page.active .sy-featured-row:has(>.sy-ad-carousel[data-ad-carousel="homepage_sidebar"])>#spot26 article:nth-child(n+4){display:none!important;}
+html:root body.s26 #page-home.page.active .sy-featured-row>.sy-ad-carousel[data-ad-carousel="homepage_sidebar"]{grid-column:2;grid-row:1;width:100%!important;max-width:300px!important;min-width:0!important;margin:0 0 0 auto!important;}
+html:root body.s26 #page-home.page.active .sy-featured-row>.sy-ad-carousel[data-ad-carousel="homepage_sidebar"]>.sy-ad-slot-v3{width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:1/1!important;margin:0!important;border-radius:10px!important;}
+html:root body.s26 #page-home.page.active .sy-featured-row>.sy-ad-carousel[data-ad-carousel="homepage_sidebar"] img{object-fit:contain!important;}
+}
+@media(max-width:800px){
+html:root body.s26 #page-home.page.active .sy-featured-row>.sy-ad-carousel[data-ad-carousel="homepage_sidebar"]{display:none!important;}
+}
 </style></head>
 <body class="syb-auth-boot s26">
 
@@ -2336,7 +2349,7 @@ html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-layer{overflow
 <form id="syb-banner-search" class="syb-search-form"><input type="search" id="syb-banner-query" placeholder="What are you looking for?" aria-label="Search products and suppliers"><button class="syb-search-submit" aria-label="Search" type="submit"><span data-icon="search"></span><span>Search</span></button></form></div>
 <div id="chips26"></div></div></div><div class="sy-home-trade-points" aria-label="Marketplace services"><span><strong>Wholesale</strong><small>Products</small></span><span><strong>Global</strong><small>Supplier discovery</small></span><span><strong>RFQs</strong><small>Buying requests</small></span><span><strong>B2B</strong><small>Trade connections</small></span></div></div>
 <div class="syb-home-content">
-<div id="spot26" hidden></div><div class="syb-welcome"><span>Welcome to <strong>SYBANO.com</strong></span><div class="syb-shortcuts"><button data-modal="rfq"><span data-icon="edit"></span> Post Buying Request</button><button id="syb-new-products"><span data-icon="package"></span> Top Products</button><button data-go="rfqs"><span data-icon="file"></span> Top Buying Leads</button><button id="syb-good-deals" class="sy-welcome-suppliers"><span data-icon="store"></span> Suppliers</button></div></div>
+<div class="sy-featured-row"><div id="spot26" hidden></div></div><div class="syb-welcome"><span>Welcome to <strong>SYBANO.com</strong></span><div class="syb-shortcuts"><button data-modal="rfq"><span data-icon="edit"></span> Post Buying Request</button><button id="syb-new-products"><span data-icon="package"></span> Top Products</button><button data-go="rfqs"><span data-icon="file"></span> Top Buying Leads</button><button id="syb-good-deals" class="sy-welcome-suppliers"><span data-icon="store"></span> Suppliers</button></div></div>
 <div class="sy-desktop-showcase"><div class="trade-showcase">
 <aside class="trade-cats"><h2>All Categories</h2><button data-category="Agriculture"><span data-icon="leaf"></span><span>Agriculture, Food & Beverage</span><span data-icon="chevron"></span></button><button data-category="Machinery"><span data-icon="settings"></span><span>Industrial Machinery & Equipment</span><span data-icon="chevron"></span></button><button data-category="Construction"><span data-icon="building"></span><span>Commercial Equipment & Materials</span><span data-icon="chevron"></span></button><button data-category="Electronics"><span data-icon="cpu"></span><span>Electronics & Communication</span><span data-icon="chevron"></span></button><button data-category="Textiles"><span data-icon="shirt"></span><span>Textiles, Fabrics & Apparel</span><span data-icon="chevron"></span></button><button data-category="Home & Living"><span data-icon="sofa"></span><span>Home, Furniture & Lifestyle</span><span data-icon="chevron"></span></button><button data-go="products"><span data-icon="grid"></span><span>Browse All Categories</span><span data-icon="arrow"></span></button></aside>
 
@@ -5371,4 +5384,4 @@ translate()
 })()
 </script><script src="/brand/rfq.js?v=5"></script><script src="/brand/page-end.js?v=3"></script><script>
 ;document.addEventListener('click',function(e){if(!e.target.closest('[data-sy-about]'))return;const openAbout=()=>{const about=document.querySelector('.sy-faq-shell details');if(about){about.open=true;about.scrollIntoView({block:'center',behavior:'auto'});about.querySelector('summary')?.focus({preventScroll:true})}};if(!document.querySelector('#page-home.active'))document.querySelector('.sy-top-logo')?.click();requestAnimationFrame(()=>requestAnimationFrame(openAbout))});
-</script><script src="/brand/ad-slots.js?v=8"></script></body></html>
+</script><script src="/brand/ad-slots.js?v=9"></script></body></html>
