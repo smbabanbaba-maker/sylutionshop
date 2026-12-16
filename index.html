@@ -2064,7 +2064,7 @@ html:root body.s26 #page-home.page.active .syb-home-content{display:flex!importa
 @media(min-width:801px) and (max-width:1120px){html:root body.s26 .sy-new-header .sy-clean-public-nav .sy-trade-nav,html:root body.s26 .sy-new-header .sy-clean-public-nav>.sy-nav-help{display:none!important}html:root body.s26 .sy-new-header .sy-clean-public-nav button{font-size:12px!important}html:root body.s26 .sy-new-header .sy-clean-public-nav{gap:10px!important}}
 @media(min-width:801px) and (max-width:900px){html:root body.s26 .sy-new-header .sy-clean-public-nav>.sy-nav-essential[data-go="rfqs"]{display:none!important}}
 @media(max-width:800px){.sy-home-trade-points{margin-top:15px;gap:4px}.sy-home-trade-points small{font-size:10px}html:root body.s26 #page-home.page.active .syb-welcome{padding:8px 2px!important}.sy-trade-nav{display:none}}
-</style><style>html:root body.s26 #page-home.page.active .syb-search-hero{background:#fff!important;min-height:0!important;height:auto!important;padding:16px 12px!important;box-shadow:none!important}html:root body.s26 #page-home.page.active .syb-search-hero h1.sy-mobile-hero-title{color:#172235!important;font-size:clamp(17px,2vw,26px)!important;margin-bottom:12px!important}html:root body.s26 #page-home.page.active .syb-search-hero .sy-home-trade-points{display:none!important}</style><style id="syb-home-banner-layout-v13">
+</style><style>html:root body.s26 #page-home.page.active .syb-search-hero{background:#fff!important;min-height:0!important;height:auto!important;padding:16px 12px!important;box-shadow:none!important}html:root body.s26 #page-home.page.active .syb-search-hero h1.sy-mobile-hero-title{color:#172235!important;font-size:clamp(17px,2vw,26px)!important;margin-bottom:12px!important}html:root body.s26 #page-home.page.active .syb-search-hero .sy-home-trade-points{display:none!important}</style><style id="syb-home-banner-layout-v14">
 /* Independent, responsive search and promotional areas. */
 html:root body.s26 #page-home.page.active .syb-search-hero[aria-label]{
   box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
@@ -2206,11 +2206,22 @@ box-sizing:border-box!important;width:100%!important;max-width:100%!important;mi
 html:root body.s26 main.wrap>#page-home.page.active>.syb-search-hero[aria-label] .syb-search-stack{
 box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
 }
+/* Mobile: fill the entire hero with the same photo, no solid letterbox bars.
+   A softly blended, full-width foreground preserves the wide artwork. */
 html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-art{
-background-size:100% 100%,contain!important;background-position:center center!important;background-repeat:no-repeat!important;background-color:#123752!important;
+background-size:100% 100%,cover!important;background-position:center!important;background-repeat:no-repeat!important;
 }
-html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-art::before,
-html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-art::after{display:none!important;content:none!important;}
+html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-art::before{
+content:""!important;display:block!important;position:absolute;inset:-8px;background-image:inherit;background-size:100% 100%,cover;background-position:center;background-repeat:no-repeat;filter:blur(12px);pointer-events:none;
+}
+html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-art::after{
+content:""!important;display:block!important;position:absolute;inset:0;background-image:inherit;background-size:100% 100%,contain;background-position:center;background-repeat:no-repeat;pointer-events:none;
+-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 23%,#000 77%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 23%,#000 77%,transparent 100%);
+}
+/* The overlay stays above the background and never spills beyond the viewport. */
+html:root body.s26 main.wrap>#page-home.page.active .syb-search-hero[aria-label]:has(>.sy-search-ad-layer){overflow:visible!important;}
+html:root body.s26 main.wrap>#page-home.page.active .sy-search-ad-layer{overflow:hidden!important;}
+
 }
 </style></head>
 <body class="syb-auth-boot s26">
