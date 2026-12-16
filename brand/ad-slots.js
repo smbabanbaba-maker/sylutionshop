@@ -8,7 +8,6 @@ const slots=[
 ['homepage_products','Homepage Product Feed',1440,250,'#home-products','after','Discover wholesale products','Browse the marketplace.','/products'],
 ['homepage_rfq','Homepage Buying Leads',1440,250,'#sy-home-rfq-grid','after','Looking for a supplier?','Explore buying requests and sourcing opportunities.','/rfqs'],
 ['homepage_footer','Homepage Bottom',1440,200,'#home-suppliers','after','Connect with suppliers','Explore businesses on SYBANO.','/suppliers'],
-['marketplace','Marketplace Top',1440,160,'#page-products .section-head','after','Wholesale sourcing made simple','Find products for your business.','/products'],
 ['marketplace_feed','Marketplace Feed',1440,250,'#all-products','after','Find your next opportunity','Discover more products on SYBANO.','/products'],
 ['product_sidebar','Product Detail Sidebar',600,600,'#page-product .sy-pdp-aside','append','Need a quotation?','Browse buying leads and supplier options.','/rfqs'],
 ['rfq','Buying Leads Page',1440,300,'#page-rfqs .sy-clean-rfq-search','after','Source smarter','Discover buying requests on SYBANO.','/rfqs'],
