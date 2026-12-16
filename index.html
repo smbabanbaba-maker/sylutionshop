@@ -2064,7 +2064,49 @@ html:root body.s26 #page-home.page.active .syb-home-content{display:flex!importa
 @media(min-width:801px) and (max-width:1120px){html:root body.s26 .sy-new-header .sy-clean-public-nav .sy-trade-nav,html:root body.s26 .sy-new-header .sy-clean-public-nav>.sy-nav-help{display:none!important}html:root body.s26 .sy-new-header .sy-clean-public-nav button{font-size:12px!important}html:root body.s26 .sy-new-header .sy-clean-public-nav{gap:10px!important}}
 @media(min-width:801px) and (max-width:900px){html:root body.s26 .sy-new-header .sy-clean-public-nav>.sy-nav-essential[data-go="rfqs"]{display:none!important}}
 @media(max-width:800px){.sy-home-trade-points{margin-top:15px;gap:4px}.sy-home-trade-points small{font-size:10px}html:root body.s26 #page-home.page.active .syb-welcome{padding:8px 2px!important}.sy-trade-nav{display:none}}
-</style><style>html:root body.s26 #page-home.page.active .syb-search-hero{background:#fff!important;min-height:0!important;height:auto!important;padding:16px 12px!important;box-shadow:none!important}html:root body.s26 #page-home.page.active .syb-search-hero h1.sy-mobile-hero-title{color:#172235!important;font-size:clamp(17px,2vw,26px)!important;margin-bottom:12px!important}html:root body.s26 #page-home.page.active .syb-search-hero .sy-home-trade-points{display:none!important}</style></head>
+</style><style>html:root body.s26 #page-home.page.active .syb-search-hero{background:#fff!important;min-height:0!important;height:auto!important;padding:16px 12px!important;box-shadow:none!important}html:root body.s26 #page-home.page.active .syb-search-hero h1.sy-mobile-hero-title{color:#172235!important;font-size:clamp(17px,2vw,26px)!important;margin-bottom:12px!important}html:root body.s26 #page-home.page.active .syb-search-hero .sy-home-trade-points{display:none!important}</style><style id="syb-home-banner-layout-v7">
+/* Independent, responsive search and promotional areas. */
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label]{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  min-height:380px!important;height:auto!important;padding:32px 20px 30px!important;gap:0!important;margin:0!important;
+}
+html:root body.s26 #page-home.page.active .syb-search-hero.sy-ad-search-clean[aria-label]:has(>.sy-search-ad-layer){min-height:380px!important;padding:32px 20px 30px!important;}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label] h1.sy-mobile-hero-title{
+  font:700 clamp(30px,3.1vw,50px)/1.16 system-ui,sans-serif!important;letter-spacing:-.025em!important;margin:0 auto 22px!important;text-align:center!important;
+}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label] .syb-search-stack{width:min(100%,1180px)!important;max-width:1180px!important;margin-inline:auto!important;}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label] .sy-home-trade-points{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:min(100%,1060px)!important;gap:10px!important;margin:22px auto 0!important;text-align:center!important;
+}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label] .sy-home-trade-points strong{font-size:clamp(14px,1.35vw,20px)!important;line-height:1.15!important;color:#172235!important}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label] .sy-home-trade-points small{font-size:clamp(10px,.9vw,13px)!important;color:#344054!important;margin-top:4px!important}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label]:has(>.sy-search-ad-layer) .sy-home-trade-points :is(strong,small){color:#fff!important;text-shadow:0 1px 5px #000b;}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label]:has(>.sy-search-ad-layer) h1.sy-mobile-hero-title{color:#fff!important;text-shadow:0 2px 7px #0009;}
+html:root body.s26 #page-home.page.active .syb-search-hero.sy-ad-search-clean[aria-label]:has(.sy-search-ad-controls){padding-bottom:44px!important;}
+#page-home .sy-search-ad-layer{overflow:hidden!important;}
+#page-home .sy-search-ad-art{overflow:hidden!important;background-position:center!important;}
+/* Soft edge fill keeps the complete uploaded photo visible without stretching. */
+#page-home .sy-search-ad-art::before,#page-home .sy-search-ad-art::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:inherit;background-repeat:no-repeat;background-position:center;}
+#page-home .sy-search-ad-art::before{background-size:cover;filter:blur(14px) brightness(.72);transform:scale(1.07);}
+#page-home .sy-search-ad-art::after{background-size:100% 100%,contain;}
+#page-home .sy-ad-carousel[data-ad-carousel="homepage_hero"]{width:calc(100% - 28px)!important;max-width:1440px!important;margin:12px auto 16px!important;}
+#page-home .sy-ad-carousel[data-ad-carousel="homepage_hero"]>.sy-ad-slot-v3{width:100%!important;max-width:1052px!important;max-height:230px!important;margin:0 auto!important;border-radius:9px!important;}
+#page-home .sy-ad-carousel[data-ad-carousel="homepage_category"]>.sy-ad-slot-v3{width:100%!important;max-width:960px!important;max-height:240px!important;margin:0 auto!important;border-radius:9px!important;}
+#page-home :is([data-ad-slot="homepage_hero"],[data-ad-slot="homepage_category"]) img{object-fit:contain!important;}
+@media(min-width:801px) and (max-width:1100px){
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label],html:root body.s26 #page-home.page.active .syb-search-hero.sy-ad-search-clean[aria-label]:has(>.sy-search-ad-layer){min-height:320px!important;padding:24px 18px!important;}
+#page-home .sy-ad-carousel[data-ad-carousel="homepage_hero"]>.sy-ad-slot-v3{max-height:210px!important;max-width:960px!important;}
+}
+@media(max-width:800px){
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label],html:root body.s26 #page-home.page.active .syb-search-hero.sy-ad-search-clean[aria-label]:has(>.sy-search-ad-layer){min-height:280px!important;padding:20px 12px!important;}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label] h1.sy-mobile-hero-title{font-size:clamp(21px,5.5vw,30px)!important;margin-bottom:14px!important;}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label] .sy-home-trade-points{gap:6px!important;margin-top:14px!important;}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label] .sy-home-trade-points strong{font-size:12px!important;}
+html:root body.s26 #page-home.page.active .syb-search-hero[aria-label] .sy-home-trade-points small{font-size:10px!important;}
+#page-home .sy-ad-carousel[data-ad-carousel="homepage_hero"]{width:calc(100% - 16px)!important;margin:8px auto 12px!important;}
+#page-home .sy-ad-carousel[data-ad-carousel="homepage_hero"]>.sy-ad-slot-v3,#page-home .sy-ad-carousel[data-ad-carousel="homepage_category"]>.sy-ad-slot-v3{max-height:180px!important;border-radius:7px!important;}
+}
+</style></head>
 <body class="syb-auth-boot s26">
 
 <header class="header sy-new-header">
