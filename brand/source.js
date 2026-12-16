@@ -1,5 +1,5 @@
 (()=>{
-const demo=new URLSearchParams(location.search).get('preview')==='sourcing'
+const demo=false
 const s=x=>escapeHtml(String(x??''))
 const amount=(n,t)=>n+' '+t+(n===1?'':'s')
 const region=(country,companies,products)=>'<button class="msCountry" data-hub="region" data-key="'+s(country)+'">'+syCompanyFlag(country)+'<span><strong>'+s(country)+'</strong><small>'+amount(companies.length,'verified supplier')+' · '+amount(products.length,'product')+'</small></span><span aria-hidden="true">→</span></button>'
@@ -87,7 +87,7 @@ window.addEventListener('scroll',protectActions,{passive:true})
 window.addEventListener('resize',protectActions)
 window.addEventListener('load',protectActions)
 document.addEventListener('toggle',protectActions,true)
-const trial=new URLSearchParams(location.search).get('preview')==='leads'
+const trial=false
 const categories=["Tools & machinery","Electronics","Energy","Food & agriculture","Packaging","Other"]
 const category=r=>categories.includes(r.rfq_spec?.category)?r.rfq_spec.category:categories[[/pump|tool|engine|machin/i,/esp32|sensor|electronic/i,/solar|battery|power/i,/rice|grain|food|farm/i,/box|packag/i].findIndex(re=>re.test(r.subject))]||'Other'
 const rating=r=>trial?({preview0:4.8,preview1:4.5,preview3:3.8}[r.id]||0):0
