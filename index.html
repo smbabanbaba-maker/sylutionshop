@@ -3177,7 +3177,7 @@ function sybPublicCard(p){
  <button class="mtTitle" title="${title}" data-product-open="${id}">${title}</button>
  <div class="mtPrice">${price}${unit&&p.unit_price!=null?' <small>/ '+unit+'</small>':''}</div>
  <div class="mtMoq">Min. order: ${escapeHtml(p.min_order_quantity)} ${unit}</div>
- <div class="mtTrust" title="${escapeHtml(name)}">${syCompanyFlag(country)}${verified?syTrustBadge(company):''}</div></article>`;
+ <div class="mtTrust" title="${escapeHtml(name)}">${syCompanyFlag(country)}${verified?syTrustBadge(company):'<small>Not verified</small>'}</div></article>`;
 }
 
 function sybProductSkeletons(n=4){return Array.from({length:n},()=>'<div class="syb-sk-product" aria-hidden="true"><i class="syb-sk syb-sk-photo"></i><i class="syb-sk syb-sk-line"></i><i class="syb-sk syb-sk-line short"></i><i class="syb-sk syb-sk-line price"></i></div>').join('')}
@@ -3218,7 +3218,7 @@ function sybRenderBuyerRecommendations(){
  const root=document.getElementById('syb-buyer-recommendations');if(!root)return;
  const rows=sybPublicProducts.filter(p=>sybVerifiedCompanies[p.company_id]).slice(0,6);
  if(!rows.length&&(!sybPublicLoaded||sybPublicLoadError)){root.innerHTML=sybPublicLoadError?'<div class="syb-buyer-rec-empty">Unable to load products. <button type="button" data-syb-retry-market>Try again</button></div>':sybListSkeletons(3);return}
- if(!rows.length){root.innerHTML='<div class="syb-buyer-rec-empty"><div class="sg-empty-content"><strong>No wholesale products available yet</strong><p>Published listings from verified suppliers will appear here.</p><button type="button" data-go="products">Browse marketplace →</button></div></div>';return}
+ if(!rows.length){root.innerHTML='<div class="syb-buyer-rec-empty"><div class="sg-empty-content"><strong>No wholesale products available yet</strong><p>Approved listings from registered suppliers will appear here.</p><button type="button" data-go="products">Browse marketplace →</button></div></div>';return}
  root.innerHTML=rows.map(p=>{
  const img=p.image_paths?.[0]?sybClient.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:'';
  return '<button type="button" class="syb-buyer-rec-item" data-product-open="'+escapeHtml(p.id)+'">'+(img?'<img loading="lazy" '+sybImageAttrs(img,'recommendation')+' alt="">':'<span aria-hidden="true">📦</span>')+'<span><strong>'+escapeHtml(p.title)+'</strong><small>'+escapeHtml(p.currency)+' '+escapeHtml(p.unit_price)+'</small></span></button>'
@@ -3236,8 +3236,8 @@ async function sybFetchPublicProducts(){
  if(products.error)throw Error(products.error.message);
  const rows=products.data||[],companyIds=[...new Set(rows.map(p=>p.company_id))],verifiedCompanies={};
  if(companyIds.length){
-  let companies=await sybClient.from('sybano_companies').select('id,name,country,verification_status,business_type,year_established,employee_range,annual_revenue_range,logo_path').in('id',companyIds).eq('verification_status','verified');
-  if(companies.error)companies=await sybClient.from('sybano_companies').select('id,name,country,verification_status').in('id',companyIds).eq('verification_status','verified');
+  let companies=await sybClient.from('sybano_companies').select('id,name,country,verification_status,business_type,year_established,employee_range,annual_revenue_range,logo_path').in('id',companyIds);
+  if(companies.error)companies=await sybClient.from('sybano_companies').select('id,name,country,verification_status').in('id',companyIds);
   if(companies.error)throw Error(companies.error.message);for(const c of companies.data||[])verifiedCompanies[c.id]=c;
  }
  sybVerifiedCompanies=verifiedCompanies;sybPublicProducts=rows.filter(p=>Boolean(verifiedCompanies[p.company_id]));
@@ -3731,7 +3731,24 @@ async function sybSaveProduct(submit){
  if(!sybCategoryValue.value){sybCategorySearch.setCustomValidity('Select a category from the list');sybCategorySearch.reportValidity();return}
  if(!apCountryValue.value){apCountryInput.setCustomValidity("Select a country from the list");apCountryInput.reportValidity();return}
  if(!sybClient||!sybUser){toast('Please sign in with your seller email first');return}
- if(!sybCompany){toast('Complete your company profile/KYC before adding products');return}
+ if(!sybCompany){
+  if(sybSaving)return;
+  sybSaving=true;
+  try{
+   await sybLoadAccount();
+   if(!sybCompany){
+    const shopName=window.prompt('Enter your shop or business name (KYC is optional)',sybAccountProfile?.display_name||'');
+    if(!shopName?.trim())return;
+    const shopCountry=window.prompt('Enter the country where your shop operates',sybAccountProfile?.country||'');
+    if(!shopCountry?.trim())return;
+    const created=await sybClient.from('sybano_companies').insert({owner_id:sybUser.id,name:shopName.trim(),country:shopCountry.trim()}).select('id').single();
+    if(created.error)throw created.error;
+    await sybLoadAccount('company');
+    if(!sybCompany)throw Error('Shop created. Refresh and try again.');
+   }
+  }catch(err){toast(err.message||'Unable to create shop');return}
+  finally{sybSaving=false}
+ }
  const d=Object.fromEntries(new FormData(form).entries());
  if(!(Number(d.price)>0&&Number(d.moq)>0)){toast('Price and MOQ must be greater than zero');return}
  if(submit&&!sybFiles.length&&!sybEditing){toast('Add at least one product photo for review');return}
@@ -4950,7 +4967,7 @@ function stores(){
  }
  const picker=filter.querySelector('select')
  for(const p of sybPublicProducts)if(p.category&&![...picker.options].some(o=>o.value===p.category))picker.add(new Option(p.category,p.category))
- const sel=$('#supplier-country'),search=$('#supplier-search'),rows=Object.values(sybVerifiedCompanies)
+ const sel=$('#supplier-country'),search=$('#supplier-search'),rows=Object.values(sybVerifiedCompanies).filter(c=>c.verification_status==='verified')
  if(!sel.dataset.live){sel.dataset.live='1';sel.replaceChildren(new Option('All countries','all'))}
  for(const c of rows)if(c.country&&![...sel.options].some(o=>o.value===c.country))sel.add(new Option(c.country,c.country))
  const list=c=>sybPublicProducts.filter(p=>p.company_id===c.id)
