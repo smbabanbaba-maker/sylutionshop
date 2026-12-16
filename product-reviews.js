@@ -150,13 +150,7 @@ async function show({reviews,table,p,tools,product,user,btn,esc,panel,rating,own
  visible.map(r=>{
  return '<article>'+reviewer(r)+'<div class="rvBody">'+esc(r.body)+'</div>'+photo(r)+(threads[r.id]?thread(r.id,threads[r.id]):'<small>Replies unavailable</small>')+'<div>'+(r.actor===user?btn('withdraw','Hide review',r.id):btn('report','Report',r.id))+'</div></div></article>'
  }).join('')+(list.length>limit?'<button data-next>Show more reviews</button>':'')+(visible.some(r=>photos[r.id])?'<h3>Review gallery</h3><div class="rvStrip">'+visible.map(photo).join('')+'</div>':'')
- if(own&&user){
- const notes=[
- [5,'Quality',/esp32|arduino|raspberry/i.test(p.title)?'The board was easy to set up. I had my first test program running in minutes.':/sensor/i.test(p.title)?'The sensor gave consistent readings in my prototype.':'The item matched the specifications and worked well in my setup.'],
- [4,'Packaging','Each unit was packed separately. A short setup guide in the box would be helpful.'],
- [5,'Service','I asked about ordering ten units and got a clear breakdown of the price and delivery options.']]
- area.insertAdjacentHTML('beforeend','<details class="rvDemo" '+(!rows.length?'open':'')+'><summary>Demo reviews · Seller preview</summary><small>Example profiles, flags and dates. Excluded from public ratings.</small>'+notes.map(([n,topic,body],i)=>'<article>'+reviewer({variant:i,alias:['A***u','K***a','M***s'][i],stars:n,review_country:['NG','GH','GB'][i],review_topic:topic,created_at:['2026-12-12T12:00Z','2026-12-08T12:00Z','2026-11-28T12:00Z'][i]},true)+'<div class="rvBody">'+esc(body)+'</div>'+thread('demo-'+i,demoThreads['demo-'+i]??={liked:false,likes:0,replies:[]})+'</div></article>').join('')+'</details>')
- }
+
  }
  area.onclick=async e=>{
  if(!current())return
