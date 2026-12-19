@@ -2437,6 +2437,10 @@ html:root body.s26:has(#page-suppliers.active #hub-store .btHero){padding:0!impo
 #hub-store .btDock button{flex:1;display:grid;place-items:center;font:550 11px system-ui;gap:3px;padding:9px 0}
 #hub-store .btDock [aria-pressed=true]{color:var(--ruby)}
 @media(min-width:700px){#hub-store .btGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#hub-store .btPicks .btTile{display:grid;grid-template-columns:38% 1fr;align-items:center;padding:6px}#hub-store .btPicks .btTile span{grid-row:span 2}#hub-store .btPicks .btTile div{align-self:end;font-size:14px}#hub-store .btPicks .btTile b{align-self:start}}
+</style><style id="supplier-desktop-layout">
+@media (min-width:901px){
+html:root body #page-suppliers :is([data-ad-carousel="suppliers"],[data-ad-slot="suppliers"]){display:none!important}
+}
 </style></head>
 <body class="syb-auth-boot s26">
 
