@@ -2314,45 +2314,69 @@ html:root body.s26 #page-seller #seller-menu .side-link{white-space:normal!impor
 #page-seller #seller-menu .side-link svg{width:17px;height:17px;flex:none}
 }
 </style><style id="syInboxStyles">
-html:root body.s26 #page-messages{max-width:850px!important;margin-inline:auto!important}
-html:root body.s26 #page-messages:has(.imTop)>.section-head,#page-messages .imThread[hidden],#page-messages .imEmpty[hidden]{display:none!important}
-html:root body.s26 #page-messages .card.hub{padding:clamp(12px,3vw,24px)!important;border-radius:16px!important;margin:8px auto!important;box-shadow:none!important}
-#page-messages .hub summary{margin:0;list-style:none;color:#25384b}
-#page-messages summary::-webkit-details-marker{display:none}
-#page-messages .imTop,#page-messages .imMeta,#page-messages .imActions,#page-messages .imTabs{display:flex;align-items:center;gap:8px}
-#page-messages .imTop h2{font:650 23px/1.3 system-ui;margin:0;letter-spacing:-.7px;color:#101820}
-#page-messages .imTop>span{background:#e5f6ee;color:#076944;font-size:12px;border-radius:18px;padding:3px 9px}
-#page-messages .imSettings{margin-left:auto;position:relative}
-#page-messages .imSettings summary{padding:10px;letter-spacing:2px;cursor:pointer}
-#page-messages .imSettings>div{position:absolute;right:0;top:100%;background:white;box-shadow:0 6px 24px #15283521;padding:8px;border-radius:12px;z-index:4;width:196px;max-height:45dvh;overflow:auto}
-#page-messages .imSettings button{display:block;width:100%;background:white;color:#172333;text-align:left;margin:0}
-#page-messages .imSearch{position:relative;margin:12px 0 4px}
-#page-messages .imSearch svg{position:absolute;left:12px;top:13px;color:#647283}
-#page-messages .imSearch input{padding:0 12px 0 39px!important;border:1px solid #e6ebef!important;background:#f6f8fa!important;border-radius:12px!important;font:400 16px system-ui;height:44px;margin:0}
-#page-messages .imTabs{gap:clamp(8px,3vw,22px);border-bottom:1px solid #e6ebef;overflow:auto}
-#page-messages .imTabs button{font:550 clamp(12px,3.3vw,14px) system-ui;white-space:nowrap;border:0;border-bottom:2px solid transparent;background:none;color:#586676;padding:13px 1px;cursor:pointer}
-#page-messages .imTabs button[aria-pressed=true]{color:#006947;border-bottom-color:#008057}
-#page-messages .imThread{border-bottom:1px solid #eef1f3}
-#page-messages .imThread>summary{display:grid;align-items:center;grid-template-columns:clamp(40px,12vw,54px) minmax(0,1fr) auto;gap:10px;padding:15px 0;cursor:pointer}
-#page-messages .imAvatar{aspect-ratio:1;display:grid;place-items:center;background:#e8f5f1;color:#087251;border-radius:13px;overflow:hidden}
-#page-messages .imAvatar img{width:100%;height:100%;object-fit:contain;background:white}
-#page-messages .imMain>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#page-messages .imMain b{font:610 15px/1.4 system-ui;color:#111c28}
-#page-messages .imSnippet{font:400 14px/1.55 system-ui;color:#526173}
-#page-messages .imTime,#page-messages .imMain small,#page-messages .imBubble small{color:#637184;font:450 12px/1.5 system-ui}
-#page-messages .imTime{align-self:start;text-align:right}
-#page-messages .imTime b{display:block;margin:7px 0 0 auto;width:max-content;min-width:21px;border-radius:20px;background:#007853;color:white;text-align:center;padding:2px 6px}
-#page-messages .imRoom{background:#f4f7f8;border-radius:13px;padding:10px;margin-bottom:12px}
-#page-messages .imMeta{justify-content:space-between;flex-wrap:wrap;font-size:12px}
-#page-messages .imLog{max-height:45dvh;overflow:auto;margin:8px 0;overscroll-behavior:contain}
-#page-messages .imBubble{width:fit-content;max-width:90%;padding:9px 12px;background:white;border:1px solid #e9eef0;border-radius:13px 13px 13px 3px;margin:8px 0}
-#page-messages .imBubble.imMine{margin-left:auto;background:#def5e9;border-radius:13px 13px 3px 13px}
-#page-messages .imBubble p{white-space:pre-wrap;margin:4px 0;color:#172431;font-size:15px}
-#page-messages .imBubble summary{font-size:12px;padding:5px 0}
-#page-messages .imActions button{flex:1;min-height:43px;margin:0;padding:8px;font-size:14px;background:#fff;border:1px solid #dde6e9;color:#172431}
-#page-messages .imActions button:first-child{background:#112336;color:white;border:0}
-#page-messages .imEmpty{padding:32px 10px;text-align:center;color:#57697c}
+html:root body.s26 #page-messages{max-width:820px!important;margin:auto!important;color:#14161b}
+html:root body.s26 #page-messages:has(.mxHead)>.section-head,#page-messages [hidden],html:root body.s26:has(#page-messages.active) :is(.syPageEnd,.syb-floating,#syb-global-profile-reminder),html:root body.s26.mxReading #page-messages.active>.card,html:root body.s26.mxReading:has(#page-messages.active) :is(nav.bottom-nav,header.sy-new-header){display:none!important}
+html:root body.s26 #page-messages .card.hub{padding:0 14px 18px!important;box-shadow:none!important;border:0!important;border-radius:14px!important;background:#fff!important;margin-bottom:calc(var(--sfBar,55px) + 8px)!important}
+#page-messages :is(button,input,textarea){font-family:inherit}
+#page-messages button:not([data-hub]){cursor:pointer;background:none;border:0;padding:0;color:inherit}
+#page-messages :is(.mxHead,.mxHead button,.mxAlert,.mxFind,.mxWrite,.mxWrite button,.mxCards b,.mxProduct,.mxLine,.mxOptions,.mxExtras){display:flex;align-items:center;gap:9px}
+#page-messages .mxHead{min-height:62px;background:white}
+#page-messages .mxHead h1{font:680 21px system-ui;letter-spacing:-.6px;margin:0;flex:1}
+#page-messages .mxHead button,#page-messages .mxWrite button{justify-content:center;min-width:40px;min-height:42px}
+#page-messages .mxCards{display:flex;overflow:auto;gap:9px;padding:6px 0 12px;scroll-snap-type:x proximity;scrollbar-width:none}
+#page-messages .mxCards button{background:#f5f7f9;padding:11px;text-align:left;position:relative;border-radius:10px;min-width:0;flex:1 0 min(47%,225px);scroll-snap-align:start;box-sizing:border-box;border:1px solid transparent}
+#page-messages .mxCards b{font:620 14px system-ui;margin-bottom:8px;gap:5px}
+#page-messages .mxCards svg{color:#05795f}
+#page-messages .mxCards button:nth-child(2) svg{color:#b77719}
+#page-messages .mxCards :is(span,small),#page-messages .mxText>*,#page-messages .mxHead div>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-messages .mxCards span{font-size:13px;font-weight:530}
+#page-messages :is(.mxCards small,.mxHead small,.mxWhen,.mxAlert small,.mxBubble small){font:400 12px/1.5 system-ui;color:#677180}
+#page-messages .mxCards strong,#page-messages .mxWhen strong{display:block;background:#e30838;color:white;font:600 11px/18px system-ui;padding:0 5px;min-width:18px;width:max-content;border-radius:20px;text-align:center;margin:6px 0 0 auto}
+#page-messages .mxCards strong{position:absolute;top:-11px;right:2px}
+#page-messages .mxAlert{background:#fff2f5;margin:0 -14px;padding:10px 14px;color:#bd0933}
+#page-messages .mxAlert span{flex:1;color:#16171d;line-height:1.3;font-size:13px}
+#page-messages .mxAlert small{display:block}
+#page-messages .mxAlert button[data-hub]{background:#db0937;color:white;border-radius:30px;font-size:12px;margin:0}
+#page-messages .mxFind{margin:12px 0 3px}
+#page-messages .mxFind input{flex:1;min-width:0;background:#f5f6f8;border:0;padding:10px;font-size:16px;border-radius:11px}
+#page-messages .mxFind button,#page-messages button[data-mail=reset]{font-size:13px;padding:10px;border-radius:10px;background:#f3f5f7}
+#page-messages button[aria-pressed=true]{background:#e5f6f0;color:#00634b;border-color:#9cd3bf}
+#page-messages .mxRow{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:11px;align-items:center;text-align:left;padding:15px 0;border-bottom:1px solid #edf0f3}
+#page-messages .mxAvatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#edf6f4;color:#04765a;flex:none;border:1px solid #e7ebee}
+#page-messages .mxAvatar img{width:100%;height:100%;object-fit:contain;background:white}
+#page-messages .mxText b{font:640 15px/1.45 system-ui;color:#14161a}
+#page-messages .mxText small{font-size:12px;color:#576471}
+#page-messages .mxText span{font:400 14px/1.5 system-ui;color:#656c76}
+#page-messages .mxWhen{align-self:start}
+#page-messages h3{font:500 14px system-ui;color:#7a8592;margin:17px 0 2px}
+#page-messages .mxBlank{display:grid;justify-items:center;gap:12px;text-align:center;padding:38px 10px}
+#page-messages .mxBlank button{color:#007855;font-weight:600;padding:10px}
+#page-messages .mxOptions,#page-messages .mxExtras{background:white;padding:7px;flex-wrap:wrap;max-height:28dvh;overflow:auto}
+#page-messages :is(.mxOptions,.mxExtras,.mxBubble) button{padding:10px;margin:0;color:#1c303f;background:#f2f5f7;border-radius:9px;font-size:14px}
+body.mxReading:has(#page-messages.active){overflow:hidden}
+#mxRoom{position:fixed;inset:0;z-index:1200;width:min(100%,820px);height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:#f1f2f4;box-sizing:border-box;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);font:14px system-ui;box-shadow:0 0 44px #17243212}
+#page-messages #mxRoom .mxHead{padding:env(safe-area-inset-top) 8px 0;gap:4px;border-bottom:1px solid #e6e8ec;flex-shrink:0}
+#mxRoom .mxHead div{flex:1;min-width:0;padding-left:6px;font-size:16px}
+#page-messages #mxRoom .mxAvatar{width:34px;height:34px}
+#mxRoom .mxHistory{flex:1;overflow:auto;min-height:0;overscroll-behavior:contain;padding:14px;overflow-wrap:anywhere}
+#page-messages .mxProduct{width:100%;background:white;border-radius:13px;padding:10px;text-align:left;justify-content:space-between;font-size:14px}
+#mxRoom .mxProduct img{width:62px;height:62px;object-fit:contain}
+#mxRoom .mxProduct span{flex:1}
+#mxRoom .mxProduct b{display:block;margin-top:5px}
+#mxRoom time{display:block;text-align:center;margin:16px 0 12px;color:#687481;font-size:12px}
+#page-messages .mxLine{align-items:flex-start;margin:10px 0}
+#mxRoom .mxBubble{max-width:80%;background:white;padding:11px 14px;border-radius:3px 16px 16px 16px;min-width:0}
+#mxRoom .mine{justify-content:flex-end}
+#mxRoom .mine .mxBubble{background:#dbf5ea;border-radius:16px 3px 16px 16px}
+#mxRoom .mxBubble p{margin:3px 0 6px;white-space:pre-wrap;font:400 15px/1.45 system-ui;color:#131a22}
+#mxRoom .mxBubble details{display:inline-block;margin-left:12px}
+#mxRoom .mxBubble summary{cursor:pointer;list-style:none;color:#697887}
+#page-messages .mxWrite{background:white;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:3px;flex-shrink:0}
+#mxRoom .mxWrite textarea{flex:1;min-width:0;box-sizing:border-box;resize:none;border:0;border-radius:13px;background:#f3f5f7;min-height:42px;max-height:112px;font:400 16px/22px system-ui;padding:10px}
+#page-messages .mxWrite button[type=submit]{border-radius:50%;background:#007953;color:white;width:42px}
+#mxRoom .mxError:not(:empty){padding:6px 12px;color:#a3062a;background:white}
 html:root body.s26 nav.bottom-nav button[data-go="messages"] .hub-count:not([hidden]){position:absolute;top:0;left:calc(50% + 4px);min-width:16px;font:600 10px/15px system-ui;padding:0 4px;border:1px solid white}
+@media(max-width:480px){#page-messages .mxCards button{flex-basis:48%}#page-messages .mxRow{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}#page-messages .mxHead{gap:3px}#page-messages .mxAlert>svg{display:none}}
 </style></head>
 <body class="syb-auth-boot s26">
 
@@ -5130,7 +5154,7 @@ board.className='hub'
 setTimeout(()=>{if(!document.body.classList.contains('hub-online'))document.querySelector('.sy-rfq-disclosure').innerHTML='Requests are taking longer than expected. <button type="button" data-hub="refresh">Retry</button>'},12000)
 $('#page-rfqs').prepend(board)
 inbox.classList.add('hub')
-let previousUser=null,ready=false,user='',events=[],rfqs=[],channel=null,revision=0,pending=false,unavailable=false
+let previousUser=null,ready=false,user='',events=[],rfqs=[],channel=null,revision=0,pending=false,unavailable=false,resync=false
 const table=()=>sybClient.from('syb_events')
 function groupConversations(items,uid){
  const threads=new Map()
@@ -5144,50 +5168,159 @@ function groupConversations(items,uid){
  }
  return [...threads.values()]
 }
-function showInbox(messages){
- const same=inbox.dataset.owner===user
- const oldSearch=same&&inbox.querySelector('.imSearch input')
- const query=oldSearch?.value||'',focused=document.activeElement===oldSearch
- const caret=oldSearch?.selectionStart
- const active=same?inbox.querySelector('.imThread[open]')?.dataset.thread:null
- const selected=(same&&inbox.querySelector('[data-im-tab][aria-pressed=true]')?.dataset.imTab)||'all'
- inbox.dataset.owner=user
- if(!user){inbox.innerHTML='<div class="imEmpty">Sign in to view conversations and quotes.<br>'+btn('login','Sign in')+'</div>';return}
- const threads=groupConversations(messages,user)
- const unread=threads.reduce((sum,t)=>sum+t.unread,0)
- const stamp=v=>{const d=new Date(v);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+const mail=(()=>{
+ let owner='',threads=[],tab='all',term='',opened='',revision='',current=null
+ const drafts=new Map(),sending=new Set(),errors=new Map()
+ const glyph=(d,size=21)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+ const paths={back:'M15 5l-7 7 7 7',read:'M2 12l5 5 10-11M12 16l2 2 8-10',settings:'M4 7h5m4 0h7M4 17h10m4 0h2M9 5v4h4V5zM14 15v4h4v-4z',store:'M3 10l2-7h14l2 7q-2 5-6 1-3 4-6 0-4 4-6-1M5 14v7h14v-7M10 21v-5h4v5',chat:'M4 17l-1 4 5-2a9 9 0 1 0-4-2M8 10h8M8 14h5',quote:'M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h4',inquiry:'M3 5h18v14H3zM3 6l9 7 9-7',send:'M21 3L3 10l8 3 3 8zM11 13L21 3',plus:'M12 4v16M4 12h16',smile:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 10h.1M16 10h.1M8 15q4 4 8 0',close:'M6 6l12 12M6 18L18 6'}
+ const action=(k,title,d)=>'<button type="button" data-mail="'+k+'" aria-label="'+esc(title)+'" title="'+esc(title)+'">'+(d?glyph(paths[d]):esc(title))+'</button>'
  const names={chat:'Chat',quote:'Quote',inquiry:'Inquiry'}
- const blocked=events.filter(e=>e.kind==='block'&&e.actor===user)
- const settings='<details class="imSettings"><summary aria-label="Inbox options">•••</summary><div>'+(unread?btn('read','Mark all as read'):'')+(window.Notification?btn('alerts',getSaved('alerts-'+user,false)?'Disable alerts':'Enable alerts'):'')+blocked.map(e=>btn('unblock','Unblock '+e.recipient.slice(0,8),e.id)).join('')+'</div></details>'
- inbox.innerHTML='<div class="imTop"><h2>Messages</h2>'+(unread?'<span>'+unread+' unread</span>':'')+(unread||window.Notification||blocked.length?settings:'')+'</div>'+
- '<div class="imSearch">'+icon('search',18)+'<input type="search" placeholder="Search conversations" aria-label="Search conversations"></div>'+
- '<div class="imTabs">'+[['all','All'],['unread','Unread'],['inquiry','Inquiries'],['quote','Quotes']].map(([key,name])=>'<button type="button" data-im-tab="'+key+'" aria-pressed="'+(key===(selected||'all'))+'">'+name+'</button>').join('')+'</div>'+
- (window.SybRFQ?SybRFQ.compare(messages,user):'')+
- threads.map(t=>{
- const e=t.rows[0],incoming=t.rows.find(m=>m.actor!==user),p=sybPublicProducts.find(x=>x.id===e.product)
- const photo=p?.image_paths?.[0]?sybClient.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:''
- const title=e.subject||p?.title||'Conversation'
- const image=photo?'<img alt="" loading="lazy" '+sybImageAttrs(photo,'thumb')+'>':icon('message',22)
- return '<details class="imThread" name="syConversation" data-thread="'+esc(encodeURIComponent(t.key))+'" '+(encodeURIComponent(t.key)===active?'open':'')+'><summary><span class="imAvatar">'+image+'</span><span class="imMain"><b>'+esc(title)+'</b><span class="imSnippet">'+(e.actor===user?'You · ':'')+esc(e.body)+'</span><small>'+names[e.kind]+' · '+t.rows.length+(t.rows.length===1?' message':' messages')+'</small></span><span class="imTime">'+esc(stamp(e.created_at))+(t.unread?'<b>'+t.unread+'</b>':'')+'</span></summary>'+
- '<div class="imRoom"><div class="imMeta">Contact · '+esc(String(t.peer).slice(0,8))+(t.unread?btn('threadRead','Mark read',e.id):'')+(incoming?'<details><summary>Options</summary>'+btn('block','Block',incoming.id)+'</details>':'')+'</div><div class="imLog">'+t.rows.slice().reverse().map(m=>'<div class="imBubble '+(m.actor===user?'imMine':'')+'"><small>'+(m.actor===user?'You':'Contact')+' · '+names[m.kind]+'</small><p>'+esc(m.body)+'</p><small>'+esc(date(m))+'</small>'+(m.actor!==user?'<details><summary>More</summary>'+btn('report','Report message',m.id)+'</details>':'')+'</div>').join('')+'</div><div class="imActions">'+btn('chat','Reply',e.id)+btn('quote','Send quote',e.id)+'</div></div></details>'
- }).join('')+'<div class="imEmpty">'+(threads.length?'No matching conversations.':'No conversations yet. Start by contacting a supplier.')+'</div>'
- const input=inbox.querySelector('.imSearch input'),tabs=[...inbox.querySelectorAll('[data-im-tab]')],rows=[...inbox.querySelectorAll('.imThread')]
- input.value=query
- function filter(){
- const q=input.value.trim().toLowerCase(),tab=tabs.find(b=>b.getAttribute('aria-pressed')==='true').dataset.imTab
- rows.forEach((row,i)=>{
- const t=threads[i]
- row.hidden=!(tab==='all'||(tab==='unread'?t.unread:t.rows.some(m=>m.kind===tab)))||!row.textContent.toLowerCase().includes(q)
- })
- inbox.querySelector('.imEmpty').hidden=rows.some(r=>!r.hidden)
+ const day=v=>new Date(v).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+ const time=v=>new Date(v).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+ const stamp=v=>day(v)===day(Date.now())?time(v):day(v)
+ const picture=(path,bucket,alt)=>path?'<img loading="lazy" alt="'+esc(alt)+'" '+sybImageAttrs(sybClient.storage.from(bucket).getPublicUrl(path).data.publicUrl,'thumb')+'>':''
+ function contact(t){
+ const e=t.rows[0],p=sybPublicProducts.find(x=>x.id===e.product),own=p&&(sybCompany?.id===p.company_id||sybListings.some(x=>x.id===p.id))
+ const firm=p&&!own&&!document.body.classList.contains('syb-auth-boot')?sybVerifiedCompanies[p.company_id]:null
+ const title=p?.title||e.subject||'Conversation'
+ const name=firm?.name||(own?'Buyer · ':'Contact · ')+String(t.peer).slice(0,6).toUpperCase()
+ const avatar='<span class="mxAvatar">'+(picture(firm?.logo_path,'sybano-company-media',name)||picture(p?.image_paths?.[0],'sybano-product-media',title)||glyph(paths.chat))+'</span>'
+ return {name,title,avatar,p,firm}
  }
- input.oninput=filter
- tabs.forEach(tab=>tab.onclick=()=>{tabs.forEach(b=>b.setAttribute('aria-pressed',String(tab===b)));filter()})
- rows.forEach(row=>{const log=row.querySelector('.imLog');const scroll=()=>{if(row.open)log.scrollTop=log.scrollHeight};row.ontoggle=scroll;scroll()})
- filter()
- if(focused){input.focus({preventScroll:true});input.setSelectionRange(caret,caret)}
-}
-
+ const room=document.createElement('section')
+ room.id='mxRoom';room.hidden=true;room.setAttribute('aria-label','Conversation')
+ inbox.after(room)
+ const selected=()=>threads.find(t=>t.rows.some(e=>e.id===opened))
+ function size(){
+ if(room.hidden)return
+ const v=window.visualViewport
+ room.style.height=(v?.height||innerHeight)+'px'
+ room.style.top=(v?.offsetTop||0)+'px'
+ }
+ window.visualViewport?.addEventListener('resize',size)
+ window.visualViewport?.addEventListener('scroll',size)
+ window.addEventListener('resize',size)
+ function list(){
+ const q=term.trim().toLowerCase()
+ let older=false,out=''
+ threads.forEach((t,i)=>{
+ const e=t.rows[0],c=contact(t)
+ if(tab==='unread'?!t.unread:tab!=='all'&&!t.rows.some(m=>m.kind===tab))return
+ if(q&&![c.name,c.title,...t.rows.map(m=>m.body)].join(' ').toLowerCase().includes(q))return
+ if(!older&&Date.now()-Date.parse(e.created_at)>604800000){older=true;out+='<h3>Older messages</h3>'}
+ out+='<button type="button" class="mxRow" data-open-mail="'+i+'">'+c.avatar+'<span class="mxText"><b>'+esc(c.name)+'</b><small>'+esc(c.title)+'</small><span>'+(e.actor===user?'You · ':'')+esc(e.body)+'</span></span><span class="mxWhen">'+esc(stamp(e.created_at))+(t.unread?'<strong>'+t.unread+'</strong>':'')+'</span></button>'
+ })
+ inbox.querySelector('.mxRows').innerHTML=out||'<div class="mxBlank">'+glyph(paths.chat,32)+(threads.length?'No matching conversations.':'No messages yet. Contact a supplier to start a conversation.')+(threads.length?action('reset','Show all'):'<button data-go="products">Browse products</button>')+'</div>'
+ }
+ function build(){
+ const unread=threads.reduce((a,t)=>a+t.unread,0),notify=window.Notification,enabled=getSaved('alerts-'+user,false)
+ const focus=inbox.querySelector('input:focus'),at=focus?.selectionStart
+ const blocked=events.filter(e=>e.kind==='block'&&e.actor===user)
+ inbox.innerHTML='<div class="mxHead">'+action('home','Back','back')+'<h1>Messages</h1>'+(unread?action('read','Mark all as read','read'):'')+action('options','Message settings','settings')+'</div>'+
+ '<div class="mxOptions" hidden>'+(notify?btn('alerts',enabled?'Disable alerts':'Enable alerts'):'')+btn('read','Mark all as read')+blocked.map(e=>btn('unblock','Unblock '+e.recipient.slice(0,6),e.id)).join('')+'</div>'+
+ '<div class="mxCards">'+['inquiry','quote','chat'].map(k=>{
+ const rows=threads.flatMap(t=>t.rows).filter(e=>e.kind===k).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))
+ const n=rows.filter(e=>e.recipient===user&&!e.seen).length
+ return '<button type="button" data-tab-mail="'+k+'" aria-pressed="'+(tab===k)+'"><b>'+glyph(paths[k],17)+({inquiry:'Inquiries',quote:'Quotes',chat:'Chats'})[k]+' ›</b>'+(n?'<strong>'+n+'</strong>':'')+'<span>'+esc(rows[0]?.subject||'No messages yet')+'</span><small>'+esc(rows[0]?.body||'')+'</small></button>'
+ }).join('')+'</div>'+
+ (notify&&!enabled&&Notification.permission!=='denied'&&!getSaved('muteBanner-'+user,false)?'<div class="mxAlert">'+glyph(paths.chat)+'<span><b>Enable message alerts</b><small>Get replies while SYBANO is open.</small></span>'+btn('alerts','Enable')+action('dismiss','Dismiss','close')+'</div>':'')+
+ '<div class="mxFind"><input type="search" placeholder="Search conversations" aria-label="Search conversations"><button data-tab-mail="unread" aria-pressed="'+(tab==='unread')+'">Unread'+(unread?' · '+unread:'')+'</button></div>'+
+ (tab!=='all'?action('reset','Show all conversations ×'):'')+(window.SybRFQ?SybRFQ.compare(threads.flatMap(t=>t.rows),user):'')+'<div class="mxRows"></div>'
+ const input=inbox.querySelector('input');input.value=term;input.oninput=()=>{term=input.value;list()}
+ list()
+ if(focus){input.focus({preventScroll:true});input.setSelectionRange(at,at)}
+ }
+ function paint(){
+ const t=selected(),active=$('#page-messages.active')&&t&&user&&user===sybUser?.id
+ room.hidden=!active
+ document.body.classList.toggle('mxReading',!!active)
+ if(!active){current=null;room.replaceChildren();return}
+ const e=t.rows[0],c=contact(t),incoming=t.rows.find(m=>m.actor!==user)
+ const fresh=current!==t.key
+ current=t.key
+ if(fresh){
+ room.innerHTML='<div class="mxHead"></div><div class="mxOptions" hidden></div><div class="mxHistory" role="log" aria-label="Message history"></div><div class="mxExtras" hidden></div><div class="mxError" role="alert"></div><form class="mxWrite">'+action('plus','More actions','plus')+'<textarea aria-label="Message" maxlength="1200" rows="1" placeholder="Type your message here" required></textarea>'+action('emoji','Emoji','smile')+'<button type="submit" aria-label="Send message">'+glyph(paths.send)+'</button></form>'
+ const field=room.querySelector('textarea')
+ field.value=drafts.get(current)||''
+ field.oninput=()=>{drafts.set(current,field.value);field.style.height='auto';field.style.height=Math.min(field.scrollHeight,112)+'px'}
+ field.oninput()
+ room.querySelector('form').onsubmit=send
+ }
+ size()
+ room.querySelector('.mxHead').innerHTML=action('back','Back to Messages','back')+c.avatar+'<div><b>'+esc(c.name)+'</b><small>Last message · '+esc(stamp(e.created_at))+'</small></div>'+(c.firm?'<button aria-label="Visit store" data-hub="store" data-key="'+esc(c.p.company_id)+'">'+glyph(paths.store)+'</button>':'')+action('options','Conversation options','settings')
+ room.querySelector('.mxOptions').innerHTML=btn('quote','Send quote',e.id)+(incoming?btn('block','Block contact',incoming.id):'')
+ const log=room.querySelector('.mxHistory'),bottom=log.scrollHeight-log.clientHeight-log.scrollTop<60,y=log.scrollTop
+ let lastDay=''
+ log.innerHTML=(c.p?'<button class="mxProduct" data-product-open="'+esc(c.p.id)+'">'+picture(c.p.image_paths?.[0],'sybano-product-media',c.title)+'<span>'+esc(c.title)+'<b>'+esc(c.p.unit_price>0?c.p.currency+' '+Number(c.p.unit_price).toLocaleString('en-US')+' / '+c.p.unit:'Request price')+'</b></span>›</button>':'<h3>'+esc(c.title)+'</h3>')+t.rows.slice().reverse().map(m=>{
+ const mine=m.actor===user,d=day(m.created_at),line=lastDay!==d?'<time>'+esc(d)+'</time>':''
+ lastDay=d
+ return line+'<div class="mxLine '+(mine?'mine':'')+'">'+(mine?'':c.avatar)+'<div class="mxBubble">'+(m.kind==='chat'?'':'<b>'+names[m.kind]+'</b>')+'<p>'+esc(m.body)+'</p><small>'+esc(time(m.created_at))+'</small>'+(!mine?'<details><summary aria-label="Message options">•••</summary>'+btn('report','Report message',m.id)+'</details>':'')+'</div></div>'
+ }).join('')
+ log.scrollTop=fresh||bottom?log.scrollHeight:y
+ room.querySelector('.mxError').textContent=errors.get(current)||''
+ room.querySelector('[type=submit]').disabled=sending.has(current)
+ }
+ async function send(ev){
+ ev.preventDefault()
+ const t=selected(),uid=user,key=current,field=room.querySelector('textarea'),body=field.value.trim()
+ if(!body||!t||key!==t.key||sending.has(key)||!uid||uid!==sybUser?.id)return
+ sending.add(key);errors.delete(key)
+ room.querySelector('[type=submit]').disabled=true
+ try{
+ const result=await table().insert({kind:'chat',parent:t.rows[0].id,body})
+ if(result.error)throw result.error
+ if(uid!==user)return
+ if(drafts.get(key)?.trim()===body){drafts.delete(key);if(key===current){const input=room.querySelector('textarea');input.value='';input.oninput()}}
+ if(pending)resync=true
+ else await sync()
+ if(current===key){const log=room.querySelector('.mxHistory');log.scrollTop=log.scrollHeight}
+ }catch{if(uid===user)errors.set(key,'Could not confirm delivery. Check the conversation before retrying.')}
+ finally{sending.delete(key);if(current===key){room.querySelector('[type=submit]').disabled=false;room.querySelector('.mxError').textContent=errors.get(key)||''}}
+ }
+ function restore(){
+ opened=history.state?.mx||''
+ paint()
+ }
+ window.addEventListener('popstate',restore)
+ new MutationObserver(restore).observe($('#page-messages'),{attributeFilter:['class']})
+ inbox.onclick=ev=>{
+ const b=ev.target.closest('button');if(!b)return
+ const a=b.dataset.mail,k=b.dataset.tabMail
+ if(b.dataset.openMail!==undefined){
+ const t=threads[+b.dataset.openMail];if(!t)return
+ opened=t.rows[0].id
+ history.replaceState({...history.state,syY:scrollY},'',location.href)
+ history.pushState({...history.state,mx:opened,syY:0},'',location.href)
+ paint()
+ if(t.unread&&user===sybUser?.id)table().update({seen:true}).eq('recipient',user).in('id',t.rows.filter(m=>!m.seen&&m.recipient===user).map(m=>m.id)).then(r=>{if(!r.error){if(pending)resync=true;else sync()}})
+ }else if(k||a==='reset'){tab=k&&tab!==k?k:'all';if(a==='reset')term='';build()}
+ else if(a==='home'){if(history.state?.syDepth)history.back();else go('home')}
+ else if(a==='options'){const panel=inbox.querySelector('.mxOptions');panel.hidden=!panel.hidden}
+ else if(a==='dismiss'){save('muteBanner-'+user,true);build()}
+ else if(a==='read')inbox.querySelector('[data-hub=read]').click()
+ }
+ room.onclick=ev=>{
+ const b=ev.target.closest('button');if(!b)return
+ const a=b.dataset.mail,t=selected();if(!t)return
+ const extra=room.querySelector('.mxExtras'),panel=room.querySelector('.mxOptions'),field=room.querySelector('textarea')
+ if(a==='back'){history.back();return}
+ if(a==='options'){panel.hidden=!panel.hidden;extra.hidden=true;return}
+ if(a==='plus'||a==='emoji'){
+ panel.hidden=true;extra.hidden=extra.dataset.kind===a&&!extra.hidden;extra.dataset.kind=a
+ extra.innerHTML=a==='emoji'?['👍','🙏','😊','✅','🤝','📦','❤️','👋'].map(x=>action('symbol',x)).join(''):btn('quote','Send quote',t.rows[0].id)+(contact(t).p?action('product','View product'):'')
+ }else if(a==='symbol'){if(field.value.length+b.textContent.length<=1200)field.setRangeText(b.textContent,field.selectionStart,field.selectionEnd,'end');field.oninput();field.focus()}
+ else if(a==='product')syShowProduct(contact(t).p.id)
+ else if(b.dataset.hub){extra.hidden=true;panel.hidden=true}
+ }
+ return messages=>{
+ if(owner!==user){owner=user;term='';tab='all';drafts.clear();errors.clear();current=null}
+ threads=groupConversations(messages,user)
+ opened=history.state?.mx||''
+ if(!user){inbox.innerHTML='<div class="mxBlank">Sign in to view messages and quotes.'+btn('login','Sign in')+'</div>';paint();return}
+ build();paint()
+ }
+})()
+function showInbox(messages){mail(messages)}
 let leadDataReady=false
 function renderLeadList(){
  const mine=e=>e.actor===user
@@ -5200,7 +5333,7 @@ function renderLeadList(){
 }
 function render(){
  if(!ready){if(leadDataReady||board.classList.contains('trialBoard'))renderLeadList();return}
- const notices=events.filter(e=>e.recipient===user&&!e.seen)
+ const notices=events.filter(e=>['chat','quote','inquiry'].includes(e.kind)&&e.recipient===user&&!e.seen)
  for(const el of all('[data-go="messages"]')){
   let n=el.querySelector('.hub-count')
   if(!n){n=document.createElement('small');n.className='hub-count';el.append(n)}
@@ -5254,7 +5387,7 @@ async function sync(){
  previousUser=user
  render()
  if(uid&&!channel)channel=sybClient.channel('trade-'+uid).on('postgres_changes',{event:'INSERT',schema:'public',table:'syb_events',filter:'recipient=eq.'+uid},()=>sync()).subscribe()
- }finally{pending=false;if(uid!==(sybUser?.id||''))queueMicrotask(sync)}
+ }finally{pending=false;if(resync||uid!==(sybUser?.id||'')){resync=false;queueMicrotask(sync)}}
 }
 const field=(label,name,type='text')=>'<label>'+label+'<input type="'+type+'" name="'+name+'" maxlength="160" required></label>'
 function compose(kind,key,item){
@@ -5418,7 +5551,7 @@ document.addEventListener('click',async e=>{
  return
  }
  if(['read','unblock','withdraw'].includes(k)){
- const result=await (k==='read'?table().update({seen:true}).eq('recipient',user).in('id',events.filter(x=>x.recipient===user&&!x.seen).map(x=>x.id)):k==='unblock'?table().delete().eq('kind','block').eq('id',id):table().update({closed:true}).eq('id',id))
+ const result=await (k==='read'?table().update({seen:true}).eq('recipient',user).in('id',events.filter(x=>['chat','quote','inquiry'].includes(x.kind)&&x.recipient===user&&!x.seen).map(x=>x.id)):k==='unblock'?table().delete().eq('kind','block').eq('id',id):table().update({closed:true}).eq('id',id))
  if(result.error)toast('Unable to update. Try again.')
  await sync();details();return
  }
@@ -5526,7 +5659,7 @@ document.addEventListener('click',async e=>{
 const refresh=()=>{
  library();const uid=sybUser?.id||''
  if(user!==uid){user=uid;events=[];render();dialog.close();if(channel){sybClient.removeChannel(channel);channel=null}sync()}
- if(revision!==sybPublicRevision){revision=sybPublicRevision;stores()}
+ if(revision!==sybPublicRevision){revision=sybPublicRevision;stores();if(ready)showInbox(events.filter(e=>['chat','quote','inquiry'].includes(e.kind)))}
  const key=[syRoutes.hash(),product()?.id,ready,uid,revision,staff()].join('/')
  if(key!==last){
  last=key;if(syRoutes.hash()==="#suppliers")stores();if(staff()&&$("#page-seller.active")){moderation();operations()}else{reviewLoad++;reviewSession="";center.open=false;center.hidden=true;queue.replaceChildren();desk.replaceChildren()}
