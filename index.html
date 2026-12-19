@@ -2560,6 +2560,59 @@ html:root #page-suppliers #hub-store .btTabs{padding:0 12px;gap:18px!important;m
 #hub-store .btTile b,#hub-store .btPicks .btTile b{font-size:15px}
 #hub-store .btTile small{font-size:11px}
 }
+</style><style id="syInquiryStyle">
+#syInquiry{width:min(940px,95vw);max-width:none;max-height:92dvh;overflow:auto;padding:0;border:none;border-radius:19px;background:white;color:#141820;font:14px/1.5 system-ui;box-shadow:0 22px 90px #0a152939;margin:auto}
+#syInquiry::backdrop{background:#10172380;backdrop-filter:blur(3px)}
+#syInquiry *{box-sizing:border-box;min-width:0}
+#syInquiry [hidden]{display:none!important}
+#syInquiry .iqFrame{display:grid;grid-template-columns:248px minmax(0,1fr)}
+#syInquiry .iqProduct{background:#f5f6f9;padding:18px;overflow-wrap:anywhere}
+#syInquiry .iqPhoto{width:100%;aspect-ratio:1;object-fit:contain;border-radius:12px;background:white;display:block;margin-bottom:13px}
+#syInquiry .iqProduct strong{display:block;font-size:21px;margin:6px 0}
+#syInquiry small,#syInquiry p,#syInquiry .iqFacts{color:#576172;font-size:13px}
+#syInquiry .iqSeller{font-weight:650;margin-top:15px}
+#syInquiry .iqMeta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;margin:5px 0}
+#syInquiry .iqFacts:not(:empty){border-top:1px solid #e2e5eb;padding-top:9px;margin-top:13px}
+#syInquiry .iqFacts div{margin:5px 0}
+#syInquiry .iqFacts b{display:block;color:#222835}
+#syInquiry .iqBody{padding:22px 26px;display:flex;flex-direction:column;min-height:420px}
+#syInquiry :is(.iqTop,.iqFoot){display:flex;align-items:center;justify-content:space-between;gap:10px}
+#syInquiry .iqTop small{color:#a10a29;font-size:12px;font-weight:650;letter-spacing:.06em}
+#syInquiry h2{font:680 22px/1.25 system-ui;margin:10px 0;outline:none;letter-spacing:-.025em}
+#syInquiry em{font:400 15px system-ui;color:#626979}
+#syInquiry p{margin:0 0 14px}
+#syInquiry button{cursor:pointer;border:1px solid #dce0e7;border-radius:11px;background:white;color:#141820;font:600 14px system-ui;padding:12px}
+#syInquiry .iqTop button{border:none;font-size:24px;line-height:1;padding:5px;color:#545f70}
+#syInquiry .iqList{display:grid;gap:10px;max-height:42dvh;overflow:auto;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+#syInquiry .iqList button{display:grid;grid-template-columns:auto 1fr auto;text-align:left;gap:9px;align-items:center;overflow-wrap:anywhere}
+#syInquiry .iqList button span{font-size:11px;background:#eef1f6;padding:4px;border-radius:5px}
+#syInquiry .iqList button small{grid-column:1/-1;font-weight:400;line-height:1.5}
+#syInquiry .iqList i{width:18px;height:18px;border:1px solid #adb6c4;border-radius:50%}
+#syInquiry .iqList [aria-pressed=true]{border-color:#da0732;background:#fff6f8}
+#syInquiry [aria-pressed=true] i{border:5px solid #da0732}
+#syInquiry .iqPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#syInquiry label{display:block;font-weight:600;margin:9px 0}
+#syInquiry input,#syInquiry textarea{display:block;width:100%;border:1px solid #d8dee6;background:white;padding:11px;font:400 16px system-ui;border-radius:10px;margin-top:5px;resize:vertical}
+#syInquiry .iqSummary{white-space:pre-line;overflow-wrap:anywhere;background:#f5f6fa;font-size:13px;border-radius:9px;padding:10px}
+#syInquiry [role=alert]{color:#ad0929;margin:8px 0}
+#syInquiry .iqFoot{justify-content:flex-end;margin-top:auto;padding-top:14px;border-top:1px solid #edf0f3}
+#syInquiry .iqNext{background:#d70933;color:white;border-color:#d70933;min-width:120px}
+#syInquiry button:disabled{opacity:.52;cursor:default}
+@media(max-width:680px){
+#syInquiry{width:100%;max-height:96dvh;margin:auto 0 0;border-radius:18px 18px 0 0}
+#syInquiry .iqFrame{display:block}
+#syInquiry .iqProduct{display:flex;align-items:center;gap:11px;padding:14px}
+#syInquiry .iqProduct strong{font-size:16px;margin:1px 0}
+#syInquiry .iqSeller{margin-top:3px}
+#syInquiry .iqPhoto{width:85px;flex:none;margin:0}
+#syInquiry .iqFacts{display:none}
+#syInquiry .iqBody{padding:12px 15px 0;min-height:310px}
+#syInquiry h2{font-size:19px}
+#syInquiry .iqPair{display:block}
+#syInquiry .iqFoot{position:sticky;bottom:0;background:white;padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+#syInquiry .iqFoot button{flex:auto;font-size:13px;padding:12px 6px}
+#syInquiry .iqList{max-height:34dvh}
+}
 </style></head>
 <body class="syb-auth-boot s26">
 
@@ -5418,6 +5471,7 @@ function groupConversations(items,uid){
  }
  return [...threads.values()]
 }
+function inquiryRef(m){return m.kind==='inquiry'&&/^Reference: [a-f0-9-]{36}$/mi.test(m.body||'')?btn('iqView','View buying request',m.id):''}
 const mail=(()=>{
  let owner='',threads=[],tab='all',term='',opened='',revision='',current=null
  const drafts=new Map(),sending=new Set(),errors=new Map()
@@ -5499,7 +5553,7 @@ const mail=(()=>{
  log.innerHTML=(c.p?'<button class="mxProduct" data-product-open="'+esc(c.p.id)+'">'+picture(c.p.image_paths?.[0],'sybano-product-media',c.title)+'<span>'+esc(c.title)+'<b>'+esc(c.p.unit_price>0?c.p.currency+' '+Number(c.p.unit_price).toLocaleString('en-US')+' / '+c.p.unit:'Request price')+'</b></span>›</button>':'<h3>'+esc(c.title)+'</h3>')+t.rows.slice().reverse().map(m=>{
  const mine=m.actor===user,d=day(m.created_at),line=lastDay!==d?'<time>'+esc(d)+'</time>':''
  lastDay=d
- return line+'<div class="mxLine '+(mine?'mine':'')+'">'+(mine?'':c.avatar)+'<div class="mxBubble">'+(m.kind==='chat'?'':'<b>'+names[m.kind]+'</b>')+'<p>'+esc(m.body)+'</p><small>'+esc(time(m.created_at))+'</small>'+(!mine?'<details><summary aria-label="Message options">•••</summary>'+btn('report','Report message',m.id)+'</details>':'')+'</div></div>'
+ return line+'<div class="mxLine '+(mine?'mine':'')+'">'+(mine?'':c.avatar)+'<div class="mxBubble">'+(m.kind==='chat'?'':'<b>'+names[m.kind]+'</b>')+'<p>'+esc(m.body)+'</p>'+inquiryRef(m)+'<small>'+esc(time(m.created_at))+'</small>'+(!mine?'<details><summary aria-label="Message options">•••</summary>'+btn('report','Report message',m.id)+'</details>':'')+'</div></div>'
  }).join('')
  log.scrollTop=fresh||bottom?log.scrollHeight:y
  room.querySelector('.mxError').textContent=errors.get(current)||''
@@ -5611,7 +5665,7 @@ const stats=$('#hub-stats')||document.createElement('div');stats.id='hub-stats';
 async function sync(){
  if(unavailable||!sybClient||pending||(document.hidden&&!getSaved('alerts-'+user,false)))return
  const uid=sybUser?.id||''
- if(user!==uid){user=uid;events=[];render();dialog.close();if(channel){sybClient.removeChannel(channel);channel=null}}
+ if(user!==uid){user=uid;events=[];document.getElementById('syInquiry')?.close();render();dialog.close();if(channel){sybClient.removeChannel(channel);channel=null}}
  pending=true
  try{
  const [a,b,totals]=await Promise.all([table().select('*').eq('kind','rfq').eq('closed',false).order('created_at',{ascending:false}).limit(100).then(result=>{
@@ -5635,6 +5689,103 @@ async function sync(){
  }finally{pending=false;if(resync||uid!==(sybUser?.id||'')){resync=false;queueMicrotask(sync)}}
 }
 const field=(label,name,type='text')=>'<label>'+label+'<input type="'+type+'" name="'+name+'" maxlength="160" required></label>'
+function openInquiry(p){
+ const uid=sybUser?.id,c=sybVerifiedCompanies[p.company_id]
+ if(document.getElementById("syInquiry")?.open)return
+ if(!uid||!c)return toast('Please open a published product and sign in.')
+ dialog.close()
+ const d=document.createElement('dialog')
+ d.id='syInquiry';d.setAttribute('aria-labelledby','iqHeading')
+ const img=p.image_paths?.[0],spec=sybSplitDescription(p.description).extras
+ const price=p.unit_price>0&&p.currency?esc(p.currency)+' '+Number(p.unit_price).toLocaleString('en-US',{maximumFractionDigits:8}):'Request price'
+ const moq=[p.min_order_quantity,p.unit].filter(Boolean).join(' ')
+ const facts=[['Packaging',spec.packaging],['Port of loading',spec.port],['Trade terms',spec.tradeTerms],['Lead time',spec.leadTime]].filter(a=>a[1]).map(([k,v])=>'<div><b>'+k+'</b> '+esc(v)+'</div>').join('')
+ d.innerHTML=`<div class="iqFrame"><div class="iqProduct">${img?'<img class="iqPhoto" alt="" '+sybImageAttrs(sybClient.storage.from('sybano-product-media').getPublicUrl(img).data.publicUrl,'card')+'>':''}<div><b>${esc(p.title)}</b><strong>${price}</strong>${moq?'<small>Min. order · '+esc(moq)+'</small>':''}<div class="iqSeller">${esc(c.name)}</div><div class="iqMeta">${syCompanyFlag(c.country)} ${esc(c.country||'')} ${c.verification_status==='verified'?syTrustBadge(c):''}</div></div><div class="iqFacts">${facts}</div></div>
+ <div class="iqBody"><div class="iqTop"><small>INQUIRY &nbsp; / &nbsp; <span>1 of 2</span></small><button type="button" aria-label="Close inquiry">×</button></div>
+ <h2 id="iqHeading" tabindex="-1">Attach a buying request <em>(optional)</em></h2>
+ <div class="iqChoice"><p>Choose one of your open requests or select Next to continue without one.</p><div class="iqList" aria-live="polite"></div></div>
+ <form hidden id="iqForm"><div class="iqPair"><label>Quantity and unit<input name="qty" required maxlength="160" placeholder="e.g. 20 pieces"></label><label>Destination<input name="dest" required maxlength="160" placeholder="City and country"></label></div>
+ <label>Message<textarea name="note" required rows="5" maxlength="1100" placeholder="Ask about pricing, delivery or samples…"></textarea></label>
+ <div class="iqSummary" hidden></div><small class="iqCount"></small></form>
+ <div role="alert"></div><div class="iqFoot"><button type="button" class="iqAlt">Post new buying request</button><button class="iqNext" type="button">Next →</button></div></div></div>`
+ document.body.append(d)
+ const el=s=>d.querySelector(s),form=el('form'),list=el('.iqList'),heading=el('h2'),alt=el('.iqAlt'),next=el('.iqNext'),error=el('[role=alert]'),{qty,dest,note}=form.elements
+ let chosen=null,rows=[],editing=false,busy=false,seq=0,lastId
+ const allowed=r=>r.actor===uid&&!r.closed&&(!r.rfq_spec?.until||r.rfq_spec.until>=new Date().toISOString().slice(0,10))
+ const info=r=>{const lines=String(r?.body||'').split('\n');return {q:lines[0]?.startsWith('Quantity: ')?lines[0].slice(10):'',dest:lines[1]?.startsWith('Destination: ')?lines[1].slice(13):'',terms:[r?.rfq_spec?.pay,r?.rfq_spec?.trade].filter(Boolean).join(' · ')}}
+ function choices(){
+ list.innerHTML=rows.length?rows.map((r,i)=>{
+ const a=info(r)
+ return '<button type="button" data-pick="'+i+'" aria-pressed="'+(chosen?.id===r.id)+'"><span>RFQ</span><b>'+esc(r.subject)+'</b><i></i><small>'+esc([a.q,a.terms,a.dest].filter(Boolean).join(' · ')||String(r.body||'').slice(0,110))+'</small></button>'
+ }).join(''):'<p>No open buying requests. You can still send an inquiry.</p>'
+ }
+ async function refresh(newId){
+ const n=++seq
+ try{
+ const result=await table().select('id,actor,subject,body,rfq_spec,closed').eq('actor',uid).eq('kind','rfq').eq('closed',false).order('created_at',{ascending:false})
+ if(n!==seq||!d.open||uid!==sybUser?.id)return
+ if(result.error)throw result.error
+ rows=result.data.filter(allowed);chosen=rows.find(r=>r.id===(newId||chosen?.id))||null;choices()
+ }catch{if(n===seq&&d.open)list.innerHTML='<button type="button" data-retry>Requests unavailable · Retry</button>'}
+ }
+ list.onclick=e=>{const b=e.target.closest('button');if(!b)return
+ if(b.hasAttribute('data-retry'))return refresh()
+ const row=rows[+b.dataset.pick];chosen=chosen===row?null:row;choices()}
+ function summary(){
+ if(!chosen)return ''
+ const a=info(chosen)
+ return ['RFQ: '+chosen.subject,'Reference: '+chosen.id,a.terms,chosen.rfq_spec?.until?'Open through '+chosen.rfq_spec.until+' UTC':''].filter(Boolean).join('\n')
+ }
+ const body=()=>['Quantity: '+qty.value.trim(),'Destination: '+dest.value.trim(),note.value.trim(),summary()].filter(Boolean).join('\n')
+ function count(){el('.iqCount').textContent=body().length+' / 1200 characters';next.disabled=busy||body().length>1200}
+ form.oninput=count
+ function step(on){
+ editing=on;error.textContent='';form.hidden=!on;el('.iqChoice').hidden=on
+ el('.iqTop span').textContent=on?'2 of 2':'1 of 2'
+ heading.innerHTML=on?'Review your inquiry':'Attach a buying request <em>(optional)</em>'
+ alt.textContent=on?'← Back':'Post new buying request';next.textContent=on?'Send inquiry':'Next →';next.disabled=false
+ if(on){
+ if(lastId!==(chosen?.id||'')){const a=info(chosen);qty.value=(a.q||moq).slice(0,160);dest.value=(a.dest||$('.sy-pdp-awaiting')?.dataset.selected||'').slice(0,160);lastId=chosen?.id||''}
+ el('.iqSummary').hidden=!chosen;el('.iqSummary').textContent=summary();count()
+ }
+ heading.focus()
+ }
+ alt.onclick=()=>{
+ if(editing){step(false);refresh();return}
+ if(!window.SybRFQ||uid!==sybUser?.id)return toast('Reopen this product to continue.')
+ SybRFQ.open(uid,async entry=>{
+ if(uid!==sybUser?.id)return {error:true}
+ const res=await table().insert(entry).select('id').single()
+ if(!res.error){toast('Buying request posted');refresh(res.data.id);sync()}
+ return res
+ })
+ }
+ next.onclick=()=>editing?form.requestSubmit():step(true)
+ form.onsubmit=async e=>{
+ e.preventDefault()
+ if(!editing||busy||body().length>1200)return
+ if(!qty.value.trim()||!dest.value.trim()||!note.value.trim()){error.textContent='Complete quantity, destination and message.';return}
+ busy=true;next.disabled=alt.disabled=el('.iqTop button').disabled=true;error.textContent='';next.textContent='Sending…'
+ try{
+ const message=body();for(const field of [qty,dest,note])field.readOnly=true
+ if(uid!==sybUser?.id){d.close();return}
+ if(chosen){
+ const check=await table().select('id,actor,closed,rfq_spec,subject,body').eq('id',chosen.id).eq('kind','rfq').single()
+ if(check.error||!check.data||!allowed(check.data)||check.data.body!==chosen.body||check.data.subject!==chosen.subject){error.textContent='Request changed or unavailable. Go back and select again.';refresh();return}
+ }
+ if(!d.open||uid!==sybUser?.id)return
+ const result=await table().insert({kind:'inquiry',product:p.id,body:message})
+ if(result.error)throw result.error
+ d.close();toast('Inquiry sent');sync();details()
+ }catch{error.textContent='Could not confirm delivery. Check Messages before retrying.'}
+ finally{for(const field of [qty,dest,note])field.readOnly=false;busy=false;alt.disabled=el('.iqTop button').disabled=false;next.textContent='Send inquiry';count()}
+ }
+ el('.iqTop button').onclick=()=>d.close()
+ d.oncancel=e=>{if(busy)e.preventDefault()}
+ d.onclose=()=>d.remove()
+ d.showModal();rows=rfqs.filter(allowed);if(rows.length)choices();refresh()
+}
+
 function compose(kind,key,item){
  if(!sybUser){dialog.close();sybOpenAuth('login','messages');return}
  if(kind==='rfq'&&window.SybRFQ){dialog.close();const uid=sybUser.id;return SybRFQ.open(uid,async entry=>{
@@ -5645,6 +5796,7 @@ function compose(kind,key,item){
  })}
  const names={chat:'Send message',inquiry:'Request quotation',quote:'Send quotation',rfq:'Publish buying request',review:'Publish review',report:'Report to moderators',block:'Block sender'}
  const p=item?sybPublicProducts.find(x=>x.id===item):key?null:product();if(item&&!p)return toast("Listing unavailable")
+ if(kind==='inquiry'&&p&&!key)return openInquiry(p)
  const entry={kind}
  if(key)entry.parent=key
  else if(p&&kind!=='rfq')entry.product=p.id
@@ -5697,7 +5849,7 @@ async function details(){
  $('.sy-pdp-actions').append(tools)
  if(!ready)return
  for(const el of all('[data-pdp-chat]'))el.textContent=el.closest('.sy-pdp-supplier')?'Chat with supplier':'Chat'
- for(const el of all('[data-pdp-inquiry]:not(.sy-ship button)'))el.textContent='Send inquiry'
+ for(const el of all('[data-pdp-inquiry]:not(.sy-ship button)'))el.textContent='Inquiry now'
  $('.sy-pdp-aside-note').textContent=sybUser?'':'Sign in to contact this supplier.'
  const reviews=$('#product-feedback')
  if(!reviews)return
@@ -5753,6 +5905,7 @@ document.addEventListener('click',async e=>{
  let k=el.dataset.hub,id=el.dataset.key
  if(!k){
  if(el.matches('[data-help-preview],.syb-floating button[data-go=buyer]'))k='help'
+ else if(!ready&&el.hasAttribute('data-pdp-inquiry')&&product()){e.preventDefault();e.stopImmediatePropagation();if(!sybUser)return sybOpenAuth('login','messages');return compose('inquiry',null,product().id)}
  else if(!ready)return
  else if(el.dataset.modal==='rfq')k='rfq'
  else if(product())k=el.hasAttribute('data-pdp-chat')?'chat':'inquiry'
@@ -5784,6 +5937,16 @@ document.addEventListener('click',async e=>{
  }
  if(k==='refresh')return sync()
  if(!ready||!user||user!==sybUser?.id)return sybOpenAuth('login','messages')
+ if(k==='iqView'){
+ const m=events.find(x=>x.id===id&&x.kind==='inquiry'&&[x.actor,x.recipient].includes(user))
+ const ref=m?.body?.match(/^Reference: ([a-f0-9-]{36})$/mi)?.[1]
+ if(!ref)return
+ const uid=user
+ const {data:r}=await table().select('id,actor,subject,body,rfq_spec,closed').eq('kind','rfq').eq('id',ref).eq('actor',m.actor).eq('closed',false).maybeSingle()
+ if(uid!==sybUser?.id)return
+ if(!r||(window.SybRFQ&&!SybRFQ.active(r)))return panel('Buying request','This request has closed or is unavailable.')
+ return panel(r.subject,'<p style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(r.body)+'</p>'+(window.SybRFQ?SybRFQ.info(r):''))
+ }
  if(k==='threadRead'){
  const list=events.filter(x=>['chat','quote','inquiry'].includes(x.kind))
  const t=groupConversations(list,user).find(t=>t.rows.some(m=>m.id===id))
