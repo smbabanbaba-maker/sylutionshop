@@ -2389,6 +2389,54 @@ html:root body.s26 nav.bottom-nav button[data-go="messages"] .hub-count:not([hid
 #page-messages .mxThumb+strong{position:absolute;bottom:-4px;right:-4px;box-shadow:0 0 0 2px white}
 #page-messages .mxRow .mxText b{color:#111318}
 #page-messages .mxWhen strong{background:var(--brand26,#e20939)}
+</style><style id="syBoutique">
+html:root body.s26:has(#page-suppliers.active #hub-store .btHero) :is(header.sy-new-header,#syReturn,nav.bottom-nav,.syb-floating,.syPageEnd,#syb-global-profile-reminder){display:none!important}
+html:root body.s26:has(#page-suppliers.active #hub-store .btHero) :is(main.wrap,#page-suppliers.active){padding:0!important;margin:auto!important;overflow:visible!important;max-width:1160px!important;width:100%!important}
+html:root body.s26:has(#page-suppliers.active #hub-store .btHero){padding:0!important;background:white!important}
+#hub-store:has(.btHero){--ruby:var(--brand26,#e20939);background:white;color:#151516;padding-bottom:calc(80px + env(safe-area-inset-bottom));font:14px/1.45 system-ui}
+#hub-store button{border:none;background:none;color:inherit;cursor:pointer;padding:0;margin:0;font:inherit;border-radius:0;min-width:0}
+#hub-store :is(.btBar,.btBar form,.btIdentity,.btTabs,.btDock,.btCats){display:flex;align-items:center;gap:8px}
+#hub-store .btBar{height:62px;padding:0 9px;position:sticky;top:0;z-index:12;background:white}
+#hub-store .btBar button,#hub-store .btIdentity button{display:grid;place-items:center;min-width:30px;height:38px}
+#hub-store .btBar form{flex:1;min-width:0;border:1.5px solid #141414;border-radius:14px;padding:2px;margin:0}
+#hub-store .btBar input{border:0;background:white;box-shadow:none;width:100%;min-width:0;padding:0 0 0 9px;height:34px;font:16px system-ui}
+#hub-store .btBar form button{background:#141414;color:white;border-radius:10px;min-width:42px;height:34px}
+#hub-store .btBar [data-bt-follow]{background:var(--ruby);color:white;border-radius:14px;padding:0 12px;font-weight:600;font-size:13px}
+#hub-store .btBar [aria-pressed=true]{background:#fff0f2;color:#ad0929}
+#hub-store .btHero{background:radial-gradient(ellipse at 96% -10%,#ec174966,transparent 58%),linear-gradient(118deg,#19141a,#5a1023 75%,#841029);color:white;padding:clamp(15px,3vw,32px)}
+#hub-store .btIdentity{gap:12px}
+#hub-store .btLogo,#hub-store .btIdentity button{width:48px;height:48px;flex:none;border-radius:50%;background:white;color:#191919;display:grid;place-items:center;overflow:hidden;font-weight:700}
+#hub-store .btLogo img{width:100%;height:100%;object-fit:contain}
+#hub-store .btIdentity button{margin-left:auto;width:40px;height:40px}
+#hub-store .btIdentity h1{margin:0 0 4px;color:white;font:700 clamp(18px,3vw,28px)/1.2 system-ui;overflow-wrap:anywhere}
+#hub-store .btIdentity span{font-size:13px;color:white}
+#hub-store .btStats{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);background:#ffffff15;border:1px solid #ffffff2b;border-radius:13px;text-align:center;padding:11px 0;font-size:12px}
+#hub-store .btStats b{display:block;font-size:19px;color:white}
+#hub-store .btStats div+div{border-left:1px solid #ffffff30}
+#hub-store .btTabs{position:sticky;top:62px;scroll-margin-top:62px;z-index:10;background:white;overflow:auto;gap:clamp(15px,4vw,40px);padding:0 14px;border-bottom:1px solid #eee;scrollbar-width:none}
+#hub-store .btTabs button{flex:none;padding:13px 0;border-bottom:3px solid transparent;font-size:14px}
+#hub-store .btTabs button[aria-pressed=true]{border-color:#111;font-weight:680}
+#hub-store .btResults{padding:14px}
+#hub-store .btResults h2{font:680 18px system-ui;margin:0 0 12px;color:#111}
+#hub-store .btPicks{background:linear-gradient(125deg,#fff0ef,#fff8f3 50%,#ffe1e9);border-radius:16px;padding:12px;margin-bottom:20px}
+#hub-store .btGrid,#hub-store .btPicks>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 11px}
+#hub-store .btPicks>div{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#hub-store button.btTile{display:block;text-align:left;background:white;border-radius:10px;overflow:hidden;width:100%}
+#hub-store .btTile span{display:grid;place-items:center;aspect-ratio:1;background:#f6f6f7;overflow:hidden;border-radius:10px}
+#hub-store .btTile img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+#hub-store .btTile div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:6px 4px 2px;font-size:14px}
+#hub-store .btTile b{font-size:17px;padding:0 4px;overflow-wrap:anywhere}
+#hub-store .btPicks .btTile{padding-bottom:7px}
+#hub-store .btPicks .btTile div{font-size:12px}
+#hub-store .btPicks .btTile b{font-size:clamp(12px,3.4vw,16px)}
+#hub-store .btAll{display:block;margin:22px auto 0;width:min(80%,320px);border:1px solid var(--ruby);color:#bc0a2f;font-weight:600;padding:12px;border-radius:30px}
+#hub-store .btCats{flex-wrap:wrap;margin-bottom:16px}
+#hub-store .btCats button{padding:8px 12px;border-radius:22px;background:#f4f5f6}
+#hub-store .btCats [aria-pressed=true]{background:#191919;color:white}
+#hub-store .btDock{position:fixed;bottom:calc(8px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,580px);border-radius:36px;border:1px solid #eee;background:#fffffff5;box-shadow:0 4px 22px #19203614;z-index:30}
+#hub-store .btDock button{flex:1;display:grid;place-items:center;font:550 11px system-ui;gap:3px;padding:9px 0}
+#hub-store .btDock [aria-pressed=true]{color:var(--ruby)}
+@media(min-width:700px){#hub-store .btGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#hub-store .btPicks .btTile{display:grid;grid-template-columns:38% 1fr;align-items:center;padding:6px}#hub-store .btPicks .btTile span{grid-row:span 2}#hub-store .btPicks .btTile div{align-self:end;font-size:14px}#hub-store .btPicks .btTile b{align-self:start}}
 </style></head>
 <body class="syb-auth-boot s26">
 
@@ -5063,6 +5111,51 @@ const help=()=>panel('Help Center',[
  ['How do I trade safely?','Confirm specifications, destination, total price and payment terms in writing. Never share passwords or one-time codes. A supplier badge does not guarantee a transaction.']
 ].map(([h,b])=>'<details><summary>'+h+'</summary><p>'+b+'</p></details>').join('')+'<p><a href="mailto:info@sybano.com">Email support</a></p>')
 function storeId(){return new URL(location.href).searchParams.get('store')}
+function mountBoutique(view,c,items){
+ const id=esc(c.id),key='follow-shop-'+(sybUser?.id||'guest')+'-'+c.id
+ const cats=[...new Set(items.map(p=>p.category).filter(Boolean))]
+ const state=view._shop?.id===id?view._shop:(view._shop={id,tab:'Home',q:'',cat:''})
+ const icon=d=>'<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
+ const logo=c.logo_path?'<img alt="" '+sybImageAttrs(sybClient.storage.from('sybano-company-media').getPublicUrl(c.logo_path).data.publicUrl,'thumb')+'>':esc(c.name.slice(0,1))
+ const contact='data-ms-contact="'+id+'"'
+ const following=()=>getSaved(key,false)?'✓ Following':'+ Follow'
+ const tabs=['Home','All items','New arrivals','Categories']
+ const tab=i=>'<button data-shelf="'+i+'">'+tabs[i]+'</button>'
+ const dock=['M3 10l9-8 9 8v11h-6v-7H9v7H3Z','M4 8h16l1 13H3ZM8 9V6a4 4 0 0 1 8 0v3','M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z','M21 11a9 9 0 0 1-12 8.5L3 21l1.5-6A9 9 0 1 1 21 11ZM8 11h.1M12 11h.1M16 11h.1']
+ view.innerHTML=`<div class="btBar"><button data-bt-back aria-label="Back">${icon('M15 5l-7 7 7 7')}</button><form role="search"><input type="search" placeholder="Search this store" aria-label="Search this store" value="${esc(state.q)}"><button aria-label="Search">${icon('M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0ZM16 16l6 6')}</button></form><button data-bt-follow aria-pressed="${!!getSaved(key,false)}">${following()}</button><button data-hub="copy" data-key="${id}" aria-label="Copy store link">${icon('M9 15l6-6M8 10l-3 3a4 4 0 1 0 6 6l3-3M16 14l3-3a4 4 0 1 0-6-6l-3 3')}</button></div>
+ <div class="btHero"><div class="btIdentity"><div class="btLogo">${logo}</div><div><h1>${esc(c.name)}</h1><span>${syCompanyFlag(c.country)} ${esc(c.country||'')} · ✓ Verified</span></div><button ${contact} aria-label="Contact supplier">${icon(dock[3])}</button></div>
+ <div class="btStats"><div><b>${items.length}</b>Products</div><div><b>${cats.length}</b>Categories</div><div><b>${esc(c.year_established||'Verified')}</b>${c.year_established?'Established':'Supplier'}</div></div></div>
+ <div class="btTabs">${tabs.map((_,i)=>tab(i)).join('')}</div><div class="btResults"></div>
+ <div class="btDock">${['Home','Items','Categories','Contact'].map((n,i)=>'<button '+(i===3?contact:'data-shelf="'+[0,1,3][i]+'"')+'>'+icon(dock[i])+n+'</button>').join('')}</div>`
+ const input=view.querySelector('input'),results=view.querySelector('.btResults')
+ const tile=p=>{
+ const img=p.image_paths?.[0]
+ const amount=p.unit_price>0?(p.currency==='NGN'?'₦':esc(p.currency||'')+' ')+Number(p.unit_price).toLocaleString('en-US',{maximumFractionDigits:8}):'Get quote'
+ return '<button class="btTile" data-product-open="'+esc(p.id)+'"><span>'+(img?'<img loading="lazy" alt="" '+sybImageAttrs(sybClient.storage.from('sybano-product-media').getPublicUrl(img).data.publicUrl,'card')+'>':icon(dock[1]))+'</span><div title="'+esc(p.title)+'">'+esc(p.title)+'</div><b>'+amount+'</b></button>'
+ }
+ function draw(){
+ const home=state.tab==='Home',q=state.q.trim().toLowerCase()
+ view.querySelectorAll('[data-shelf]').forEach(b=>b.setAttribute('aria-pressed',String(tabs[b.dataset.shelf]===state.tab)))
+ let found=items.filter(p=>(!state.cat||p.category===state.cat)&&[p.title,p.category].join(' ').toLowerCase().includes(q))
+ if(state.tab==='New arrivals')found=found.slice(0,12)
+ const picks=home&&found.length>=5?found.slice(0,3):[]
+ results.innerHTML=(state.tab==='Categories'?'<div class="btCats">'+['',...cats].map((n,i)=>'<button data-bt-cat="'+i+'" aria-pressed="'+(state.cat===n)+'">'+esc(n||'All')+'</button>').join('')+'</div>':'')+
+ (picks.length?'<div class="btPicks"><h2>New arrivals</h2><div>'+picks.map(tile).join('')+'</div></div>':'')+
+ '<h2>'+esc(home?'Explore the store':state.cat||state.tab)+'</h2><div class="btGrid">'+(home?found.slice(picks.length,picks.length+8):found).map(tile).join('')+'</div>'+
+ (!found.length?'<p>No matching items.</p>':'')+(home||!found.length?'<button class="btAll" data-shelf="1">View all items</button>':'')
+ }
+ function jump(){view.querySelector('.btTabs').scrollIntoView({block:'start'})}
+ input.oninput=()=>{state.q=input.value;state.tab='All items';state.cat='';draw()}
+ view.querySelector('form').onsubmit=e=>{e.preventDefault();input.oninput();input.blur();jump()}
+ view.onclick=e=>{
+ const b=e.target.closest('button');if(!b)return
+ if(b.hasAttribute('data-bt-back')){if(history.state?.syDepth)history.back();else{syRoutes.openStore('');stores()}}
+ if(b.hasAttribute('data-bt-follow')){save(key,!getSaved(key,false));b.textContent=following();b.setAttribute('aria-pressed',String(!!getSaved(key,false)));toast(getSaved(key,false)?'Following on this device':'Unfollowed')}
+ if(b.dataset.shelf!==undefined){state.tab=tabs[b.dataset.shelf];state.cat='';input.value=state.q='';draw();if(state.tab==='Home')window.scrollTo(0,0);else jump()}
+ if(b.dataset.btCat!==undefined){state.cat=cats[+b.dataset.btCat-1]||'';draw()}
+ }
+ draw()
+}
 function stores(){
  if(!sybPublicLoaded)return;document.body.classList.add('hub-stores')
  const filter=$('#hub-filter')||document.createElement('div')
@@ -5097,8 +5190,8 @@ function stores(){
  const c=rows.find(c=>c.id===storeId())
  let view=$('#hub-store')
  if(!view){view=document.createElement('div');view.id='hub-store';$('#page-suppliers').prepend(view)}
- view.innerHTML=c?'<div class="hub">'+box(c.name,esc(c.country)+' · '+esc(c.business_type)+'<p>'+btn('copy','Copy store link',c.id)+btn('directory','All suppliers')+'</p>')+'</div><div class="products mtGrid">'+list(c).map(sybPublicCard).join('')+'</div>':''
- if(c&&view.querySelector('article>b'))view.querySelector('article>b').insertAdjacentHTML('afterbegin',syCompanyFlag(c.country))
+ if(c)mountBoutique(view,c,list(c))
+ else{view.replaceChildren();view.onclick=null}
  for(const el of $('#page-suppliers').children)if(el!==view)el.classList.toggle('hub-off',!!c)
 }
 const staff=()=>String(sybUser?.app_metadata?.sybano_staff)==='true'
