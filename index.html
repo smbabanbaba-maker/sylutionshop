@@ -2313,6 +2313,46 @@ html:root body.s26 #page-seller #seller-menu{display:grid!important;grid-templat
 html:root body.s26 #page-seller #seller-menu .side-link{white-space:normal!important;min-width:0!important;width:100%!important;min-height:42px!important;font:500 13px/1.3 system-ui!important;justify-content:flex-start!important;padding:7px!important;gap:6px!important;margin:0!important}
 #page-seller #seller-menu .side-link svg{width:17px;height:17px;flex:none}
 }
+</style><style id="syInboxStyles">
+html:root body.s26 #page-messages{max-width:850px!important;margin-inline:auto!important}
+html:root body.s26 #page-messages:has(.imTop)>.section-head,#page-messages .imThread[hidden],#page-messages .imEmpty[hidden]{display:none!important}
+html:root body.s26 #page-messages .card.hub{padding:clamp(12px,3vw,24px)!important;border-radius:16px!important;margin:8px auto!important;box-shadow:none!important}
+#page-messages .hub summary{margin:0;list-style:none;color:#25384b}
+#page-messages summary::-webkit-details-marker{display:none}
+#page-messages .imTop,#page-messages .imMeta,#page-messages .imActions,#page-messages .imTabs{display:flex;align-items:center;gap:8px}
+#page-messages .imTop h2{font:650 23px/1.3 system-ui;margin:0;letter-spacing:-.7px;color:#101820}
+#page-messages .imTop>span{background:#e5f6ee;color:#076944;font-size:12px;border-radius:18px;padding:3px 9px}
+#page-messages .imSettings{margin-left:auto;position:relative}
+#page-messages .imSettings summary{padding:10px;letter-spacing:2px;cursor:pointer}
+#page-messages .imSettings>div{position:absolute;right:0;top:100%;background:white;box-shadow:0 6px 24px #15283521;padding:8px;border-radius:12px;z-index:4;width:196px;max-height:45dvh;overflow:auto}
+#page-messages .imSettings button{display:block;width:100%;background:white;color:#172333;text-align:left;margin:0}
+#page-messages .imSearch{position:relative;margin:12px 0 4px}
+#page-messages .imSearch svg{position:absolute;left:12px;top:13px;color:#647283}
+#page-messages .imSearch input{padding:0 12px 0 39px!important;border:1px solid #e6ebef!important;background:#f6f8fa!important;border-radius:12px!important;font:400 16px system-ui;height:44px;margin:0}
+#page-messages .imTabs{gap:clamp(8px,3vw,22px);border-bottom:1px solid #e6ebef;overflow:auto}
+#page-messages .imTabs button{font:550 clamp(12px,3.3vw,14px) system-ui;white-space:nowrap;border:0;border-bottom:2px solid transparent;background:none;color:#586676;padding:13px 1px;cursor:pointer}
+#page-messages .imTabs button[aria-pressed=true]{color:#006947;border-bottom-color:#008057}
+#page-messages .imThread{border-bottom:1px solid #eef1f3}
+#page-messages .imThread>summary{display:grid;align-items:center;grid-template-columns:clamp(40px,12vw,54px) minmax(0,1fr) auto;gap:10px;padding:15px 0;cursor:pointer}
+#page-messages .imAvatar{aspect-ratio:1;display:grid;place-items:center;background:#e8f5f1;color:#087251;border-radius:13px;overflow:hidden}
+#page-messages .imAvatar img{width:100%;height:100%;object-fit:contain;background:white}
+#page-messages .imMain>*{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page-messages .imMain b{font:610 15px/1.4 system-ui;color:#111c28}
+#page-messages .imSnippet{font:400 14px/1.55 system-ui;color:#526173}
+#page-messages .imTime,#page-messages .imMain small,#page-messages .imBubble small{color:#637184;font:450 12px/1.5 system-ui}
+#page-messages .imTime{align-self:start;text-align:right}
+#page-messages .imTime b{display:block;margin:7px 0 0 auto;width:max-content;min-width:21px;border-radius:20px;background:#007853;color:white;text-align:center;padding:2px 6px}
+#page-messages .imRoom{background:#f4f7f8;border-radius:13px;padding:10px;margin-bottom:12px}
+#page-messages .imMeta{justify-content:space-between;flex-wrap:wrap;font-size:12px}
+#page-messages .imLog{max-height:45dvh;overflow:auto;margin:8px 0;overscroll-behavior:contain}
+#page-messages .imBubble{width:fit-content;max-width:90%;padding:9px 12px;background:white;border:1px solid #e9eef0;border-radius:13px 13px 13px 3px;margin:8px 0}
+#page-messages .imBubble.imMine{margin-left:auto;background:#def5e9;border-radius:13px 13px 3px 13px}
+#page-messages .imBubble p{white-space:pre-wrap;margin:4px 0;color:#172431;font-size:15px}
+#page-messages .imBubble summary{font-size:12px;padding:5px 0}
+#page-messages .imActions button{flex:1;min-height:43px;margin:0;padding:8px;font-size:14px;background:#fff;border:1px solid #dde6e9;color:#172431}
+#page-messages .imActions button:first-child{background:#112336;color:white;border:0}
+#page-messages .imEmpty{padding:32px 10px;text-align:center;color:#57697c}
+html:root body.s26 nav.bottom-nav button[data-go="messages"] .hub-count:not([hidden]){position:absolute;top:0;left:calc(50% + 4px);min-width:16px;font:600 10px/15px system-ui;padding:0 4px;border:1px solid white}
 </style></head>
 <body class="syb-auth-boot s26">
 
@@ -5092,6 +5132,62 @@ $('#page-rfqs').prepend(board)
 inbox.classList.add('hub')
 let previousUser=null,ready=false,user='',events=[],rfqs=[],channel=null,revision=0,pending=false,unavailable=false
 const table=()=>sybClient.from('syb_events')
+function groupConversations(items,uid){
+ const threads=new Map()
+ for(const e of items){
+ const peer=e.actor===uid?e.recipient:e.actor
+ const key=JSON.stringify([peer,e.product||e.subject||e.parent||e.id])
+ if(!threads.has(key))threads.set(key,{key,peer,rows:[],unread:0})
+ const thread=threads.get(key)
+ thread.rows.push(e)
+ if(e.recipient===uid&&!e.seen)thread.unread++
+ }
+ return [...threads.values()]
+}
+function showInbox(messages){
+ const same=inbox.dataset.owner===user
+ const oldSearch=same&&inbox.querySelector('.imSearch input')
+ const query=oldSearch?.value||'',focused=document.activeElement===oldSearch
+ const caret=oldSearch?.selectionStart
+ const active=same?inbox.querySelector('.imThread[open]')?.dataset.thread:null
+ const selected=(same&&inbox.querySelector('[data-im-tab][aria-pressed=true]')?.dataset.imTab)||'all'
+ inbox.dataset.owner=user
+ if(!user){inbox.innerHTML='<div class="imEmpty">Sign in to view conversations and quotes.<br>'+btn('login','Sign in')+'</div>';return}
+ const threads=groupConversations(messages,user)
+ const unread=threads.reduce((sum,t)=>sum+t.unread,0)
+ const stamp=v=>{const d=new Date(v);return d.toDateString()===new Date().toDateString()?d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}):d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+ const names={chat:'Chat',quote:'Quote',inquiry:'Inquiry'}
+ const blocked=events.filter(e=>e.kind==='block'&&e.actor===user)
+ const settings='<details class="imSettings"><summary aria-label="Inbox options">•••</summary><div>'+(unread?btn('read','Mark all as read'):'')+(window.Notification?btn('alerts',getSaved('alerts-'+user,false)?'Disable alerts':'Enable alerts'):'')+blocked.map(e=>btn('unblock','Unblock '+e.recipient.slice(0,8),e.id)).join('')+'</div></details>'
+ inbox.innerHTML='<div class="imTop"><h2>Messages</h2>'+(unread?'<span>'+unread+' unread</span>':'')+(unread||window.Notification||blocked.length?settings:'')+'</div>'+
+ '<div class="imSearch">'+icon('search',18)+'<input type="search" placeholder="Search conversations" aria-label="Search conversations"></div>'+
+ '<div class="imTabs">'+[['all','All'],['unread','Unread'],['inquiry','Inquiries'],['quote','Quotes']].map(([key,name])=>'<button type="button" data-im-tab="'+key+'" aria-pressed="'+(key===(selected||'all'))+'">'+name+'</button>').join('')+'</div>'+
+ (window.SybRFQ?SybRFQ.compare(messages,user):'')+
+ threads.map(t=>{
+ const e=t.rows[0],incoming=t.rows.find(m=>m.actor!==user),p=sybPublicProducts.find(x=>x.id===e.product)
+ const photo=p?.image_paths?.[0]?sybClient.storage.from('sybano-product-media').getPublicUrl(p.image_paths[0]).data.publicUrl:''
+ const title=e.subject||p?.title||'Conversation'
+ const image=photo?'<img alt="" loading="lazy" '+sybImageAttrs(photo,'thumb')+'>':icon('message',22)
+ return '<details class="imThread" name="syConversation" data-thread="'+esc(encodeURIComponent(t.key))+'" '+(encodeURIComponent(t.key)===active?'open':'')+'><summary><span class="imAvatar">'+image+'</span><span class="imMain"><b>'+esc(title)+'</b><span class="imSnippet">'+(e.actor===user?'You · ':'')+esc(e.body)+'</span><small>'+names[e.kind]+' · '+t.rows.length+(t.rows.length===1?' message':' messages')+'</small></span><span class="imTime">'+esc(stamp(e.created_at))+(t.unread?'<b>'+t.unread+'</b>':'')+'</span></summary>'+
+ '<div class="imRoom"><div class="imMeta">Contact · '+esc(String(t.peer).slice(0,8))+(t.unread?btn('threadRead','Mark read',e.id):'')+(incoming?'<details><summary>Options</summary>'+btn('block','Block',incoming.id)+'</details>':'')+'</div><div class="imLog">'+t.rows.slice().reverse().map(m=>'<div class="imBubble '+(m.actor===user?'imMine':'')+'"><small>'+(m.actor===user?'You':'Contact')+' · '+names[m.kind]+'</small><p>'+esc(m.body)+'</p><small>'+esc(date(m))+'</small>'+(m.actor!==user?'<details><summary>More</summary>'+btn('report','Report message',m.id)+'</details>':'')+'</div>').join('')+'</div><div class="imActions">'+btn('chat','Reply',e.id)+btn('quote','Send quote',e.id)+'</div></div></details>'
+ }).join('')+'<div class="imEmpty">'+(threads.length?'No matching conversations.':'No conversations yet. Start by contacting a supplier.')+'</div>'
+ const input=inbox.querySelector('.imSearch input'),tabs=[...inbox.querySelectorAll('[data-im-tab]')],rows=[...inbox.querySelectorAll('.imThread')]
+ input.value=query
+ function filter(){
+ const q=input.value.trim().toLowerCase(),tab=tabs.find(b=>b.getAttribute('aria-pressed')==='true').dataset.imTab
+ rows.forEach((row,i)=>{
+ const t=threads[i]
+ row.hidden=!(tab==='all'||(tab==='unread'?t.unread:t.rows.some(m=>m.kind===tab)))||!row.textContent.toLowerCase().includes(q)
+ })
+ inbox.querySelector('.imEmpty').hidden=rows.some(r=>!r.hidden)
+ }
+ input.oninput=filter
+ tabs.forEach(tab=>tab.onclick=()=>{tabs.forEach(b=>b.setAttribute('aria-pressed',String(tab===b)));filter()})
+ rows.forEach(row=>{const log=row.querySelector('.imLog');const scroll=()=>{if(row.open)log.scrollTop=log.scrollHeight};row.ontoggle=scroll;scroll()})
+ filter()
+ if(focused){input.focus({preventScroll:true});input.setSelectionRange(caret,caret)}
+}
+
 let leadDataReady=false
 function renderLeadList(){
  const mine=e=>e.actor===user
@@ -5112,18 +5208,7 @@ function render(){
  }
  const messages=events.filter(e=>['inquiry','chat','quote'].includes(e.kind))
  const mine=e=>e.actor===user
- const label=e=>e.kind.toUpperCase()+' · '+e.subject
- const content=e=>'<small>'+esc(date(e))+'</small><p class="sqBody">'+esc(e.body)+'</p>'
- let previous=inbox.querySelector('input')?.value||''
- inbox.innerHTML=!user?btn('login','Sign in for messages'):'<h2>Inbox · '+notices.length+' unread</h2>'+ (notices.length?btn('read','Mark all shown as read'):'')+messages.map(e=>box(label(e),'<b>'+(mine(e)?'Sent to '+e.recipient.slice(0,8):(!e.seen?'New · ':'')+'From '+e.actor.slice(0,8))+'</b> · '+content(e)+btn('chat','Reply',e.id)+btn('quote','Send quote',e.id)+(!mine(e)?btn('block','Block',e.id)+btn('report','Report',e.id):''))).join('')+(messages.length?'':'<p>No messages yet. Contact a supplier from a product page.</p>')+events.filter(e=>e.kind==='block').map(e=>box('Blocked · '+e.recipient.slice(0,8),btn('unblock','Unblock',e.id))).join('')
- if(user&&window.SybRFQ)inbox.insertAdjacentHTML('afterbegin',SybRFQ.compare(messages,user))
- if(user&&window.Notification)inbox.insertAdjacentHTML('beforeend',btn('alerts',getSaved('alerts-'+user,false)?'Disable alerts':'Enable alerts'))
- if(user&&messages.length){
- const input=document.createElement('input')
- input.type='search';input.placeholder='Search conversations';input.value=previous
- const filter=()=>{for(const a of inbox.querySelectorAll('article'))a.hidden=!a.textContent.toLowerCase().includes(input.value.toLowerCase())}
- input.oninput=filter;inbox.prepend(input);filter()
- }
+ showInbox(messages)
  renderLeadList()
  const count=(selector,n,hint)=>{
  const el=$(selector)
@@ -5321,6 +5406,17 @@ document.addEventListener('click',async e=>{
  }
  if(k==='refresh')return sync()
  if(!ready||!user||user!==sybUser?.id)return sybOpenAuth('login','messages')
+ if(k==='threadRead'){
+ const list=events.filter(x=>['chat','quote','inquiry'].includes(x.kind))
+ const t=groupConversations(list,user).find(t=>t.rows.some(m=>m.id===id))
+ const ids=t?.rows.filter(m=>m.recipient===user&&!m.seen).map(m=>m.id)
+ if(ids?.length){
+ const result=await table().update({seen:true}).eq('recipient',user).in('id',ids)
+ if(result.error)toast('Could not mark as read. Try again.')
+ await sync()
+ }
+ return
+ }
  if(['read','unblock','withdraw'].includes(k)){
  const result=await (k==='read'?table().update({seen:true}).eq('recipient',user).in('id',events.filter(x=>x.recipient===user&&!x.seen).map(x=>x.id)):k==='unblock'?table().delete().eq('kind','block').eq('id',id):table().update({closed:true}).eq('id',id))
  if(result.error)toast('Unable to update. Try again.')
