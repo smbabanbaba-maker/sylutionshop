@@ -2379,6 +2379,14 @@ html:root body.s26 nav.bottom-nav button[data-go="messages"] .hub-count:not([hid
 @media(max-width:480px){#page-messages .mxCards button{flex-basis:48%}#page-messages .mxRow{grid-template-columns:44px minmax(0,1fr) auto;gap:8px}#page-messages .mxHead{gap:3px}#page-messages .mxAlert>svg{display:none}}
 #page-messages :is(.mxFind input,.mxWrite textarea){color:#111318;caret-color:var(--brand26,#e20939)}
 #page-messages :is(.mxFind input,.mxWrite textarea):focus-visible{outline:2px solid var(--brand26,#e20939);outline-offset:1px}
+#page-messages .mxTabs{display:flex;overflow:auto;scrollbar-width:none;gap:5px;padding:9px 0;border-bottom:1px solid #edf0f3}
+#page-messages .mxTabs button[data-tab-mail]{padding:8px 11px;border-radius:20px;white-space:nowrap;font:500 13px system-ui;background:#f4f5f7;color:#252a33}
+#page-messages .mxTabs button[aria-pressed=true]{background:var(--sy-primary-soft,#fff0f1);color:#b80930}
+#page-messages button.mxRow[data-open-mail]{padding:12px 0;border-bottom:1px solid #edf0f3}
+#page-messages .mxWhen{position:relative;text-align:right;white-space:nowrap}
+#page-messages .mxThumb{display:block;width:46px;height:46px;margin:3px 0 0 auto}
+#page-messages .mxThumb img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px;border:1px solid #edf0f3;box-sizing:border-box}
+#page-messages .mxThumb+strong{position:absolute;bottom:-4px;right:-4px;box-shadow:0 0 0 2px white}
 #page-messages .mxRow .mxText b{color:#111318}
 #page-messages .mxWhen strong{background:var(--brand26,#e20939)}
 </style></head>
@@ -5188,7 +5196,7 @@ const mail=(()=>{
  const firm=p&&!own&&!document.body.classList.contains('syb-auth-boot')?sybVerifiedCompanies[p.company_id]:null
  const title=p?.title||e.subject||'Conversation'
  const name=firm?.name||(own?'Buyer · ':'Contact · ')+String(t.peer).slice(0,6).toUpperCase()
- const avatar='<span class="mxAvatar">'+(picture(firm?.logo_path,'sybano-company-media',name)||picture(p?.image_paths?.[0],'sybano-product-media',title)||glyph(paths.chat))+'</span>'
+ const avatar='<span class="mxAvatar">'+(picture(firm?.logo_path,'sybano-company-media',name)||glyph(paths.chat))+'</span>'
  return {name,title,avatar,p,firm}
  }
  const room=document.createElement('section')
@@ -5212,7 +5220,7 @@ const mail=(()=>{
  if(tab==='unread'?!t.unread:tab!=='all'&&!t.rows.some(m=>m.kind===tab))return
  if(q&&![c.name,c.title,...t.rows.map(m=>m.body)].join(' ').toLowerCase().includes(q))return
  if(!older&&Date.now()-Date.parse(e.created_at)>604800000){older=true;out+='<h3>Older messages</h3>'}
- out+='<button type="button" class="mxRow" data-open-mail="'+i+'">'+c.avatar+'<span class="mxText"><b>'+esc(c.name)+'</b><small>'+esc(c.title)+'</small><span>'+(e.actor===user?'You · ':'')+esc(e.body)+'</span></span><span class="mxWhen">'+esc(stamp(e.created_at))+(t.unread?'<strong>'+t.unread+'</strong>':'')+'</span></button>'
+ out+='<button type="button" class="mxRow" data-open-mail="'+i+'">'+c.avatar+'<span class="mxText"><b>'+esc(c.name)+'</b><small>'+esc(c.title)+'</small><span>'+(e.actor===user?'You · ':'')+esc(e.body)+'</span></span><span class="mxWhen">'+esc(stamp(e.created_at))+(c.p?.image_paths?.[0]?'<span class="mxThumb">'+picture(c.p.image_paths[0],'sybano-product-media',c.title)+'</span>':'')+(t.unread?'<strong>'+t.unread+'</strong>':'')+'</span></button>'
  })
  inbox.querySelector('.mxRows').innerHTML=out||'<div class="mxBlank">'+glyph(paths.chat,32)+(threads.length?'No matching conversations.':'No messages yet. Contact a supplier to start a conversation.')+(threads.length?action('reset','Show all'):'<button data-go="products">Browse products</button>')+'</div>'
  }
@@ -5222,14 +5230,9 @@ const mail=(()=>{
  const blocked=events.filter(e=>e.kind==='block'&&e.actor===user)
  inbox.innerHTML='<div class="mxHead">'+action('home','Back','back')+'<h1>Messages</h1>'+(unread?action('read','Mark all as read','read'):'')+action('options','Message settings','settings')+'</div>'+
  '<div class="mxOptions" hidden>'+(notify?btn('alerts',enabled?'Disable alerts':'Enable alerts'):'')+btn('read','Mark all as read')+blocked.map(e=>btn('unblock','Unblock '+e.recipient.slice(0,6),e.id)).join('')+'</div>'+
- '<div class="mxCards">'+['inquiry','quote','chat'].map(k=>{
- const rows=threads.flatMap(t=>t.rows).filter(e=>e.kind===k).sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))
- const n=rows.filter(e=>e.recipient===user&&!e.seen).length
- return '<button type="button" data-tab-mail="'+k+'" aria-pressed="'+(tab===k)+'"><b>'+glyph(paths[k],17)+({inquiry:'Inquiries',quote:'Quotes',chat:'Chats'})[k]+' ›</b>'+(n?'<strong>'+n+'</strong>':'')+'<span>'+esc(rows[0]?.subject||'No messages yet')+'</span><small>'+esc(rows[0]?.body||'')+'</small></button>'
- }).join('')+'</div>'+
  (notify&&!enabled&&Notification.permission!=='denied'&&!getSaved('muteBanner-'+user,false)?'<div class="mxAlert">'+glyph(paths.chat)+'<span><b>Enable message alerts</b><small>Get replies while SYBANO is open.</small></span>'+btn('alerts','Enable')+action('dismiss','Dismiss','close')+'</div>':'')+
- '<div class="mxFind"><input type="search" placeholder="Search conversations" aria-label="Search conversations"><button data-tab-mail="unread" aria-pressed="'+(tab==='unread')+'">Unread'+(unread?' · '+unread:'')+'</button></div>'+
- (tab!=='all'?action('reset','Show all conversations ×'):'')+(window.SybRFQ?SybRFQ.compare(threads.flatMap(t=>t.rows),user):'')+'<div class="mxRows"></div>'
+ '<div class="mxFind"><input type="search" placeholder="Search conversations" aria-label="Search conversations"></div>'+
+ '<div class="mxTabs">'+Object.entries({all:'All',unread:'Unread'+(unread?' · '+unread:''),inquiry:'Inquiries',quote:'Quotes',chat:'Chats'}).map(([k,label])=>'<button type="button" data-tab-mail="'+k+'" aria-pressed="'+(tab===k)+'">'+label+'</button>').join('')+'</div>'+(window.SybRFQ?SybRFQ.compare(threads.flatMap(t=>t.rows),user):'')+'<div class="mxRows"></div>'
  const input=inbox.querySelector('input');input.value=term;input.oninput=()=>{term=input.value;list()}
  list()
  if(focus){input.focus({preventScroll:true});input.setSelectionRange(at,at)}
